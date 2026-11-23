@@ -1,0 +1,53 @@
+[
+  {
+    "id": "blue",
+    "oldShoulderAmplitude": 0.035,
+    "newShoulderAmplitude": 0.035,
+    "maximumCoordinateChange": 0,
+    "bodyAndTailMaximumChange": 0,
+    "tips": {
+      "pectoral_-1": {
+        "oldVerticalExcursion": 0.07179117202758789,
+        "newVerticalExcursion": 0.07179117202758789
+      },
+      "pectoral_1": {
+        "oldVerticalExcursion": 0.07179117202758789,
+        "newVerticalExcursion": 0.07179117202758789
+      }
+    }
+  },
+  {
+    "id": "right",
+    "oldShoulderAmplitude": 0.03,
+    "newShoulderAmplitude": 0.09,
+    "maximumCoordinateChange": 0.06344711780548096,
+    "bodyAndTailMaximumChange": 0,
+    "tips": {
+      "pectoral_-1": {
+        "oldVerticalExcursion": 0.07847654819488525,
+        "newVerticalExcursion": 0.19059157371520996
+      },
+      "pectoral_1": {
+        "oldVerticalExcursion": 0.07847654819488525,
+        "newVerticalExcursion": 0.19059157371520996
+      }
+    }
+  },
+  {
+    "id": "humpback",
+    "oldShoulderAmplitude": 0.075,
+    "newShoulderAmplitude": 0.14,
+    "maximumCoordinateChange": 0.19501066207885742,
+    "bodyAndTailMaximumChange": 0,
+    "tips": {
+      "pectoral_-1": {
+        "oldVerticalExcursion": 0.34446150064468384,
+        "newVerticalExcursion": 0.6822392046451569
+      },
+      "pectoral_1": {
+        "oldVerticalExcursion": 0.3479955196380615,
+        "newVerticalExcursion": 0.6809775829315186
+      }
+    }
+  }
+]

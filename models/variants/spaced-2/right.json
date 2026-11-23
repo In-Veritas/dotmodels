@@ -1,0 +1,141 @@
+{
+  "name": "Franca-austral",
+  "scientificName": "Eubalaena australis",
+  "seed": 23,
+  "referenceLengthM": 16,
+  "description": "Cabeça alta e volumosa, maxila arqueada e mandíbula profunda; corpo robusto, dorso contínuo e peitorais arredondadas.",
+  "features": [
+    "Arco da boca e lábios esculpidos no corpo",
+    "Calosidades no rostro, queixo e acima dos olhos",
+    "Peitorais largas em remo e cauda ampla",
+    "Sem dorsal e sem pregas na garganta",
+    "Cada olho é um único ponto maior e discretamente mais claro"
+  ],
+  "id": "right",
+  "level": "spaced-2",
+  "levelLabel": "02 · Espaçamento médio",
+  "static": true,
+  "revision": 6,
+  "pointCount": 3996,
+  "triangleCount": 7972,
+  "edgeCount": 11958,
+  "eyes": [
+    {
+      "side": -1,
+      "center": 858,
+      "lid": [],
+      "style": "single-point",
+      "position": [
+        -2.42875,
+        0.2136462601230529,
+        -0.8873652155597931
+      ]
+    },
+    {
+      "side": 1,
+      "center": 832,
+      "lid": [],
+      "style": "single-point",
+      "position": [
+        -2.42875,
+        0.2135985696617396,
+        0.8869365447167001
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "start": 0,
+      "count": 2898,
+      "axialIntervals": 91
+    },
+    {
+      "name": "pectoral_-1",
+      "start": 2898,
+      "count": 273,
+      "axialIntervals": 17
+    },
+    {
+      "name": "pectoral_1",
+      "start": 3171,
+      "count": 273,
+      "axialIntervals": 17
+    },
+    {
+      "name": "fluke_-1",
+      "start": 3444,
+      "count": 276,
+      "axialIntervals": 20
+    },
+    {
+      "name": "fluke_1",
+      "start": 3720,
+      "count": 276,
+      "axialIntervals": 20
+    }
+  ],
+  "bounds": [
+    [
+      -5.0,
+      -1.2401698361065252,
+      -1.9
+    ],
+    [
+      5.2267261210325575,
+      1.1199524266110932,
+      1.9
+    ]
+  ],
+  "units": {
+    "viewer": "normalized",
+    "exports": "meters",
+    "metersPerUnit": 1.5645280621228306
+  },
+  "topology": {
+    "type": "indexed-triangle-mesh",
+    "pointsAreVertices": true,
+    "occlusionUsesSameVertices": true,
+    "note": "Closed anatomical components; appendage roots intersect the body rather than being boolean-unioned."
+  },
+  "spacing": {
+    "method": "surface-arc-length-with-tangent-relaxation",
+    "target": 0.125,
+    "medianEdge": 0.12696925961044486,
+    "percentBodyLength": 1.2415435605468743
+  },
+  "landmarks": [
+    {
+      "name": "Rostro",
+      "position": [
+        -4.3454999999999995,
+        0.9235777018431057,
+        0.0
+      ]
+    },
+    {
+      "name": "Respiradouros",
+      "position": [
+        -2.2885000000000004,
+        1.097629311236087,
+        0.0
+      ]
+    },
+    {
+      "name": "Tórax",
+      "position": [
+        -1.3535,
+        0.45825949592635756,
+        0.9410201345646604
+      ]
+    },
+    {
+      "name": "Pedúnculo",
+      "position": [
+        3.414999999999999,
+        0.2162692818672578,
+        0.0
+      ]
+    }
+  ]
+}

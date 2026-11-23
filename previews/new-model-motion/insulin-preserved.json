@@ -1,0 +1,7 @@
+{
+  "model": "insulin",
+  "samples": 81,
+  "positionsIdentical": true,
+  "normalsIdentical": true,
+  "reference": "/tmp/new-model-motion-before-darting.js"
+}

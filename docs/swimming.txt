@@ -1,0 +1,88 @@
+DOTMODELS — SWIMMING STUDY, REVISION 15
+23 November 2026
+
+Open ../swim.html in Zen Browser, directly from disk. This is an opt-in
+study separate from index.html, render.html and the LinkedIn cover.
+Choose a whale, pause/resume, scrub the complete stroke, or reduce playback
+speed. Drag, zoom, views, faces, edges, landmarks and PNG capture still work.
+The original viewer links here as "Swimming study".
+
+Movement
+The motion represents steady cruising in a camera that follows the animal.
+Propulsion is a vertical caudal stroke, with increasing flexion along the
+posterior body and feathering of the flukes. The forward body stays nearly
+rigid. The shoulder motion is a small trim adjustment rather than a power
+stroke; right-whale and humpback paddles now have a more visible excursion.
+The user approved the base swimming motion and requested this increase.
+Shoulder amplitude controls: blue 0.035 rad (unchanged), southern right
+0.090 rad (was 0.030), humpback 0.140 rad (was 0.075). Phase and periods
+are unchanged. Body and tail motion are identical to the approved version. There is no
+fish-like lateral wave, rubber fin motion, random wobble or camera orbit.
+
+Cycles at playback speed 1:
+  Blue whale:          5.3 seconds
+  Southern right:      5.8 seconds
+  Humpback whale:      4.4 seconds
+
+These are artistic rigs informed by biomechanics, not a reconstruction
+of motion-capture data or a hydrodynamic simulation. The blue/humpback
+cycle durations approximate the reported population mean stroke rates
+in Gough et al. (2019), rounded for this visual study. The southern-right
+duration and amplitudes are conservative artistic choices, not values
+measured for this species. The cited rorqual studies do not include it.
+The model remains centered for inspection rather than covering a distance
+in world space. The base stroke shape and phase offsets were approved by the user; the
+revision-15 pectoral amplitude increase remains available for visual review.
+
+Primary references consulted
+Gough et al. (2019), "Scaling of swimming performance in baleen whales".
+Journal of Experimental Biology 222, jeb204172.
+https://doi.org/10.1242/jeb.204172
+Author-hosted full text:
+https://marinebioacoustics.wordpress.com/wp-content/uploads/2019/12/jeb204172.full_.pdf
+Table 1 reports mean frequencies 0.190 Hz (blue) and 0.229 Hz (humpback).
+The paper describes anterior flippers as control surfaces and quantifies
+stroke frequency across free-swimming rorquals.
+
+Gough et al. (2021), "Scaling of oscillatory kinematics and Froude efficiency
+in baleen whales". Journal of Experimental Biology 224, jeb237586.
+https://doi.org/10.1242/jeb.237586
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8317509/
+This study discusses the oscillating caudal hydrofoil, heave, feathering
+and limitations of directly measured pitch and heave in large whales.
+
+Implementation
+swim-motion.js contains the optional rig. It uses the existing anatomical
+part ranges, source vertex positions and source triangles. A unit tangent
+is integrated along the posterior centerline; transverse sections rotate
+with it, preserving centerline arc length. Both flukes share a rigid
+transform at the peduncle. Pectorals rotate slightly about fixed shoulder
+anchors. A small compensatory body pitch completes the cycle.
+
+Deformed positions and normals are uploaded into the same buffers used
+for point display, depth occlusion, faces and edges. Normals are rebuilt
+from the deformed triangles. Landmarks follow their actual vertices.
+Rest positions, topology, source assets and PLY/GLB remain unchanged.
+PNG captures show the posed view; mesh downloads contain the rest pose.
+The animation clock pauses when the tab is hidden. Reduced-motion users
+start with a paused pose and can explicitly press Play swimming.
+
+Verification
+node tests/check_swimming.cjs
+node tests/check_swimming_zen.cjs
+The first test also checks complete-cycle continuity, finite/unit normals,
+preserved rest coordinates, bounded edge strain and visible tail excursion.
+Browser checks cover all three models, native deformed depth/point passes,
+pause/resume, phase scrub, orbit and mobile layout. Screenshots and numeric
+results are in previews/swimming/. The existing complete Chromium and Zen
+viewer regression suites also passed (wave, labels, exports, gallery, covers).
+
+The user approved the swimming motion and authorized integration into the
+separate In:Veritas website on 23 November 2026. The site keeps its own
+renderer and documentation; integration is handled in that project.
+
+Revision 15 verification: the focused Chromium suite passed. A numerical
+comparison across 121 phases confirmed identical blue-whale coordinates
+and no body or tail changes in any species. Tip excursion increased about
+2.4 times for the right whale and twice for the humpback. The results are
+in previews/swimming/pectoral-r15-verification.json.

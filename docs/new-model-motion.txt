@@ -1,0 +1,132 @@
+MOVIMENTOS DA NOVA COLEÇÃO — 23 NOVEMBRO 2026
+
+ATUALIZAÇÃO: variante darting do pike, par Darwin e ondas de nadadeiras
+documentados em docs/swimming-video-study.txt. Essa atualização contém os
+contratos atuais de variantes, membros, enquadramento e as fontes em vídeo
+efetivamente examinadas. Cetáceos agora incluem controle lento de atitude
+em ciclos de quatro batidas; a duração individual das batidas foi preservada.
+O ramo molecular aprovado permanece numericamente idêntico.
+
+Arquivo: new-model-motion.js. Estudo separado das três baleias aprovadas.
+Não modifica swim-motion.js, os modelos de repouso nem o site In:Veritas.
+Os movimentos são interpretações artísticas para inspeção; não são simulações
+hidrodinâmicas, capturas de movimento ou previsões biomecânicas quantitativas.
+
+CONTRATO PARA O VISUALIZADOR
+
+Carregar new-model-motion.js como script clássico local. Não depende de rede,
+imports, fetch ou DotmodelsSwimming. Instanciar:
+
+  const rig = new window.DotmodelsNewMotion(model);
+  if (rig.update(elapsedSeconds)) {
+    // Enviar rig.positions e rig.normals aos buffers existentes do renderer.
+  }
+
+model: id, positions/normals (Float32Array), triangles (Uint32Array), parts e
+motion. A decodificação deve conservar meta.motion em model.motion. Também
+aceita model.meta.motion. Partes: {name,start,count,pivot?}. Coordenadas: X
+longitudinal, cabeça negativa; Y dorsal; Z lateral.
+
+positions e normals têm os mesmos comprimentos dos arrays de repouso. São
+buffers próprios, nunca mutam os arrays recebidos. config.period é positivo;
+update(time) retorna false quando chamado no mesmo instante. O renderer deve
+usar a pose animada para pontos, faces, arestas, ocultação e marcos. Não criar
+uma malha densa independente. Normais são recalculadas das mesmas faces após
+cada pose. O relógio, pausa de aba oculta e prefers-reduced-motion pertencem ao
+visualizador. Exports de malha continuam sendo a geometria de repouso.
+
+CETÁCEOS: VAQUITA E ORCA
+
+Vaquita: batida 2.7 s; ciclo completo 10.8 s. Orca: batida 3.8 s, ciclo
+15.2 s. São ritmos visuais de cruzeiro lento,
+não médias medidas nessas espécies. A metade posterior oscila verticalmente,
+com amplitude crescente; o eixo é integrado por tangentes unitárias para
+preservar seu comprimento. A orientação caudal antecipa o deslocamento.
+Lobos caudais e dorsais permanecem rígidos; peitorais fazem pequenos ajustes
+no ombro. A dorsal acompanha o ângulo local de sua inserção sem se dobrar.
+Não há onda lateral de peixe. A cabeça quase imóvel facilita a inspeção.
+
+Metadados motion:
+  type:'cetacean', bendStart, tailPivot:[x,y,z],
+  pectoralRoots:{'-1':[x,y,z], '1':[x,y,z]}
+Partes: body, fluke_-1/1, pectoral_-1/1, dorsal.
+
+PEIXES
+
+Imperator juvenil: ciclo caudal 2.3 s; adulto: 2.8 s. Peitorais fazem duas
+batidas por ciclo caudal, mantendo o corpo relativamente estável. O balanço
+da cauda é pequeno; a forma alta não ondula como uma enguia. Pike: 3.1 s,
+flexão posterior lateral mais evidente e peitorais discretas. Os números
+são escolhas artísticas de reprodução calma, não frequências publicadas.
+
+As seções giram no plano X/Z, preservando a orientação vertical do peixe.
+Dorsal e anal acompanham a curvatura do corpo; a caudal funciona como uma
+peça rígida no pedúnculo. Peitorais e pélvicas giram em suas raízes. Não se
+simulam raios individuais nem escoamento. A variante artística de arrancada
+do lúcio está descrita em swimming-video-study.txt.
+
+Metadados motion:
+  kind:'fish', bendStart, tailRoot:[x,y,z] (ou número X),
+  pectoralPivots:{'-1':[x,y,z], '1':[x,y,z]}, pelvicPivots:{...}
+Um pivot na própria parte tem prioridade. Partes: body, caudal, dorsal,
+anal, pectoral_-1/1, pelvic_-1/1.
+
+INSULINA — DETALHE E FLUTUAÇÕES SOLICITADOS NA REVISÃO 2
+
+Rotação de inspeção de 28 s, com flutuações moleculares sutis ativadas por
+default. São campos coletivos determinísticos com fechamento no mesmo ciclo,
+mais pequenos deslocamentos dos oxigênios de água livres. O zinco, His B10 e
+a água coordenada B511 compartilham o campo sem jitter independente. Essa
+animação é ilustrativa; não é trajetória de MD calculada, previsão funcional
+ou temperatura física. A conectividade e os arrays de repouso são preservados.
+
+rig.setMolecularFluctuations(false) restaura a inspeção inteiramente rígida;
+true reativa a flutuação. O setter invalida o tempo em cache para funcionar
+também com a cena pausada. Detalhes de seleção de águas/íon, categorias,
+parâmetros e medição de contatos estão em docs/insulin-detail.txt.
+
+REFERÊNCIAS CONSULTADAS
+
+- Gough et al. (2019), Scaling of swimming performance in baleen whales.
+  https://doi.org/10.1242/jeb.204172
+  Origem do princípio do estudo anterior: oscilação caudal vertical e
+  estabilização pelas peitorais. Não mede vaquitas/orcas.
+- Estudo de formação de orcas (2024), The effect of formation swimming on
+  tailbeat and breathing frequencies in killer whales.
+  https://doi.org/10.1007/s00265-024-03492-1
+  A frequência varia com velocidade, tamanho e contexto. Não se transferiu
+  um número do estudo para os presets artísticos.
+- Fulton (2007), Swimming speed performance in coral reef fishes: field
+  validations reveal distinct functional groups.
+  https://doi.org/10.1007/s00338-007-0195-0
+  Texto: https://d-nb.info/1238508340/34
+  Distingue propulsão peitoral de propulsão corporal/caudal e inclui
+  Pomacanthus entre os táxons de natação peitoral.
+- Standen & Lauder (2005), Dorsal and anal fin function in bluegill sunfish:
+  three-dimensional kinematics during propulsion and maneuvering.
+  https://doi.org/10.1242/jeb.01706
+  Demonstra controle complexo das nadadeiras medianas; o rig simplifica
+  isso, não transfere amplitudes medidas no bluegill às espécies novas.
+VERIFICAÇÃO
+
+node tests/check_new_model_motion.cjs
+
+O teste numérico cobre 81 fases por modelo: coordenadas finitas, normais
+unitárias, fechamento do ciclo, imutabilidade dos assets, limites de
+deformação e buffers compatíveis. Escreve o relatório em
+previews/new-model-motion/verification.json. Testes de visualização e
+capturas da coleção são executados separadamente pelo agente integrador.
+
+Para a insulina detalhada, verifica também variações de distâncias covalentes,
+S–S e coordenação Zn, deslocamento atômico relativo à pose rígida, continuidade
+dos modos, determinismo e retorno às distâncias rígidas ao desligar flutuações.
+
+A coleção atual contém sete modelos novos, incluindo o par Darwin; o
+modelo de tamanduá foi removido a pedido do usuário, junto do rig específico.
+As contagens e métricas atuais ficam no relatório verification.json.
+
+Insulina: arestas 0.9713–1.0287; variação covalente máxima 2.52%; erro
+máximo dos contatos Zn 0.0077 Å e S–S 0.0293 Å. Deslocamento atômico máximo
+0.358 Å. O controle desligado restaura a conservação rígida anterior.
+O ramo molecular aprovado foi comparado ao rig anterior em 81 fases;
+posições e normais são numericamente idênticas.

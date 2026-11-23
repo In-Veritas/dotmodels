@@ -1,0 +1,35 @@
+{
+  "pdb": "1MSO",
+  "sourceSHA256": "a5314bb7eff2b1ec85465eb049fab61b0314849c561049d5972c182c679064a9",
+  "proteinChains": [
+    "A",
+    "B"
+  ],
+  "residues": 51,
+  "selectedHeavyProteinAtoms": 405,
+  "waterOxygens": 29,
+  "zincIons": 1,
+  "organicLigands": 0,
+  "vertices": 18337,
+  "triangles": 35248,
+  "layers": 10,
+  "neutralRGB": true,
+  "identityCoordinationContacts": [
+    {
+      "atomSerial": 474,
+      "zincSerial": 1717,
+      "distanceAngstrom": 2.0930592442642415,
+      "source": "PDB LINK/CONECT; identity symmetry 1555"
+    },
+    {
+      "atomSerial": 1757,
+      "zincSerial": 1717,
+      "distanceAngstrom": 2.2037513471351535,
+      "source": "PDB LINK/CONECT; identity symmetry 1555"
+    }
+  ],
+  "sourceCoordinatesPreserved": true,
+  "closedIndexedComponents": true,
+  "noGeneratedHydrogens": true,
+  "noGeneratedSymmetryCopies": true
+}

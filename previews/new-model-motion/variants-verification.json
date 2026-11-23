@@ -1,0 +1,36 @@
+{
+  "pike": {
+    "period": 14,
+    "stages": [
+      "stalk",
+      "prepare",
+      "strike",
+      "coast",
+      "turn",
+      "return"
+    ],
+    "minEdgeRatio": 0.8223453745455361,
+    "maxEdgeRatio": 1.1777084731560508,
+    "maxSpeedUnitsPerSecond": 5.3370608490183225,
+    "framingRadius": 6.50670781772374,
+    "cycleJump": 0
+  },
+  "clownfishPair": {
+    "commonPeriod": 14.4,
+    "individualPeriods": [
+      2.4,
+      1.8
+    ],
+    "phases": [
+      0.25,
+      1.65
+    ],
+    "points": 5980,
+    "minBoundingBoxSeparation": 1.433780947283707,
+    "maxRadius": 4.040245351299014,
+    "speedRateRange": [
+      0.6,
+      2.0628571428571427
+    ]
+  }
+}

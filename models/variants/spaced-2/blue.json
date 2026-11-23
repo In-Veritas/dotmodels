@@ -1,0 +1,147 @@
+{
+  "name": "Baleia-azul",
+  "scientificName": "Balaenoptera musculus",
+  "seed": 11,
+  "referenceLengthM": 27,
+  "description": "Reconstruída com rostro amplo e achatado, mandíbula baixa, tronco alongado e afunilamento contínuo até o pedúnculo; peitorais estreitas e dorsal pequena.",
+  "features": [
+    "Cabeça larga em U, com ponta arredondada e mandíbula definida",
+    "Garganta, ombros e tórax com volumes próprios; pedúnculo estreito",
+    "Peitorais estreitas, curvadas e inclinadas",
+    "Cauda com pontas suavizadas e recorte central",
+    "Cada olho é um único ponto maior e discretamente mais claro"
+  ],
+  "id": "blue",
+  "level": "spaced-2",
+  "levelLabel": "02 · Espaçamento médio",
+  "static": true,
+  "revision": 6,
+  "pointCount": 2292,
+  "triangleCount": 4560,
+  "edgeCount": 6840,
+  "eyes": [
+    {
+      "side": -1,
+      "center": 465,
+      "lid": [],
+      "style": "single-point",
+      "position": [
+        -2.7018999999999997,
+        0.1283647678674085,
+        -0.6233572608231811
+      ]
+    },
+    {
+      "side": 1,
+      "center": 449,
+      "lid": [],
+      "style": "single-point",
+      "position": [
+        -2.7018999999999997,
+        0.12836476786740866,
+        0.6233572608231811
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "start": 0,
+      "count": 1710,
+      "axialIntervals": 89
+    },
+    {
+      "name": "pectoral_-1",
+      "start": 1710,
+      "count": 90,
+      "axialIntervals": 15
+    },
+    {
+      "name": "fluke_-1",
+      "start": 1800,
+      "count": 189,
+      "axialIntervals": 16
+    },
+    {
+      "name": "pectoral_1",
+      "start": 1989,
+      "count": 90,
+      "axialIntervals": 15
+    },
+    {
+      "name": "fluke_1",
+      "start": 2079,
+      "count": 189,
+      "axialIntervals": 16
+    },
+    {
+      "name": "dorsal",
+      "start": 2268,
+      "count": 24,
+      "axialIntervals": 4
+    }
+  ],
+  "bounds": [
+    [
+      -5.0,
+      -0.658924183964948,
+      -1.76
+    ],
+    [
+      5.2633981577694025,
+      0.7149531001536977,
+      1.76
+    ]
+  ],
+  "units": {
+    "viewer": "normalized",
+    "exports": "meters",
+    "metersPerUnit": 2.6307076452608413
+  },
+  "topology": {
+    "type": "indexed-triangle-mesh",
+    "pointsAreVertices": true,
+    "occlusionUsesSameVertices": true,
+    "note": "Closed anatomical components; appendage roots intersect the body rather than being boolean-unioned."
+  },
+  "spacing": {
+    "method": "surface-arc-length-with-tangent-relaxation",
+    "target": 0.125,
+    "medianEdge": 0.1276495007689003,
+    "percentBodyLength": 1.2437352503202803
+  },
+  "landmarks": [
+    {
+      "name": "Rostro",
+      "position": [
+        -4.3434,
+        0.442,
+        0.0
+      ]
+    },
+    {
+      "name": "Respiradouros",
+      "position": [
+        -2.7957,
+        0.6422337290696932,
+        0.0
+      ]
+    },
+    {
+      "name": "Tórax",
+      "position": [
+        -1.3417999999999997,
+        0.31856082437760797,
+        0.5862443321571107
+      ]
+    },
+    {
+      "name": "Pedúnculo",
+      "position": [
+        3.442,
+        0.176146261580038,
+        0.0
+      ]
+    }
+  ]
+}

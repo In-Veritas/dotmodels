@@ -1,0 +1,23 @@
+{
+  "emperor-juvenile": {
+    "allRemainingPositionsIdentical": true,
+    "onlyExistingEyeColorsChanged": 2,
+    "noSeparateEyeParts": true
+  },
+  "emperor-adult": {
+    "allRemainingPositionsIdentical": true,
+    "onlyExistingEyeColorsChanged": 2,
+    "noSeparateEyeParts": true
+  },
+  "pike": {
+    "allRemainingPositionsIdentical": true,
+    "onlyExistingEyeColorsChanged": 2,
+    "noSeparateEyeParts": true
+  },
+  "clownfish-darwin-pair": {
+    "allRemainingPositionsIdentical": true,
+    "onlyExistingEyeColorsChanged": 4,
+    "noSeparateEyeParts": true
+  },
+  "insulin": "JS/JSON byte-identical"
+}

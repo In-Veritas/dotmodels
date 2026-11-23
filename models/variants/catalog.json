@@ -1,0 +1,431 @@
+[
+  {
+    "name": "Baleia-azul",
+    "scientificName": "Balaenoptera musculus",
+    "seed": 11,
+    "referenceLengthM": 27,
+    "description": "Reconstruída com rostro amplo e achatado, mandíbula baixa, tronco alongado e afunilamento contínuo até o pedúnculo; peitorais estreitas e dorsal pequena.",
+    "features": [
+      "Cabeça larga em U, com ponta arredondada e mandíbula definida",
+      "Garganta, ombros e tórax com volumes próprios; pedúnculo estreito",
+      "Peitorais estreitas, curvadas e inclinadas",
+      "Cauda com pontas suavizadas e recorte central",
+      "Cada olho é um único ponto maior e discretamente mais claro"
+    ],
+    "id": "blue",
+    "level": "spaced-2",
+    "levelLabel": "02 · Espaçamento médio",
+    "static": true,
+    "revision": 6,
+    "pointCount": 2292,
+    "triangleCount": 4560,
+    "edgeCount": 6840,
+    "eyes": [
+      {
+        "side": -1,
+        "center": 465,
+        "lid": [],
+        "style": "single-point",
+        "position": [
+          -2.7018999999999997,
+          0.1283647678674085,
+          -0.6233572608231811
+        ]
+      },
+      {
+        "side": 1,
+        "center": 449,
+        "lid": [],
+        "style": "single-point",
+        "position": [
+          -2.7018999999999997,
+          0.12836476786740866,
+          0.6233572608231811
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "name": "body",
+        "start": 0,
+        "count": 1710,
+        "axialIntervals": 89
+      },
+      {
+        "name": "pectoral_-1",
+        "start": 1710,
+        "count": 90,
+        "axialIntervals": 15
+      },
+      {
+        "name": "fluke_-1",
+        "start": 1800,
+        "count": 189,
+        "axialIntervals": 16
+      },
+      {
+        "name": "pectoral_1",
+        "start": 1989,
+        "count": 90,
+        "axialIntervals": 15
+      },
+      {
+        "name": "fluke_1",
+        "start": 2079,
+        "count": 189,
+        "axialIntervals": 16
+      },
+      {
+        "name": "dorsal",
+        "start": 2268,
+        "count": 24,
+        "axialIntervals": 4
+      }
+    ],
+    "bounds": [
+      [
+        -5.0,
+        -0.658924183964948,
+        -1.76
+      ],
+      [
+        5.2633981577694025,
+        0.7149531001536977,
+        1.76
+      ]
+    ],
+    "units": {
+      "viewer": "normalized",
+      "exports": "meters",
+      "metersPerUnit": 2.6307076452608413
+    },
+    "topology": {
+      "type": "indexed-triangle-mesh",
+      "pointsAreVertices": true,
+      "occlusionUsesSameVertices": true,
+      "note": "Closed anatomical components; appendage roots intersect the body rather than being boolean-unioned."
+    },
+    "spacing": {
+      "method": "surface-arc-length-with-tangent-relaxation",
+      "target": 0.125,
+      "medianEdge": 0.1276495007689003,
+      "percentBodyLength": 1.2437352503202803
+    },
+    "landmarks": [
+      {
+        "name": "Rostro",
+        "position": [
+          -4.3434,
+          0.442,
+          0.0
+        ]
+      },
+      {
+        "name": "Respiradouros",
+        "position": [
+          -2.7957,
+          0.6422337290696932,
+          0.0
+        ]
+      },
+      {
+        "name": "Tórax",
+        "position": [
+          -1.3417999999999997,
+          0.31856082437760797,
+          0.5862443321571107
+        ]
+      },
+      {
+        "name": "Pedúnculo",
+        "position": [
+          3.442,
+          0.176146261580038,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Franca-austral",
+    "scientificName": "Eubalaena australis",
+    "seed": 23,
+    "referenceLengthM": 16,
+    "description": "Cabeça alta e volumosa, maxila arqueada e mandíbula profunda; corpo robusto, dorso contínuo e peitorais arredondadas.",
+    "features": [
+      "Arco da boca e lábios esculpidos no corpo",
+      "Calosidades no rostro, queixo e acima dos olhos",
+      "Peitorais largas em remo e cauda ampla",
+      "Sem dorsal e sem pregas na garganta",
+      "Cada olho é um único ponto maior e discretamente mais claro"
+    ],
+    "id": "right",
+    "level": "spaced-2",
+    "levelLabel": "02 · Espaçamento médio",
+    "static": true,
+    "revision": 6,
+    "pointCount": 3996,
+    "triangleCount": 7972,
+    "edgeCount": 11958,
+    "eyes": [
+      {
+        "side": -1,
+        "center": 858,
+        "lid": [],
+        "style": "single-point",
+        "position": [
+          -2.42875,
+          0.2136462601230529,
+          -0.8873652155597931
+        ]
+      },
+      {
+        "side": 1,
+        "center": 832,
+        "lid": [],
+        "style": "single-point",
+        "position": [
+          -2.42875,
+          0.2135985696617396,
+          0.8869365447167001
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "name": "body",
+        "start": 0,
+        "count": 2898,
+        "axialIntervals": 91
+      },
+      {
+        "name": "pectoral_-1",
+        "start": 2898,
+        "count": 273,
+        "axialIntervals": 17
+      },
+      {
+        "name": "pectoral_1",
+        "start": 3171,
+        "count": 273,
+        "axialIntervals": 17
+      },
+      {
+        "name": "fluke_-1",
+        "start": 3444,
+        "count": 276,
+        "axialIntervals": 20
+      },
+      {
+        "name": "fluke_1",
+        "start": 3720,
+        "count": 276,
+        "axialIntervals": 20
+      }
+    ],
+    "bounds": [
+      [
+        -5.0,
+        -1.2401698361065252,
+        -1.9
+      ],
+      [
+        5.2267261210325575,
+        1.1199524266110932,
+        1.9
+      ]
+    ],
+    "units": {
+      "viewer": "normalized",
+      "exports": "meters",
+      "metersPerUnit": 1.5645280621228306
+    },
+    "topology": {
+      "type": "indexed-triangle-mesh",
+      "pointsAreVertices": true,
+      "occlusionUsesSameVertices": true,
+      "note": "Closed anatomical components; appendage roots intersect the body rather than being boolean-unioned."
+    },
+    "spacing": {
+      "method": "surface-arc-length-with-tangent-relaxation",
+      "target": 0.125,
+      "medianEdge": 0.12696925961044486,
+      "percentBodyLength": 1.2415435605468743
+    },
+    "landmarks": [
+      {
+        "name": "Rostro",
+        "position": [
+          -4.3454999999999995,
+          0.9235777018431057,
+          0.0
+        ]
+      },
+      {
+        "name": "Respiradouros",
+        "position": [
+          -2.2885000000000004,
+          1.097629311236087,
+          0.0
+        ]
+      },
+      {
+        "name": "Tórax",
+        "position": [
+          -1.3535,
+          0.45825949592635756,
+          0.9410201345646604
+        ]
+      },
+      {
+        "name": "Pedúnculo",
+        "position": [
+          3.414999999999999,
+          0.2162692818672578,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Jubarte",
+    "scientificName": "Megaptera novaeangliae",
+    "seed": 37,
+    "referenceLengthM": 15,
+    "description": "Rostro baixo com tubérculos, mandíbula que desce para uma garganta profunda, corcova e peitorais muito longas.",
+    "features": [
+      "Rostro arredondado, garganta profunda e tubérculos baixos",
+      "Peitorais reconstruídas como remos longos: base larga, arco discreto e ponta arredondada",
+      "Corcova, dorsal recurvada e relevos no pedúnculo",
+      "Lobos caudais largos com borda posterior irregular",
+      "Cada olho é um único ponto maior e discretamente mais claro"
+    ],
+    "id": "humpback",
+    "level": "spaced-2",
+    "levelLabel": "02 · Espaçamento médio",
+    "static": true,
+    "revision": 6,
+    "pointCount": 3305,
+    "triangleCount": 6590,
+    "edgeCount": 9885,
+    "eyes": [
+      {
+        "side": -1,
+        "center": 552,
+        "lid": [],
+        "style": "single-point",
+        "position": [
+          -2.70925,
+          0.0679866768002704,
+          -0.6846507161538011
+        ]
+      },
+      {
+        "side": 1,
+        "center": 534,
+        "lid": [],
+        "style": "single-point",
+        "position": [
+          -2.70925,
+          0.06798667680027062,
+          0.6846507161538011
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "name": "body",
+        "start": 0,
+        "count": 2168,
+        "axialIntervals": 90
+      },
+      {
+        "name": "pectoral_-1",
+        "start": 2168,
+        "count": 279,
+        "axialIntervals": 29
+      },
+      {
+        "name": "pectoral_1",
+        "start": 2447,
+        "count": 299,
+        "axialIntervals": 31
+      },
+      {
+        "name": "fluke_-1",
+        "start": 2746,
+        "count": 279,
+        "axialIntervals": 21
+      },
+      {
+        "name": "fluke_1",
+        "start": 3025,
+        "count": 280,
+        "axialIntervals": 21
+      }
+    ],
+    "bounds": [
+      [
+        -5.0,
+        -1.4424348289189202,
+        -3.67
+      ],
+      [
+        5.246161217977716,
+        0.7899852393848165,
+        3.64
+      ]
+    ],
+    "units": {
+      "viewer": "normalized",
+      "exports": "meters",
+      "metersPerUnit": 1.4639629106832022
+    },
+    "topology": {
+      "type": "indexed-triangle-mesh",
+      "pointsAreVertices": true,
+      "occlusionUsesSameVertices": true,
+      "note": "Closed anatomical components; appendage roots intersect the body rather than being boolean-unioned."
+    },
+    "spacing": {
+      "method": "surface-arc-length-with-tangent-relaxation",
+      "target": 0.125,
+      "medianEdge": 0.1277903935502283,
+      "percentBodyLength": 1.2472026433276278
+    },
+    "landmarks": [
+      {
+        "name": "Rostro",
+        "position": [
+          -4.3454999999999995,
+          0.6586032785950775,
+          0.0
+        ]
+      },
+      {
+        "name": "Respiradouros",
+        "position": [
+          -2.8495,
+          0.739093005468793,
+          0.0
+        ]
+      },
+      {
+        "name": "Tórax",
+        "position": [
+          -1.3535,
+          0.2641765192771268,
+          0.7123901878888448
+        ]
+      },
+      {
+        "name": "Pedúnculo",
+        "position": [
+          3.414999999999999,
+          0.1878689087639759,
+          0.0
+        ]
+      }
+    ]
+  }
+]

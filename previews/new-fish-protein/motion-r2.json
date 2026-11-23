@@ -1,0 +1,29 @@
+[
+  {
+    "id": "emperor-juvenile",
+    "kind": "fish",
+    "period": 2.3,
+    "points": 6282,
+    "minEdgeRatio": 0.9352109032169976,
+    "maxEdgeRatio": 1.0645848274204832,
+    "maxCoordinateTravel": 0.6103697717189789
+  },
+  {
+    "id": "emperor-adult",
+    "kind": "fish",
+    "period": 2.8,
+    "points": 6182,
+    "minEdgeRatio": 0.921170660670509,
+    "maxEdgeRatio": 1.0785752576664698,
+    "maxCoordinateTravel": 0.6800620555877686
+  },
+  {
+    "id": "pike",
+    "kind": "fish",
+    "period": 3.1,
+    "points": 4876,
+    "minEdgeRatio": 0.9066745349227924,
+    "maxEdgeRatio": 1.0932463878780123,
+    "maxCoordinateTravel": 0.9081596434116364
+  }
+]

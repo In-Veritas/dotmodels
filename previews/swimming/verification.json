@@ -1,0 +1,30 @@
+{
+  "geometry": [
+    {
+      "id": "blue",
+      "period": 5.3,
+      "minEdgeRatio": 0.8610068154569279,
+      "maxEdgeRatio": 1.1386289345004976,
+      "headTravel": 0.10500316321849823,
+      "tailExcursion": 1.220569133758545
+    },
+    {
+      "id": "right",
+      "period": 5.8,
+      "minEdgeRatio": 0.8447567123591139,
+      "maxEdgeRatio": 1.1551290527787326,
+      "headTravel": 0.07507380843162537,
+      "tailExcursion": 1.0803833603858948
+    },
+    {
+      "id": "humpback",
+      "period": 4.4,
+      "minEdgeRatio": 0.8399746132155238,
+      "maxEdgeRatio": 1.1593610597292157,
+      "headTravel": 0.14013062417507172,
+      "tailExcursion": 1.2366920113563538
+    }
+  ],
+  "browser": "Chromium",
+  "checks": "three visible species, full cycle continuity, rest data, normals, edge strain, pause/resume/scrub, orbit, mobile overflow, static viewer"
+}

@@ -1,0 +1,13 @@
+Durante meu mestrado em Bioinformática na Université Claude Bernard Lyon 1, tenho desenvolvido um projeto de visualização 3D que chamei de dotmodels.
+
+A ideia é construir representações leves e rápidas de renderizar, feitas de pontos que também são os vértices da geometria. Comecei explorando formas de animais e passei a experimentar estruturas de proteínas, pensando em como mostrar organização e movimento sem sobrecarregar a visualização.
+
+Neste vídeo, o exemplo é a insulina humana, a partir da estrutura experimental 1MSO. As cores distinguem as cadeias A e B, as pontes dissulfeto, os oxigênios de águas próximas e o zinco com os contatos selecionados do cristal. Tudo é renderizado no navegador.
+
+O movimento mostrado é uma animação ilustrativa, com rotação e pequenas flutuações. Meu objetivo é evoluir essa abordagem para visualizar movimentos de proteínas e trajetórias calculadas de dinâmica molecular, mantendo uma representação simples e acessível.
+
+Ainda há bastante para explorar entre geometria, bioinformática e computação gráfica — e esse é um primeiro resultado que eu queria compartilhar.
+
+Estrutura de referência: https://www.rcsb.org/structure/1MSO
+
+#Bioinformática #VisualizaçãoCientífica #BiologiaEstrutural #ComputaçãoGráfica

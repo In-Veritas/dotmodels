@@ -1,0 +1,149 @@
+DOTMODELS — REVISION 17
+======================
+Open index.html in Zen Browser: all ten models share one inspector.
+collection.html opens the same library. Both work directly from disk.
+A six-second wave reveals each model while it moves, with temporary edges
+and up to four anatomical or molecular labels. Scientific and common names
+appear after the wave. Everything is white/gray on black.
+
+Replay wave repeats the entrance. Pause motion stops the pose; Inspect the
+cycle selects a phase and shows the full model. Show all completes the wave.
+Pike also has Cruise / Predatory dart. The Darwin clownfish pair exchanges
+places with short independent bursts. Anatomical labels can be hidden.
+collection-render.html?species=<id> shows any model without the inspector.
+
+whales.html preserves the static viewer for the original three whales.
+render.html and cover.html preserve their standalone scene and cover exports.
+The original 02 · Medium geometries remain unchanged.
+
+SWIMMING STUDY
+Open swim.html for the experimental cruising animations of all three whales.
+Pause or play, scrub the stroke and adjust playback speed. The main viewer
+links to it as Swimming study. It preserves the original meshes and still
+supports orbit, zoom, faces, edges and PNG capture. PLY/GLB remain rest poses.
+See docs/swimming.txt for movement choices, primary sources and limitations.
+The user approved swimming for In:Veritas. This separate study now has
+more active pectorals for the southern right whale and humpback (revision 15).
+
+NEW MODELS AND MOTION
+Open index.html (or collection.html) for ten point studies in one viewer: vaquita, orca,
+blue/right/humpback whales, juvenile/adult emperor angelfish, northern pike,
+a Darwin clownfish pair and insulin.
+Each has motion, phase/speed controls, orbit, faces/edges, PNG and JSON export.
+collection-render.html shows the same scene without the inspector; use
+?species=blue, right, humpback, vaquita, orca, emperor-juvenile, emperor-adult,
+pike, clownfish-darwin-pair or insulin. Both pages work offline in Zen, directly from disk.
+Insulin uses PDB 1MSO chains A+B, side chains, three disulfide links, zinc
+and 29 nearby crystal waters. It rotates with subtle molecular fluctuations;
+these are illustrative motions rather than a calculated MD trajectory.
+Animals are anatomical art studies with articulated motion.
+The collection remains separate from the original whales and personal site.
+See docs/new-collection.txt for sources, files and checks.
+
+MONOCHROME DISPLAY
+All active viewers now render white/gray tones on black, including the wave,
+anatomical labels, specimen lettering and interface. Original whale model
+files retain their approved geometry; their shader uses neutral luminance.
+New animal/protein exports store neutral RGB values directly.
+Insulin has controls for molecular fluctuations, side chains, crystal waters,
+and zinc/coordination. Layer selection affects points, faces and occlusion.
+Source selections and limits: docs/insulin-detail.txt.
+
+LINKEDIN COVER
+Open cover.html to preview the panoramic composition, select a species,
+replay the wave or save a finished PNG. The export is always 1584 x 396 px,
+even on a small screen or a high-DPI display. Saving during the wave finishes
+the reveal before exporting. Upload the PNG as your personal profile cover.
+
+Ready-to-upload images are in exports/linkedin/:
+  dotmodels-linkedin-blue-1584x396.png
+  dotmodels-linkedin-right-1584x396.png
+  dotmodels-linkedin-humpback-1584x396.png
+
+The cover leaves the left side empty for the profile photo. It retains the
+Latin scientific name in an italic serif and the English common name in a
+monospace font. Anatomical callouts are omitted in this composition. Camera
+fitting includes every vertex so the flippers and tail stay inside the frame.
+The retained geometry and the regular viewer/scene remain available.
+
+LinkedIn recommends JPG/PNG, under 8 MB, at 1584 x 396 px for personal profiles:
+https://www.linkedin.com/help/linkedin/answer/a568217
+Checked 13 November 2026. LinkedIn can crop the cover differently across screens.
+
+RETAINED COLLECTION
+Only 02 · Medium (spaced-2), with target spacing 0.1250 in normalized units:
+  Blue whale            Balaenoptera musculus      2,292 vertices
+  Southern right whale  Eubalaena australis        3,996 vertices
+  Humpback whale        Megaptera novaeangliae     3,305 vertices
+Versions 02.5 and 03 were removed. The approved revision 6 anatomy and point
+distribution remain unchanged. The generator only produces the retained level.
+
+Every point is a surface vertex. Faces, edges, normals and occlusion use
+those same vertices. Each eye is a single point, 65% larger and slightly
+brighter. Sampling uses surface arc length and tangential relaxation,
+without extra dense bands on the head. The collection and inspection views
+are in docs/espacamentos.html; anatomical sources are in docs/referencias.html.
+
+CONTROLS AND EXPORTS
+  Drag: rotate. Scroll: zoom. Shift + drag: pan.
+  Arrow keys: rotate. + / -: zoom. R: reset camera.
+  Keep edges: retain the connections after the wave.
+  Inspect faces: inspect the volume of the same point mesh.
+  Anatomical landmarks: show or hide the synchronized labels.
+  Show internal points: disable far-side occlusion.
+  Save this view: export the current canvas as PNG, including species
+    lettering and a paused wave.
+  PLY / GLB: complete geometry in meters, without embedded animation.
+Reference lengths: blue whale 27 m, southern right whale 16 m, humpback 15 m.
+These are artistic interpretations, not scans of individual animals.
+Components are closed, but their roots intersect the body; they are not
+boolean-unioned for 3D printing.
+
+FILES
+  index.html / viewer.js / style.css   Offline viewer and wave reveal.
+  render.html                         Scene alone, without viewer controls.
+  cover.html / cover.js / cover.css    LinkedIn cover preview and PNG download.
+  exports/linkedin/                   Three PNG covers ready to upload.
+  scene-lettering.js                  Scientific/common names drawn into WebGL.
+  content.en.js                       Shared English species and landmark text.
+  models/variants/spaced-2/            JS, JSON, PLY and GLB for three species.
+  models/variants/catalog.json        Retained mesh catalog.
+  previews/reveal/                    Frames at 0, 1.5, 3, 4.5 and 6 seconds.
+  previews/spacing/                   Complete models, gallery and interface.
+  previews/anatomy/                   Approved anatomical inspection views.
+  tools/                             Geometry, sampling and generators.
+  tests/                             Geometry, exports, reveal and browser QA.
+
+REGENERATE AND CHECK
+  python3 tools/build_variants.py      Only when geometry regeneration is needed.
+  python3 tools/build_gallery.py
+  python3 tests/check_spacing.py
+  python3 tests/check_anatomy.py
+  python3 tests/check_distribution.py
+  node tests/check_spacing_browser.cjs
+  node tests/check_zen_browser.cjs
+  node tests/check_spacing_browser.cjs --covers-only   Check/export covers only.
+Add --anatomy to the Chromium test to refresh anatomical previews.
+Python uses only the standard library. Chromium uses Playwright (optional
+PLAYWRIGHT_MODULE). Zen uses Node 22+ and WebDriver BiDi with an isolated
+temporary profile (optional ZEN_BINARY). Both tests open the page by file://.
+
+The reveal adapts introWaterVisibility from ../Mary/extras/mary/overrides/
+shaders/ocean-dots.glsl. It advances continuously across 24 px columns with
+a vertical stagger. Points and label stems use a smooth 500 ms fade. Names
+appear in discrete typing steps at full opacity, sharing the same pause and
+replay clock. The full name width is reserved to keep the stems stable. Edge
+brightness is evaluated continuously along each line. Reveal order stays
+fixed during each pass, including while rotating or resizing the view.
+Points and surfaces use separate shader programs for Gecko compatibility.
+The lettering uses local system fonts and a transparent texture, updated
+only when characters or size change. It shares the mesh reveal clock and
+reserves space below the animal. render.html uses the same scene engine
+without constructing hidden viewer controls. The scene API remains available
+through window.dotmodels (select, replay, finishReveal, render, state).
+The Mary repository is unchanged.
+
+Revision 17: one main viewer, six-second wave while moving, names after the
+wave, and no more than four anatomical/molecular labels. Anteater removed at
+the user’s request. Pike offers Cruise / Predatory dart; Darwin pair exchanges
+places with independent short bursts. The static whales remain in whales.html.

@@ -1,0 +1,313 @@
+DOTMODELS — NEW MAMMAL STUDIES
+23 November 2026
+Current assets: revision 3, rebuilt orca, simple vaquita eyes and monochrome.
+
+The active mammal meshes in this generator are the vaquita and orca.
+The giant anteater was deleted at the user's explicit request; earlier sections
+about it below are historical. These are original parametric interpretations of the
+referenced anatomy, not scans or models of identified individual animals.
+The retained blue, southern-right and humpback whale assets are untouched.
+
+The viewer entry point is index.html; collection.html remains an alias/entry
+for the same collection. The scene-only page accepts
+collection-render.html?species=vaquita (also orca).
+Each models/experiments/<id>/ folder contains an offline JavaScript asset and
+a JSON download with metadata and numeric arrays. The JavaScript cache keys
+remain <id>:spaced-2 for compatibility with the existing renderer architecture.
+
+Generator
+  python3 tools/build_new_mammals.py
+  python3 tools/build_new_mammals.py vaquita orca
+
+The surface sampler from tools/sampling.py distributes vertices by physical
+arc length and tangent relaxation. Every displayed dot belongs to the indexed
+triangle surface used for lighting and hidden-surface removal. Body, flippers,
+fins and tail are closed components. Their roots overlap rather
+than undergoing a boolean union; this is a visual model, not a printable mesh.
+Current species-specific eye reduction: vaquita has a small horizontal dark
+opening, six subdued lid vertices and a buried closure; orca keeps one smaller
+mid-gray eye vertex, below/anterior to its white patch. There is no uniform
+light eye ring, iris texture or specular catchlight. Details of this latest
+user-directed revision are recorded at the end; older eye studies are historical.
+Color differences are stored on existing vertices, without decorative overlays.
+Every exported color has exactly equal R, G and B components. Neutral gray
+values distinguish anatomical pigmentation without introducing warm/cool hues.
+
+Anatomical choices
+
+Vaquita — Phocoena sinus
+The rounded head has no protruding beak. A broad triangular dorsal fin stands
+above a compact trunk; the lip and eye pigmentation is darker than the gray
+body and pale underside. Flippers are shorter/narrower than the orca paddles.
+Reference length 1.5 m is an illustrative adult scale, not an individual measure.
+Primary references:
+  NOAA Fisheries, Vaquita, Appearance:
+  https://www.fisheries.noaa.gov/species/vaquita
+  VaquitaCPR, About the Vaquita:
+  https://www.vaquitacpr.org/about-the-vaquita/
+  NOAA, Proceedings of the 2014 Economics of Protected Resources Workshop:
+  https://repository.library.noaa.gov/view/noaa/5054/noaa_5054_DS1.pdf
+  PDF page 186 (printed page 176), photographs of the complete body and head,
+  including rounded melon, closed jaw, eye position, flippers and tail stock.
+
+Orca — Orcinus orca
+The model depicts an adult-male-like silhouette with a tall upright dorsal fin,
+large rounded pectoral paddles and a robust trunk. The white eye patch is behind
+and above the actual eye; the underside, flank sweep and saddle provide other
+identifying marks. Pattern boundaries and proportions are artistic, without
+claiming a particular population or individual. Illustrative adult length 7.5 m.
+Primary references:
+  NOAA Fisheries, Killer Whale, Appearance:
+  https://www.fisheries.noaa.gov/species/killer-whale
+  NOAA Ocean Today, Killer Whale Anatomy:
+  https://oceantoday.noaa.gov/killerwhaleanatomy/
+  NOAA, Durban/Fearnbach, Photogrammetry to monitor growth and body condition:
+  https://www.fisheries.noaa.gov/s3/dam-migration/agendaitemb3adhochealthbodycondition.pdf
+  Pages 2 and 4: aerial silhouettes, shoulder/girth taper and dorsal profiles.
+  NOAA, Tale of Two Killer Whale Species, illustrations by Uko Gorter:
+  https://www.fisheries.noaa.gov/s3/2024-03/KillerWhaleComparison-Infographic-SWFSC-MMTD-Milstein.pdf
+  Adult male/female profile illustrations reviewed for snout, jaw and fins.
+  The model remains a general Orcinus orca study; it does not identify an
+  individual or claim to reproduce a particular ecotype from the poster.
+
+Giant anteater — Myrmecophaga tridactyla
+The long tubular muzzle, pale forelegs, diagonal shoulder stripe and heavy
+bushy tail define the silhouette. Small surface irregularities suggest coarse
+hair without a separate fur-particle cloud. Front claws curve inward above
+the knuckles; the feet and limbs have separate ranges for articulated motion.
+The total illustrative length is 2.2 m, including the tail.
+Primary references:
+  Smithsonian National Zoo, Giant Anteater, physical description:
+  https://nationalzoo.si.edu/animals/giant-anteater
+  Smithsonian photograph of Dante, 22 September 2008, Mehgan Murphy:
+  https://nationalzoo.si.edu/object/nzp_NZP-20080922-028MM
+  Photo viewed for head, shoulder pattern, hair and tail volumes; not redistributed.
+  San Diego Zoo, Giant Anteater, adult head profile and frontal walking photos:
+  https://animals.sandiegozoo.org/animals/giant-anteater
+  Inspected the nasal bridge, narrow jaw, small rounded pinnae, shoulder/forearm
+  transitions, wrist band and curled front claws. Photos are not redistributed.
+
+Rig contract
+
+All assets use X longitudinal, head in negative X, Y dorsal and Z lateral.
+Cetacean parts: body, pectoral_-1/1, fluke_-1/1, dorsal. meta.motion includes
+bendStart, tailPivot and pectoralRoots, in normalized model coordinates.
+
+The anteater's meta.motion.legs has fore_-1, fore_1, hind_-1 and hind_1.
+Each includes hip, knee, ankle and toe pivots and explicit lists of upper,
+lower and foot parts. Front claws belong to their foot list. The tailPivot and
+neckPivot allow restrained secondary motion. new-model-motion.js owns the
+motion independently; it reads current part ranges rather than fixed offsets.
+Regenerating a mesh may change ranges, never assume constant vertex indices.
+
+Validation
+The generator verifies finite positions, unit normals, nondegenerate triangles,
+exactly two oppositely directed triangle incidences per edge, complete part
+coverage and exactly two eye metadata centers. The vaquita revision 3 below
+uses small surface eyes, explicitly requested by the user after the earlier
+single-point rule; the other mammals retain their existing eye treatment.
+Rest assets remain static; runtime
+motion must write separate arrays. Visual inspection of silhouette and motion
+is also required; these checks do not certify biological accuracy.
+
+Revision 2 meshes and checks, 23 November 2026
+  Vaquita:        3724 vertices, 7424 triangles, median edge 0.1097.
+  Orca:           4290 vertices, 8556 triangles, median edge 0.1207.
+  Giant anteater: 4999 vertices, 9906 triangles, median edge 0.1111.
+
+The user rejected the first experimental anatomy as too toy-like and requested
+more anatomical detail and strict monochrome. That pass is not an approved
+baseline. A temporary backup is at /tmp/new-mammals-r1-backup.
+
+This revision changes forms, not merely sample counts. Cetaceans now have a
+short rostral tip below a distinct melon, a recessed jaw with a small mandibular
+lip, a shallow blowhole depression, altered eye positions and refined shoulder
+and caudal-stock profiles. Their flippers and flukes were redrawn with curved
+edges and rounded tips. The male orca dorsal is narrower and more upright;
+the vaquita dorsal is lower and swept. Detail pins relocate existing surface
+vertices along the mouth; they do not add decorative outlines or eye rings.
+
+The anteater has a deeper thorax and scapular arch, a lowered and wider snout,
+a nasal bridge and jaw margin, smaller rounded ears and restrained shoulder
+and haunch volumes. The final review slimmed the limbs and wrists, reduced
+the feet, and continued segment axes through the elbow to soften transitions.
+The limb pivots were preserved. A descending, tapered tail with irregular
+lower coat clumps replaces the rounded paddle outline; hair is suggested by
+the surface itself, not a separate cloud of hair particles. Its articulated
+parts remain overlapping closed components, so surface-inspection mode can
+still reveal component boundaries; this is not a continuous biological skin.
+
+Focused Chromium integration:
+  node tests/check_new_mammals.cjs
+
+Passed using file:// with all three assets, side/top/perspective views, surfaces
+and two additional motion poses. The test checked actual framebuffer pixels,
+zero JavaScript/WebGL errors, changing animated positions and unchanged rest
+arrays. All colors in the JSON and every framebuffer pixel were monochrome
+(maximum channel difference 0). Its 21 PNGs and verification.json are in
+previews/new-mammals/.
+Side/top/perspective geometry and anteater poses were inspected visually.
+The final animation report in previews/new-model-motion/verification.json
+also passed after regeneration; the existing range-based rigs needed no change.
+These are animation studies for visual review, not measured locomotion models.
+The original collection integration was also verified in Zen by the integrator;
+the final revision-2 mammal captures described above are the Chromium check.
+
+Final generated-asset SHA-256 values: previews/new-mammals/assets.sha256.
+
+Revision 3 — new orca reconstruction and vaquita eyes, 23 November 2026
+
+The user rejected the previous orca direction and explicitly requested starting
+again. OrcaRebuild is a separate shape definition: independent upper melon and
+lower mandibular contours around a horizontal closed jaw, a continuous rounded
+cranial cap, wider shoulders, a compressed caudal stock, broader fluke planforms
+and large adult-male pectoral paddles. It does not export the old Cetacean orca
+branch. Subsequent explicit feedback reduced the visible dorsal height by 20%
+and enlarged the oval eye patches. A later correction replaces the forehead
+transition with one uninterrupted arc, removing the exaggerated local melon. White chin, ventral band, flank tongue and
+gray saddle are vertex pigmentation. The form is a representative artistic
+adult male, not a scan or a measured reconstruction of a particular individual.
+
+Vaquita keeps its previous body/appendage geometry. The user asked for a larger
+eye, a more natural dark patch and less overall brightness. Its body and fins
+now use lower neutral intensities; each irregular periorbital patch surrounds
+a small dark closed surface eye. The first detailed iris/catchlight version
+was rejected: the final eye has few vertices, low relief and a restrained dark
+margin, with no iris detail, reflection or texture. This follows the user's
+latest direction to preserve anatomical position, proportion and outline while
+keeping eyes simple. Every point belongs to the actual mesh/occlusion; there
+are no eye sprites or decorative particles. The approved original three whales
+and giant anteater keep their existing eye geometry unchanged.
+
+Primary visual sources actually inspected in this pass:
+
+1. Steve Hathaway / Fair Projects / Orca Research Trust, underwater film in
+   New Zealand, 2012, distributed under CC BY 3.0:
+   https://commons.wikimedia.org/wiki/File:Killer_whales_swimming_in_the_wild.webm
+   Original film reference: https://vimeo.com/36070966
+   The 72-second video was downloaded for inspection. A contact sheet spanning
+   the film and consecutive 7–12-second frames were viewed. These show the
+   rounded rostrum, broad chin patch, eye-patch placement and wide pectoral
+   paddles in real submerged animals. This is not the same individual/body size
+   as the authored model; perspective and water refraction are not measurements.
+
+2. NOAA Fisheries, B-roll: Killer Whales in Alaska:
+   https://videos.fisheries.noaa.gov/detail/video/1092315332001/b-roll:-killer-whales-in-alaska
+   Real footage near St Paul Island/Bering Sea/Aleutian Chain. Downloaded and
+   inspected as 8-second sampled contact sheets covering its approximately
+   3:49 duration. Useful mainly for the male dorsal and surface body outline;
+   submerged pectorals/head detail are not legible in most of this footage.
+
+3. Sea Shepherd, Meet Frida: The Largest Vaquita Ever Recorded — Spotted with
+   Her Calf, published 31 October 2025, footage from 23 September 2025:
+   https://www.youtube.com/watch?v=w2PqNgGsIFo
+   https://seashepherd.org/vaquita-survey/
+   The full video download returned HTTP 403. Available video storyboards were
+   downloaded and viewed instead: five 3×3 sheets at roughly 0–9, 18–27, 36–45,
+   53–62 and 71–80 seconds. They show real drone views of mother/calf swimming
+   and rolling, with compact bodies and horizontal flukes. Their resolution
+   does NOT support eye details; eye/mask anatomy instead follows the NOAA
+   photographs on physical page 186 (printed 176) of the workshop PDF listed
+   above. Those photographs include stranded animals, not swimming poses.
+
+4. NOAA Ocean Today, Killer Whale Anatomy:
+   https://oceantoday.noaa.gov/killerwhaleanatomy/
+   Inspected, but it is an animated anatomical diagram. It is not used as
+   evidence that real swimming or skin anatomy was observed.
+
+Reference media stay in temporary /tmp files and are not redistributed with
+the project. Documentation records sources so they can be retrieved again.
+
+Rig and landmark changes:
+  Orca: same body/pectoral_±1/fluke_±1/dorsal part names; tailPivot [3.55,0,0],
+  pectoralRoots [-2.43,-.64,±.69], bendStart -.2; dorsal pivot [.02,1.03,0].
+  Vaquita: all existing pivots unchanged, eye_-1 and eye_1 follow body motion.
+  Landmarks now identify the melon, eye, jaw, blowhole, pectoral, dorsal,
+  caudal peduncle and fluke; the orca also identifies its saddle patch.
+
+Current counts: orca 7746 vertices / 15468 triangles; vaquita 3752 / 7472.
+The original body vertices are unchanged.
+The giant anteater was initially preserved during this pass. The user then
+explicitly requested deleting it. Its generator function, JS/JSON assets and
+seven current previews were removed on 23 November 2026; the active generator
+and focused tests now cover only vaquita and orca. Earlier anteater discussion
+above is historical and does not describe a model remaining in the catalogue.
+
+Final revision-3 checks:
+  python3 tools/build_new_mammals.py vaquita orca
+  node tests/check_new_mammals.cjs
+The mesh checks pass with closed oriented components and equal RGB channels.
+All original vaquita body/fin/fluke positions compare exactly to revision 2;
+only the two small eye surfaces are added. Mean body gray fell from .7672 to
+.6014. Chromium file:// checks pass for seven views of each model plus two eye
+close-ups: no JavaScript/WebGL errors, unchanged rest buffers, visible motion,
+and zero framebuffer color-channel difference. Final orca side/surface and
+perspective views and vaquita eye close-ups were inspected visually. The head
+arc is continuous, the reduced dorsal remains attached, and eye detail is now
+restrained. Captures and verification.json are in previews/new-mammals/.
+
+Eye visibility correction after user review:
+The overly dark eye caps became unreadable in the point view. The vaquita now
+has eight clearly gray (.54) contour vertices around one dark (.10) center.
+The cap rises minimally above the skin, with a wider buried rear ring keeping
+all front contour normals outward-facing; body occlusion no longer hides the
+outline. There is still no iris texture or catchlight. The orca's single eye
+was moved to a nearby existing vertex anterior/below the white patch and given
+a 2.0 point-size factor. This avoids mistaking the white patch for the eye.
+Comparing all non-ocular part positions against the immediately preceding
+exports gives exact equality for both animals. These fixes do not reshape the
+approved head, body, fins or tail.
+
+Final baseline correction requested by the user:
+The user rejected the eye contours and requested the original viewer's
+parameters as the new baseline. Vaquita eye_-1 and eye_1 surfaces were removed
+completely. Each eye is again one existing body vertex, size factor 1.65,
+lid: [] and style: single-point. Its irregular dark facial pigmentation is
+preserved. Orca keeps its existing single-point eye positions; both point-size
+factors are also restored to 1.65 in the generator, JS and JSON. All non-ocular geometry
+and motion pivots remain unchanged. The iris/cap/contour discussion above
+records rejected intermediate studies, not the current assets.
+The integrator owns the restoration of the original shaders/point settings.
+
+Latest direction: individual reduced eyes, not one preset for every animal
+The user replaced the uniform single-point baseline with a request to inspect
+each species and reduce its particular eye shape, allowing a few extra points
+but avoiding excessive contrast. The latest exports follow that instruction.
+
+Vaquita: the NOAA workshop photographs on physical page 186 / printed page
+176 were re-rendered at higher resolution and examined again. The head close-up
+shows a small, horizontally elongated dark opening within a substantially
+larger pigmented area. The model therefore has an almond cap 0.146 units wide
+and approximately 0.053 high, well inside the existing patch. Only six rim
+vertices and one dark center face outward: upper values .33–.35, corners .23,
+lower values .18 and center .14, compared with the surrounding head's .49–.73.
+The partial tonal emphasis suggests the upper lid without a bright circular
+outline. A buried rear ring closes the same visible mesh. No reflection or
+iris texture is authored; the mask is not enlarged into an eyeball.
+
+Orca: real underwater frames and a 2013 photograph by Andrew Reding were
+examined for placement/scale. For actual close eye photographs, Figure 19,
+page 44, of the Visser/Lisker report was also viewed (open eyes in the left
+column). These are captive animals in a welfare report, not a source for
+healthy motion or skin-condition claims. The model uses only the general
+small dark-aperture placement, anterior and below the much larger white patch.
+At whole-animal dot-model scale, a single subdued vertex is the appropriate
+reduction: value .52 and size factor 1.35, instead of a bright .93 spot or a
+multi-point ring. This intentionally differs from the vaquita eye treatment.
+No wet highlights or condition-specific features in the photographs were copied.
+
+Additional sources inspected, not redistributed:
+  Andrew Reding, 12 September 2013, young orca eye/patch relationship:
+  https://www.flickr.com/photos/seaotter/9740964331
+  Ingrid N. Visser / Rosina B. Lisker, 2016, p.44, Figure 19 eye photographs:
+  https://2025.orcaresearch.org/wp-content/uploads/2025/01/Visser-Lisker-2016-Seaworld-orca-at-Loro-Parque.pdf
+The original three whales, model shapes, fins, tails and animation pivots are
+unchanged. These are small artistic reductions, not measured eye reconstructions.
+Final export checks passed for both species, including exact preservation of
+all non-ocular part positions and compact-JS/numeric-JSON consistency. Chromium
+captures were made with the restored viewer defaults size 2.2 and opacity .90.
+Normal views and close-ups were inspected: vaquita has a small subdued horizontal
+opening within its mask; the orca point remains separate from the white patch.
+All test frames are neutral gray, without JavaScript/WebGL errors, and the rest
+buffers remain unchanged during movement. See the refreshed verification.json,
+verification-geometry.json, PNGs and hashes in previews/new-mammals/.

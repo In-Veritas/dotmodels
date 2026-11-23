@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-23",
+  "scope": "Species-specific reduced fish eyes; original whales and insulin unchanged",
+  "references": [
+    {
+      "id": "emperor-juvenile",
+      "source": "Reef Life Survey; Ian Shaw; juvenile Bali",
+      "page": "https://reeflife.org/species/pomacanthus-imperator/",
+      "image": "https://images.reeflife.org/0/species_da_57bd4cbd5f29a.w1000.h666.jpg",
+      "local": "/tmp/emperor-juvenile-rls2.jpg",
+      "observation": "Large dark pupil; narrow side crescents, not a uniform pale ring. Upper and lower sectors merge into the dark juvenile head.",
+      "reduction": "Seven unequal rim samples and four dark pupil-edge samples; grayscale 0.025\u20130.24; slightly taller oval.",
+      "sourceSha256": "83fdba1e2d7a8329868e2034f7d5c0822338159d97add2117f4640751925f05a",
+      "inspection": "Full photograph and eye crop visually inspected on 23 November 2026; interpretation is artistic, not a specimen measurement."
+    },
+    {
+      "id": "emperor-adult",
+      "source": "Reef Life Survey; Ian Shaw; adult Bali",
+      "page": "https://reeflife.org/species/pomacanthus-imperator/",
+      "image": "https://images.reeflife.org/0/species_07_5743aa11d2262.w1000.h666.jpg",
+      "local": "/tmp/emperor-adult-rls.jpg",
+      "observation": "Eye sits in the dark diagonal mask and is much less distinct than the juvenile iris. Only a faint lower orbital edge reads clearly.",
+      "reduction": "Six low-contrast rim samples and three dark pupil-edge samples; grayscale 0.035\u20130.16; smaller horizontal oval.",
+      "sourceSha256": "9eeaa985d618bfd511410835e23362e0defdc0d1ab21a3d544583ec21ed353b6",
+      "inspection": "Full photograph and eye crop visually inspected on 23 November 2026; interpretation is artistic, not a specimen measurement."
+    },
+    {
+      "id": "pike",
+      "source": "US Fish and Wildlife Service; Pike close up; 13 September 2021",
+      "page": "https://www.fws.gov/media/pike-close",
+      "image": "https://www.fws.gov/sites/default/files/2021-09/861212_686910994655182_528757803_o.jpg",
+      "local": "/tmp/pike-teeth-reference.jpg",
+      "observation": "Large pupil with a wider visible iris; iris is darker above and paler below in this photograph. The photographed highlight is deliberately omitted.",
+      "reduction": "Ten irregular iris samples and five dark pupil-edge samples; grayscale 0.035\u20130.45; near-circular outline with large pupil.",
+      "sourceSha256": "b61e2d81163fd59f95777f31e50460cbdae8e99921c625d1b163cf9ffbd69c3a",
+      "inspection": "Full photograph and eye crop visually inspected on 23 November 2026; interpretation is artistic, not a specimen measurement."
+    },
+    {
+      "id": "darwin",
+      "source": "Sea & Reef Aquaculture; Darwin Ocellaris original breeder photograph",
+      "page": "https://www.seaandreefaquaculture.com/index.php?Itemid=124&option=com_virtuemart&view=productdetails&virtuemart_category_id=2&virtuemart_product_id=14",
+      "image": "https://www.seaandreefaquaculture.com/images/stories/virtuemart/product/s&r-darwin-ocellaris-clownfish.jpg",
+      "local": "/tmp/darwin-seareef-eye-reference.jpg",
+      "observation": "Dark eye lies just before first white bar. Dark reddish iris has a subdued lower arc against the black head; it is not a white eye ring.",
+      "reduction": "Six irregular rim samples and four dark pupil-edge samples; grayscale 0.025\u20130.17; small oval, uniformly scaled with each pair member.",
+      "sourceSha256": "b2d28f2388d4313f6dfa08d95d7f4978d120e2cdf2da1c16d476ae11d4911757",
+      "inspection": "Full photograph and eye crop visually inspected on 23 November 2026; interpretation is artistic, not a specimen measurement."
+    }
+  ]
+}

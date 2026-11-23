@@ -1,0 +1,6 @@
+Use case: precise-object-edit
+Input image: the attached image is the sole edit target.
+Edit this exact panoramic blue DNA-reading whale artwork. Make only these two changes:
+1. Reposition the ENTIRE existing whale, including its tail and pectoral fin, to the exact horizontal and vertical center of the image. Preserve its current size, proportions, pose, silhouette and perspective. Shift it approximately 8 percent of the canvas width to the LEFT and 5 percent of the canvas height DOWN, so the whale's complete bounding box has balanced left/right and top/bottom margins. Keep the whole whale visible.
+2. Make ONLY the separate horizontal DNA-reading bars in the BACKGROUND a tiny bit darker, approximately 10 percent dimmer. Keep their pattern, blue hue, size, density, soft glow and distribution essentially the same; retain the existing black negative space and vignette.
+Preserve the whale's own brightness and glow, short blue/cyan bars, subtle highlights, anatomical details, and all graphic texture as faithfully as possible. Do not dim the whale. Do not redesign or reinterpret the whale. No proteins, no added species, no labels, no text. Keep the same 3:1 panoramic aspect ratio and black background. Return one edited image.

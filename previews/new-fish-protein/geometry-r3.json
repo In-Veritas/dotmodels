@@ -1,0 +1,78 @@
+[
+  {
+    "id": "emperor-juvenile",
+    "points": 6278,
+    "triangles": 12516,
+    "closed": true,
+    "neutralRGB": true,
+    "finite": true,
+    "unitNormals": true,
+    "jsJsonMatch": true,
+    "landmarks": 9,
+    "eyes": 2,
+    "eyeStyle": "reduced-species-eye",
+    "visibleEyeVertices": 12,
+    "eyeToneRange": [
+      0.025000000000000005,
+      0.24
+    ],
+    "members": 0
+  },
+  {
+    "id": "emperor-adult",
+    "points": 6064,
+    "triangles": 12088,
+    "closed": true,
+    "neutralRGB": true,
+    "finite": true,
+    "unitNormals": true,
+    "jsJsonMatch": true,
+    "landmarks": 9,
+    "eyes": 2,
+    "eyeStyle": "reduced-species-eye",
+    "visibleEyeVertices": 10,
+    "eyeToneRange": [
+      0.035,
+      0.16
+    ],
+    "members": 0
+  },
+  {
+    "id": "pike",
+    "points": 6548,
+    "triangles": 12868,
+    "closed": true,
+    "neutralRGB": true,
+    "finite": true,
+    "unitNormals": true,
+    "jsJsonMatch": true,
+    "landmarks": 12,
+    "eyes": 2,
+    "eyeStyle": "reduced-species-eye",
+    "visibleEyeVertices": 16,
+    "eyeToneRange": [
+      0.035,
+      0.45
+    ],
+    "members": 0
+  },
+  {
+    "id": "clownfish-darwin-pair",
+    "points": 6012,
+    "triangles": 11944,
+    "closed": true,
+    "neutralRGB": true,
+    "finite": true,
+    "unitNormals": true,
+    "jsJsonMatch": true,
+    "landmarks": 14,
+    "eyes": 4,
+    "eyeStyle": "reduced-species-eye",
+    "visibleEyeVertices": 11,
+    "eyeToneRange": [
+      0.025000000000000005,
+      0.17
+    ],
+    "members": 2
+  }
+]

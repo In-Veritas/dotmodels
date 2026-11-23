@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "id": "emperor-juvenile",
+      "points": 6278,
+      "triangles": 12516,
+      "size": 2.2,
+      "opacity": 0.9,
+      "pixels": 585185,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "id": "emperor-adult",
+      "points": 6064,
+      "triangles": 12088,
+      "size": 2.2,
+      "opacity": 0.9,
+      "pixels": 628434,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "id": "pike",
+      "points": 6548,
+      "triangles": 12868,
+      "size": 2.2,
+      "opacity": 0.9,
+      "pixels": 306482,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "id": "clownfish-darwin-pair",
+      "points": 6012,
+      "triangles": 11944,
+      "size": 2.2,
+      "opacity": 0.9,
+      "pixels": 284012,
+      "error": 0,
+      "appError": null
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

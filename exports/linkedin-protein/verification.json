@@ -1,0 +1,419 @@
+{
+  "preview": true,
+  "geometry": {
+    "points": 18337,
+    "triangles": 35248,
+    "period": 28,
+    "webglError": 0
+  },
+  "errors": [],
+  "framing": [
+    {
+      "time": 1,
+      "minX": 262,
+      "maxX": 743,
+      "minY": 289,
+      "maxY": 841,
+      "count": 20546,
+      "colored": 0,
+      "coloredLeft": 0,
+      "coloredRight": 0,
+      "state": {
+        "time": 1,
+        "scan": -1.15,
+        "labels": []
+      }
+    },
+    {
+      "time": 3.9,
+      "minX": 263,
+      "maxX": 900,
+      "minY": 286,
+      "maxY": 827,
+      "count": 21365,
+      "colored": 11294,
+      "coloredLeft": 11148,
+      "coloredRight": 0,
+      "state": {
+        "time": 3.9,
+        "scan": 0,
+        "labels": []
+      }
+    },
+    {
+      "time": 6.35,
+      "minX": 263,
+      "maxX": 929,
+      "minY": 283,
+      "maxY": 833,
+      "count": 21514,
+      "colored": 21483,
+      "coloredLeft": 21483,
+      "coloredRight": 0,
+      "state": {
+        "time": 6.35,
+        "scan": 1.15,
+        "labels": [
+          {
+            "name": "Chain A",
+            "vertex": 2249,
+            "part": "chain_A",
+            "anchor": {
+              "x": 595.124327211946,
+              "y": 486.1235459132329,
+              "z": 0.9944133761659439
+            },
+            "chars": 4,
+            "detailChars": 0,
+            "leader": 0.9570312499999994
+          },
+          {
+            "name": "Chain B",
+            "vertex": 5182,
+            "part": "chain_B",
+            "anchor": {
+              "x": 581.87141827594,
+              "y": 598.4136332522164,
+              "z": 0.9938260347093871
+            },
+            "chars": 0,
+            "detailChars": 0,
+            "leader": 0.156249999999999
+          }
+        ]
+      }
+    },
+    {
+      "time": 8,
+      "minX": 275,
+      "maxX": 808,
+      "minY": 279,
+      "maxY": 815,
+      "count": 20031,
+      "colored": 20015,
+      "coloredLeft": 20015,
+      "coloredRight": 0,
+      "state": {
+        "time": 8,
+        "scan": 1.15,
+        "labels": [
+          {
+            "name": "Chain A",
+            "vertex": 2249,
+            "part": "chain_A",
+            "anchor": {
+              "x": 622.9238893369887,
+              "y": 493.7643884809096,
+              "z": 0.9941987299466357
+            },
+            "chars": 7,
+            "detailChars": 11,
+            "leader": 1
+          },
+          {
+            "name": "Chain B",
+            "vertex": 5182,
+            "part": "chain_B",
+            "anchor": {
+              "x": 548.0006666812553,
+              "y": 603.7122140923486,
+              "z": 0.9937444773900441
+            },
+            "chars": 7,
+            "detailChars": 11,
+            "leader": 1
+          }
+        ]
+      }
+    },
+    {
+      "time": 12.5,
+      "minX": 147,
+      "maxX": 814,
+      "minY": 273,
+      "maxY": 806,
+      "count": 22111,
+      "colored": 22094,
+      "coloredLeft": 22094,
+      "coloredRight": 0,
+      "state": {
+        "time": 12.5,
+        "scan": 1.15,
+        "labels": [
+          {
+            "name": "Disulfide",
+            "vertex": 16067,
+            "part": "disulfide_A7–B7",
+            "anchor": {
+              "x": 644.2041854528435,
+              "y": 549.9969772827596,
+              "z": 0.9950458010537528
+            },
+            "chars": 9,
+            "detailChars": 15,
+            "leader": 1
+          },
+          {
+            "name": "Zinc ion",
+            "vertex": 17750,
+            "part": "zinc_D501",
+            "anchor": {
+              "x": 561.8598268667857,
+              "y": 662.2023194012025,
+              "z": 0.9952880724228288
+            },
+            "chars": 8,
+            "detailChars": 11,
+            "leader": 1
+          }
+        ]
+      }
+    },
+    {
+      "time": 17.5,
+      "minX": 261,
+      "maxX": 815,
+      "minY": 278,
+      "maxY": 824,
+      "count": 19943,
+      "colored": 19913,
+      "coloredLeft": 19913,
+      "coloredRight": 0,
+      "state": {
+        "time": 17.5,
+        "scan": 1.15,
+        "labels": [
+          {
+            "name": "Crystal water",
+            "vertex": 16942,
+            "part": "crystal_waters",
+            "anchor": {
+              "x": 730.3252093880674,
+              "y": 753.9763538829171,
+              "z": 0.9940491297644273
+            },
+            "chars": 13,
+            "detailChars": 13,
+            "leader": 1
+          },
+          {
+            "name": "His B10",
+            "vertex": 18043,
+            "part": "zinc_coordination",
+            "anchor": {
+              "x": 694.7996327742744,
+              "y": 716.6767360358258,
+              "z": 0.9943400742393541
+            },
+            "chars": 7,
+            "detailChars": 12,
+            "leader": 1
+          }
+        ]
+      }
+    },
+    {
+      "time": 19.8,
+      "minX": 269,
+      "maxX": 791,
+      "minY": 285,
+      "maxY": 823,
+      "count": 20718,
+      "colored": 20693,
+      "coloredLeft": 20693,
+      "coloredRight": 0,
+      "state": {
+        "time": 19.8,
+        "scan": 1.15,
+        "labels": [
+          {
+            "name": "Crystal water",
+            "vertex": 16942,
+            "part": "crystal_waters",
+            "anchor": {
+              "x": 655.679786892011,
+              "y": 811.8121223485487,
+              "z": 0.9933266477432426
+            },
+            "chars": 0,
+            "detailChars": 0,
+            "leader": 0.3519999999999877
+          },
+          {
+            "name": "His B10",
+            "vertex": 18043,
+            "part": "zinc_coordination",
+            "anchor": {
+              "x": 665.1895823955806,
+              "y": 764.7063877813366,
+              "z": 0.9937160603332997
+            },
+            "chars": 0,
+            "detailChars": 0,
+            "leader": 0.3519999999999877
+          }
+        ]
+      }
+    }
+  ],
+  "sourceHashes": {
+    "models/experiments/insulin/insulin.js": "5e49a5915154c09def01927fdc66cba36e83782863fd2e26114c6cacbbd4247b",
+    "models/experiments/insulin/insulin.json": "3d78e0df2738d458b2a726eccc6898972db02a1036c1842755dc1e1ef03e3bc0",
+    "models/experiments/insulin/source/1MSO.pdb": "a5314bb7eff2b1ec85465eb049fab61b0314849c561049d5972c182c679064a9",
+    "new-model-motion.js": "c4cb4738da98f35386cb8426ce343f0757d0e2163c78df2ec09adffa9fc4f554",
+    "collection-viewer.js": "fd4acb11ce76e0fcd250812916c37774b9be8af087eaa93a8622c9a3eaacd1ca"
+  },
+  "fps": 60,
+  "duration": 20,
+  "frameCount": 7,
+  "modelTimeScale": 1.4,
+  "annotations": [
+    {
+      "time": 6.35,
+      "name": "Chain A",
+      "vertex": 2249,
+      "part": "chain_A",
+      "anchor": {
+        "x": 595.124327211946,
+        "y": 486.1235459132329,
+        "z": 0.9944133761659439
+      },
+      "chars": 4,
+      "detailChars": 0,
+      "leader": 0.9570312499999994
+    },
+    {
+      "time": 6.35,
+      "name": "Chain B",
+      "vertex": 5182,
+      "part": "chain_B",
+      "anchor": {
+        "x": 581.87141827594,
+        "y": 598.4136332522164,
+        "z": 0.9938260347093871
+      },
+      "chars": 0,
+      "detailChars": 0,
+      "leader": 0.156249999999999
+    },
+    {
+      "time": 8,
+      "name": "Chain A",
+      "vertex": 2249,
+      "part": "chain_A",
+      "anchor": {
+        "x": 622.9238893369887,
+        "y": 493.7643884809096,
+        "z": 0.9941987299466357
+      },
+      "chars": 7,
+      "detailChars": 11,
+      "leader": 1
+    },
+    {
+      "time": 8,
+      "name": "Chain B",
+      "vertex": 5182,
+      "part": "chain_B",
+      "anchor": {
+        "x": 548.0006666812553,
+        "y": 603.7122140923486,
+        "z": 0.9937444773900441
+      },
+      "chars": 7,
+      "detailChars": 11,
+      "leader": 1
+    },
+    {
+      "time": 12.5,
+      "name": "Disulfide",
+      "vertex": 16067,
+      "part": "disulfide_A7–B7",
+      "anchor": {
+        "x": 644.2041854528435,
+        "y": 549.9969772827596,
+        "z": 0.9950458010537528
+      },
+      "chars": 9,
+      "detailChars": 15,
+      "leader": 1
+    },
+    {
+      "time": 12.5,
+      "name": "Zinc ion",
+      "vertex": 17750,
+      "part": "zinc_D501",
+      "anchor": {
+        "x": 561.8598268667857,
+        "y": 662.2023194012025,
+        "z": 0.9952880724228288
+      },
+      "chars": 8,
+      "detailChars": 11,
+      "leader": 1
+    },
+    {
+      "time": 17.5,
+      "name": "Crystal water",
+      "vertex": 16942,
+      "part": "crystal_waters",
+      "anchor": {
+        "x": 730.3252093880674,
+        "y": 753.9763538829171,
+        "z": 0.9940491297644273
+      },
+      "chars": 13,
+      "detailChars": 13,
+      "leader": 1
+    },
+    {
+      "time": 17.5,
+      "name": "His B10",
+      "vertex": 18043,
+      "part": "zinc_coordination",
+      "anchor": {
+        "x": 694.7996327742744,
+        "y": 716.6767360358258,
+        "z": 0.9943400742393541
+      },
+      "chars": 7,
+      "detailChars": 12,
+      "leader": 1
+    },
+    {
+      "time": 19.8,
+      "name": "Crystal water",
+      "vertex": 16942,
+      "part": "crystal_waters",
+      "anchor": {
+        "x": 655.679786892011,
+        "y": 811.8121223485487,
+        "z": 0.9933266477432426
+      },
+      "chars": 0,
+      "detailChars": 0,
+      "leader": 0.3519999999999877
+    },
+    {
+      "time": 19.8,
+      "name": "His B10",
+      "vertex": 18043,
+      "part": "zinc_coordination",
+      "anchor": {
+        "x": 665.1895823955806,
+        "y": 764.7063877813366,
+        "z": 0.9937160603332997
+      },
+      "chars": 0,
+      "detailChars": 0,
+      "leader": 0.3519999999999877
+    }
+  ],
+  "palette": {
+    "A": "#00deff",
+    "B": "#ff4fa3",
+    "disulfide": "#ffd23f",
+    "water": "#91f55b",
+    "ion": "#b68aff"
+  }
+}

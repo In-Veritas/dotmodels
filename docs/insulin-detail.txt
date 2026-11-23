@@ -1,0 +1,146 @@
+INSULINA DETALHADA — PDB 1MSO — 23 NOVEMBRO 2026
+
+Gerador independente: tools/build_insulin_detail.py; função build_insulin().
+Comando: python3 tools/build_insulin_detail.py
+O entry point insulin() do gerador antigo delega a esta função. Não existe
+download automático: a fonte local 1MSO.pdb permanece preservada.
+
+ESTRUTURA E SELEÇÃO
+
+Uma molécula de insulina humana: cadeia A (21 resíduos) + B (30 resíduos).
+Fonte experimental: difração de raios X, resolução 1.00 Å, PDB 1MSO,
+Smith, Pangborn & Blessing (2003). A estrutura depositada é de insulina T6
+no cristal; a montagem completa tem seis moléculas A+B. Aqui permanece
+apenas uma molécula A+B e um recorte explícito do contexto cristalino.
+
+Referências primárias consultadas:
+https://www.rcsb.org/structure/1MSO
+https://doi.org/10.1107/S0907444902023685
+https://files.rcsb.org/download/1MSO.pdb
+
+Os 405 átomos pesados selecionados pertencem exclusivamente às cadeias A/B.
+Em resíduos com conformações alternativas, escolhe-se uma conformação
+consistente por resíduo: maior ocupância média; empate por letra, preferindo
+A. Átomos compartilhados de altloc vazio são preservados. Hidrogênios
+depositados são omitidos; nenhum hidrogênio novo é inferido ou gerado.
+
+Uma transformação rígida de orientação e uma escala uniforme são aplicadas
+a todas as coordenadas. Não se muda a estrutura para compor a imagem. O
+manifesto source/insulin-detail-selection.json conserva identificadores,
+coordenadas originais, coordenadas de visualização, ocupâncias, fatores B,
+seleção de conformação, contatos e SHA-256 da fonte.
+
+DETALHE VISÍVEL E MONOCROMIA
+
+- Traços Cα mais finos e mais bem amostrados para acompanhar as duas cadeias.
+- Todas as cadeias laterais, em átomos pequenos e ligações finas. Anéis
+  aromáticos e a cadeia lateral de His B10 ficam reconhecíveis no zoom.
+- Três pontes dissulfeto A6–A11, A7–B7 e A20–B19; posições dos enxofres e ligações
+  permanecem derivadas das coordenadas depositadas.
+- Uma esfera de zinco e 29 pequenas superfícies nos oxigênios de água.
+- Todo RGB exportado tem R=G=B. Intensidade, espessura e tamanho distinguem
+  contexto, cadeia, enxofre e zinco; não há cor de elemento escondida.
+
+Os pontos são vértices das próprias superfícies indexadas. Águas e íon são
+malhas fechadas; não são partículas soltas/decorativas. A ocultação, faces e
+arestas usam esses mesmos vértices. A malha atual tem 18.337 vértices e
+35.248 triângulos, agrupados em somente 10 ranges contíguos de camada.
+
+LIGANTE/ÍON E ÁGUAS: O QUE O ARQUIVO REALMENTE CONTÉM
+
+1MSO contém Zn e água como componentes não proteicos; não há ligante
+orgânico a adicionar. O íon exibido é Zn D501, serial 1717. Apesar de seu
+rótulo auth chain D, ele faz contato direto com NE2 de His B10 da molécula
+selecionada. O outro zinco (D502) pertence a outro contexto e é excluído.
+
+Dois contatos de coordenação são desenhados com traços descontínuos:
+
+  His B10 NE2 — Zn D501: 2.0931 Å
+  Água B511 O — Zn D501: 2.2038 Å
+
+Ambos constam nos registros LINK/CONECT com operações de identidade. A
+ocupância depositada 0.33 do zinco é preservada no manifesto; desenha-se um
+único íon na posição especial, sem triplicar o centro. Os outros doadores
+de histidina e água do sítio completo exigem cópias por simetria do cristal.
+Essas cópias não são geradas, e a visualização não afirma coordenação
+hexamérica completa nem ligação isolada estável de Zn a um monômero livre.
+
+Águas: oxigênios depositados a até 3.4 Å de um N/O/S da molécula A+B, com
+ocupância >=0.99 e fator B <=25 Å². A seleção resulta em 29 oxigênios,
+incluindo B511. Ela usa proximidade espacial independentemente da etiqueta
+auth chain da água. Não se inventam as duas posições de H; as esferas
+representam somente os oxigênios observados. Proximidade não é declarada
+automaticamente como ligação de hidrogênio. As águas não constituem uma
+camada de hidratação completa nem solvente de uma simulação em solução.
+
+ANIMAÇÃO SOLICITADA: FLUTUAÇÕES MOLECULARES ILUSTRATIVAS
+
+new-model-motion.js conserva a rotação de inspeção de 28 s e acrescenta
+pequenas flutuações coletivas suaves. Todos os átomos, ligações e traços
+adjacentes recebem o mesmo campo espacial contínuo; não se sacodem átomos
+ligados de maneira independente. Águas livres têm deslocamentos adicionais
+pequenos, aplicados ao componente inteiro. Zn, His B10 e água coordenada
+B511 compartilham o campo e não recebem jitter independente que quebre o
+sítio. Normais são refeitas a partir das posições deformadas.
+
+É uma animação determinística inspirada visualmente em movimentos térmicos.
+Não é trajetória de dinâmica molecular calculada, campo de força,
+minimização energética, temperatura definida ou previsão funcional. O
+período e amplitudes são escolhas gráficas, não tempo físico ou movimento
+extraído dos fatores B. Nada altera as coordenadas do asset de repouso.
+
+Campos coletivos: amplitudes de controle .09/.045/.018 Å, com frequências
+inteiras 3/7/17 por rotação. Águas livres: .11 Å por eixo, frequências
+13/19/23; fase determinística pelo serial de origem. Todos os modos fecham
+exatamente no período de 28 s. Setter:
+
+  rig.setMolecularFluctuations(true | false)
+
+Default true. O setter invalida o cache para atualizar também uma cena
+pausada. False conserva apenas a rotação rígida. A API de inspeção
+sampleMolecularPosition(restPosition, timeSeconds, sourceSerial) devolve
+posições de átomos de referência sob o mesmo campo, para medir contatos.
+
+CONTRATO DAS CAMADAS
+
+Cada meta.parts contém start/count e category:
+
+  backbone     chain_A, chain_B
+  sidechain    sidechains_A, sidechains_B
+  disulfide    disulfide_A6–A11, disulfide_A7–B7, disulfide_A20–B19
+  water        crystal_waters
+  ion          zinc_D501
+  coordination zinc_coordination
+
+His B10 pertence à camada coordination para permanecer visível com seu
+contato de zinco mesmo quando se ocultam as demais cadeias laterais.
+As cisteínas das pontes pertencem à camada disulfide. meta.motion.waterSites
+registra ranges internos, serial, posição e estado de coordenação de cada
+oxigênio; esses ranges permitem movimentar águas livres sem separar suas
+superfícies. A UI pode filtrar camadas, mas não deve retirar a geometria do
+modelo fonte nem criar partículas adicionais.
+
+VERIFICAÇÃO
+
+  python3 tests/check_insulin_detail.py
+  node tests/check_new_model_motion.cjs insulin
+
+O primeiro teste verifica fonte por SHA, identidade e coordenadas de átomos,
+seleção de águas, contatos CONECT, escala uniforme, cores neutras, ranges,
+topologia fechada e centros dos oxigênios. O teste de animação examina
+81 fases, normais, fechamento do ciclo, imutabilidade da fonte, toggle na
+mesma fase pausada, determinismo e distâncias de ligações/coordenação.
+
+Resultado: arestas entre 0.9713 e 1.0287 do comprimento original; maior
+variação covalente 2.52%; contato Zn varia no máximo 0.0077 Å; S–S no máximo
+0.0293 Å. Maior deslocamento de átomo, retirando a rotação, 0.358 Å. Desligar
+as flutuações restaura distâncias rígidas. Relatórios em
+previews/insulin-detail/source-verification.json e
+previews/new-model-motion/verification.json. Inspeção visual/Zen é feita
+pelo agente integrador na página da coleção.
+
+QA Zen concluída: todas as categorias alteram pixels reais, a flutuação
+altera a mesma pose pausada, o framebuffer permanece monocromático e não
+houve erro WebGL/JavaScript. Capturas normal e ampliada em
+previews/insulin-detail/; relatório verification-zen.json. O enquadramento
+rotativo é responsabilidade do viewer e inclui margem para solvente.

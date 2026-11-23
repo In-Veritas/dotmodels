@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>dotmodels — animals & molecules</title>
+  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="collection.css?v=4">
+  <script src="content.en.js?v=16" defer></script>
+  <script src="scene-lettering.js?v=17" defer></script>
+  <script src="swim-motion.js?v=15" defer></script>
+  <script src="new-model-motion.js?v=4" defer></script>
+  <script src="collection-viewer.js?v=5" defer></script>
+</head>
+<body class="new-collection">
+  <header class="masthead">
+    <a class="brand" href="index.html"><span class="brand-dots" aria-hidden="true">⠿</span> dotmodels<span class="edition">/ 010</span></a>
+    <span class="mast-caption">ANIMALS & MOLECULES</span>
+    <a class="reference-link" href="swim.html">Whale studies <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <aside class="collection" aria-label="Species collection">
+      <p class="eyebrow">MODEL LIBRARY</p>
+      <h1>Ten point studies.</h1>
+      <p class="intro">Whales, porpoises, reef fish, a river predator and a molecular structure.</p>
+      <nav class="species-list" aria-label="Choose a model">
+        <button data-species="blue" class="species active" aria-pressed="true"><span><strong>Blue whale</strong><em>Balaenoptera musculus</em></span></button>
+        <button data-species="right" class="species" aria-pressed="false"><span><strong>Southern right whale</strong><em>Eubalaena australis</em></span></button>
+        <button data-species="humpback" class="species" aria-pressed="false"><span><strong>Humpback whale</strong><em>Megaptera novaeangliae</em></span></button>
+        <button data-species="vaquita" class="species" aria-pressed="false"><span><strong>Vaquita</strong><em>Phocoena sinus</em></span></button>
+        <button data-species="orca" class="species" aria-pressed="false"><span><strong>Orca</strong><em>Orcinus orca</em></span></button>
+        <button data-species="emperor-juvenile" class="species" aria-pressed="false"><span><strong>Emperor angelfish · juvenile</strong><em>Pomacanthus imperator</em></span></button>
+        <button data-species="emperor-adult" class="species" aria-pressed="false"><span><strong>Emperor angelfish · adult</strong><em>Pomacanthus imperator</em></span></button>
+        <button data-species="pike" class="species" aria-pressed="false"><span><strong>Northern pike</strong><em>Esox lucius</em></span></button>
+        <button data-species="clownfish-darwin-pair" class="species" aria-pressed="false"><span><strong>Darwin clownfish · pair</strong><em>Amphiprion ocellaris</em></span></button>
+        <button data-species="insulin" class="species" aria-pressed="false"><span><strong>Insulin</strong><em>Chains A + B</em></span></button>
+      </nav>
+      <section class="anatomy"><p class="eyebrow">CHARACTERISTICS</p><p id="description"></p><ul id="features"></ul></section>
+      <p class="collection-note">Detailed studies · monochrome<br>Ready for visual review.</p>
+    </aside>
+    <section class="workspace" aria-label="Model inspection">
+      <div class="model-heading"><div><p class="eyebrow" id="specimen-label">SPECIMEN 01 / 10</p></div><span class="status"><span></span> <b id="reveal-label">REVEALING</b></span></div>
+      <div class="viewport" id="viewport">
+        <canvas id="scene" tabindex="0" aria-label="3D point model. Drag to rotate and scroll to zoom. Arrow keys rotate; plus and minus control zoom."></canvas>
+        <div id="annotations" aria-hidden="true"></div>
+        <div id="loading" role="status">Preparing the surface…</div>
+        <div id="error" role="alert" hidden></div>
+        <span class="orientation" id="orientation">PERSPECTIVE · ¾</span>
+        <span class="axis-mark" aria-hidden="true">Y ↑ &nbsp; X →</span>
+      </div>
+      <section class="swim-controls" aria-label="Model animation">
+        <label id="motion-variant-control" for="motion-variant" hidden>Movement <select id="motion-variant"></select></label>
+        <div class="swim-actions"><button id="swim-toggle" aria-pressed="true">Pause motion</button><button id="swim-restart">Restart cycle</button><span id="swim-cycle"></span></div>
+        <label for="swim-phase">Inspect the cycle <input id="swim-phase" type="range" min="0" max="100" step="0.1" value="0"></label>
+        <label for="swim-speed">Playback speed <output id="swim-speed-value">1.00×</output><input id="swim-speed" type="range" min="0.25" max="1.5" step="0.05" value="1"></label>
+      </section>
+      <div class="reveal-controls" aria-label="Wave reveal">
+        <div class="reveal-timeline"><span>ONE COLUMN AT A TIME</span><progress id="reveal-progress" value="0" max="1" aria-label="Reveal progress"></progress><output id="reveal-percent">0%</output></div>
+        <div class="reveal-actions"><button id="replay">↻ Replay wave</button><button id="pause-reveal">Pause</button><button id="finish-reveal">Show all</button><span>6 seconds</span></div>
+        <p id="reveal-status" class="sr-only" role="status">The wave is revealing the model.</p>
+      </div>
+      <nav class="views" aria-label="Model views">
+        <button data-view="perspective" class="active" aria-pressed="true">¾</button><button data-view="side" aria-pressed="false">Side</button><button data-view="top" aria-pressed="false">Top</button><button data-view="bottom" aria-pressed="false">Bottom</button><button data-view="front" aria-pressed="false">Front</button><button data-view="tail" aria-pressed="false">Tail</button><button data-view="head" aria-pressed="false">Head</button>
+        <button id="reset" title="Reset camera (R)" aria-label="Reset camera">↺</button>
+      </nav>
+      <div class="viewer-footer"><span><b id="point-count">—</b> points <span class="divider">/</span> <b id="length">—</b></span><span class="controls-hint">Drag to rotate · scroll to zoom · Shift to pan</span></div>
+    </section>
+    <aside class="settings" aria-label="Display and files">
+      <section class="density-controls"><p class="eyebrow">MESH SPACING</p>
+        <p class="retained-version">Surface vertices</p>
+        <p id="density-info" aria-live="polite">Vertices and connections of the same mesh.</p>
+      </section>
+      <p class="eyebrow">DISPLAY</p>
+      <label class="slider-label" for="size">Point size <output id="size-value">2.20</output></label><input type="range" id="size" min="0.6" max="4" step="0.05" value="2.2">
+      <label class="slider-label" for="opacity">Intensity <output id="opacity-value">90%</output></label><input type="range" id="opacity" min="0.25" max="1" step="0.01" value="0.90">
+      <label class="toggle"><input type="checkbox" id="network"><span>Keep edges</span></label>
+      <label class="toggle"><input type="checkbox" id="faces"><span>Inspect faces</span></label>
+      <label class="toggle"><input type="checkbox" id="landmarks" checked><span id="landmark-label">Anatomical labels</span></label>
+      <label class="toggle"><input type="checkbox" id="xray"><span>Show internal points</span></label>
+      <section id="molecular-controls" hidden aria-label="Molecular detail">
+        <p class="eyebrow">MOLECULAR DETAIL</p>
+        <label class="toggle"><input type="checkbox" id="molecular-fluctuations" checked><span>Molecular fluctuations</span></label>
+        <label class="toggle"><input type="checkbox" id="molecular-sidechain" checked><span>Side chains</span></label>
+        <label class="toggle"><input type="checkbox" id="molecular-water" checked><span>Crystal waters</span></label>
+        <label class="toggle"><input type="checkbox" id="molecular-ion" checked><span>Zinc and coordination</span></label>
+      </section>
+      <section id="molecular-key" hidden aria-label="Parts of insulin">
+        <p class="eyebrow">READING THE STRUCTURE</p>
+        <dl>
+          <dt>Chains A + B</dt><dd>The two peptide chains of one insulin molecule: 21 and 30 residues.</dd>
+          <dt>Side chains</dt><dd>The chemical groups extending from the peptide backbone.</dd>
+          <dt>Disulfide bridges</dt><dd>Three sulfur–sulfur links: one within chain A and two connecting A to B.</dd>
+          <dt>Zinc and coordination</dt><dd>A zinc ion and its recorded contacts in the crystal. The full surrounding assembly is not shown.</dd>
+          <dt>Crystal waters</dt><dd>29 selected water oxygen positions from the structure; hydrogen atoms are not drawn.</dd>
+        </dl>
+      </section>
+      <p class="settings-note">Drag to orbit, or pause and inspect a full motion cycle. Insulin includes subtle, illustrative molecular motion.</p>
+      <div class="exports"><p class="eyebrow">EXPORT</p><button id="export-png">Save this view <span>PNG</span></button><a id="export-json" href="models/experiments/vaquita/vaquita.json" download>Model data <span>JSON</span></a><a id="open-render" href="collection-render.html?species=vaquita" target="_blank" rel="noopener">Open full scene</a><p>Animal forms and motion are artistic studies. Insulin uses an experimental molecular structure.</p></div>
+      <a class="readme" href="whales.html">Static whale study</a>
+      <a class="readme" href="docs/new-collection.txt">Model sources and motion</a>
+      <a class="readme" href="README.txt">About the project ↗</a>
+    </aside>
+  </main>
+  <footer class="page-footer"><span>FORM / VOLUME / IDENTITY</span><span>One collection · made for observation</span></footer>
+</body>
+</html>

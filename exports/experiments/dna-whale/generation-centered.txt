@@ -1,0 +1,10 @@
+Created 2026-11-23 with the built-in ImageGen editing tool.
+Input: dna-whale-v02-refined.png (the exact user-supplied reference).
+Output: dna-whale-centered.png, native 2172 x 724, no resizing.
+Request: center the whole whale; make the background bars just a little darker.
+The whale's appearance and brightness were requested to remain unchanged.
+Full edit prompt: prompt-centered.txt.
+The generated result was visually inspected. Generative editing does not
+guarantee pixel-identical preservation of the whale or background pattern.
+The user requested removal of the other DNA artwork experiments.
+Only the original reference and this edited version are retained here.

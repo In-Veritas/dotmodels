@@ -1,0 +1,135 @@
+{
+  "browser": "zen",
+  "version": "1.24.3b",
+  "models": {
+    "blue": {
+      "visiblePixels": 4080,
+      "pointCount": 2292
+    },
+    "right": {
+      "visiblePixels": 6936,
+      "pointCount": 3996
+    },
+    "humpback": {
+      "visiblePixels": 5578,
+      "pointCount": 3305
+    },
+    "vaquita": {
+      "visiblePixels": 6063,
+      "pointCount": 3752
+    },
+    "orca": {
+      "visiblePixels": 11407,
+      "pointCount": 7746
+    },
+    "emperor-juvenile": {
+      "visiblePixels": 9582,
+      "pointCount": 6278
+    },
+    "emperor-adult": {
+      "visiblePixels": 10045,
+      "pointCount": 6064
+    },
+    "pike": {
+      "visiblePixels": 8193,
+      "pointCount": 6548
+    },
+    "clownfish-darwin-pair": {
+      "visiblePixels": 3910,
+      "pointCount": 6012
+    },
+    "insulin": {
+      "visiblePixels": 8171,
+      "pointCount": 18337
+    }
+  },
+  "darting": [
+    {
+      "visible": 2172,
+      "minX": 441,
+      "maxX": 604,
+      "minY": 122,
+      "maxY": 161,
+      "titlePixels": 1415,
+      "colored": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "visible": 2186,
+      "minX": 425,
+      "maxX": 588,
+      "minY": 123,
+      "maxY": 160,
+      "titlePixels": 1415,
+      "colored": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "visible": 2053,
+      "minX": 428,
+      "maxX": 562,
+      "minY": 114,
+      "maxY": 171,
+      "titlePixels": 1415,
+      "colored": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "visible": 2405,
+      "minX": 426,
+      "maxX": 595,
+      "minY": 137,
+      "maxY": 178,
+      "titlePixels": 1415,
+      "colored": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "visible": 1340,
+      "minX": 531,
+      "maxX": 592,
+      "minY": 118,
+      "maxY": 191,
+      "titlePixels": 1415,
+      "colored": 0,
+      "error": 0,
+      "appError": null
+    }
+  ],
+  "molecule": {
+    "categories": [
+      "backbone",
+      "sidechain",
+      "disulfide",
+      "water",
+      "ion",
+      "coordination"
+    ],
+    "filters": {
+      "sidechain": {
+        "full": 8637,
+        "reduced": 5924
+      },
+      "water": {
+        "full": 8637,
+        "reduced": 8198
+      },
+      "ion": {
+        "full": 8637,
+        "reduced": 8618
+      }
+    },
+    "fluctuation": 0.058583855628967285
+  },
+  "originalPages": {
+    "whales.html": 3857,
+    "swim.html": 3690,
+    "render.html": 599
+  },
+  "passed": true,
+  "errors": []
+}

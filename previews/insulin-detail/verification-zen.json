@@ -1,0 +1,42 @@
+{
+  "browser": "zen",
+  "version": "1.24.3b",
+  "models": {
+    "insulin": {
+      "visiblePixels": 17757,
+      "pointCount": 18337
+    }
+  },
+  "molecule": {
+    "categories": [
+      "backbone",
+      "sidechain",
+      "disulfide",
+      "water",
+      "ion",
+      "coordination"
+    ],
+    "filters": {
+      "sidechain": {
+        "full": 17986,
+        "reduced": 11646
+      },
+      "water": {
+        "full": 17986,
+        "reduced": 16812
+      },
+      "ion": {
+        "full": 17986,
+        "reduced": 17904
+      }
+    },
+    "fluctuation": 0.058583855628967285
+  },
+  "originalPages": {
+    "index.html": 3857,
+    "swim.html": 3700,
+    "render.html": 599
+  },
+  "passed": true,
+  "errors": []
+}

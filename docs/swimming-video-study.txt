@@ -1,0 +1,169 @@
+ESTUDO DE MOVIMENTO COM REFERÊNCIAS EM VÍDEO — 23 NOVEMBRO 2026
+
+Implementação: new-model-motion.js. O estudo acrescenta o lúcio em darting,
+o par Darwin em ritmos independentes, ondas nas nadadeiras dos imperadores
+e do lúcio, e controle lento de atitude nos cetáceos. A insulina aprovada
+não foi modificada: posições e normais conferidas numericamente idênticas
+ao rig anterior em 81 fases; assets moleculares preservados.
+
+O QUE FOI EFETIVAMENTE EXAMINADO
+
+Orca:
+  Fair Projects, com Steve Hathaway / Orca Research Trust (2012),
+  Killer whales swimming in the wild, filmagem subaquática na Nova Zelândia.
+  https://commons.wikimedia.org/wiki/File:Killer_whales_swimming_in_the_wild.webm
+  Origem: https://vimeo.com/36070966
+  Licença declarada na fonte: CC BY 3.0.
+  Foi baixado o vídeo de 72 s e foram examinados quadros de visão geral
+  a cada ~6 s, mais uma sequência de ~6–12 s a 2 quadros/s. Os quadros
+  mostram remos peitorais largos mantidos como superfícies de controle,
+  corpo relativamente estável e mudanças de atitude/rolagem. Também
+  forneceram ao agente de geometria vistas reais do queixo e das peitorais.
+  Não foram extraídas frequências/amplitudes calibradas dessa filmagem.
+
+  O vídeo NOAA Ocean Today "Killer Whale Anatomy" também foi aberto e
+  examinado em quadros; revelou-se uma ilustração animada, e NÃO foi usado
+  como evidência de movimento observado de uma orca real.
+  https://oceantoday.noaa.gov/killerwhaleanatomy/
+
+Vaquita:
+  Sea Shepherd (31/10/2025), Meet Frida: The Largest Vaquita Ever Recorded
+  — Spotted with Her Calf.
+  https://www.youtube.com/watch?v=w2PqNgGsIFo
+  Foram examinados os storyboards reais 00, 02 e 06: aproximadamente
+  0–8.9 s, 17.8–26.7 s e 53.4–62.3 s. Mostram mãe/filhote por drone,
+  manobras lentas e rolagem com alternância de dorso e ventre expostos.
+  A resolução não permite medir olhos ou reconstruir cinemática quantitativa.
+  O download do vídeo completo retornou 403; não se afirma ter reproduzido
+  o vídeo integral nem seu áudio. Os storyboards foram obtidos do próprio
+  player público e examinados como sequências de quadros.
+
+Lúcio:
+  Joachim T. Weissensee (2009), Northern pike (Esox lucius) in Austria.
+  https://commons.wikimedia.org/wiki/File:Northern_pike_(Esox_lucius)_in_Austria.webm
+  Origem: https://vimeo.com/6117543
+  Licença declarada na fonte: CC BY 3.0.
+  Vídeo de ~101 s baixado; examinados quadros gerais a cada 8 s e sequência
+  de 0–4.5 s a 2 quadros/s. Mostra cruzeiro/espera lentos, tronco quase
+  imóvel e pequenas superfícies peitorais/pélvicas abertas, com controle
+  localizado nas nadadeiras. Não mostra um ataque predatório mensurável.
+
+  Para a alternativa de ataque, foi consultada a fonte primária de
+  Schriefer & Hale (2004), Strikes and startles of northern pike:
+  a comparison of muscle activity and kinematics between S-start behaviors.
+  https://doi.org/10.1242/jeb.00789
+  https://pubmed.ncbi.nlm.nih.gov/14691101/
+  O resumo descreve gravações a 250 Hz e distingue a preparação caudal
+  mais lenta de uma captura de alimento da resposta de fuga de corpo inteiro.
+  O resumo científico foi lido; não se afirma ter visto os vídeos originais
+  do experimento. A tentativa de baixar um vídeo público adicional de ataque
+  retornou 403 e não contribuiu como evidência visual.
+
+Os vídeos/quadros de terceiros ficaram apenas em /tmp para consulta. Não
+foram incorporados aos assets nem redistribuídos no projeto. Os links e
+tempos acima registram a proveniência; arquivos temporários podem desaparecer.
+
+DECISÕES DE MOVIMENTO
+
+Cetáceos: conserva-se a flexão posterior vertical e os lobos rígidos, sem
+onda lateral de peixe. Cada ciclo de inspeção contém quatro batidas:
+vaquita 10.8 s (batida 2.7 s), orca 15.2 s (batida 3.8 s). Isso permite
+um bank corporal lento e discreto de 0.055/0.040 rad, respectivamente,
+e ajuste peitoral na frequência baixa de controle, desacoplado da cauda.
+Os períodos, ângulos e fases continuam escolhas artísticas conservadoras,
+não parâmetros medidos dos vídeos. Pivôs são lidos dos novos assets;
+dorsais e olhos acompanham o corpo e não recebem articulações falsas.
+
+Lúcio, variante cruise: natação lateral calma. Dorsal/anal mostram uma onda
+suave na parte livre; peitorais/pélvicas fazem ajustes pequenos. O corpo
+recebe um balanço muito discreto. A cabeça não ondula como uma enguia.
+
+Lúcio, variante darting: ciclo de 14 s:
+  0–1.8 s: espera/observação;
+  1.8–2.75 s: preparação posterior em S, cabeça relativamente quieta;
+  2.75–3.50 s: arrancada com pulsos caudais e breve abertura mandibular;
+  3.50–4.40 s: desaceleração;
+  4.40–13.80 s: retorno por curvas lentas, nadando para a frente;
+  13.80–14.00 s: assentamento para o próximo ciclo.
+
+O deslocamento frontal total é 2.8 unidades normalizadas. A trajetória de
+volta evita um salto ou um deslize de ré no reinício. Essa volta é uma
+convenção da demonstração em loop, não parte da captura descrita no artigo.
+Os tempos são expandidos para inspeção; não representam aceleração medida
+em um animal. Eixo posterior integrado por tangentes unitárias; malha,
+triângulos e normais permanecem coerentes. Mandíbula e dentes inferiores
+usam jawPivot/jawParts dos metadados e giram juntos como peças rígidas.
+
+Par Darwin: dois indivíduos completos, cada um com subrig independente.
+Períodos caudais 2.4 s e 1.8 s, fases 0.25 e 1.65 rad; período comum 14.4 s.
+As peitorais trabalham duas vezes por ciclo caudal. Os dois trocam de
+posição a cada 7.2 s em uma órbita 3D de raio 2.2, com altura variável até
+0.75. A orientação segue a tangente, incluindo inclinação suave na subida
+e descida; passam em profundidades diferentes, sem se atravessar.
+Cada indivíduo tem dois impulsos suaves por volta, desfasados entre eles.
+A velocidade varia de 0.6 a 2.063 vezes a média; o ritmo caudal acelera
+junto e conserva 6/8 batidas por volta. Não há deslocamento em marcha à ré.
+Caixas orientadas de todos os vértices animados verificam separação em
+288 fases, incluindo todas as nadadeiras; a geometria segue intacta.
+Os ritmos diferentes são escolhas de animação, sem alegar uma frequência
+medida de Amphiprion ocellaris. A geometria deriva das referências próprias
+do agente de peixes, documentadas junto ao gerador.
+
+Imperadores juvenil/adulto: peitorais aumentadas para 0.32/0.30 rad e
+pélvicas para 0.045 rad. A membrana dorsal/anal recebe até 0.13 rad de
+controle de onda, mas o peso cresce suavemente desde zero na inserção.
+Não se traduz a nadadeira inteira, nem se solta sua raiz do tronco. Ondas
+longitudinais em frequências inteiras de 2/3 por ciclo e flexão distal
+pequena nas nadadeiras pareadas. Pike usa 0.10 rad de controle de membrana,
+peitorais 0.085 e pélvicas 0.040. Corpo: balanço 0.030 (imperadores) e
+0.018 (pike) unidades, com roll menor. O brilho subaquático é aplicado
+separadamente pelo renderer e conserva a monocromia.
+
+CONTRATO DO RIG E METADADOS
+
+rig.variants: [{id,label}], sempre presente; só pike oferece duas opções.
+rig.variant: 'cruise' ou 'darting'.
+rig.setVariant(id): muda variante, atualiza config.period e invalida o
+cache; retorna false se não houver mudança ou se o id for desconhecido.
+O viewer reinicia seu relógio ao trocar variante.
+rig.framingRadius: raio fixo para conter todo o percurso de darting ou
+a órbita do casal (4.6); null no cruzeiro dos indivíduos. O viewer deve usar esse raio, não recalcular o zoom
+a cada quadro. rig.frame expõe estágio/posição/yaw do ciclo de darting.
+
+meta.members do par:
+  {id,start,count,center:[x,y,z],scale,partPrefix,motion:{...}}
+As posições globais foram criadas por escala+translação. member.motion
+usa coordenadas LOCAIS; as partes globais têm prefixo member_0/ ou
+member_1/. O rig inverte a transformação em buffers próprios, reutiliza
+a natação local e volta ao espaço comum. Não altera os arrays de repouso.
+
+motion.finProfiles: {dorsal:[[x,baseY,tipY],...],anal:[...]}. Esses perfis
+descrevem a inserção real. Os pesos de membrana são pré-calculados e
+suavizados, evitando mudanças abruptas nas pontas estreitas.
+motion.jawPivot e motion.jawParts controlam o conjunto mandibular do pike.
+
+TESTES
+
+  node tests/check_new_model_motion.cjs
+  node tests/check_motion_variants.cjs
+
+O teste geral inclui o par e insulina. O teste específico percorre 561
+fases do darting: finitude, normais, distorção, fechamento, enquadramento
+constante, deslocamento rápido e retorno sempre na direção da cabeça.
+Confere também períodos/fases distintos, fechamento do par, troca das
+posições na metade do ciclo, bursts e separação das caixas orientadas em
+288 fases. O enquadramento fixo deve conter todos os vértices. Relatórios:
+previews/new-model-motion/variants-verification.json,
+previews/new-model-motion/verification.json e insulin-preserved.json.
+
+Primeira validação: darting com arestas 0.822–1.178, fechamento sem salto,
+pico visual de 5.34 unidades/s. Ondas dos peixes mantiveram distorção local
+aproximadamente dentro de 12%; par dentro de 15%. A validação de navegador
+é coordenada pelo integrador e deve incluir as variantes e suas câmeras.
+
+Consolidação final: 7 modelos em 81 fases. Darting em 561 fases: arestas
+0.8223–1.1777, ciclo sem salto. Casal em 288 fases: separação mínima de
+caixas orientadas completas 1.4338 unidade; raio máximo da pose 4.0403;
+enquadramento fixo 4.6. Contagens atuais 3752/7746/6258/6050/6514/18337/5980
+(vaquita/orca/juvenil/adulto/pike/insulina/par). O tamanduá e sua marcha
+foram removidos a pedido do usuário.

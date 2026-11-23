@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>dotmodels — whales in a wave</title>
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="content.en.js?v=13" defer></script>
+  <script src="scene-lettering.js?v=16" defer></script>
+  <script src="viewer.js?v=16" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="index.html"><span class="brand-dots" aria-hidden="true">⠿</span> dotmodels<span class="edition">/ 003</span></a>
+    <span class="mast-caption">CETACEANS · STUDIES OF FORM</span>
+    <a class="reference-link" href="collection.html" style="font-size:14px;color:var(--accent)">All models + motion</a>
+  </header>
+  <main>
+    <aside class="collection" aria-label="Species collection">
+      <p class="eyebrow">THE OCEAN, POINT BY POINT</p>
+      <h1>Three species.<br> Three anatomies.</h1>
+      <p class="intro">A wave of points reveals each shape, column by column.</p>
+      <nav class="species-list" aria-label="Choose a species">
+        <button data-species="blue" class="species active" aria-pressed="true"><span class="number">01</span><span><strong>Blue whale</strong><em>Balaenoptera musculus</em></span><span class="selected-dot">●</span></button>
+        <button data-species="right" class="species" aria-pressed="false"><span class="number">02</span><span><strong>Southern right whale</strong><em>Eubalaena australis</em></span><span class="selected-dot">●</span></button>
+        <button data-species="humpback" class="species" aria-pressed="false"><span class="number">03</span><span><strong>Humpback whale</strong><em>Megaptera novaeangliae</em></span><span class="selected-dot">●</span></button>
+      </nav>
+      <section class="anatomy"><p class="eyebrow">CHARACTERISTICS</p><p id="description"></p><ul id="features"></ul></section>
+      <p class="collection-note">02 · Medium<br>Approved distribution · revision 6.</p>
+    </aside>
+    <section class="workspace" aria-label="Model inspection">
+      <div class="model-heading"><div><p class="eyebrow" id="specimen-label">SPECIMEN 01 / 03</p></div><span class="status"><span></span> <b id="reveal-label">REVEALING</b></span></div>
+      <div class="viewport" id="viewport">
+        <canvas id="scene" tabindex="0" aria-label="3D point model. Drag to rotate and scroll to zoom. Arrow keys rotate; plus and minus control zoom."></canvas>
+        <div id="annotations" aria-hidden="true"></div>
+        <div id="loading" role="status">Preparing the surface…</div>
+        <div id="error" role="alert" hidden></div>
+        <span class="orientation" id="orientation">PERSPECTIVE · ¾</span>
+        <span class="axis-mark" aria-hidden="true">Y ↑ &nbsp; X →</span>
+      </div>
+      <div class="reveal-controls" aria-label="Wave reveal">
+        <div class="reveal-timeline"><span>ONE COLUMN AT A TIME</span><progress id="reveal-progress" value="0" max="1" aria-label="Reveal progress"></progress><output id="reveal-percent">0%</output></div>
+        <div class="reveal-actions"><button id="replay">↻ Replay wave</button><button id="pause-reveal">Pause</button><button id="finish-reveal">Show all</button><span>6 seconds</span></div>
+        <p id="reveal-status" class="sr-only" role="status">The wave is revealing the whale.</p>
+      </div>
+      <nav class="views" aria-label="Model views">
+        <button data-view="perspective" class="active" aria-pressed="true">¾</button><button data-view="side" aria-pressed="false">Side</button><button data-view="top" aria-pressed="false">Top</button><button data-view="bottom" aria-pressed="false">Bottom</button><button data-view="front" aria-pressed="false">Front</button><button data-view="tail" aria-pressed="false">Tail</button><button data-view="head" aria-pressed="false">Head</button>
+        <button id="reset" title="Reset camera (R)" aria-label="Reset camera">↺</button>
+      </nav>
+      <div class="viewer-footer"><span><b id="point-count">—</b> points <span class="divider">/</span> <b id="length">—</b> m reference length</span><span class="controls-hint">Drag to rotate · scroll to zoom · Shift to pan</span></div>
+    </section>
+    <aside class="settings" aria-label="Display and files">
+      <section class="density-controls"><p class="eyebrow">MESH SPACING</p>
+        <p class="retained-version">02 · Medium</p>
+        <p id="density-info" aria-live="polite">Vertices and connections of the same mesh.</p>
+      </section>
+      <p class="eyebrow">DISPLAY</p>
+      <label class="slider-label" for="size">Point size <output id="size-value">2.20</output></label><input type="range" id="size" min="0.6" max="4" step="0.05" value="2.2">
+      <label class="slider-label" for="opacity">Intensity <output id="opacity-value">90%</output></label><input type="range" id="opacity" min="0.25" max="1" step="0.01" value="0.90">
+      <label class="toggle"><input type="checkbox" id="network"><span>Keep edges</span></label>
+      <label class="toggle"><input type="checkbox" id="faces"><span>Inspect faces</span></label>
+      <label class="toggle"><input type="checkbox" id="landmarks" checked><span>Anatomical landmarks</span></label>
+      <label class="toggle"><input type="checkbox" id="xray"><span>Show internal points</span></label>
+      <p class="settings-note">After the wave, the whale stays visible for you to explore.</p>
+      <div class="exports"><p class="eyebrow">EXPORT THIS VERSION</p><button id="export-png">Save this view <span>PNG ↗</span></button><a id="export-ply" href="models/variants/spaced-2/blue.ply" download>Vertices and faces <span>PLY ↓</span></a><a id="export-glb" href="models/variants/spaced-2/blue.glb" download>3D mesh <span>GLB ↓</span></a><a id="open-render" href="render.html?species=blue" target="_blank" rel="noopener">Open scene only <span>↗</span></a><p>Version 02 · Medium.<br>Geometry in meters.</p></div>
+      <a class="readme" href="swim.html">Swimming study</a>
+      <a class="readme" href="collection.html">New models and motion</a>
+      <a class="readme" href="docs/espacamentos.html">Original whale gallery</a>
+      <a class="readme" id="open-cover" href="cover.html">LinkedIn cover ↗</a>
+      <a class="readme" href="README.txt">About the project ↗</a>
+    </aside>
+  </main>
+  <footer class="page-footer"><span>FORM / VOLUME / IDENTITY</span><span>An independent collection · made for observation</span></footer>
+</body>
+</html>

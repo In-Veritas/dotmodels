@@ -1,0 +1,442 @@
+# dotmodels — contexto e continuidade
+
+Atualizado em 23 de novembro de 2026. **Revisão 17: dez modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, dois imperadores, lúcio, par Darwin e insulina. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Interface monocromática; vídeo específico para LinkedIn com cores por componente autorizado separadamente. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
+
+
+## Projeto e objetivo
+
+- Pasta do projeto: `/home/veritas/dotmodels`.
+- É um projeto separado do Skadi/Ghostty, cujo repositório fica em `/home/veritas/Mary`.
+- Surgiu dos estudos de animais feitos com pontos para o fundo do terminal. Aqui o objetivo é construir modelos tridimensionais estáticos, mais detalhados e anatomicamente reconhecíveis.
+- Não integrar estes modelos no terminal. Em 19/10, o usuário solicitou a animação de aparição na página HTML deste projeto independente; essa revelação está autorizada e implementada.
+- O usuário prefere conversar em português e costuma avaliar o resultado visual por iterações.
+
+## Decisões aprovadas pelo usuário
+
+1. **Cada ponto é um vértice da superfície.** Os triângulos, as arestas, as normais e a ocultação usam os mesmos vértices do nível selecionado. Não usar partículas decorativas sobre uma superfície mais densa escondida.
+2. Manter somente **02 · Médio (`spaced-2`)** para as três espécies. As versões 02.5 e 03 foram retiradas em 19/10 a pedido do usuário, junto com suas prévias. A coleção original densa também não deve ser restaurada. Os 12 arquivos JS/JSON/PLY/GLB do nível 02 foram preservados byte a byte.
+3. Evitar mudanças abruptas de densidade que criem divisões claras entre cabeça e tronco ou pontos amontoados nas pontas.
+4. Priorizar anatomia observada em fotografias e referências: contornos naturais, pontas arredondadas, diferenças entre as espécies e nadadeiras com espessura e curvatura.
+5. **Nas três baleias originais, cada olho é apenas um ponto**, um pouco maior e ligeiramente mais brilhante. Não voltar aos anéis de pálpebra, grupos de pontos ou olhos esculpidos. No visualizador atual: tamanho 1.65 vezes o comum, cor local multiplicada por 1.22 com limite 0.90; metadados `lid: []` e `style: 'single-point'`.
+6. No visualizador estático original, agora `whales.html`, a pose permanece imóvel. O pedido de 23/11 criou a natação no estudo separado `swim.html`; após avaliar, o usuário aprovou a natação e autorizou sua integração no site pessoal. Ao abrir a página ou trocar de espécie, uma onda revela os pontos durante 6 segundos. Há controles Repetir onda, Pausar/Continuar e Mostrar tudo. A animação termina com o modelo completo; não há loop permanente ou natação.
+7. O visualizador deve funcionar abrindo diretamente `index.html` pelo disco, via `file://`, **no Zen Browser**. Não exigir servidor local, conexão à internet ou alteração de configurações do navegador.
+
+## Espécies e níveis atuais
+
+| Identificador | Espécie | Nome |
+| --- | --- | --- |
+| `blue` | *Balaenoptera musculus* | Baleia-azul |
+| `right` | *Eubalaena australis* | Franca-austral |
+| `humpback` | *Megaptera novaeangliae* | Jubarte |
+
+| Pasta | Passo-alvo na geometria normalizada |
+| --- | --- |
+| `spaced-2` | 0.1250 |
+
+O catálogo original de baleias tem três malhas, uma por espécie; a biblioteca principal inclui também os experimentos listados na revisão 17. Os passos são distâncias na geometria, não pixels; projeção, curvatura e zoom alteram a distância aparente na tela. Os exports usam comprimentos de referência de 27 m para a azul, 16 m para a franca e 15 m para a jubarte. São interpretações artísticas de referências, não digitalizações ou medidas certificadas de indivíduos.
+
+## Revisão 6: resultado aprovado
+
+O pedido que motivou esta revisão foi refazer do zero as peitorais da jubarte e a baleia-azul inteira, evitando as faixas de densidade. As peitorais anteriores, inclusive a versão muito curvada em forma de foice, foram rejeitadas.
+
+- **Jubarte:** peitorais reconstruídas como remos longos, com base relativamente larga, arco discreto, borda anterior lobulada, afunilamento gradual e ponta arredondada. Usam eixos Bézier em 3D e seções orientadas pela tangente, com torção moderada. As duas nadadeiras ficam em elevações diferentes. O corpo e a cauda foram preservados em sua definição de forma e receberam a nova amostragem.
+- **Azul:** reconstrução completa em `tools/forms.py`, com rostro amplo e achatado em U, mandíbula baixa, contornos dorsal e ventral independentes, tronco alongado e afunilamento contínuo até o pedúnculo. Peitorais, lobos caudais e pequena dorsal posterior também são novos.
+- **Franca:** forma anatômica preservada; distribuição de vértices atualizada pelo novo amostrador comum.
+- **Distribuição:** comprimento de arco nos dois eixos, relaxamento tangencial e ajustes de triangulação. Foram removidos os multiplicadores de densidade na cabeça e as fileiras extras arbitrárias nas pontas. Olhos e marcos são vértices fixos; não se acrescenta uma fileira inteira para cada detalhe.
+- **Contornos:** os pontos das bordas acompanham meridianos da superfície. Isso evita o serrilhado artificial causado por seções alternadas que não tocavam o contorno.
+- **Visualização:** corrigido o vazamento de pontos do lado oposto. O antigo deslocamento constante em profundidade de recorte crescia excessivamente com a distância. O atual usa um pequeno deslocamento no espaço da câmera, além de ocultar pontos voltados para trás quando o modo de pontos internos está desligado.
+
+Contagens aprovadas da revisão 6, úteis para identificar assets antigos:
+
+| Espécie | 02 · Médio mantido |
+| --- | ---: |
+| Azul | 2292 |
+| Franca | 3996 |
+| Jubarte | 3305 |
+
+As contagens são um registro desta revisão, não uma exigência para mudanças futuras solicitadas pelo usuário.
+
+## Arquivos e responsabilidades
+
+| Arquivo/pasta | Função |
+| --- | --- |
+| `index.html`, `viewer.js`, `style.css` | Visualizador WebGL offline e revelação em onda |
+| `render.html`, `scene-lettering.js` | Cena sem painéis e nomes científico/popular desenhados dentro do canvas |
+| `cover.html`, `cover.js`, `cover.css` | Composição para capa de LinkedIn, prévia responsiva e exportação PNG |
+| `exports/linkedin/` | Três capas PNG prontas em 1584 × 396 |
+| `content.en.js` | Textos ingleses de espécies e marcos, compartilhados pelo visualizador e pela galeria |
+| `tools/anatomy.py` | Interpolação, operações numéricas e metadados das espécies |
+| `tools/forms.py` | Anatomia nova da azul e peitorais novas da jubarte |
+| `tools/sampling.py` | Distribuição de vértices, restrições de contorno, relaxamento e triangulação |
+| `tools/build_variants.py` | Montagem das espécies, demais formas, olhos e exports |
+| `tools/build_gallery.py` | Geração das páginas de comparação e referências |
+| `models/variants/catalog.json` | Catálogo das três malhas mantidas |
+| `models/variants/spaced-2/` | Arquivos JS, JSON, PLY e GLB por espécie |
+| `previews/anatomy/` | Vistas de inspeção em pontos e faces |
+| `previews/spacing/` | Malhas mantidas e capturas do visualizador |
+| `docs/espacamentos.html` | Galeria da coleção, com três cartões e vistas adicionais |
+| `docs/referencias.html` | Referências examinadas e decisões anatômicas |
+| `README.txt` | Uso, formatos, estrutura e comandos |
+
+As coordenadas usam X ao longo do animal, cabeça em X negativo, Y dorsal e Z lateral. Corpo, peitorais, lobos caudais e dorsal da azul são componentes fechados; as raízes dos apêndices intersectam o corpo. Não há união booleana para impressão 3D.
+
+JS contém os arrays usados pelo visualizador, incluindo tamanho dos pontos. PLY e GLB contêm a geometria indexada em metros, normais e cores. Não há textura ou animação embutida. Os índices dos olhos constam nos metadados.
+
+## Cuidados técnicos importantes
+
+- Preservar os programas gráficos separados para pontos e para faces/arestas. Compartilhar o fragment shader com `gl_PointCoord` entre esses modos já causou uma tela vazia no Zen/Gecko, mesmo sem erro WebGL; um teste apenas no Chromium não detectava o problema.
+- Preservar a abertura por `file://`: os modelos são carregados como scripts JS locais. Não substituir isso por um carregamento que dependa de permissões de `fetch` no disco.
+- A revisão atual usa `?v=14` em `viewer.js` e `style.css`; os scripts dos modelos continuam em `?v=13`, pois não mudaram. Ao publicar outra revisão de assets, atualizar a versão de forma consistente.
+- A geometria exportada e a ocultação devem continuar usando exatamente os vértices exibidos.
+- No amostrador, manter as limitações de movimento axial durante o relaxamento, o acompanhamento das arestas ao fazer trocas de diagonais e as restrições dos contornos. Esses cuidados evitam colapso de pontos nas pontas e arestas com quatro faces.
+- Em seções estreitas do corpo, arredondar para cima o número de divisões de cada quadrante pode comprimir demais os pontos. A implementação atual prefere o número inferior nesses quadrantes.
+- Não inserir de novo duplicação de estações na cabeça ou listas de seções extras nas pontas para melhorar detalhes localmente; isso produzia as faixas rejeitadas pelo usuário.
+- Não confundir efeitos da projeção nas silhuetas com a distância real entre os vértices. Conferir geometria e renderização.
+
+## Revelação em onda — revisão 7
+
+- Referência de implementação lida em `../Mary/extras/mary/overrides/shaders/ocean-dots.glsl`, função `introWaterVisibility`: colunas verticais da esquerda para a direita, com avanço de cima para baixo em cada coluna. O Mary não foi alterado.
+- `replay()` projeta os vértices na câmera atual, organiza colunas de 24 px e calcula `birth = (column + row*0.80 + withinColumn*0.16) / columns`. Os tempos são enviados ao atributo WebGL 4; ficam fixos durante a passagem para evitar reaparições ao girar a câmera.
+- Fade individual de 400 ms e uma crista breve turquesa; duração total de 10 s, incluindo 250 ms iniciais vazios. No fim, as cores aprovadas são restauradas.
+- A malha completa permanece na etapa de profundidade, sem cor. Faces/arestas visíveis acompanham a revelação. Não desenhar a superfície completa antes dos pontos nem deixar vazar pontos do outro lado.
+- Um único agendador requestAnimationFrame atende à interação e à revelação; para quando termina, pausa ou a aba fica oculta. A visibilidade da aba pausa o relógio.
+- `window.dotmodels` expõe `state`, `select`, `setView`, `render`, `replay` e `finishReveal` para inspeção e testes. O estado temporal fica em `state.reveal`.
+- `previews/reveal/` contém capturas do canvas nas etapas 0, 1.5, 3, 4.5 e 6 segundos. O teste de navegador verifica pixels efetivos, avanço da esquerda para a direita, reprodução automática, pausa, retomada e ausência de loop após a conclusão.
+
+## Arestas e marcos sincronizados — revisão 8
+
+- Pedido seguinte do usuário: mostrar brevemente as arestas na passagem da onda e revelar cada marco anatômico no momento de aparição de seu ponto.
+- A crista já usada na cor dos pontos também controla as arestas reais da malha: surgimento suave em 160 ms, desaparecimento de 220 a 650 ms depois do nascimento local. A passagem automática usa `kind = 3`; a opção **Manter arestas** (`state.network`, `kind = 2`) conserva as linhas de inspeção após a onda. No fim da passagem normal, o draw de linhas para completamente.
+- Os marcos começam ativados (`state.landmarks = true` e checkbox marcado). Os metadados contêm posições de referência aproximadas: ao carregar, cada marco recebe `vertex` e `position` do vértice existente mais próximo, sem modificar o asset ou criar pontos.
+- A cada `replay()`, `mark.revealAt` é calculado a partir do mesmo array de nascimentos enviado ao GPU, usando o índice desse vértice. `placeAnnotations()` mantém o nome oculto até esse instante e aplica o mesmo smoothstep de 400 ms usado no ponto. Os nomes permanecem depois da onda e podem ser ocultados pelo checkbox.
+- As constantes de atraso inicial, cauda temporal e fade são compartilhadas pelo shader e pelo agendamento dos marcos. Girar a câmera não recalcula os nascimentos; repetir a onda recalcula todos juntos.
+- Os testes Chromium comparam pixels GPU com e sem a chamada de linhas para verificar que as arestas ficam restritas à crista e desaparecem ao final. Conferem cada marco antes e depois do instante de nascimento, nas três espécies, além do reinício e do checkbox. Zen também verifica os marcos nas fases vazia, parcial e completa.
+- Verificação da revisão 8 concluída em 19/10: testes Chromium e Zen 1.23.3b aprovados, por `file://`, incluindo os três modelos, as arestas transitórias, marcos, pausa/repetição, exportação e layout móvel. Capturas intermediárias e móveis inspecionadas visualmente; a prévia da crista foi atualizada na revisão 9.
+
+## Fluidez e duração — revisão 9
+
+- Pedido: acelerar a passagem para **8 segundos** e deixá-la mais fluida.
+- A posição horizontal de nascimento agora é contínua (`cell`), sem arredondamento por coluna: `(cell + row*0.80) / (columns+0.80)`, com `columns = max(1, largura/24)`. Isso elimina os saltos nas fronteiras de 24 px, conservando o avanço vertical.
+- Atraso inicial de 180 ms, fade de pontos e marcos em 500 ms. Arestas entram em 200 ms e desaparecem entre 280 e 800 ms. A cauda temporal de 1 s garante que o último brilho desapareça dentro dos 8 s totais.
+- Curvas quinticas com velocidade e aceleração contínuas nas extremidades. O fragment shader calcula a crista ao longo de cada aresta usando a idade interpolada, sem interpolar o brilho já calculado só nos vértices.
+- Os textos do progresso só são atualizados quando mudam, evitando alterações DOM repetidas a cada quadro. As regras de pausa, sincronização dos marcos e parada do agendador são preservadas.
+- Essas constantes substituíram os tempos históricos descritos nas revisões 7 e 8; a duração foi depois reduzida para 6 s na revisão 10.
+- Verificação concluída: Chromium e Zen 1.23.3b passaram por `file://`, incluindo duração configurada de 8 s, reprodução até o fim, parada do agendador, arestas temporárias e marcos sincronizados nas três espécies. A captura de 4 s foi inspecionada visualmente. O teste Zen confere o avanço espacial da frente, pois o brilho temporário das arestas pode iluminar mais pixels do que o modelo completo somente em pontos.
+
+## Velocidade, marcos e idioma — revisão 10
+
+- Pedido: acelerar um pouco mais, aumentar as hastes dos marcos, tornar seus fundos transparentes e mudar os nomes para inglês. Duração escolhida: **6 segundos**, preservando a transição contínua e os fades da revisão 9.
+- A interface inteira está em inglês: controles, estados, erros, acessibilidade, nomes, descrições e marcos. A galeria, o caderno de referências e README.txt também foram traduzidos. Conversar com o usuário em português continua sendo a preferência.
+- `content.en.js` fornece a mesma tradução de espécies para o visualizador e o gerador de galeria. A tradução é aplicada em memória; não modifica os assets da geometria aprovada. Marcos: **Rostrum, Blowholes, Thorax, Caudal peduncle**.
+- Os marcos têm alturas iniciais de 88/106 px em telas amplas e 64/82 px em telas estreitas. Se os nomes colidem, a haste é alongada em passos de 24 px. A base continua exatamente no vértice projetado; nas bordas, somente o texto é deslocado horizontalmente. O traço começa abaixo do texto e ambos os fundos permanecem transparentes.
+- Os rótulos são ocultados quando o ponto está fora do viewport ou quando falta espaço acima dele. Replay, pausa e surgimento sincronizado usam os mesmos instantes dos pontos.
+- As capturas atuais usam 0, 1.5, 3, 4.5 e 6 s. `previews/reveal/blue-3s-details.png` é a prévia intermediária com os marcos. Os testes conferem idioma, nomes, fundos transparentes, alturas e legibilidade sem sobreposição na largura móvel.
+- Verificação da revisão 10: Chromium e Zen 1.23.3b passaram por `file://`; capturas desktop, móvel e intermediária inspecionadas visualmente. Os nomes não se sobrepõem na largura móvel de 390 px e os fundos dos rótulos são transparentes. Os 12 arquivos de modelos retidos continuam com os mesmos SHA-256 da geometria aprovada.
+
+## Nomes digitados — revisão 11
+
+- Pedido: os nomes devem aparecer em onda como alguém digitando em um terminal, em vez de um fade fluido. Aplicado aos nomes dos marcos e ao nome da espécie no cabeçalho.
+- A primeira letra surge quando a onda alcança o vértice do marco; as demais entram em passos de 55 ms. O nome da espécie começa após o atraso inicial de 180 ms. Letras têm opacidade total, com cursor retangular que acompanha o trecho digitado e desaparece ao completar.
+- `prepareTypewriter()` guarda o nome em `data-full-text` e cria `.typed-text`; `typeName()` calcula o prefixo a partir do relógio da onda. Não há timers independentes nem animação CSS permanente. Pausar, repetir e Show all controlam texto e geometria juntos.
+- Um pseudo-elemento invisível reserva o espaço do nome completo, mantendo a posição dos rótulos e das hastes durante a escrita. Apenas a haste conserva o fade suave, via `--stem-opacity`; o fundo permanece transparente.
+- O texto fica completo ao final dos 6 s e o cursor é removido. Nomes não voltam a digitar por girar a câmera, redimensionar a janela ou alternar a visibilidade dos marcos.
+- Verificação concluída no Chromium e no Zen 1.23.3b por `file://`: prefixos parciais, letras em passos discretos, pausa, reinício, conclusão, remoção do cursor e posição estável dos rótulos passaram. Capturas de digitação e layout móvel inspecionadas. A prévia `previews/reveal/terminal-typing.png` mostra o efeito no Zen.
+
+## Nomes dentro da renderização — revisão 12
+
+- Esclarecimento do usuário: o uso final não terá o visualizador. O nome precisa fazer parte da própria renderização, com o nome científico em latim seguido do popular em outra fonte.
+- Removido o nome duplicado no cabeçalho. `scene-lettering.js` desenha os nomes em textura transparente e os compõe no framebuffer WebGL depois dos pontos. Eles passam a fazer parte do PNG exportado; não são rótulos HTML sobrepostos.
+- Primeiro surge o nome científico em serifada itálica (Georgia/Times), depois o popular em inglês, em monoespaçada. Ambos usam fontes locais, letras inteiras a cada 55 ms, cursor retangular e o mesmo relógio de pausa/replay da onda. A segunda linha começa 200 ms após o intervalo reservado à primeira.
+- O nome conserva o espaço completo durante a digitação. A textura só é atualizada quando texto, fonte ou tamanho mudam. A cena reserva 108/130 px inferiores para evitar sobreposição dos nomes com a baleia; projeção dos marcos e nascimentos usam a mesma área restante do modelo. A distância vertical inicial da câmera usa 4.6 para acomodar as peitorais da jubarte.
+- `render.html` é a página mínima sem painéis, cabeçalho nem controles ocultos, com a mesma cena e os marcos existentes. Abre por `file://` e aceita `?species=blue`, `right` ou `humpback`. O link **Open scene only** segue a espécie selecionada. `viewer.js` torna a ligação com os controles opcional; mantém a API `window.dotmodels`.
+- Os marcos anatômicos continuam como a camada HTML transparente existente; a mudança para pixels no canvas se aplica aos dois nomes da espécie. Não há animação ou texto embutido nos exports de geometria PLY/GLB.
+- Verificação concluída no Chromium e no Zen 1.23.3b por `file://`. Os testes distinguem os pixels da baleia dos pixels dos nomes, verificam a ordem latim/popular, passos discretos, pausa, cursor, PNG, três espécies e a página sem controles. Capturas desktop e móvel inspecionadas: texto sem sobreposição e peitorais enquadradas. Os 12 assets mantidos conferem com os SHA-256 anteriores.
+
+## Capa do LinkedIn — revisão 13 (estado atual)
+
+- Pedido em 13/11: uma versão do render que fique bonita como capa do LinkedIn. Adotado o formato de perfil pessoal: **1584 × 396 px**, PNG abaixo de 8 MB. Dimensões e formatos conferidos na ajuda oficial: https://www.linkedin.com/help/linkedin/answer/a568217.
+- `cover.html` abre por `file://`, exibe a composição, permite escolher entre as três espécies, repetir a onda e salvar o PNG. Os três arquivos prontos ficam em `exports/linkedin/`. O visualizador aponta para a capa da espécie selecionada.
+- Fundo azul-escuro, área esquerda livre para a foto de perfil, nomes no alto e baleia à direita. O latim permanece em serifada itálica e o nome popular em inglês monoespaçado, dentro do framebuffer. A capa omite os marcos anatômicos para privilegiar a silhueta; eles continuam disponíveis nas páginas existentes.
+- `cover.js` define `DOTMODELS_COMPOSITION`: câmera em perspectiva (-.34 de yaw, .32 de pitch), área útil 1158 × 262 a partir de (368,112), letras a partir de (378,30) e diâmetro de ponto de 3.2 px. `viewer.js` ajusta a câmera a todos os vértices com margem de 9%, evitando cortar as peitorais e a cauda. O ponto do olho conserva seu multiplicador de tamanho.
+- A composição usa coordenadas de 1584 × 396 e DPR de renderização 1. A prévia é escalada por CSS; redimensionar a janela ou usar uma tela de alta densidade não altera o arquivo exportado. **Save PNG** completa a onda antes de salvar. A entrada continua com seis segundos, arestas temporárias e digitação sincronizada; não há animação embutida no PNG.
+- `scene-lettering.js` aceita posicionamento/tamanho opcionais; a cena normal mantém seu layout anterior. Os programas de pontos e superfícies continuam separados. Os 12 assets aprovados permanecem intactos.
+- `node tests/check_spacing_browser.cjs --covers-only` verifica e atualiza os três PNGs. O teste completo também confere a capa; o teste Zen valida as três espécies e o tamanho do canvas em tela móvel com DPR 2. Verificado em 13/11 no Chromium e no Zen 1.24.2b; capturas desktop/móvel e os PNGs inspecionados visualmente.
+
+## Imagem DNA / baleia — direção atual, 23 de novembro de 2026
+
+- O usuário descartou os outros experimentos de baleias e proteínas e pediu **somente uma edição de `dna-whale-v02-refined.png`**: baleia centralizada e barras do fundo apenas um pouquinho mais escuras. Não aplicar a redução de brilho à baleia. Sem texto.
+- Entrega única: `exports/experiments/dna-whale/dna-whale-centered.png`, **2172 × 724**, tamanho nativo do ImageGen integrado, sem ampliação. Baleia inteira reposicionada para o centro, conservando a pose e o grafismo da referência; fundo ligeiramente mais escuro. Inspecionada visualmente, aguardando avaliação do usuário.
+- Original de referência preservado: `exports/experiments/dna-whale/dna-whale-v02-refined.png`. Prompt integral e proveniência em `prompt-centered.txt` e `generation-centered.txt`, na mesma pasta.
+- Por solicitação explícita do usuário, os demais arquivos dos experimentos DNA foram removidos, incluindo a pasta `exports/experiments/dna-protein/` e os dois scripts `tools/render_protein_ascii.cjs` e `tools/render_protein_reading.cjs`. Não retomar essas séries descartadas como direção atual.
+- A limpeza se limita aos experimentos DNA. Modelos, visualizadores e capas do projeto permanecem disponíveis.
+
+## Natação experimental — revisão 14, 23 de novembro de 2026
+
+- O usuário pediu explicitamente um agente paralelo para animar a natação das três baleias existentes, buscando realismo, **somente no visualizador por enquanto**. Inicialmente, a integração no site pessoal dependia de avaliação. **Na revisão 15 o usuário aprovou a natação e autorizou a integração**, além de pedir mais movimento nas peitorais da franca e da jubarte.
+- `swim.html` é a página de inspeção, acessível pelo link **Swimming study** em `index.html`. A página inicia a natação com o modelo completo; permite escolher espécie, pausar/retomar, reiniciar o ciclo, percorrer a fase e ajustar a velocidade de reprodução de 0.25× a 1.5×. Vistas, órbita, zoom, pontos/faces/arestas, marcos e captura PNG continuam funcionando. O visualizador original continua com revelação finita e sem loop permanente.
+- `swim-motion.js` fornece o rig opcional. A curvatura cresce para o pedúnculo e a cauda oscila verticalmente, com rotação dos lobos caudais aproximadamente em quadratura com o deslocamento. O tronco anterior quase não se deforma; as peitorais fazem ajustes discretos no ombro, sem ondulação de borracha. Há compensação pequena de pitch/heave do corpo, sem deslocamento pelo cenário. A câmera acompanha implicitamente o animal para inspeção.
+- Ciclos: azul 5.3 s, jubarte 4.4 s, franca 5.8 s a 1×. Os dois primeiros aproximam médias publicadas por Gough et al. (2019); o da franca é escolha artística conservadora, sem alegação de medição da espécie. Forma da batida, amplitude e sincronização são uma interpretação informada, não simulação hidrodinâmica ou captura de movimento. Referências primárias e limites em `docs/swimming.txt`.
+- A integração da tangente preserva o comprimento do eixo posterior. As seções são rotacionadas; flukes e peitorais usam as partes existentes dos metadados. Coordenadas animadas e normais recalculadas alimentam exatamente os mesmos buffers de pontos, faces, arestas e ocultação. Marcos seguem seus vértices. Todos os assets JS/JSON/PLY/GLB permanecem intocados; exports de malha continuam na pose original.
+- Relógio único de natação no agendador existente; pausa na aba oculta. `prefers-reduced-motion` abre o estudo pausado. API de inspeção: `dotmodels.swim`, `state.swim`, `setSwimPlaying(bool)`, `setSwimPhase(0..1)`.
+- Validação: testes específicos Chromium e Zen 1.24.3b passaram por `file://`, com três espécies visíveis, pausa/retomada, poses diferentes, layout móvel e ausência de erros WebGL. Checagens numéricas confirmam fechamento do ciclo, normais unitárias, coordenadas de repouso preservadas e deformação local limitada (arestas aproximadamente 0.84–1.16 do comprimento original). Capturas de poses, faces e pontos inspecionadas em `previews/swimming/`; relatório em `verification.json`. A suíte completa existente também passou no Chromium e Zen: revelação, arestas transitórias, digitação, marcos, exports, galeria, três capas e layout móvel. Resultado aguardando avaliação do usuário.
+- O site **In:Veritas** é independente, em `/home/veritas/in-veritas`, com documentação própria `Agents.MD`. A integração da natação foi autorizada pelo usuário na revisão 15 e é feita separadamente no projeto do site. Preservar a separação dos renderizadores e dos assets; a fonte do rig de natação é `swim-motion.js` neste projeto.
+
+## Peitorais mais ativas e aprovação — revisão 15, 23 de novembro de 2026
+
+- O usuário **aprovou a natação** da revisão 14, autorizou sua integração no site pessoal e pediu mais movimento nas nadadeiras da franca-austral e da jubarte. Interpretado como maior excursão das peitorais; a cinemática do corpo e da cauda aprovada foi preservada.
+- Em `swim-motion.js`, `flipper` da franca passou de 0.030 para **0.090 rad** e da jubarte de 0.075 para **0.140 rad**. Azul continua em 0.035 rad. São amplitudes de controle da rotação rígida no ombro; continuam a mesma forma temporal, fase, âncoras e períodos. Não foi introduzida deformação nas pontas.
+- `swim.html` carrega `swim-motion.js?v=15`; renderer e CSS continuam em revisão 14, pois não precisaram mudar.
+- Validação focada Chromium passou nas três espécies, incluindo continuidade, normais, malha de repouso, limites de deformação, controles, órbita e layout móvel. Comparação de 121 fases confirmou azul numericamente idêntica e mudança zero nos vértices do corpo/cauda das outras espécies. A excursão vertical das pontas cresceu cerca de 2.4× na franca e 2× na jubarte. Registro em `previews/swimming/pectoral-r15-verification.json`; novas capturas inspecionadas.
+
+## Referências já examinadas
+
+A lista completa, com as limitações dos estudos, está em `docs/referencias.html`. Principais referências da revisão atual e dos estudos anteriores:
+
+- [Glenn Ostle / Ikelite — Gray Whales, Blue Water](https://www.ikelite.com/blogs/advanced-techniques/gray-whales-blue-water-photographing-humpback-whales-in-moorea): fotografias 01, 07 e 03 examinadas na revisão 6; vistas frontal e lateral das peitorais da jubarte.
+- [Marjorie Cohen / Ikelite — Moorea](https://www.ikelite.com/blogs/customer-photos/featured-customers-marjorie-cohen-moorea): grupo de jubartes, peitorais, garganta e cauda.
+- [Digital Life / Johnson Martin — Model 93A, blue whale](https://sketchfab.com/3d-models/model-93a-blue-whale-mesh-51a1e06a393b4817bf5cdbc484a4cddc): renderização examinada para a forma da azul. Não foi importada uma malha de terceiros.
+- [Phillip Colla / Oceanlight — Blue whale](https://www.oceanlight.com/log/the-blue-whale-largest-animal-on-earth.html): fotografia subaquática 03027, especialmente rostro, lábios e crista.
+- Pranchas e descrições NOAA, NAMMCO e Australian Museum, além das referências anteriores de olhos e vídeo documentadas na página de referências.
+
+Não afirmar que um vídeo foi assistido ou uma malha 3D foi aberta quando só foi examinada uma fotografia ou renderização. As fotos e vídeos de terceiros não são redistribuídos no projeto.
+
+## Regeneração e verificação
+
+Executar a partir de `/home/veritas/dotmodels`, quando houver mudanças que justifiquem regenerar os modelos:
+
+```sh
+python3 tools/build_variants.py
+python3 tools/build_gallery.py
+python3 tests/check_spacing.py
+python3 tests/check_anatomy.py
+python3 tests/check_distribution.py
+node tests/check_spacing_browser.cjs --anatomy
+node tests/check_spacing_browser.cjs
+node tests/check_zen_browser.cjs
+```
+
+Os geradores e testes Python usam a biblioteca padrão. O teste Chromium usa Playwright e o teste Zen usa Node 22+ com WebDriver BiDi e um perfil temporário separado do perfil do usuário.
+
+Ferramentas disponíveis na máquina durante a revisão 6, a confirmar se o ambiente mudar:
+
+- Node: `/home/veritas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node`.
+- Playwright: `/home/veritas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright`; pode ser indicado por `PLAYWRIGHT_MODULE`.
+- Zen: `/home/veritas/.tarball-installations/zen/zen`; pode ser indicado por `ZEN_BINARY`.
+
+Os testes conferem topologia fechada e orientada, pertencimento dos pontos às faces, consistência PLY/GLB/JS, olhos, proporções, distribuição de vizinhos, revelação progressiva, pixels visíveis, modos de exibição, imagens da galeria e comportamento da interface. Os testes de proporções não certificam precisão biológica: também inspecionar visualmente perfil, topo, frente, cabeça e perspectiva.
+
+Na entrega da revisão 6, os testes Python, Chromium e Zen passaram. Em 19/10, a revisão 7 passou novamente nos testes de geometria, anatomia, distribuição, Chromium e Zen 1.23.3b com WebGL nativo, abrindo por `file://`. A revelação foi conferida por capturas e contagem de pixels (0 → 1.933 → 4.160 → 5.268 → 6.202 no Chromium, em 0/3/5/7/10 s), além da execução automática completa e parada do agendador. As três malhas, os modos de inspeção, os exports, a interface móvel e as 12 imagens da galeria passaram. Os 12 arquivos de modelos mantidos conferem com os SHA-256 anteriores à limpeza.
+
+## Continuidade do trabalho
+
+- A geometria da revisão 6 e a revelação da revisão 7 foram aprovadas. A revisão 8 acrescentou arestas temporárias e marcos sincronizados; a revisão 9 reduz a duração a 8 segundos e suaviza a passagem, conforme solicitado. A revisão 10 passa para 6 segundos, traduz a interface e afasta os rótulos com hastes mais altas e fundos transparentes. A anatomia permanece preservada.
+- Usar a revisão 6 como ponto de partida para os próximos pedidos; não voltar às peitorais rejeitadas nem à azul antiga.
+- Alterações futuras devem manter coerentes geradores, modelos exportados, metadados, prévias e documentação.
+- Não alterar o repositório Skadi como efeito colateral de uma tarefa em dotmodels.
+- Se o ambiente só permitir escrita em `/home/veritas/Mary` e `/tmp`, preparar as alterações numa área temporária e usar o mecanismo de autorização do ambiente para copiar o resultado para esta pasta. Essa limitação é do ambiente, não um requisito do projeto.
+- A área temporária da revisão 6 foi arquivada em `/tmp/dotmodels-revision6-work-finished`; referências locais e arquivos temporários podem desaparecer. O projeto nesta pasta e sua documentação são a fonte persistente de continuidade.
+- Este arquivo chama-se `agents.md`, em minúsculas, conforme solicitado pelo usuário. Atualizar o registro quando novas decisões forem aprovadas.
+
+
+## Coleção adicional — sete modelos e movimentos, 23 de novembro de 2026
+
+O usuário solicitou explicitamente agentes paralelos para criar vaquita, orca,
+Pomacanthus imperator juvenil e adulto, Esox lucius, insulina e tamanduá-bandeira,
+com trabalho paralelo nas animações. A coleção foi concluída para avaliação no
+visualizador; não foi incorporada automaticamente ao site pessoal.
+
+- Abrir `collection.html` por file:// no Zen. `collection-render.html` mostra
+  a cena sem painéis; ambas aceitam `?species=<id>`. Links adicionados ao
+  visualizador original e ao estudo de natação.
+- IDs e contagens finais de vértices: vaquita 1946, orca 2590,
+  emperor-juvenile 4528, emperor-adult 4500, pike 2723, insulin 4700,
+  giant-anteater 2896. Assets JS/JSON em `models/experiments/<id>/`.
+- `collection-viewer.js` e `collection.css` mantêm o estudo separado. Mesmo
+  princípio de pontos de superfície e triângulos compartilhados por faces,
+  arestas e ocultação. Ponto padrão 2.7 px; iluminação mínima permite ler as
+  superfícies escuras. O usuário pode ajustar intensidade e tamanho.
+- `new-model-motion.js` lê partes e pivôs dos metadados. Cetáceos têm batida
+  vertical da cauda, peixes lateral, tamanduá marcha articulada com três pés
+  apoiados e insulina rotação rígida. O arquivo não modifica os assets de
+  repouso; posições e normais animadas alimentam os mesmos buffers gráficos.
+- O estudo abre com o modelo completo e em movimento; Replay wave pausa o
+  movimento para inspeção da revelação. Movimento reduzido abre pausado.
+  Os controles permitem fase, velocidade, órbita, faces, marcos, PNG e JSON.
+- A insulina usa a estrutura experimental PDB 1MSO, uma molécula A+B de
+  51 resíduos e suas três pontes dissulfeto. É um traçado de backbone, não
+  uma superfície molecular exata nem dinâmica molecular. A interface informa
+  referência molecular, sem unidade de comprimento animal.
+- Geradores: `tools/build_new_mammals.py`, `tools/build_new_fish_protein.py`.
+  Fontes, decisões anatômicas e limites em `docs/new-collection.txt`,
+  `docs/new-mammals.txt`, `docs/new-fish-protein.txt` e `docs/new-model-motion.txt`.
+- Validação final: Chromium e Zen 1.24.3b por file://, sete modelos visíveis,
+  diferentes fases, pausa/retomada, layout móvel sem transbordamento e zero
+  erros WebGL/JavaScript. Inspeção visual de pontos e faces nas prévias dos
+  dois agentes; coleção desktop/móvel conferida no Zen. Testes numéricos de
+  81 fases confirmam ciclos fechados, normais unitárias, repouso preservado
+  e movimentos limitados. Tamanduá preserva segmentos rígidos e três apoios.
+- Testes: `tests/check_new_mammals.cjs`, `tools/new_fish_protein_preview.cjs`,
+  `tests/check_new_model_motion.cjs`, `tests/check_collection_zen.cjs`.
+  Resultados/capturas em `previews/new-mammals/`, `previews/new-fish-protein/`,
+  `previews/new-model-motion/`, `previews/collection/`.
+- As três baleias aprovadas, seus assets e o renderer original foram
+  preservados. O site em `/home/veritas/in-veritas` tem documentação própria:
+  revisão 6 acrescenta marcos transitórios/hover e corrige o salto final da
+  marca digitada. Não confundir as revisões e os renderizadores dos projetos.
+
+
+Em 23/11, o usuário não encontrou os novos modelos na página original.
+`index.html` e `swim.html` passaram a ter o link **7 new models + motion**
+no cabeçalho, direcionando para `collection.html`. A galeria antiga permanece
+acessível nos links de apoio. Não mesclar os modelos novos ao seletor das
+três baleias sem atualizar também o renderer.
+
+
+## Direção monocromática e detalhe — revisão 16 / coleção adicional 2
+
+Em 23/11 o usuário pediu que tudo fosse monocromático em branco/cinza, rejeitou
+as formas novas como pouco naturais, pediu mais detalhe e água/ligantes na
+insulina. Depois pediu movimento semelhante a dinâmica molecular.
+
+- `viewer.js` e `collection-viewer.js` agora calculam brilho neutro; não sobra
+  matiz na onda, no rim ou nas faces. Fundo preto, `scene-lettering.js` branco/
+  cinza e paleta neutra em `style.css`/`cover.css`. Geometria e bytes dos três
+  modelos aprovados continuam intactos. PNGs antigos são registros anteriores;
+  os visualizadores e novos exports seguem a nova direção.
+- Os novos geradores exportam R=G=B. As espécies mantêm diferenças de padrão
+  como anéis, manchas e faixas por intensidade, não por cor.
+- Peixes: cabeça/boca/opérculo e raios das nadadeiras definidos; lúcio com
+  mandíbula separada, abertura bucal e linha lateral. Contagens: imperador
+  juvenil 6282, adulto 6182, lúcio 4876. Fontes e escolhas em
+  `docs/new-fish-protein.txt`.
+- `tools/build_insulin_detail.py` é a fonte atual da insulina; a função
+  `insulin()` no gerador de lote antigo delega para `build_insulin()`.
+  Mantém uma molécula A+B de 1MSO, cadeias laterais, três pontes S–S, um Zn e
+  29 oxigênios de águas selecionadas do cristal. Não há ligante orgânico no
+  arquivo depositado; o contexto do Zn é parcial. Águas não recebem H inventado.
+  Fonte original preservada, IDs/coordenações/seleção em manifesto.
+- Insulina: 18337 vértices, 10 ranges com `category` backbone, sidechain,
+  disulfide, water, ion e coordination. 405 átomos pesados de proteína usados
+  como fonte. Fontes e limites em `docs/insulin-detail.txt`.
+- O rig molecular de `new-model-motion.js` combina rotação de 28 s com pequenos
+  campos coletivos cíclicos e oscilações nas águas livres. É animação
+  ilustrativa, não trajetória de MD calculada. `setMolecularFluctuations(bool)`
+  invalida a pose mesmo pausada; desativar conserva rotação rígida. Os arrays
+  experimentais de repouso permanecem intactos.
+- A interface da proteína oferece Molecular fluctuations, Side chains,
+  Crystal waters e Zinc and coordination. A visibilidade é atributo por vértice
+  compartilhado pelos programas de pontos e superfícies: camadas ocultas não
+  continuam ocultando a geometria por profundidade. Pontes S–S permanecem.
+  JSON conserva o modelo completo, PNG registra a seleção atual.
+- A câmera da insulina usa raio constante incluindo solvente e margem de
+  movimento, evitando recorte ou zoom oscilante durante a rotação. O enquadramento
+  é calculado uma vez no carregamento; zoom manual continua disponível.
+- Cache das páginas: style/viewer/lettering 16, collection/new-model-motion 2,
+  assets experimentais 2. O site pessoal em `/home/veritas/in-veritas` é separado
+  e não recebeu automaticamente os novos animais nesta revisão.
+
+- Mamíferos refinados: vaquita 3724, orca 4290 e tamanduá 4999 vértices.
+  Vaquita/orca têm cranio/mandíbula, boca e espiráculo definidos na superfície,
+  dorsais/peitorais/flukes redesenhados. Tamanduá recebeu nova cabeça/orelha,
+  volumes de ombro/peito, membros/punhos mais delgados e cauda descendente
+  irregular. Partes e pivôs de animação foram preservados. A revisão final
+  da cauda/patas substitui a primeira captura refinada de 5877 vértices.
+
+- Verificação final da revisão 16: Chromium nos seis animais (pontos, faces,
+  poses, cores) e Zen 1.24.3b nos sete modelos, com duas fases, controles,
+  layout móvel, filtros moleculares, flutuações ligadas/desligadas e ausência
+  de erros. Todos os pixels WebGL, incluindo fundo e nomes, são neutros.
+  As páginas originais index/swim/render também passaram no Zen. As três
+  cópias JS originais ainda conferem byte a byte com as preservadas no site.
+  Capturas desktop/móvel e normal/zoom da proteína inspecionadas.
+- `tests/check_insulin_detail.py` confere proveniência, águas/Zn, escala,
+  conectividade, topologia e monocromia. `tests/check_new_model_motion.cjs`
+  passou nos sete modelos finais, em 81 fases por modelo. Flutuações moleculares
+  mantêm variação máxima de contatos Zn abaixo de .008 Å e S–S abaixo de .030 Å;
+  são limites verificados da animação gráfica, não validação física de MD.
+  Resultados em previews/collection/verification-zen.json,
+  previews/new-model-motion/verification.json e previews/insulin-detail/.
+
+
+## Biblioteca unificada e revisões anatômicas — revisão 17
+
+- O usuário pediu todos os modelos numa página e remoção do tamanduá. `index.html`
+  e `collection.html` apresentam os mesmos dez modelos. `whales.html` conserva o
+  inspetor estático anterior; `collection-render.html?species=<id>` suporta todos.
+  Não recolocar o tamanduá. O gerador, rig e assets dele foram removidos.
+- `collection-viewer.js` usa `swim-motion.js` aprovado para blue/right/humpback e
+  `new-model-motion.js` para os demais. Carrega os assets originais no local, sem
+  regenerá-los ou copiar sua geometria. `content.en.js` traduz metadados originais.
+- Seleção e Replay wave revelam os pontos durante 6 s enquanto a pose se move.
+  As arestas aparecem só na crista; os nomes científico/popular são digitados
+  depois da onda. Scrub e Show all mostram a forma completa; reduced motion
+  elimina animações de abertura e movimento. `scene-lettering.js` aceita relógio
+  posterior à onda opcional; páginas antigas preservam seu comportamento.
+- No máximo quatro marcos são escolhidos por modelo, com nomes em inglês e
+  hastes transparentes sobre vértices animados reais. Insulina prioriza cadeias
+  A/B, ponte dissulfeto e Zn; o painel explica também cadeias laterais e águas.
+  Ocultar uma camada molecular oculta seu marco. Nenhum asset da insulina mudou.
+- Orca foi reconstruída do zero. O usuário aprovou a direção nova e pediu testa
+  uniforme, dorsal menor e mancha ocular maior. Vaquita recebeu máscara ocular
+  irregular e menor intensidade. Não reintroduzir um melão saliente.
+- Imperadores têm formas específicas por idade. Lúcio recebeu manchas, dentes
+  discretos no interior da boca e olhos proporcionais. Darwin preto/branco é a
+  variedade de Amphiprion ocellaris; são dois indivíduos no mesmo estudo.
+- Olhos dos animais menores: o usuário pediu anatomia/proporção/posição melhores,
+  depois rejeitou íris/reflexos/detalhe excessivo. Direção atual: versões reduzidas específicas de cada espécie, estudadas em
+  fotos próximas. Juvenil com crescentes laterais, adulto discreto na máscara,
+  lúcio com íris proporcionalmente maior, Darwin com aro pequeno escuro; vaquita
+  com pequena amêndoa dentro da máscara e orca com ponto discreto. Contraste
+  próximo ao da cabeça, sem reflexos ou aro claro uniforme. Essa exceção não altera
+  a regra dos olhos das três baleias originais.
+- Imperadores e lúcio mantêm membranas com ondulações mais evidentes. O usuário
+  rejeitou os parâmetros novos de renderização: size 2.2 e opacity .90 globais,
+  shader/iluminação originais de viewer.js, sem cáusticas novas. Nomes no canvas
+  voltaram à Georgia científica original. Não acrescentar cores ao visualizador.
+- Lúcio tem `Cruise` e `Predatory dart`: preparar, arrancar, frear e retornar num
+  ciclo de 14 s. `setMotionVariant()` e `?motion=darting` escolhem a alternativa.
+- Casal Darwin troca posições em 3D a cada 7.2 s, ciclo de 14.4 s. Caudas com
+  períodos próprios 2.4/1.8 s e bursts desfasados. Enquadramento fixo por variante;
+  não medir a extensão por quadro e causar zoom oscilante.
+- Insulina permanece exatamente a mesma estrutura/rig aprovados. O usuário
+  autorizou cores por componente apenas num vídeo/GIF de divulgação LinkedIn.
+  Rascunho de post e mídia ficam em `exports/linkedin-protein/`; nunca publicar
+  automaticamente. Descrever flutuações atuais como ilustrativas: o objetivo
+  futuro é visualizar trajetórias/movimento molecular com renderização leve,
+  não afirmar que calculamos dinâmica molecular ou benchmarks não medidos.
+- O site pessoal é separado. Revisão 9 em `/home/veritas/in-veritas` usa Geist Mono + Geist Sans
+  escolhidas pelo usuário; mar persistente nas páginas internas foi mantido. As novas espécies não foram
+  automaticamente integradas ao fundo pessoal. Comparação de fontes definitiva
+  em `/home/veritas/in-veritas/docs/typography/font-comparison.png`.
+
+Contagens finais da revisão 17 (depois da correção de visibilidade dos olhos):
+blue: 2292, right: 3996, humpback: 3305, vaquita: 3752, orca: 7746, emperor-juvenile: 6278, emperor-adult: 6064, pike: 6548, clownfish-darwin-pair: 6012, insulin: 18337.
+
+Verificação da revisão 17: dez modelos no Zen 1.24.3b por file://, pixels
+monocromáticos, pose em duas fases, variante darting, máximo quatro marcos,
+filtros moleculares e viewport desktop/móvel aprovados. Layout desktop usa
+painéis laterais roláveis para não estender o canvas abaixo da janela.
+Testes numéricos dos sete rigs novos passaram novamente após os olhos finais.
+Capturas dos olhos em pontos, orca/vaquita, par e molécula inspecionadas.
+JS das três baleias continua idêntico às cópias aprovadas no site pessoal;
+assets JS/JSON e builder da insulina continuam idênticos ao início desta rodada.
+Relatórios: previews/collection/verification-zen.json e
+previews/new-model-motion/verification.json.
+
+Olhos finais da revisão 17: fotos e decisões específicas em
+docs/fish-eye-references.json, docs/fish-revision3.txt e docs/new-mammals.txt.
+Partes não oculares dos modelos preservadas; nenhuma alteração às três baleias
+originais nem à estrutura/rig aprovados da insulina. Parâmetros globais antigos
+restaurados a pedido do usuário, sem impedir movimentos aprovados.
+
+Vídeo LinkedIn revisado: 1080×1080, 60 fps, 20 s. Começa monocromático, uma
+linha revela cinco cores por componente e seis rótulos são digitados/apagados
+em pares. Hastes seguem vértices animados reais (cadeias A/B, ponte A7–B7,
+Zn D501, oxigênio de água B511, contato His B10). Fonte e cores desta peça
+são independentes do site. Exportação reproduzível em
+tools/export_linkedin_protein.cjs e tools/linkedin-protein/.
+
+Verificação após os olhos individuais e a restauração dos parâmetros: suite
+Zen 1.24.3b passou nos dez modelos (file://, monocromia, natação, variante
+do lúcio, filtros moleculares, limites de quatro marcos e layout móvel).
+Rigs passaram em 81 fases cada. Insulina JS/JSON/builder conferidos por hash.

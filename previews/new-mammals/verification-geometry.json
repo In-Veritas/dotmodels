@@ -1,0 +1,22 @@
+{
+  "vaquita": {
+    "points": 3752,
+    "triangles": 7472,
+    "eyeStyles": [
+      "reduced-almond",
+      "reduced-almond"
+    ],
+    "nonOcularPositionsUnchanged": true,
+    "passed": true
+  },
+  "orca": {
+    "points": 7746,
+    "triangles": 15468,
+    "eyeStyles": [
+      "single-point",
+      "single-point"
+    ],
+    "nonOcularPositionsUnchanged": true,
+    "passed": true
+  }
+}

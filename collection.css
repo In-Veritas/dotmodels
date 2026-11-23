@@ -1,0 +1,58 @@
+@font-face{font-family:PlexMono;src:url('assets/fonts/IBMPlexMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+/* New models use their own inspector so the approved whale pages stay intact. */
+.new-collection .collection{padding-top:28px}
+.new-collection .intro{max-width:none;font-size:14px;margin-bottom:22px}
+.new-collection .species-list{margin-bottom:24px}
+.new-collection .species{padding:12px;min-height:62px}
+.new-collection .species strong{font-size:14px;line-height:1.35}
+.new-collection .species em{font-size:11px;white-space:normal}
+.new-collection .species.active{border-left:3px solid var(--accent)}
+.new-collection .eyebrow{font-size:11px}
+.new-collection .anatomy>p:not(.eyebrow),.new-collection .anatomy ul{font-size:13px}
+.new-collection .viewport{min-height:520px}
+.new-collection .slider-label,.new-collection .toggle{font-size:13px}
+.new-collection .exports a,.new-collection .exports button,.new-collection .readme{font-size:13px}
+.new-collection .settings-note,.new-collection .exports>p:not(.eyebrow){font-size:12px}
+.new-collection .reveal-controls{display:block}
+.new-collection .viewer-footer{font-size:11px;flex-wrap:wrap}
+.new-collection .reveal-actions button,.new-collection .views button{font-size:12px}
+.new-collection .reveal-timeline{font-size:9px}
+.new-collection .collection-note{font-size:11px}
+@media(max-width:1150px){.new-collection .species strong{font-size:13px}.new-collection .viewport{min-height:460px}}
+@media(max-width:600px){
+ .new-collection .species-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+ .new-collection .species{width:100%;padding:8px;min-height:48px}
+ .new-collection .species strong{font-size:12px}
+ .new-collection .collection{padding:18px}
+ .new-collection .viewport{min-height:370px}
+ .new-collection .viewer-footer{font-size:10px}
+}
+
+#molecular-controls{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+#molecular-controls[hidden]{display:none}
+#molecular-controls .eyebrow{margin-bottom:14px}
+@media(max-width:900px){#molecular-controls{grid-column:1/-1}}
+#motion-variant-control{display:flex;align-items:center;gap:12px;grid-column:1/-1;justify-content:flex-start}
+#motion-variant-control[hidden],#molecular-key[hidden]{display:none}
+#motion-variant{font:inherit;max-width:100%;color:#eee;background:#151515;border:1px solid #555;padding:8px 12px;border-radius:3px}
+#molecular-key{border-top:1px solid var(--line);margin-top:20px;padding-top:20px;font-size:12px;line-height:1.6}
+#molecular-key dt{color:#e6e6e6;margin-top:12px}
+#molecular-key dd{color:#999;margin:3px 0 0}
+@media(max-width:900px){#molecular-key{grid-column:1/-1}}
+
+/* A longer catalog and the molecular key must not stretch the 3D scene
+   below the screen. Each desktop sidebar scrolls independently. */
+@media(min-width:901px){
+ .new-collection main{height:calc(100svh - 135px);min-height:0;overflow:hidden}
+ .new-collection .collection,.new-collection .settings{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#444 #080808}
+ .new-collection .workspace{min-height:0;overflow-y:auto}
+ .new-collection .viewport{min-height:280px;flex:1 0 280px}
+ .new-collection .model-heading{padding-top:20px}
+ .new-collection .swim-controls{padding:12px 24px;gap:9px 24px}
+ .new-collection .views{padding-top:8px;padding-bottom:8px}
+ .new-collection .viewer-footer{padding-top:12px;padding-bottom:12px}
+}
+@media(min-width:601px) and (max-width:900px){
+ .new-collection .workspace{align-self:start;height:calc(100svh - 70px);min-height:680px}
+ .new-collection .viewport{min-height:280px}
+}

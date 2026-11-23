@@ -1,0 +1,141 @@
+{
+  "name": "Jubarte",
+  "scientificName": "Megaptera novaeangliae",
+  "seed": 37,
+  "referenceLengthM": 15,
+  "description": "Rostro baixo com tubérculos, mandíbula que desce para uma garganta profunda, corcova e peitorais muito longas.",
+  "features": [
+    "Rostro arredondado, garganta profunda e tubérculos baixos",
+    "Peitorais reconstruídas como remos longos: base larga, arco discreto e ponta arredondada",
+    "Corcova, dorsal recurvada e relevos no pedúnculo",
+    "Lobos caudais largos com borda posterior irregular",
+    "Cada olho é um único ponto maior e discretamente mais claro"
+  ],
+  "id": "humpback",
+  "level": "spaced-2",
+  "levelLabel": "02 · Espaçamento médio",
+  "static": true,
+  "revision": 6,
+  "pointCount": 3305,
+  "triangleCount": 6590,
+  "edgeCount": 9885,
+  "eyes": [
+    {
+      "side": -1,
+      "center": 552,
+      "lid": [],
+      "style": "single-point",
+      "position": [
+        -2.70925,
+        0.0679866768002704,
+        -0.6846507161538011
+      ]
+    },
+    {
+      "side": 1,
+      "center": 534,
+      "lid": [],
+      "style": "single-point",
+      "position": [
+        -2.70925,
+        0.06798667680027062,
+        0.6846507161538011
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "start": 0,
+      "count": 2168,
+      "axialIntervals": 90
+    },
+    {
+      "name": "pectoral_-1",
+      "start": 2168,
+      "count": 279,
+      "axialIntervals": 29
+    },
+    {
+      "name": "pectoral_1",
+      "start": 2447,
+      "count": 299,
+      "axialIntervals": 31
+    },
+    {
+      "name": "fluke_-1",
+      "start": 2746,
+      "count": 279,
+      "axialIntervals": 21
+    },
+    {
+      "name": "fluke_1",
+      "start": 3025,
+      "count": 280,
+      "axialIntervals": 21
+    }
+  ],
+  "bounds": [
+    [
+      -5.0,
+      -1.4424348289189202,
+      -3.67
+    ],
+    [
+      5.246161217977716,
+      0.7899852393848165,
+      3.64
+    ]
+  ],
+  "units": {
+    "viewer": "normalized",
+    "exports": "meters",
+    "metersPerUnit": 1.4639629106832022
+  },
+  "topology": {
+    "type": "indexed-triangle-mesh",
+    "pointsAreVertices": true,
+    "occlusionUsesSameVertices": true,
+    "note": "Closed anatomical components; appendage roots intersect the body rather than being boolean-unioned."
+  },
+  "spacing": {
+    "method": "surface-arc-length-with-tangent-relaxation",
+    "target": 0.125,
+    "medianEdge": 0.1277903935502283,
+    "percentBodyLength": 1.2472026433276278
+  },
+  "landmarks": [
+    {
+      "name": "Rostro",
+      "position": [
+        -4.3454999999999995,
+        0.6586032785950775,
+        0.0
+      ]
+    },
+    {
+      "name": "Respiradouros",
+      "position": [
+        -2.8495,
+        0.739093005468793,
+        0.0
+      ]
+    },
+    {
+      "name": "Tórax",
+      "position": [
+        -1.3535,
+        0.2641765192771268,
+        0.7123901878888448
+      ]
+    },
+    {
+      "name": "Pedúnculo",
+      "position": [
+        3.414999999999999,
+        0.1878689087639759,
+        0.0
+      ]
+    }
+  ]
+}

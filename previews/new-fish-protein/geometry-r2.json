@@ -1,0 +1,32 @@
+[
+  {
+    "id": "emperor-juvenile",
+    "points": 6282,
+    "triangles": 12532,
+    "closed": true,
+    "neutralRGB": true,
+    "finite": true,
+    "unitNormals": true,
+    "parts": 8
+  },
+  {
+    "id": "emperor-adult",
+    "points": 6182,
+    "triangles": 12332,
+    "closed": true,
+    "neutralRGB": true,
+    "finite": true,
+    "unitNormals": true,
+    "parts": 8
+  },
+  {
+    "id": "pike",
+    "points": 4876,
+    "triangles": 9716,
+    "closed": true,
+    "neutralRGB": true,
+    "finite": true,
+    "unitNormals": true,
+    "parts": 9
+  }
+]

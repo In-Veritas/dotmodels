@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>dotmodels — LinkedIn cover</title>
+  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="cover.css?v=16">
+  <script src="content.en.js?v=13" defer></script>
+  <script src="scene-lettering.js?v=16" defer></script>
+  <script src="cover.js?v=13" defer></script>
+  <script src="viewer.js?v=16" defer></script>
+</head>
+<body class="cover-page">
+  <header class="cover-header">
+    <div><a href="index.html">dotmodels /</a><h1>LinkedIn cover</h1></div>
+    <span>1584 × 396 · PNG</span>
+  </header>
+  <section class="cover-stage" aria-label="Cover preview">
+    <div id="viewport" class="viewport">
+      <canvas id="scene" role="img" aria-label="Whale cover"></canvas>
+      <div id="annotations" hidden></div>
+      <div id="loading" role="status">Preparing the cover…</div>
+      <div id="error" role="alert" hidden></div>
+    </div>
+  </section>
+  <footer class="cover-toolbar">
+    <nav aria-label="Choose a species">
+      <button data-cover-species="blue" aria-pressed="true">Blue whale</button>
+      <button data-cover-species="right" aria-pressed="false">Southern right whale</button>
+      <button data-cover-species="humpback" aria-pressed="false">Humpback whale</button>
+    </nav>
+    <div><button id="cover-replay" disabled>Replay wave</button><button id="cover-save" disabled>Save PNG ↗</button></div>
+  </footer>
+  <p class="cover-note">Space on the left is reserved for your profile photo. The PNG contains the complete whale and both names.</p>
+  <p class="cover-feedback" role="status" aria-live="polite"></p>
+</body>
+</html>

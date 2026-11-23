@@ -85,3 +85,12 @@ Os assets moleculares originais são lidos, nunca regravados. Seus hashes
 são conferidos antes/depois e registrados em verification.json. A partir
 de uma nova versão do renderer, verificar as sete provas antes de gerar
 o vídeo. video-metadata.json registra o codec e as dimensões finais.
+
+VERIFICAÇÃO DA VERSÃO FINAL
+
+MP4 decodificado: H.264/yuv420p, 1080×1080, 60/1 fps, 1.200 quadros e
+20.000 s. Os primeiros 60 quadros decodificados têm hashes distintos: não
+foi apenas repetida uma sequência a 30 fps. GIF: 400 quadros, 720×720,
+20 fps, loop infinito. Quadro decodificado aos 8 s inspecionado.
+Sete provas e 20 amostras temporais conferem enquadramento, início branco,
+frente de cor, âncoras dentro da cena e máximo de dois rótulos por vez.

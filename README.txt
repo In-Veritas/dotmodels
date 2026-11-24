@@ -1,14 +1,15 @@
-DOTMODELS — REVISION 18
+DOTMODELS — REVISION 19
 ======================
 Open index.html in Zen Browser: all thirteen models share one inspector.
 collection.html opens the same library. Both work directly from disk.
 A six-second wave reveals each model while it moves, with temporary edges
 and up to four anatomical or molecular labels. Scientific and common names
-appear after the wave. Everything is white/gray on black.
+appear after the wave. Animals are white/gray on black. After the reveal, proteins gradually gain
+component colors, followed by paired animated labels.
 
 Replay wave repeats the entrance. Pause motion stops the pose; Inspect the
 cycle selects a phase and shows the full model. Show all completes the wave.
-Pike defaults to a continuous cruise / predatory burst / cruise loop. The Darwin clownfish pair exchanges
+Pike keeps steady cruise with a brief forward feeding burst every 12.4 seconds. The Darwin clownfish pair exchanges
 places with short independent bursts. Anatomical labels can be hidden.
 collection-render.html?species=<id> shows any model without the inspector.
 
@@ -159,3 +160,12 @@ structures, with illustrative motion and four labels per model.
 See docs/protein-collection.txt and docs/fish-school-motion.txt.
 Additional checks: tests/check_fish_groups.cjs, check_orca_clown_geometry.py,
 check_protein_collection.py, check_protein_motion.cjs, check_collection_zen.cjs.
+
+REVISION 19
+Pike keeps the original Steady cruise pose/camera and adds only a short forward
+burst and mouth opening. The clownfish pair exchanges slowly in a moving frame;
+head direction, tail strokes and world-space water now share its velocity.
+Proteins gain component colors after the initial reveal, in a broad diagonal
+4.4-second pass. Labels follow animated points, type and erase in pairs like
+the LinkedIn video. Pause/replay/reduced motion apply to the whole presentation.
+Animal palettes and all geometry remain unchanged.

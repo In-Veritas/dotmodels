@@ -1,0 +1,148 @@
+{
+  "site": {
+    "insulin": {
+      "counts": [
+        0,
+        22330,
+        81942,
+        86518
+      ],
+      "labels": [
+        "Chain A",
+        "Chain B"
+      ],
+      "tracked": true,
+      "erase": true
+    },
+    "human-myoglobin": {
+      "counts": [
+        0,
+        30232,
+        104435,
+        150125
+      ],
+      "labels": [
+        "Globin fold",
+        "Heme iron"
+      ],
+      "tracked": true,
+      "erase": true
+    },
+    "whale-myoglobin": {
+      "counts": [
+        0,
+        27260,
+        99303,
+        145524
+      ],
+      "labels": [
+        "Globin fold",
+        "Heme iron"
+      ],
+      "tracked": true,
+      "erase": true
+    },
+    "rvfv-nucleoprotein": {
+      "counts": [
+        0,
+        39981,
+        161100,
+        193655
+      ],
+      "labels": [
+        "N-terminal helical region",
+        "C-terminal helical region"
+      ],
+      "tracked": true,
+      "erase": true
+    },
+    "hantaan-gn": {
+      "counts": [
+        0,
+        6953,
+        88399,
+        150072
+      ],
+      "labels": [
+        "Gn ectodomain fold",
+        "NAG \u00b7 deposited glycan"
+      ],
+      "tracked": true,
+      "erase": true
+    }
+  },
+  "viewer": {
+    "insulin": {
+      "counts": [
+        0,
+        3351,
+        8759,
+        9314
+      ],
+      "labels": [
+        "Chain A",
+        "Chain B"
+      ],
+      "tracked": true,
+      "erase": true
+    },
+    "human-myoglobin": {
+      "counts": [
+        0,
+        2780,
+        9010,
+        11395
+      ],
+      "labels": [
+        "Globin fold",
+        "Heme iron"
+      ],
+      "tracked": true,
+      "erase": true
+    },
+    "whale-myoglobin": {
+      "counts": [
+        0,
+        2407,
+        8418,
+        10611
+      ],
+      "labels": [
+        "Globin fold",
+        "Heme iron"
+      ],
+      "tracked": true,
+      "erase": true
+    },
+    "rvfv-nucleoprotein": {
+      "counts": [
+        0,
+        4353,
+        12995,
+        14033
+      ],
+      "labels": [
+        "N-terminal helical region",
+        "C-terminal helical region"
+      ],
+      "tracked": true,
+      "erase": true
+    },
+    "hantaan-gn": {
+      "counts": [
+        0,
+        740,
+        8568,
+        11121
+      ],
+      "labels": [
+        "Gn ectodomain fold",
+        "NAG \u00b7 deposited glycan"
+      ],
+      "tracked": true,
+      "erase": true
+    }
+  },
+  "errors": [],
+  "passed": true
+}

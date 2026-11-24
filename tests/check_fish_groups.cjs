@@ -1,7 +1,7 @@
 'use strict';
 // Continuity, spacing and source preservation for the grouped fish behaviors.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const {execFileSync}=require('node:child_process'),{createHash}=require('node:crypto');
+const {createHash}=require('node:crypto');
 const root=path.resolve(__dirname,'..'),TAU=Math.PI*2;
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -23,6 +23,7 @@ function separation(p,a,b,axes){
 }
 function equalSource(a,b){return Buffer.from(a.buffer,a.byteOffset,a.byteLength).equals(Buffer.from(b.buffer,b.byteOffset,b.byteLength));}
 const results={};
+const hash=array=>createHash('sha256').update(Buffer.from(array.buffer,array.byteOffset,array.byteLength)).digest('hex');
 const family=load('emperor-family'),m=family.model,r=family.rig;
 assert.equal(r.config.kind,'school');assert.equal(m.members.length,4);
 assert.equal(m.members.filter(x=>x.stage==='juvenile').length,3);assert.equal(m.members.filter(x=>x.stage==='adult').length,1);
@@ -45,50 +46,80 @@ assert.ok(schoolRadius<r.framingRadius,'Fixed school framing contains all geomet
 assert.ok(r.positions.every((v,i)=>Math.abs(v-initial[i])<1e-5));assert.ok(equalSource(source,m.positions));
 results.school={members:4,period:r.config.period,minimumSeparatingGap:schoolClearance,maxRadius:schoolRadius,framingRadius:r.framingRadius,sourceUnchanged:true};
 
-const pair=load('clownfish-darwin-pair');let pairClearance=Infinity,minPitch=Infinity,maxPitch=-Infinity;
-for(let frame=0;frame<=120;frame++){
-  pair.rig.update(frame/120*pair.rig.config.period);
+const pair=load('clownfish-darwin-pair');let pairClearance=Infinity,minPitch=Infinity,maxPitch=-Infinity,maxRadius=0,maxHeadingAngle=0,maxFlowError=0;
+assert.equal(pair.rig.config.period,36);
+for(let frame=0;frame<=180;frame++){
+  const time=frame/180*pair.rig.config.period;
+  pair.rig.update(time);
+  if(!frame)initial=new Float32Array(pair.rig.positions);
   const [a,b]=pair.rig.members,aa=[a.frame.aft,a.frame.up,a.frame.lateral],bb=[b.frame.aft,b.frame.up,b.frame.lateral];
   const axes=[...aa,...bb,...aa.flatMap(x=>bb.map(y=>cross(x,y)))];
   pairClearance=Math.min(pairClearance,separation(pair.rig.positions,a,b,axes));
-  for(const member of pair.rig.members){minPitch=Math.min(minPitch,member.frame.pitch);maxPitch=Math.max(maxPitch,member.frame.pitch);}
+  for(let i=0;i<pair.rig.positions.length;i+=3)maxRadius=Math.max(maxRadius,Math.hypot(...pair.rig.positions.subarray(i,i+3)));
+  const before=pair.rig.flowAt(time-.0001),after=pair.rig.flowAt(time+.0001);
+  for(const [index,member] of pair.rig.members.entries()){
+    const f=member.frame;
+    minPitch=Math.min(minPitch,f.pitch);maxPitch=Math.max(maxPitch,f.pitch);
+    assert.ok(dot(f.forward,f.aft)<-.999999,'Heading is tangent to physical forward travel');
+    assert.ok(f.velocity[0]<0,'Both individuals continue advancing');
+    maxHeadingAngle=Math.max(maxHeadingAngle,Math.acos(-f.forward[0]));
+    for(let k=0;k<3;k++)maxFlowError=Math.max(maxFlowError,Math.abs((after.members[index].worldCenter[k]-before.members[index].worldCenter[k])/.0002-f.velocity[k]));
+    assert.ok(Math.abs(f.strokeRate/f.speed-member.strokeCycles/member.strokeClock.total)<1e-12,'Caudal frequency is proportional to travelled distance');
+    const left=pair.rig.pairFrame(index,((time-.0001)/36%1+1)%1*TAU),right=pair.rig.pairFrame(index,((time+.0001)/36%1+1)%1*TAU);
+    let delta=right.strokePhase-left.strokePhase;if(delta<0)delta+=TAU*member.strokeCycles;
+    assert.ok(Math.abs(delta/.0002/TAU-f.strokeRate)<.002,'Stroke phase is coherent with physical velocity');
+  }
 }
 assert.ok(pairClearance>.1,`Darwin clearance ${pairClearance}`);assert.ok(minPitch<-.07 && maxPitch>.07,'Both up/down explorations occur');
-results.pair={minimumSeparatingGap:pairClearance,pitchRangeRadians:[minPitch,maxPitch],exchangeAndBurstsRetained:true};
-
-const pike=load('pike'),p=pike.rig;assert.equal(p.variant,'sequence');assert.equal(p.config.period,24);
-let minSpeed=Infinity,maxSpeed=0,maximumBoundaryVelocity=0;
-for(let i=0;i<2400;i++){
-  const t=i/100,frame=p.dartFrame(t/24*TAU),next=p.dartFrame((t+.001)/24*TAU);
-  minSpeed=Math.min(minSpeed,frame.speed);maxSpeed=Math.max(maxSpeed,frame.speed);
-  const velocity=[next.x-frame.x,0,next.z-frame.z],forward=[-Math.cos(frame.yaw),0,-Math.sin(frame.yaw)];
-  assert.ok(dot(velocity,forward)>0,'No backward translation');
-  if(t>=5 && t<=6.1)assert.ok(Math.abs(frame.yaw)<1e-12,'Strike stays in a straight forward lane');
+assert.ok(maxRadius<pair.rig.framingRadius);assert.ok(maxHeadingAngle<.55,'No full-body pirouettes');assert.ok(maxFlowError<1e-4);
+assert.ok(pair.rig.positions.every((v,i)=>Math.abs(v-initial[i])<1e-5),'Both caudal clocks close with the pair');
+for(let index=0;index<2;index++){
+  const first=pair.rig.pairFrame(index,0),swapped=pair.rig.pairFrame(1-index,Math.PI);
+  assert.ok(first.center.every((v,k)=>Math.abs(v-swapped.center[k])<1e-8),'Height/depth positions exchange after half a cycle');
 }
-for(const t of [0,4,4.8,4.9,5,5.16,5.75,6,6.1,7.4,7.6,24]){
+results.pair={period:36,minimumSeparatingGap:pairClearance,maxRadius,pitchRangeRadians:[minPitch,maxPitch],maxHeadingAngleRadians:maxHeadingAngle,strokeCycles:pair.rig.members.map(m=>m.strokeCycles),maxAnalyticFlowError:maxFlowError,exchangeAndBurstsRetained:true};
+
+const pike=load('pike'),p=pike.rig,cruise=load('pike').rig;cruise.setVariant('cruise');
+assert.equal(p.variant,'sequence');assert.equal(p.config.period,12.4);assert.equal(p.framingRadius,null);assert.equal(p.framingRadius,cruise.framingRadius);
+const cruiseFixture=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/pike-approved-cruise.json')));
+for(const pose of cruiseFixture.poses){cruise.update(pose.time);assert.equal(hash(cruise.positions),pose.positions,'Approved steady cruise positions preserved');assert.equal(hash(cruise.normals),pose.normals,'Approved steady cruise normals preserved');}
+let minSpeed=Infinity,maxSpeed=0,maximumBoundaryVelocity=0,maxLocalShift=0,matchedCruiseFrames=0,maxCruiseError=0,maxJawAngle=0;
+for(let i=0;i<1240;i++){
+  const t=i/100,frame=p.dartFrame(t/12.4*TAU,t),flow=p.flowAt(t),next=p.flowAt(t+.0001);
+  minSpeed=Math.min(minSpeed,flow.speed);maxSpeed=Math.max(maxSpeed,flow.speed);maxLocalShift=Math.max(maxLocalShift,Math.abs(frame.x));maxJawAngle=Math.max(maxJawAngle,frame.jawAngle);
+  assert.ok(dot(flow.velocity,flow.forward)>0,'No physical backward translation');
+  assert.ok(next.worldCenter[0]<flow.worldCenter[0],'Physical travel remains forward during camera recenter');
+  assert.equal(frame.yaw,0);assert.equal(frame.z,0);assert.ok(frame.x<=1e-12 && frame.x>=-.46000001);
+  if(i%10===0 && !(t>5.2 && t<5.85)){
+    p.update(t);cruise.update(t);matchedCruiseFrames++;
+    for(let k=0;k<p.positions.length;k++)maxCruiseError=Math.max(maxCruiseError,Math.abs(p.positions[k]-(cruise.positions[k]+(k%3===0?frame.x:0))));
+    if(frame.x===0)assert.ok(equalSource(p.positions,cruise.positions),'Exact baseline outside the feeding/recenter interval');
+  }
+}
+for(const t of [0,5.2,5.23,5.39,5.62,5.85,6.25,9.15,12.4]){
   const h=.0001;p.update(t-h);const before=new Float32Array(p.positions);p.update(t+h);
   let velocity=0;for(let i=0;i<p.positions.length;i++)velocity=Math.max(velocity,Math.abs(p.positions[i]-before[i])/(2*h));
   maximumBoundaryVelocity=Math.max(maximumBoundaryVelocity,velocity);
-  assert.ok(velocity<30,`No reset at t=${t}: ${velocity}`);
+  assert.ok(velocity<20,`No reset at t=${t}: ${velocity}`);
 }
-assert.ok(minSpeed>.4 && maxSpeed>5*minSpeed);p.update(0);initial=new Float32Array(p.positions);p.update(24);
+assert.ok(minSpeed>.10 && maxSpeed>1.5);assert.ok(maxCruiseError<1e-6);assert.ok(maxJawAngle>=.08);
+p.update(0);initial=new Float32Array(p.positions);p.update(12.4);
 assert.ok(p.positions.every((v,i)=>Math.abs(v-initial[i])<1e-5));
-results.pike={defaultVariant:p.variant,period:24,forwardSpeedRange:[minSpeed,maxSpeed],maximumBoundaryVelocity,cycleCloses:true};
+const closedMouth=load('pike');closedMouth.rig.motion={...closedMouth.rig.motion,jawParts:[]};
+p.update(5.5);closedMouth.rig.update(5.5);let jawTravel=0,otherTravel=0;
+const jawParts=new Set(p.motion.jawParts);
+for(let i=0;i<p.count;i++)for(let k=0;k<3;k++){
+  const delta=Math.abs(p.positions[i*3+k]-closedMouth.rig.positions[i*3+k]);
+  if(jawParts.has(p.parts[p.vertexPart[i]]?.name))jawTravel=Math.max(jawTravel,delta);else otherTravel=Math.max(otherTravel,delta);
+}
+assert.ok(jawTravel>.15 && otherTravel===0,'Only the jaw and its lower teeth open together');
+assert.deepEqual(p.flowAt(3.123),p.flowAt(3.123),'Flow is independent of update/replay order');
+results.pike={defaultVariant:p.variant,period:12.4,framingRadius:p.framingRadius,forwardSpeedRange:[minSpeed,maxSpeed],maxLocalShift,maximumBoundaryVelocity,cycleCloses:true,matchedCruiseFrames,maxCruiseError,maxJawAngle,jawTravel,approvedCruisePoseHashes:cruiseFixture.poses.length};
 
-const baselineRevision='bfc1d36';
-const oldSource=execFileSync('git',['show',`${baselineRevision}:new-model-motion.js`],{cwd:root,encoding:'utf8'});
-assert.equal(createHash('sha256').update(oldSource).digest('hex'),'c4cb4738da98f35386cb8426ce343f0757d0e2163c78df2ec09adffa9fc4f554');
 {
-  const old=runtime(null,oldSource),a=load('insulin'),b=load('insulin',old);
-  for(const fluctuations of [true,false]){a.rig.setMolecularFluctuations(fluctuations);b.rig.setMolecularFluctuations(fluctuations);
-    for(let frame=0;frame<=100;frame++){const t=frame/100*28;a.rig.update(t);b.rig.update(t);
-      assert.ok(equalSource(a.rig.positions,b.rig.positions),'Insulin position behavior changed');
-      assert.ok(equalSource(a.rig.normals,b.rig.normals),'Insulin normal behavior changed');}}
-  const assetHashes={
-    'models/experiments/insulin/insulin.js':'5e49a5915154c09def01927fdc66cba36e83782863fd2e26114c6cacbbd4247b',
-    'models/experiments/insulin/insulin.json':'3d78e0df2738d458b2a726eccc6898972db02a1036c1842755dc1e1ef03e3bc0',
-    'tools/build_insulin_detail.py':'7ba51e026128b3444ff5680688ca1afa28285e47474bd2bc52e30903971765eb'
-  };
+  const fixture=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/insulin-approved-motion.json'))),a=load('insulin');
+  for(const pose of fixture.poses){a.rig.setMolecularFluctuations(pose.fluctuations);a.rig.update(pose.time);assert.equal(hash(a.rig.positions),pose.positions,'Insulin position behavior changed');assert.equal(hash(a.rig.normals),pose.normals,'Insulin normal behavior changed');}
+  const {assetHashes,baselineRevision}=fixture;
   for(const [file,expected] of Object.entries(assetHashes))assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),expected,`Approved insulin file changed: ${file}`);
   results.insulin={baselineRevision,positionsAndNormalsBitIdenticalToPreviousRig:true,phases:101,fluctuationsOnAndOff:true,assetHashes};
 }

@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 24 de novembro de 2026. **Revisão 18: treze modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina e quatro proteínas adicionais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Interface monocromática; vídeo específico para LinkedIn com cores por componente autorizado separadamente. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
+Atualizado em 24 de novembro de 2026. **Revisão 19: treze modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina e quatro proteínas adicionais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
 
 
 ## Projeto e objetivo
@@ -507,3 +507,64 @@ Integração pessoal revisão 11 também passou nos cinco relatórios (catálogo
 modelos Chromium, regressão da página, tema e Zen), com as mesmas treze entradas.
 Amostras móveis, do grupo e das proteínas inspecionadas. Proveniência e helpers
 conferidos byte a byte antes da instalação.
+
+
+## Correção de cruzeiro e apresentação molecular — revisão 19
+
+Pedido posterior do usuário substitui explicitamente a restrição antiga de
+cores somente no vídeo: proteínas agora ganham cores também no visualizador
+e no site, depois de terminar a onda. Animais permanecem monocromáticos ou
+azul suave conforme o tema. Não trocar fontes nem tamanho global dos pontos.
+
+- Lúcio: manter exatamente Steady cruise, incluindo orientação e enquadramento.
+  A variante padrão sequence passa a um ciclo de 12,4 s: cruzeiro, avanço curto
+  de 0,46 unidade entre 5,2–5,85 s com uma caudal extra e abertura da mandíbula,
+  depois cruzeiro. Sem percurso oval, virada, preparação longa ou nado de ré.
+  O referencial acompanha o avanço; recentrar em tela não é recuar na água.
+  A variante cruise continua disponível como comparação sem o gesto.
+- Casal Darwin: troca por elipse de altura/profundidade em 36 s (18 s por troca),
+  dentro de um referencial que avança. Não gira cada peixe 360° ao redor do par.
+  Cabeça segue a velocidade física, com pitch suave derivado dessa direção.
+  Batidas de cauda proporcionais à distância: 15 e 20 por ciclo.
+- flowAt(time) / flowFrame dão coordenadas físicas e de tela, velocidade,
+  cameraCenter e dados de cada membro. scene-drift.js usa a translação da
+  câmera desde o nascimento de cada grão: água não gira colada ao peixe.
+  Só pike/par recebem água no inspetor; site conserva as partículas dos outros
+  animais. Proteínas não recebem partículas ambientais.
+- protein-presentation.js/.css são apresentação compartilhada, copiada ao site.
+  Depois dos 6 s iniciais, uma faixa diagonal larga e suave colore componentes
+  em 4,4 s; ordem é fixada no repouso e não se inverte quando a molécula gira.
+  Não é a mesma crista de arestas da primeira onda. Paleta vem do vídeo:
+  cadeias A/B ciano/rosa, S–S amarelo, água verde, metal violeta; proteínas novas
+  distinguem backbone/sidechain e cofatores/ligantes com cores adicionais.
+- Após a cor, tour de etiquetas em pares: haste cresce até o vértice animado,
+  pequeno círculo pulsa, título/detalhe digitam e apagam antes do par seguinte.
+  São no máximo duas visíveis. Quatro marcos principais por modelo continuam;
+  insulina inclui os sites Water B511/His B10 do vídeo como etapas extras do tour.
+  Sem nova geometria nem átomos adicionados. Camadas ocultas ocultam seus tags.
+- Relógio componentElapsed compartilha pausa/visibilidade. Replay, troca e
+  retorno Home reiniciam onda/cor/tour; a marca Gabriel/In:Veritas não repete.
+  Reduced motion mostra cores e um par completo estático. Show all também
+  completa as cores. O tour funciona no render sem painéis e no site azul/Mono.
+- O exportador do vídeo mantém sua composição separada. A nova apresentação
+  fica inativa quando DOTMODELS_COMPOSITION está definido; mídia aprovada não
+  foi reexportada nem sobrescrita. Insulina e outras malhas mantidas byte a byte.
+
+Site correspondente: revisão 12, preparado a partir de 8a8ef92. Testes novos
+check-presentation.cjs e check-fish-behavior.cjs no site exercitam ambos os
+renderers. A suite Zen agora espera cores somente nas proteínas; as fases do
+lúcio não podem ser exatamente 1/4 e 3/4 do ciclo de 12,4 s para testar poses
+diferentes, pois ambas coincidem com a mesma fase do steady cruise de 3,1 s.
+
+Validação final da revisão 19 em 24/11/2026: testes numéricos de grupos/rigs
+aprovados; 118 poses de cruzeiro do lúcio correspondem ao rig aprovado,
+insulina conserva 202 hashes de poses. Chromium conferiu os dois renderers:
+mesmos pixels/enquadramento do Steady cruise, avanço/mandíbula, troca do casal,
+água independente, cinco passagens de cor, tags presas aos vértices, apagamento,
+pausa, replay, Home, temas, móvel e reduced motion. Zen 1.24.3b passou nas treze
+entradas do inspetor e do site, incluindo mar persistente e hover/backspace.
+Catálogo e regressão Chromium das treze entradas do site também passaram.
+Capturas de peixe, pares, proteínas e mobile inspecionadas. Relatórios focados
+arquivados em previews/presentation/; capturas completas no site previews/r12/.
+Malhas, protein-motion.js e swim-motion.js não mudaram. Helpers compartilhados
+conferidos byte a byte antes da instalação local, sem deploy público.

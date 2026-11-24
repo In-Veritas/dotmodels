@@ -42,6 +42,8 @@ fs.writeFileSync(path.join(out,'index.html'),`<!doctype html>
 <script src="exports/linkedin-protein/source/composition.js"></script>
 <script src="scene-lettering.js" defer></script>
 <script src="protein-motion.js" defer></script>
+<script src="protein-presentation.js" defer></script>
+<script src="scene-drift.js" defer></script>
 <script src="exports/linkedin-protein/source/motion.snapshot.js" defer></script>
 <script src="exports/linkedin-protein/source/renderer.snapshot.js" defer></script>
 <script src="exports/linkedin-protein/source/presentation.js" defer></script>

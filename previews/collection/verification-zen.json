@@ -27,85 +27,85 @@
       "pointCount": 23720
     },
     "pike": {
-      "visiblePixels": 1983,
+      "visiblePixels": 8109,
       "pointCount": 6548
     },
     "clownfish-darwin-pair": {
-      "visiblePixels": 3915,
+      "visiblePixels": 5763,
       "pointCount": 6736
     },
     "insulin": {
-      "visiblePixels": 8171,
+      "visiblePixels": 7840,
       "pointCount": 18337
     },
     "human-myoglobin": {
-      "visiblePixels": 11113,
+      "visiblePixels": 10384,
       "pointCount": 19394
     },
     "whale-myoglobin": {
-      "visiblePixels": 9776,
+      "visiblePixels": 9070,
       "pointCount": 18528
     },
     "rvfv-nucleoprotein": {
-      "visiblePixels": 13525,
+      "visiblePixels": 12562,
       "pointCount": 20450
     },
     "hantaan-gn": {
-      "visiblePixels": 10728,
+      "visiblePixels": 10169,
       "pointCount": 25575
     }
   },
   "darting": [
     {
-      "visible": 1856,
-      "minX": 438,
-      "maxX": 581,
-      "minY": 120,
-      "maxY": 162,
+      "visible": 8193,
+      "minX": 367,
+      "maxX": 666,
+      "minY": 102,
+      "maxY": 178,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
       "appError": null
     },
     {
-      "visible": 1965,
-      "minX": 416,
-      "maxX": 562,
-      "minY": 122,
-      "maxY": 167,
+      "visible": 8393,
+      "minX": 367,
+      "maxX": 676,
+      "minY": 103,
+      "maxY": 177,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
       "appError": null
     },
     {
-      "visible": 2008,
-      "minX": 429,
-      "maxX": 567,
-      "minY": 127,
-      "maxY": 175,
+      "visible": 8345,
+      "minX": 360,
+      "maxX": 659,
+      "minY": 103,
+      "maxY": 186,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
       "appError": null
     },
     {
-      "visible": 2029,
-      "minX": 441,
-      "maxX": 596,
-      "minY": 134,
-      "maxY": 170,
+      "visible": 8392,
+      "minX": 349,
+      "maxX": 656,
+      "minY": 104,
+      "maxY": 180,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
       "appError": null
     },
     {
-      "visible": 1822,
-      "minX": 498,
-      "maxX": 634,
-      "minY": 128,
-      "maxY": 167,
+      "visible": 8391,
+      "minX": 367,
+      "maxX": 674,
+      "minY": 106,
+      "maxY": 179,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
@@ -123,23 +123,23 @@
     ],
     "filters": {
       "sidechain": {
-        "full": 8637,
-        "reduced": 5924
+        "full": 8210,
+        "reduced": 5733
       },
       "water": {
-        "full": 8637,
-        "reduced": 8198
+        "full": 8210,
+        "reduced": 7782
       },
       "ion": {
-        "full": 8637,
-        "reduced": 8618
+        "full": 8210,
+        "reduced": 8191
       }
     },
     "fluctuation": 0.058583855628967285
   },
   "originalPages": {
     "whales.html": 3857,
-    "swim.html": 3682,
+    "swim.html": 3688,
     "render.html": 599
   },
   "passed": true,

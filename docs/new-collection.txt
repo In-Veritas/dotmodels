@@ -52,3 +52,12 @@ Numerical checks cover source consistency, closed geometry, rest immutability,
 cycle closure, finite/unit normals, movement bounds and contact deformation.
 Browser checks inspect real monochrome pixels, all thirteen entries, movement,
 labels, molecular toggles, offline loading and desktop/mobile layout.
+
+REVISION 19 OVERRIDES THE MOTION/PALLETTE DESCRIPTIONS ABOVE
+Pike defaults to Steady cruise plus a short forward feeding burst (12.4 s),
+without the previous oval return path. Darwin exchanges slowly (36 s) while
+continuing forward; tail phase is driven by physical travel. Water uses the
+same travelling reference frame. Proteins now gain component colors AFTER
+the six-second reveal, followed by a paired typewriter/erase label tour.
+protein-presentation.js/.css implement this visual layer without changing
+any experimental model coordinates. The site uses the same helper.

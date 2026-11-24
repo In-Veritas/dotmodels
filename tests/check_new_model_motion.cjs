@@ -50,7 +50,10 @@ for(const id of ids) {
       const [a,b]=edges[i],ratio=distance(rig.positions,a,b)/lengths[i];
       minRatio=Math.min(minRatio,ratio);maxRatio=Math.max(maxRatio,ratio);
     }
-    if(rig.config.kind==='fish')for(let i=1;i<rig.positions.length;i+=3)assert.ok(Math.abs(rig.positions[i]-model.positions[i])<.20,`${id} keeps vertical motion small while fins undulate`);
+    if(rig.config.kind==='fish')for(let i=1;i<rig.positions.length;i+=3){
+      const part=rig.parts[rig.vertexPart[(i-1)/3]],feedingJaw=id==='pike' && (rig.motion.jawParts || []).includes(part?.name);
+      assert.ok(Math.abs(rig.positions[i]-model.positions[i])<(feedingJaw?.27:.20),`${id} keeps vertical motion small while fins undulate/open the feeding jaw`);
+    }
     if(molecular) {
       const positions=new Map(molecularAtoms.map(atom=>[atom.serial,rig.sampleMolecularPosition(atom.viewerPosition,time,atom.serial)]));
       const sourceDistance=(a,b)=>Math.hypot(...positions.get(a).map((v,k)=>v-positions.get(b)[k]))*model.units.angstromPerUnit;

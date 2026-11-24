@@ -93,7 +93,7 @@ const pixelProbe = `(() => {
     const visible = async () => {
       await settle();
       const stats = await evaluate(pixelProbe);
-      assert.equal(stats.error, 0); assert.equal(stats.appError, null);assert.equal(stats.colored,0,'Every rendered pixel, including lettering and background, is neutral');
+      assert.equal(stats.error, 0); assert.equal(stats.appError, null);if(await evaluate('Boolean(dotmodels.presentation?.model && dotmodels.presentation.frame.progress>0)'))assert.ok(stats.colored>50,'Protein component colors are visible');else assert.equal(stats.colored,0,'Animal pixels stay neutral');
       assert.ok(stats.visible > 100, `Blank model despite no WebGL error: ${JSON.stringify(stats)}`);
       return stats.visible;
     };
@@ -111,12 +111,12 @@ const pixelProbe = `(() => {
       await screenshot('zen-'+id+'-up.png');
       results.models[id]={visiblePixels:up,pointCount:await evaluate('dotmodels.state.model.pointCount')};
       assert.equal(await evaluate(`document.querySelector('[data-species="${id}"]').getAttribute("aria-pressed")`),'true');
-      await evaluate('(dotmodels.setSwimPhase(.75),true)');
+      await evaluate('(dotmodels.setSwimPhase('+(id==='pike'?.68:.75)+'),true)');
       await visible();
       const b=await evaluate('Array.from(dotmodels.swim.positions)');assert.notDeepEqual(a,b);
       await screenshot('zen-'+id+'-down.png');
       assert.equal(await evaluate('dotmodels.state.landmarks'),true);
-      assert.ok(await evaluate('document.querySelectorAll("#annotations .annotation:not([hidden])").length')>0,'Anatomical or molecular tags appear');
+      assert.ok(await evaluate('(dotmodels.presentation?.model ? dotmodels.presentation.frame.labels.length : document.querySelectorAll("#annotations .annotation:not([hidden])").length)')>0,'Anatomical or molecular tags appear');
       if(id==='emperor-family'){
         assert.deepEqual(await evaluate('dotmodels.state.model.landmarks.map(m=>m.name).sort()'),['Adult','Adult stripes','Juvenile','Juvenile white circles']);
         const members=await evaluate('dotmodels.state.model.motion.members.map(m=>m.sourceId)');
@@ -128,12 +128,12 @@ const pixelProbe = `(() => {
         await evaluate(`(()=>{const input=document.getElementById('motion-variant');input.value='sequence';input.dispatchEvent(new Event('change'));dotmodels.setSwimPlaying(false);return true;})()`);
         assert.equal(await evaluate('dotmodels.swim.variant'),'sequence');
         const phases=[];
-        for(const phase of [.23,.29,.37,.55,.85]){
+        for(const phase of [.23,.42,.445,.475,.85]){
           await evaluate('(dotmodels.setSwimPhase('+phase+'),true)');await settle();await visible();
           const probe=await evaluate(pixelProbe);assert.ok(probe.minX>1&&probe.minY>1,'Darting remains inside the fixed camera');
           phases.push(probe);
         }
-        await evaluate('(dotmodels.setSwimPhase(.29),true)');await settle();await screenshot('zen-pike-darting.png');
+        await evaluate('(dotmodels.setSwimPhase(.445),true)');await settle();await screenshot('zen-pike-darting.png');
         assert.ok(await evaluate('document.getElementById("open-render").href.includes("motion=sequence")'));
         await evaluate('(dotmodels.setMotionVariant("cruise"),true)');
         results.darting=phases;
@@ -184,7 +184,7 @@ const pixelProbe = `(() => {
         assert.ok(rigid.some((v,i)=>Math.abs(v-fluctuating[i])>.001),'Illustrative fluctuations reach the geometry');
         await evaluate('(dotmodels.setMolecularFluctuations(true),true)');await settle();
       }
-      console.log(id,up,'visible neutral pixels; deformed poses render in native Gecko');
+      console.log(id,up,'visible pixels; deformed poses render in native Gecko');
     }
     await evaluate('(dotmodels.setSwimPlaying(true),true)');
     const before=await evaluate('dotmodels.state.swim.elapsed');await sleep(220);assert.ok(await evaluate(`dotmodels.state.swim.elapsed>${before}`));
@@ -205,7 +205,7 @@ const pixelProbe = `(() => {
         await screenshot('zen-original-mobile.png');
       }
     }
-    assert.deepEqual(errors,[]);results.passed=true;results.errors=errors;fs.writeFileSync(path.join(out,'verification-zen.json'),JSON.stringify(results,null,2)+'\n');console.log('Collection: '+Object.keys(results.models).length+' models, visible neutral motion, native WebGL, controls and mobile passed.');
+    assert.deepEqual(errors,[]);results.passed=true;results.errors=errors;fs.writeFileSync(path.join(out,'verification-zen.json'),JSON.stringify(results,null,2)+'\n');console.log('Collection: '+Object.keys(results.models).length+' models, visible motion and protein colors, native WebGL, controls and mobile passed.');
   } finally {
     if (ws?.readyState === WebSocket.OPEN && send) {
       if (context) await send('browsingContext.close', { context }).catch(() => {});

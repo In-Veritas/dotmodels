@@ -1,69 +1,20 @@
 [
   {
-    "id": "emperor-juvenile",
-    "kind": "fish",
-    "period": 2.3,
-    "points": 5901,
-    "minEdgeRatio": 0.8698767170565547,
-    "maxEdgeRatio": 1.1418698095096214,
-    "maxCoordinateTravel": 0.5688133835792542
-  },
-  {
-    "id": "emperor-adult",
-    "kind": "fish",
-    "period": 2.8,
-    "points": 6017,
-    "minEdgeRatio": 0.9039017798281239,
-    "maxEdgeRatio": 1.1338239721837164,
-    "maxCoordinateTravel": 0.6196520924568176
-  },
-  {
     "id": "pike",
     "kind": "fish",
-    "period": 24,
+    "period": 12.4,
     "points": 6548,
-    "minEdgeRatio": 0.815635588455962,
-    "maxEdgeRatio": 1.1842858445046252,
-    "maxCoordinateTravel": 14.360932350158691
-  },
-  {
-    "id": "insulin",
-    "kind": "molecule",
-    "period": 28,
-    "points": 18337,
-    "minEdgeRatio": 0.9713464987642066,
-    "maxEdgeRatio": 1.0286872734425738,
-    "maxCoordinateTravel": 10.39421558380127,
-    "maxBondRelativeError": 0.0251113908417165,
-    "maxCoordinationErrorAngstrom": 0.007649640358641907,
-    "maxDisulfideErrorAngstrom": 0.029217649561389614,
-    "maxAtomDisplacementAngstrom": 0.3578028872930201
+    "minEdgeRatio": 0.9061203284657174,
+    "maxEdgeRatio": 1.0938550106324296,
+    "maxCoordinateTravel": 0.9111049175262451
   },
   {
     "id": "clownfish-darwin-pair",
     "kind": "pair",
-    "period": 14.4,
+    "period": 36,
     "points": 6736,
-    "minEdgeRatio": 0.8611931437786411,
-    "maxEdgeRatio": 1.1383867782529784,
-    "maxCoordinateTravel": 6.822144985198975
-  },
-  {
-    "id": "emperor-family",
-    "kind": "school",
-    "period": 24,
-    "points": 23720,
-    "minEdgeRatio": 0.8702958547533594,
-    "maxEdgeRatio": 1.1413051603889517,
-    "maxCoordinateTravel": 0.8651979565620422
-  },
-  {
-    "id": "orca",
-    "kind": "cetacean",
-    "period": 15.2,
-    "points": 6120,
-    "minEdgeRatio": 0.7912386185855517,
-    "maxEdgeRatio": 1.210309055152071,
-    "maxCoordinateTravel": 1.245922565460205
+    "minEdgeRatio": 0.8610038346965816,
+    "maxEdgeRatio": 1.1384155223180379,
+    "maxCoordinateTravel": 3.5880613327026367
   }
 ]

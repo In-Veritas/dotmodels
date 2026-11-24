@@ -8,26 +8,47 @@
     "sourceUnchanged": true
   },
   "pair": {
-    "minimumSeparatingGap": 2.0289026746515475,
+    "period": 36,
+    "minimumSeparatingGap": 0.3391258269548416,
+    "maxRadius": 4.192720781013841,
     "pitchRangeRadians": [
-      -0.10809072873964777,
-      0.10812852592312913
+      -0.3379515838854767,
+      0.5385795721332987
     ],
+    "maxHeadingAngleRadians": 0.5411452069938187,
+    "strokeCycles": [
+      15,
+      20
+    ],
+    "maxAnalyticFlowError": 1.4667750347641118e-10,
     "exchangeAndBurstsRetained": true
   },
   "pike": {
     "defaultVariant": "sequence",
-    "period": 24,
+    "period": 12.4,
+    "framingRadius": null,
     "forwardSpeedRange": [
-      0.44500000000000006,
-      2.6949999999999994
+      0.1225862068965517,
+      1.7462950219907187
     ],
-    "maximumBoundaryVelocity": 9.957849979400635,
-    "cycleCloses": true
+    "maxLocalShift": 0.46,
+    "maximumBoundaryVelocity": 8.097663521766663,
+    "cycleCloses": true,
+    "matchedCruiseFrames": 118,
+    "maxCruiseError": 2.2615942629755637e-7,
+    "maxJawAngle": 0.09000000000000012,
+    "jawTravel": 0.21786463260650635,
+    "approvedCruisePoseHashes": 41
   },
   "insulin": {
+    "baselineRevision": "bfc1d36",
     "positionsAndNormalsBitIdenticalToPreviousRig": true,
     "phases": 101,
-    "fluctuationsOnAndOff": true
+    "fluctuationsOnAndOff": true,
+    "assetHashes": {
+      "models/experiments/insulin/insulin.js": "5e49a5915154c09def01927fdc66cba36e83782863fd2e26114c6cacbbd4247b",
+      "models/experiments/insulin/insulin.json": "3d78e0df2738d458b2a726eccc6898972db02a1036c1842755dc1e1ef03e3bc0",
+      "tools/build_insulin_detail.py": "7ba51e026128b3444ff5680688ca1afa28285e47474bd2bc52e30903971765eb"
+    }
   }
 }

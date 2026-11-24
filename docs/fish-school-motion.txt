@@ -70,18 +70,26 @@ for the two pattern labels. Labels do not create extra points.
 
 Pike motion
 
-Default variant is 'sequence', label 'Cruise + predatory dart', period 24 seconds.
+Default variant is 'sequence', label 'Steady cruise + feeding burst', period 12.4 seconds.
 'cruise' remains a steady inspection alternative. setVariant('darting') is an
 alias for 'sequence' so previous links continue working.
 
-A positive-speed track consists of two long straight segments and smooth turns.
-The fish cruises, prepares the posterior body, accelerates in a straight forward
-lane from t=5.0 to 6.1 seconds, coasts and resumes normal swimming through the return
-curve. Position, orientation and body oscillation join continuously at the loop.
-There is no translated backward retreat, teleport or pose reset. A cumulative
-stroke clock accelerates through the burst and finishes exactly ten strokes in
-the full loop; small jaw motion is limited to the capture interval. The tail
-curve preserves centerline arc length. World framingRadius=8 is fixed.
+The user rejected the earlier oval/return route. The current pose uses the
+unchanged steady cruise as its exact baseline, with no trajectory turn or
+preparatory body coil. A short feeding gesture occurs from t=5.20 to 5.85 seconds:
+the fish advances 0.46 model units, adds one short caudal stroke and opens the
+lower jaw at most 0.09 radians. Lower teeth follow their jaw. The body returns to
+the exact cruise phase as the burst ends. A slow camera-relative recenter runs
+from 6.25 to 9.15 seconds; before/after this interval the ordinary cruise position
+is exact, not a different swimming animation. Four ordinary strokes plus the
+extra feeding stroke close naturally in 12.4 seconds.
+
+framingRadius stays null, identical to cruise. The normal viewer already has
+enough side margin; framingExtra=0.46 is informational. No new camera direction,
+zoom, aspect fit or renderer settings are introduced. Relative display motion
+is distinguished from physical forward travel: the frame itself advances at
+0.42 units/second, so the gentle recenter never makes the fish swim backwards
+through the water. This replaces the rejected 24-second oval and radius=8 fit.
 
 The pike geometry, small interior teeth and eye asset are unchanged. The prior
 USFWS/CTDEEP photographs and sampled underwater video remain the shape/movement
@@ -90,15 +98,41 @@ not a measured speed, fluid calculation or filmed motion reconstruction.
 
 Darwin pair and membrane flow
 
-Position exchange and desynchronized bursts retain their 14.4-second loop.
-Independent pitch waves add a gentle upward/downward look; a small vertical
-drift adds variation without changing the orbital direction. Caudal rhythms
-remain six/eight strokes per group loop. Updated fin geometry belongs to the
-separate mammal/clownfish geometry agent; all member IDs and pivots are retained.
+The exchange ellipse now closes in 36 seconds, with positions exchanged after
+18 seconds. It lies mainly in height/depth in a frame advancing at 0.90 units per
+second. Both fish keep swimming forwards while exchanging lanes; neither body
+spins through a 360-degree rotation around the ellipse centre. The heading and
+pitch follow the analytic physical velocity, including the ellipse's vertical
+component. Short, independently phased speed changes remain.
+
+Caudal clocks are integrated from physical arc distance and finish 15/20 strokes
+per common loop. A faster translation therefore produces a faster tail rhythm;
+the slow exchange no longer drags an unrelated swimming cycle around it.
+Updated fin geometry belongs to the separate mammal/clownfish geometry agent;
+all member IDs, geometry and pivots are retained. Fixed framingRadius remains 4.8.
 
 Emperor median/paired membranes have slightly more visible free-tip movement
 (finWave 0.16). Roots stay fixed to their moving anatomical insertions. This is
 geometric fin motion; no added caustic shader or bright particle cloud was used.
+
+Water/particle transport contract
+
+rig.flowAt(time) is deterministic and does not mutate or depend on update order.
+It returns null for unrelated rigs. For pike and the pair it returns:
+  center: model position in the displayed moving frame
+  cameraVelocity / cameraCenter: frame velocity and its position at absolute time
+  displayVelocity: derivative of center in that moving frame
+  worldCenter: center + cameraCenter
+  velocity: displayVelocity + cameraVelocity, physical forward velocity
+  forward / speed: normalized velocity and its magnitude
+For the pair, members[] adds index/start/count and the same fields per fish.
+The common camera frame is shared by both members. Pair head orientation is
+tangent to each member's physical velocity. update(time) also publishes the
+current result as rig.flowFrame. Particle implementations can subtract the
+change in cameraCenter since particle birth rather than integrating frame by
+frame or rotating the whole water field with the fish. Replays and arbitrary
+time scrubbing produce the same transport coordinates. Absolute world positions
+continue advancing while the camera-relative pose loops.
 
 Verification
 
@@ -111,23 +145,32 @@ Numerical contracts cover finite positions/unit normals, closed topology,
 rest-asset immutability, source-member correspondence, cycle closure, fin/body
 edge distortion, separating axes for whole group members, forward pike travel,
 straight strike interval and velocity bounds around all transition times.
-The dedicated group test also compares insulin positions and normals bit for bit
-against the previous motion implementation at 101 phases, fluctuations on/off.
+The dedicated group test compares insulin position/normal hashes against the
+previous motion implementation at 101 phases, fluctuations on/off. It also
+protects 41 approved pike cruise poses and checks that the feeding gesture rejoins
+that exact baseline, moves only the jaw/lower teeth when the mouth opens, and
+keeps the camera fit unchanged.
 Insulin JS/JSON/builder hashes and all molecular/rigid method text are unchanged.
 Browser previews use the old size 2.2 / opacity 0.9 and capture multiple phases plus
 the four group labels. Reports are in previews/fish-groups, previews/new-model-motion
 and previews/new-fish-protein. Browser validation establishes rendering behavior,
 not scientific certification of animal locomotion.
 
-Final numerical result: 121 sampled group phases retain a minimum separating
-gap of 0.2842 for the school and 2.0289 for the Darwin pair. The school's maximum
-radius is 4.4376, within fixed framing 5.4. Pair pitch spans approximately
--0.1081 to +0.1081 radians. Pike translation speed stays positive at 0.445–2.695
-model units/second; the strongest finite-difference coordinate velocity across
-the tested transitions is 9.958, with an exact closed cycle. These are software
-geometry checks, not ecological measurements.
+Final numerical result: minimum separating gaps are 0.2842 for the school
+(121 phases) and 0.3391 for the slower Darwin pair (181 phases). The school's
+maximum radius is 4.4376 and the pair's 4.1928, within fixed framing 5.4/4.8. Pair
+heading stays within 0.542 radians of forward; analytic transport agrees with
+finite differences to 1.5e-10. Pike physical speed stays positive at 0.1226–1.7463
+model units/second, with maximum local displacement 0.46. At 118 sampled times
+outside the short gesture, cruise poses match within 2.3e-7 after applying the
+display translation; when centred, position bytes match exactly. The strongest
+finite-difference coordinate velocity across tested transitions is 8.098, with
+an exact closed cycle. Jaw travel is 0.218, isolated to jaw/lower teeth. These are
+software geometry checks, not ecological measurements.
 
-Insulin preservation compares against repository checkpoint bfc1d36, so the
-regression does not depend on a temporary local file. The report records hashes
-of both approved insulin assets and its builder. All 202 pose comparisons
-(101 phases with fluctuations on, then off) match position/normal bytes exactly.
+Golden pose hashes in tests/fixtures/insulin-approved-motion.json and
+tests/fixtures/pike-approved-cruise.json were computed from checkpoint bfc1d36.
+The fixtures record the source SHA256. Tests need neither Git child processes
+nor temporary files, avoiding a sandbox spawn restriction found during QA.
+The report records hashes of both approved insulin assets and its builder.
+All 202 insulin pose comparisons match approved position/normal bytes exactly.

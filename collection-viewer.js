@@ -14,7 +14,7 @@
   const TYPE_INTERVAL = .055;
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: true, preserveDrawingBuffer: true });
   const state = { model: null, level: "spaced-2", pendingId: "blue", yaw: -.34, pitch: .38, zoom: 1, pan: [0, 0, 0], view: "perspective", size: 2.2, opacity: .90, network: false, faces: false, landmarks: true, xray: false, frames: 0,
-    reveal: { elapsed: 0, duration: 6, running: false, paused: false, letteringElapsed:0, letteringDuration:0 },
+    reveal: { elapsed: 0, duration: 6, running: false, paused: false, letteringElapsed:0, letteringDuration:0, componentElapsed:0 },
     molecular: { sidechain:true, water:true, ion:true, cofactor:true, ligand:true },
     swim: { fluctuations:true, enabled: swimStudy, playing: !matchMedia("(prefers-reduced-motion: reduce)").matches, elapsed: 0, speed: 1 } };
   state.landmarks = hasControls;
@@ -35,6 +35,9 @@
     layout(location=2) in vec3 color;
     layout(location=3) in float radius;
     layout(location=4) in float birth;
+    layout(location=6) in vec3 componentColor;
+    layout(location=7) in float componentOrder;
+    uniform float componentProgress;
     layout(location=5) in float layerVisible;
     uniform mat4 view, projection;
     uniform float size, dpr, pointPass, fixedPointSize;
@@ -69,6 +72,8 @@
       // A brief white crest reveals the same neutral surface tones.
       float crest = smoothFade(0., ${CREST_IN}, age) * (1. - smoothFade(${CREST_HOLD}, ${CREST_END}, age));
       ink = mix(ink, vec3(.96), crest*.48);
+      float mapped = smoothFade(componentOrder,componentOrder+.24,componentProgress*1.24);
+      ink *= mix(vec3(1.),componentColor,mapped);
     }`;
   // Point-sprite coordinates only exist for POINTS. Keep them out of the
   // triangle/line program: sharing one linked program produced an empty point
@@ -124,7 +129,7 @@
     shaders.forEach((s) => gl.attachShader(program, s)); gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
     shaders.forEach((s) => gl.deleteShader(s));
-    const uniforms = Object.fromEntries(["view", "projection", "camera", "size", "dpr", "pointPass", "fixedPointSize", "opacity", "kind", "showBack", "revealTime", "revealDuration"].map((name) => [name, gl.getUniformLocation(program, name)]));
+    const uniforms = Object.fromEntries(["view", "projection", "camera", "size", "dpr", "pointPass", "fixedPointSize", "opacity", "kind", "showBack", "revealTime", "revealDuration", "componentProgress"].map((name) => [name, gl.getUniformLocation(program, name)]));
     return { program, uniforms };
   }
   let surfaceProgram, pointProgram, lettering;
@@ -133,6 +138,8 @@
     pointProgram = createProgram(pointFragmentSource);
     lettering = api.lettering = new window.DotmodelsLettering(gl);
   } catch (err) { fail(`Could not prepare the surface: ${err.message}`); return; }
+  const drift=api.drift=new window.DotmodelsDrift(gl);
+  const presentation=api.presentation=new window.DotmodelsProteinPresentation(canvas);
   let geometry = null, requestSerial = 0, queued = false, lastMatrix = null, lastTick = null, lastSwimTick = null;
   const cache = new Map(), pending = new Map();
   function decode(str, Type) {
@@ -190,6 +197,11 @@
       gl.bufferData(gl.ARRAY_BUFFER, model[name], location<2 ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); gl.enableVertexAttribArray(location);
       gl.vertexAttribPointer(location, name === "sizes" ? 1 : 3, gl.FLOAT, false, 0, 0);
     });
+    presentation.reset(composition ? {...model,id:'video-composition',motion:null} : model);
+    for(const [location,data,components] of [[6,presentation.colors,3],[7,presentation.order,1]]){
+      const buffer=gl.createBuffer();buffers.push(buffer);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,components,gl.FLOAT,false,0,0);
+    }
     const elements = {};
     for (const name of ["triangles", "lines"]) {
       const buffer = gl.createBuffer(); buffers.push(buffer); elements[name] = buffer;
@@ -405,11 +417,14 @@
     requestAnimationFrame((time) => {
       queued = false;
       const reveal = state.reveal;
-      const revealing=(reveal.running || reveal.letteringElapsed<reveal.letteringDuration) && !reveal.paused && !document.hidden;
+      const revealing=(reveal.running || reveal.letteringElapsed<reveal.letteringDuration || presentation.model&&state.swim.playing) && !reveal.paused && !document.hidden;
       if (revealing) {
         const delta=lastTick===null?0:Math.max(0,(time-lastTick)/1000),remaining=Math.max(0,reveal.duration-reveal.elapsed);
         if(reveal.running)reveal.elapsed=Math.min(reveal.duration,reveal.elapsed+delta);
-        if(reveal.elapsed>=reveal.duration)reveal.letteringElapsed=Math.min(reveal.letteringDuration,reveal.letteringElapsed+Math.max(0,delta-remaining));
+        if(reveal.elapsed>=reveal.duration){
+          reveal.letteringElapsed=Math.min(reveal.letteringDuration,reveal.letteringElapsed+Math.max(0,delta-remaining));
+          if(presentation.model&&state.swim.playing)reveal.componentElapsed+=Math.max(0,delta-remaining);
+        }
         lastTick = time;
         if (reveal.elapsed >= reveal.duration) reveal.running = false;
       }else lastTick=null;
@@ -447,6 +462,7 @@
     }));
     gl.bindBuffer(gl.ARRAY_BUFFER,geometry.births); gl.bufferData(gl.ARRAY_BUFFER,births,gl.DYNAMIC_DRAW);
     state.model.landmarks.forEach(mark => { mark.revealAt = REVEAL_DELAY + births[mark.vertex]*(state.reveal.duration-REVEAL_TAIL); });
+    state.reveal.componentElapsed=0;
     state.reveal.elapsed = 0; state.reveal.running = true; state.reveal.paused = false; lastTick = null;
     state.reveal.letteringElapsed=0;
     state.reveal.letteringDuration=.15+(state.model.scientificName.length+state.model.name.length)*TYPE_INTERVAL+.20;
@@ -455,6 +471,7 @@
     updateRevealControls(); render();
   }
   function finishReveal() {
+    state.reveal.componentElapsed=window.DotmodelsProteinPresentation.labelsStart+1.8;
     state.reveal.elapsed = state.reveal.duration; state.reveal.running = false; state.reveal.paused = false; lastTick = null;
     state.reveal.letteringElapsed=state.reveal.letteringDuration;
     updateRevealControls(); render();
@@ -480,6 +497,7 @@
     gl.uniform1f(uniforms.opacity,state.opacity); gl.uniform1f(uniforms.pointPass,pointPass);
     gl.uniform1f(uniforms.showBack,state.xray ? 1 : 0);
     gl.uniform1f(uniforms.revealTime,state.reveal.elapsed); gl.uniform1f(uniforms.revealDuration,state.reveal.duration);
+    gl.uniform1f(uniforms.componentProgress,presentation.model?presentation.progress(state.reveal.componentElapsed):0);
     return uniforms;
   }
   function draw() {
@@ -518,10 +536,14 @@
     }
     useProgram(pointProgram,cam,dpr,1);
     gl.drawArrays(gl.POINTS,0,state.model.pointCount);
+    drift.draw(cam,dpr,area.height,api.swim?.flowFrame&&!matchMedia('(prefers-reduced-motion: reduce)').matches?state.swim.elapsed-state.reveal.duration:-1,api.swim?.flowFrame?{rig:api.swim,motionTime:state.swim.elapsed}:null);
     gl.depthMask(true); state.frames++;
     gl.viewport(0,0,width,height);
     lettering.draw(state.model, state.reveal, rect.width, rect.height, dpr, .15, TYPE_INTERVAL, composition?.lettering);
-    placeAnnotations(area.width, area.height);
+    if(presentation.model){
+      $('annotations').hidden=true;
+      presentation.draw(api.swim?api.swim.positions:state.model.positions,lastMatrix,area,state.reveal.componentElapsed,{enabled:!hasControls||state.landmarks,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,visibility:geometry.visible});
+    }else placeAnnotations(area.width, area.height);
   }
   function placeAnnotations(width, height) {
     const container = $("annotations"); container.hidden = !state.landmarks;

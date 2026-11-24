@@ -13,6 +13,7 @@ const hashes=Object.fromEntries(tracked.map(file=>[file,hash(path.join(root,file
 let renderer=fs.readFileSync(path.join(root,'collection-viewer.js'),'utf8');
 function patch(before,after){assert.ok(renderer.includes(before),`Export patch no longer matches: ${before.slice(0,75)}`);renderer=renderer.replace(before,after);}
 patch('if (composition && state.model) return fittedCoverCamera(aspect);','// Social export uses the stable full-rotation molecular camera.');
+patch('const initialSpecies = species.includes(initial.get("species")) ? initial.get("species") : "blue";', 'const initialSpecies = "insulin";');
 patch('uniform float revealTime, revealDuration;', 'uniform float revealTime, revealDuration, colorScan;');
 patch('ink = vec3(.14 + pow(tone,.9)*light*.82 + .04*rim);', `
       float colored = 1. - smoothstep(colorScan-.015,colorScan+.015,gl_Position.x/gl_Position.w);

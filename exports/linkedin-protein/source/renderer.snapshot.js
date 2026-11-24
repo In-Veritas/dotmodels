@@ -657,7 +657,7 @@
   new ResizeObserver(render).observe($("viewport"));
   window.addEventListener("resize",render);
   const initial = new URLSearchParams(location.search);
-  const initialSpecies = species.includes(initial.get("species")) ? initial.get("species") : "blue";
+  const initialSpecies = "insulin";
 
   api.exportDraw=draw;
   api.exportProject=index=>{

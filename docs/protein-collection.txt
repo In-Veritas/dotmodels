@@ -1,0 +1,158 @@
+QUATRO PROTEÍNAS EXPERIMENTAIS — 24 NOVEMBRO 2026
+
+Gerador: tools/build_protein_collection.py
+Movimento isolado: protein-motion.js
+Assets: models/experiments/<id>/<id>.js e .json
+Cada pasta source/ contém o PDB original e selection.json, que registra
+átomos, conformações escolhidas, transformação, ligações e contexto incluído.
+A insulina aprovada, seu builder e seu ramo de movimento não foram alterados.
+
+SELEÇÃO CIENTÍFICA
+
+human-myoglobin — PDB 3RGK, cadeia A, Homo sapiens, raios X a 1.65 Å.
+  Nome explícito: Human myoglobin · K45R/C110A.
+  Esta é a variante recombinante depositada, NÃO a proteína humana selvagem.
+  O título da entrada cita K45R; SEQADV e o registro de sequência mostram
+  também C110A. A numeração PDB exclui a metionina iniciadora (posições
+  UniProt 46/111 correspondem a PDB 45/110). Nada foi modificado para obter
+  uma sequência diferente. Há 149 resíduos observados; os resíduos
+  150–153 ausentes não foram reconstruídos. Inclui heme A154 com Fe,
+  sulfatos A300–302 e 64 oxigênios de águas selecionadas, incluindo a água
+  axial HOH A200 ligada ao Fe no registro LINK.
+  https://www.rcsb.org/structure/3RGK
+  https://www.uniprot.org/uniprotkb/P02144/entry
+  https://doi.org/10.1016/S0022-2836(05)80181-0
+
+whale-myoglobin — PDB 1A6M, cadeia A, Physeter macrocephalus, raios X a 1.00 Å.
+  Mioglobina oxigenada de cachalote, sem mutações declaradas. O arquivo
+  histórico usa o sinônimo Physeter catodon. São 151 resíduos observados,
+  heme A154, dois sulfatos A155/A156, oxigênio molecular OXY A157 e 46
+  oxigênios de águas. Fe–His93, Fe–porfirina e os contatos Fe–OXY são
+  os registros LINK/CONECT depositados; a segunda distância Fe–O2 de
+  2.681 Å é mostrada como contato depositado, sem reclassificar sua ligação.
+  https://www.rcsb.org/structure/1A6M
+  https://doi.org/10.1016/S0006-3495(99)77056-6
+
+rvfv-nucleoprotein — PDB 3LYF, cadeia A, Rift Valley fever virus,
+  raios X a 1.93 Å. Nucleoproteína N sem RNA na estrutura selecionada.
+  O modelo é uma única cadeia extraída do cristal: não representa a
+  nucleocápside completa ou o dímero atribuído pelos autores. São 244
+  resíduos observados de 245 depositados; há uma interrupção entre os
+  resíduos 16 e 18, mantida como tal. Inclui glicerol GOL A246 e 64
+  oxigênios de águas selecionadas. O glicerol é contexto cristalográfico,
+  sem alegar que seja um ligante funcional ou que indique um sítio de RNA.
+  https://www.rcsb.org/structure/3LYF
+  https://doi.org/10.1073/pnas.1001760107
+
+hantaan-gn — PDB 5OPG, cadeia A, Hantaan virus (Orthohantavirus hantanense),
+  raios X a 2.15 Å. Nome explícito: Hantaan virus · Gn ectodomain.
+  É somente o ectodomínio solúvel depositado, não Gn inteira, Gn–Gc nem
+  um spike completo. Contém 334 resíduos observados entre posições 21–371;
+  os trechos ausentes 190–197 e 281–289 não foram interpolados. Inclui sete
+  pontes dissulfeto declaradas em SSBOND, o açúcar NAG A407 ligado a Asn134,
+  sulfatos A401/A402, quatro gliceróis A403–406 e 43 oxigênios de águas.
+  O único NAG modelado é um remanescente de glicano depositado: não se
+  inventou a cadeia inteira de açúcares ou uma glicosilação não observada.
+  https://www.rcsb.org/structure/5OPG
+  https://doi.org/10.1128/JVI.00378-17
+
+FONTES E REGRAS REPRODUZÍVEIS
+
+Downloads originais: https://files.rcsb.org/download/<PDB>.pdb
+Os SHA-256 ficam em meta.molecule.sourceSHA256. Usa-se o primeiro modelo
+depositado; não se geram hidrogênios nem cópias de simetria. Em cada resíduo,
+escolhe-se uma conformação alternativa inteira com maior ocupância média,
+com desempate alfabético; átomos sem altloc são compartilhados. Não se
+misturam posições incompatíveis de conformações distintas.
+
+Os grupos HETATM da cadeia autorizada A são incluídos quando pelo menos
+um átomo está a até 4.5 Å da proteína selecionada. As estruturas estudadas
+têm HEM/OXY/NAG/SO4/GOL; nenhuma molécula orgânica foi desenhada por hipótese.
+Os sulfatos e gliceróis são componentes do cristal, sem interpretação de
+função ou afinidade. A presença geométrica não prova uma interação biológica.
+
+Águas: somente oxigênios HOH depositados com ocupância >=0.99, B<=40 Å² e
+distância <=3.35 Å de N/O/S ou metal da seleção. Para legibilidade, no máximo
+64 sites são escolhidos por menor B, depois menor distância e serial. Águas
+com LINK identidade explícito são conservadas mesmo se excederem esse limite.
+Não se afirma mostrar toda a camada de hidratação ou uma condição de solução.
+
+Transformação: uma translação, uma rotação ortonormal e uma escala uniforme.
+Os dois globins são orientados pela geometria do heme para facilitar inspeção.
+Todos os átomos de proteína e contexto recebem a MESMA transformação. Não há
+reposicionamento de ligantes para deixá-los mais visíveis. selection.json
+preserva coordenadas Å e normalizadas para conferir essa afirmação.
+
+REPRESENTAÇÃO VISUAL
+
+Cada ponto é um vértice de um componente fechado da mesma malha que fornece
+arestas, normais e ocultação. Não existe superfície densa oculta nem partículas
+decorativas. RGB é rigorosamente neutro nos assets. O renderer pode aplicar
+o tema monotonal do site; as proteínas não contêm cores por componente.
+
+O traço Cα é suavizado por trechos observados. Não se liga uma lacuna ou um
+salto >4.5 Å entre Cα. Há stubs Cα–Cβ para a orientação das cadeias laterais,
+com detalhe completo observado nas proximidades dos ligantes (4.5 Å) e nas
+cisteínas de pontes dissulfeto. Cofatores/ligantes usam átomos e CONECT reais;
+SSBOND define dissulfetos e LINK define contatos adicionais. Contatos metálicos
+ficam tracejados; não são desenhados como ligações covalentes comuns.
+
+Contagens da primeira construção validada:
+  human-myoglobin       19394 pontos / 36864 triângulos
+  whale-myoglobin       18528 pontos / 35260 triângulos
+  rvfv-nucleoprotein    20450 pontos / 39464 triângulos
+  hantaan-gn            25575 pontos / 48584 triângulos
+As contagens não são um benchmark comparativo de desempenho.
+
+Há exatamente quatro marcos por modelo, com category ou partName definindo
+o intervalo de busca do vértice. Globins mostram dobra, Fe, His93 e água axial
+ou O2. RVFV mostra duas regiões da dobra, glicerol e água. Gn mostra dobra,
+NAG, dissulfeto e água. Os rótulos não atribuem função a uma região arbitrária.
+
+CONTRATO DE INTEGRAÇÃO E MOVIMENTO
+
+meta.molecular=true e meta.motion.kind='protein'.
+Categorias estáveis: backbone, sidechain, disulfide, cofactor, ligand,
+water, ion, coordination (somente as presentes geram parts).
+Landmarks: {name,position,partName? ,category?}, exatamente quatro.
+As partes são intervalos contíguos {name,start,count,category,...}.
+Os scripts JS usam window.DOTMODELS['<id>:spaced-2'].
+
+Carregar protein-motion.js antes de new-model-motion.js e instanciar:
+  new window.DotmodelsProteinMotion(model)
+API: positions/normals Float32Array, config.period=28, framingRadius fixo,
+update(seconds):bool e setMolecularFluctuations(bool):bool. O setter invalida
+o cache para recomputar a mesma pose pausada. Rigs e assets da insulina
+permanecem independentes e não são sobrescritos.
+
+Rotação de inspeção de 28 s. Campos coletivos espaciais suaves usam amplitudes
+de 0.075, 0.032 e 0.012 Å; oxigênios de água livres recebem movimento de até
+0.055 Å por eixo. A água axial não tem jitter independente. As frequências
+inteiras fecham no mesmo ciclo. Todos os pontos/contatos próximos compartilham
+o campo, sem sacudir átomos conectados independentemente. Normais são refeitas
+das mesmas faces. Os arrays de repouso e a topologia não mudam.
+
+Esse movimento é uma ilustração, NÃO uma trajetória calculada de dinâmica
+molecular, uma temperatura, uma escala temporal física, uma mudança funcional
+prevista ou um modelo de forças. Heme, glicanos e solvente são fonteados;
+o movimento adicional é apenas gráfico e pode ser desligado.
+
+VALIDAÇÃO
+
+  python3 tools/build_protein_collection.py <id> ...
+  python3 tests/check_protein_collection.py
+  node tests/check_protein_motion.cjs
+
+O teste estrutural confere origem/espécie/variante, ausência de hidrogênios
+inventados, coordenadas transformadas, distâncias, categorias, quatro marcos,
+RGB, normais, índices e duas faces por aresta. O teste de movimento percorre
+81 fases por modelo, confere fechamento, limites de distâncias covalentes e
+contatos metálicos, normais, imutabilidade, enquadramento e toggle pausado.
+Relatórios: previews/protein-collection/source-geometry-verification.json e
+motion-verification.json. As imagens são inspecionadas separadamente no browser.
+
+Verificação gráfica final: quatro estruturas em Chromium, vistas de pontos e
+faces, e integração das treze entradas no Zen 1.24.3b por file:// passaram.
+Relatório browser-verification.json nesta pasta de previews/protein-collection;
+PNGs em previews/new-fish-protein/<id>-perspective.png, -side.png e -faces.png.
+Capturas examinadas pelo integrador; não há mudança de fonte ou ponto global.

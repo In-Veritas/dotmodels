@@ -1,6 +1,6 @@
-DOTMODELS — REVISION 17
+DOTMODELS — REVISION 18
 ======================
-Open index.html in Zen Browser: all ten models share one inspector.
+Open index.html in Zen Browser: all thirteen models share one inspector.
 collection.html opens the same library. Both work directly from disk.
 A six-second wave reveals each model while it moves, with temporary edges
 and up to four anatomical or molecular labels. Scientific and common names
@@ -8,7 +8,7 @@ appear after the wave. Everything is white/gray on black.
 
 Replay wave repeats the entrance. Pause motion stops the pose; Inspect the
 cycle selects a phase and shows the full model. Show all completes the wave.
-Pike also has Cruise / Predatory dart. The Darwin clownfish pair exchanges
+Pike defaults to a continuous cruise / predatory burst / cruise loop. The Darwin clownfish pair exchanges
 places with short independent bursts. Anatomical labels can be hidden.
 collection-render.html?species=<id> shows any model without the inspector.
 
@@ -26,18 +26,20 @@ The user approved swimming for In:Veritas. This separate study now has
 more active pectorals for the southern right whale and humpback (revision 15).
 
 NEW MODELS AND MOTION
-Open index.html (or collection.html) for ten point studies in one viewer: vaquita, orca,
-blue/right/humpback whales, juvenile/adult emperor angelfish, northern pike,
-a Darwin clownfish pair and insulin.
+Open index.html (or collection.html) for thirteen point studies in one viewer: vaquita, orca,
+blue/right/humpback whales, an emperor group (three juveniles + one adult), northern pike,
+a Darwin clownfish pair, insulin and four additional proteins.
 Each has motion, phase/speed controls, orbit, faces/edges, PNG and JSON export.
 collection-render.html shows the same scene without the inspector; use
-?species=blue, right, humpback, vaquita, orca, emperor-juvenile, emperor-adult,
-pike, clownfish-darwin-pair or insulin. Both pages work offline in Zen, directly from disk.
+?species=blue, right, humpback, vaquita, orca, emperor-family, pike,
+clownfish-darwin-pair, insulin, human-myoglobin, whale-myoglobin,
+rvfv-nucleoprotein or hantaan-gn. Both pages work offline in Zen, directly from disk.
 Insulin uses PDB 1MSO chains A+B, side chains, three disulfide links, zinc
 and 29 nearby crystal waters. It rotates with subtle molecular fluctuations;
 these are illustrative motions rather than a calculated MD trajectory.
 Animals are anatomical art studies with articulated motion.
-The collection remains separate from the original whales and personal site.
+The original whale inspector is preserved. The personal site receives verified
+copies of the same collection and motion helpers.
 See docs/new-collection.txt for sources, files and checks.
 
 MONOCHROME DISPLAY
@@ -147,3 +149,13 @@ Revision 17: one main viewer, six-second wave while moving, names after the
 wave, and no more than four anatomical/molecular labels. Anteater removed at
 the user’s request. Pike offers Cruise / Predatory dart; Darwin pair exchanges
 places with independent short bursts. The static whales remain in whales.html.
+
+REVISION 18
+Orca rebuilt, clownfish fins/stripes refined, emperor group animated together,
+and pike cruise/burst sequence now default. Four experimental proteins added:
+human myoglobin (deposited K45R/C110A variant), sperm-whale myoglobin,
+RVFV nucleoprotein N and Hantaan Gn ectodomain. These are selected observed
+structures, with illustrative motion and four labels per model.
+See docs/protein-collection.txt and docs/fish-school-motion.txt.
+Additional checks: tests/check_fish_groups.cjs, check_orca_clown_geometry.py,
+check_protein_collection.py, check_protein_motion.cjs, check_collection_zen.cjs.

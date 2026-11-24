@@ -4,6 +4,34 @@ import math
 from build_new_fish_protein import Mesh, Profile, loft, fish_gray, fish_export, fish_median_fin, fish_caudal, fish_paired_fin, fish_landmark, fish_mark_eye, smooth, sample_surface
 
 REFERENCE='https://static1.squarespace.com/static/5ebb3517f3c03f0e621e7df5/t/5efad41f9ccddd50422e892b/1724907395129/Newsletter-Dec-2018%2B-%2Bpart%2B1.pdf'
+SPECIES_REFERENCE='https://fishesofaustralia.net.au/home/species/1275'
+
+
+def ocellaris_median_fin(mesh,name,rows,color,profile):
+    """A continuous membrane with distinct spinous and soft-rayed regions."""
+    dorsal=name=='dorsal'
+    def root(x):return profile((x+2.55)/4.2)[1 if dorsal else 2]+(-.095 if dorsal else .095)
+    rows=[(r[0],r[1],root(r[1]),root(r[1]) if i in (0,len(rows)-1) else r[3]) for i,r in enumerate(rows)]
+    section=Profile(rows)
+    mesh.meta['motion'].setdefault('finProfiles',{})[name]=[[x,root(x),tip] for x,base,tip in (section(i/64) for i in range(65))]
+    def ray_phase(u):
+        # Ocellaris normally has 11 dorsal spines plus 13–17 soft rays;
+        # the anal membrane has two leading spines and 11–13 soft rays.
+        split=.49 if dorsal else .16
+        first,second=(11,15) if dorsal else (2,12)
+        return first*u/split if u<split else first+second*(u-split)/(1-split)
+    def fn(u,v):
+        x,base,tip=section(u);theta=math.tau*v;h=(1+math.cos(theta))*.5
+        phase=ray_phase(u);rib=(.5+.5*math.cos(math.tau*phase))**6
+        scallop=.018*(1-rib)*math.sin(math.pi*u)**.8
+        tip-=scallop*(1 if dorsal else -1)
+        thick=(.017+.010*rib)*math.sin(math.pi*u)**.55
+        return x+.025*h*math.sin(math.pi*u),root(x)+(tip-root(x))*h,thick*math.sin(theta)
+    def ink(u,v,p):
+        tone=sum(color(u,v,p))/3;rib=(.5+.5*math.cos(math.tau*ray_phase(u)))**5
+        # Dark Darwin membranes: rays remain subdued, not a luminous comb.
+        return fish_gray(.92*tone+.055*rib)
+    mesh.sweep(name,fn,ink,pivot=[rows[0][1],rows[0][2],0])
 
 
 def individual(index):
@@ -24,11 +52,15 @@ def individual(index):
         return x,y,z
     def color(u,v,p):
         x,y,z=p
-        head=-1.80+.12*math.cos(y*3.0)
-        middle=-.02-.13*math.exp(-((y-.40)/.40)**2)+.04*index
-        widths=[.17,.31+.10*math.exp(-((y-.35)/.35)**2),.155]
+        # Three anatomical bars, not three straight painted rings. The head
+        # bar curves behind the cheek; the middle bar projects forward on the
+        # upper flank and continues through the dorsal notch/anal membrane.
+        head=-1.75+.16*math.exp(-((y+.02)/.46)**2)
+        middle=-.02-.22*math.exp(-((y-.28)/.46)**2)+.035*index
+        widths=[.185+.035*math.exp(-((y+.38)/.30)**2),
+            .285+.075*math.exp(-((y-.75)/.30)**2),.16]
         white=0.
-        for center,width in zip([head,middle,1.61],widths):
+        for center,width in zip([head,middle,1.68+.025*y],widths):
             white=max(white,1-smooth(width-.03,width+.035,abs(x-center)))
         shade=.035+.018*(.5-.5*y)+.89*white
         # The mouth and eye remain small features, not cartoon-sized disks.
@@ -39,22 +71,25 @@ def individual(index):
     eye_uv=(.12,.205)
     points,faces,uv,_=sample_surface(body,mesh.step,anchors=[eye_uv,(eye_uv[0],1-eye_uv[1])],contours=(0.,.25,.5,.75))
     mesh.component('body',points,faces,[color(u,v,p) for (u,v),p in zip(uv,points)])
-    # Dorsal lobes stay only a little above the full-backed trunk. The
-    # second lobe is rounded, without the first draft's exaggerated bat shape.
-    dorsal=[(0,-1.82,.72,.72),(.18,-1.29,.88,1.16),(.37,-.57,.92,1.17),
-        (.53,.06,.87,1.13),(.72,.73,.65,1.23),(.89,1.31,.27,.89),(1,1.63,.12,.12)]
-    anal=[(0,-.58,-.84,-.84),(.24,.04,-.82,-1.07),(.56,.80,-.58,-1.14),
-        (.82,1.35,-.23,-.91),(1,1.64,-.12,-.12)]
-    fish_median_fin(mesh,'dorsal',dorsal,color,rays=25,sweep=.025,root_fn=lambda x:profile((x+2.55)/4.2)[1]-.11)
-    fish_median_fin(mesh,'anal',anal,color,rays=15,sweep=.025,root_fn=lambda x:profile((x+2.55)/4.2)[2]+.11)
+    # Observed in both the MAGNT Darwin photograph and the museum's ocellaris
+    # photograph: a raised spinous lobe, shallow notch, broad rounded soft lobe.
+    dorsal=[(0,-1.82,.72,.72),(.09,-1.58,.80,1.27),(.19,-1.22,.89,1.43),
+        (.31,-.83,.95,1.39),(.43,-.41,.98,1.17),(.49,-.18,.98,1.12),
+        (.60,.20,.95,1.38),(.73,.69,.86,1.51),(.84,1.08,.63,1.43),
+        (.94,1.44,.32,.95),(1,1.63,.12,.12)]
+    anal=[(0,-.57,-.84,-.84),(.13,-.27,-.88,-1.10),(.34,.22,-.86,-1.30),
+        (.59,.77,-.60,-1.34),(.77,1.16,-.38,-1.22),(.92,1.48,-.21,-.77),
+        (1,1.64,-.12,-.12)]
+    ocellaris_median_fin(mesh,'dorsal',dorsal,color,profile)
+    ocellaris_median_fin(mesh,'anal',anal,color,profile)
     def tailcolor(u,v,p):
         x,y,z=p
-        return fish_gray(.035+.015*math.cos(y*3)**2+.89*(1-smooth(1.80,1.94,x)))
-    fish_caudal(mesh,[(0,-.59,2.34,2.34),(.13,-.53,1.89,2.65),(.35,-.30,1.64,2.77),
-        (.5,0,1.55,2.80),(.65,.30,1.64,2.77),(.87,.53,1.89,2.65),(1,.59,2.34,2.34)],tailcolor,rays=29)
+        return fish_gray(.04+.012*math.cos(y*3)**2+.89*(1-smooth(1.80+.025*y,1.88+.025*y,x)))
+    fish_caudal(mesh,[(0,-.66,2.26,2.26),(.10,-.60,1.96,2.59),(.27,-.42,1.72,2.72),
+        (.5,0,1.55,2.80),(.73,.42,1.72,2.72),(.90,.60,1.96,2.59),(1,.66,2.26,2.26)],tailcolor,rays=17)
     def pectoral_fan(side,pivot):
         # A rounded lateral paddle visible from the side, with an embedded root.
-        section=Profile([(0,.10,-.10),(.15,.11,-.22),(.38,.18,-.48),(.65,.13,-.60),(.85,-.02,-.52),(1,-.28,-.28)])
+        section=Profile([(0,.10,-.10),(.15,.12,-.23),(.38,.20,-.49),(.65,.16,-.61),(.85,-.01,-.53),(1,-.27,-.27)])
         def fn(u,v):
             top,bottom=section(u);theta=math.tau*v
             x=pivot[0]+.88*u
@@ -63,23 +98,23 @@ def individual(index):
             return x,y,z
         def ink(u,v,p):
             angle=math.atan2(p[1]-pivot[1],max(.035,p[0]-pivot[0]))
-            ray=(.5+.5*math.cos(angle*28))**5
+            ray=(.5+.5*math.cos(angle*34))**5
             edge=abs(math.cos(math.tau*v))
-            return fish_gray(.045+.10*ray+.09*smooth(.92,.995,edge))
+            return fish_gray(.055+.055*ray+.045*smooth(.92,.995,edge))
         mesh.sweep(f'pectoral_{side}',fn,ink,contours=(0.,.5),pivot=pivot)
     pectoral={};pelvic={}
     for side in (-1,1):
         pivot=[-1.18,-.05,side*.43];pectoral[str(side)]=pivot
         pectoral_fan(side,pivot)
         pivot=[-.91,-.63,side*.25];pelvic[str(side)]=pivot
-        fish_paired_fin(mesh,'pelvic',side,pivot,.14,.35,.43,lambda u,v,p:fish_gray(.055),rays=12)
+        fish_paired_fin(mesh,'pelvic',side,pivot,.19,.56,.56,lambda u,v,p:fish_gray(.055),rays=6)
         fish_mark_eye(mesh,body,(eye_uv[0],eye_uv[1] if side==1 else 1-eye_uv[1]),side,'darwin')
     motion.update(pectoralPivots=pectoral,pelvicPivots=pelvic)
     mesh.landmarks=[fish_landmark(mesh,'eye',mesh.eyes[-1]['position'],'eye_1'),
         fish_landmark(mesh,'mouth',body(.025,.25),'body'),
         fish_landmark(mesh,'operculum',[-1.3,0,.4],'body'),
-        fish_landmark(mesh,'dorsal fin',[.65,1.29,0],'dorsal'),
-        fish_landmark(mesh,'anal fin',[.42,-1.15,0],'anal'),
+        fish_landmark(mesh,'dorsal fin',[.65,1.49,0],'dorsal'),
+        fish_landmark(mesh,'anal fin',[.65,-1.32,0],'anal'),
         fish_landmark(mesh,'caudal fin',[2.65,.1,0],'caudal'),
         fish_landmark(mesh,'pectoral fin',[-.75,-.3,.7],'pectoral_1')]
     return mesh
@@ -92,8 +127,9 @@ def build_pair():
         features=['Two complete fish with separate geometry and fin pivots','Three white bars on dark neutral-gray bodies',
             'Rounded caudal fins, continuous notched dorsals and paired fin fans','Subdued small eyes based on black Darwin fish',
             'Offset depth and size; independent swimming periods and phases'],
-        anatomyRevision=2,motion=dict(kind='fish-pair'),members=[],
-        references=[REFERENCE],referenceNotes='M. Hammer, MAGNT: Darwin pair photograph, ASFB Lateral Lines vol.48(2), December2018, page42. Examined visually; not redistributed.')
+        anatomyRevision=3,motion=dict(kind='fish-pair'),members=[],
+        references=[REFERENCE,SPECIES_REFERENCE,'https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243'],
+        referenceNotes='Body and member placements preserved. Fin contours and curved bars revised after visual inspection of M. Hammer, MAGNT, Darwin pair (ASFB48(2), December2018, p42) and Mark Rosenstein ocellaris photograph hosted by Museums Victoria. Museum meristics inform simplified ray regions; pigment differs among real individuals. No reference image is redistributed.')
     pair=Mesh('clownfish-darwin-pair',meta,.10)
     placements=[([-.80,-.72,.50],1.),([1.12,.85,-.40],.78)]
     for index,(center,scale) in enumerate(placements):

@@ -41,6 +41,7 @@ fs.writeFileSync(path.join(out,'index.html'),`<!doctype html>
 <style>@font-face{font-family:PlexMono;src:url('assets/fonts/IBMPlexMono-Regular.ttf')}*{box-sizing:border-box}html,body{margin:0;background:#000}#viewport{position:absolute;width:1080px;height:1080px}#scene,#output{position:absolute;inset:0;width:1080px;height:1080px}#scene{visibility:hidden}#annotations,#loading,#error{display:none}</style>
 <script src="exports/linkedin-protein/source/composition.js"></script>
 <script src="scene-lettering.js" defer></script>
+<script src="protein-motion.js" defer></script>
 <script src="exports/linkedin-protein/source/motion.snapshot.js" defer></script>
 <script src="exports/linkedin-protein/source/renderer.snapshot.js" defer></script>
 <script src="exports/linkedin-protein/source/presentation.js" defer></script>

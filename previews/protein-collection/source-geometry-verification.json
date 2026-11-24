@@ -1,0 +1,242 @@
+{
+  "passed": true,
+  "models": [
+    {
+      "id": "human-myoglobin",
+      "pdb": "3RGK",
+      "points": 19394,
+      "triangles": 36864,
+      "residues": 149,
+      "waterOxygens": 64,
+      "disulfides": 0,
+      "ligands": [
+        {
+          "residue": [
+            "A",
+            154,
+            "",
+            "HEM"
+          ],
+          "heavyAtoms": 43,
+          "minimumProteinDistanceAngstrom": 2.157009272117298
+        },
+        {
+          "residue": [
+            "A",
+            300,
+            "",
+            "SO4"
+          ],
+          "heavyAtoms": 5,
+          "minimumProteinDistanceAngstrom": 2.746908444051238
+        },
+        {
+          "residue": [
+            "A",
+            301,
+            "",
+            "SO4"
+          ],
+          "heavyAtoms": 5,
+          "minimumProteinDistanceAngstrom": 2.662135421048297
+        },
+        {
+          "residue": [
+            "A",
+            302,
+            "",
+            "SO4"
+          ],
+          "heavyAtoms": 5,
+          "minimumProteinDistanceAngstrom": 2.85567855333894
+        }
+      ],
+      "omittedGaps": [],
+      "maxCoordinateTransformError": 0,
+      "closed": true,
+      "neutralRGB": true
+    },
+    {
+      "id": "whale-myoglobin",
+      "pdb": "1A6M",
+      "points": 18528,
+      "triangles": 35260,
+      "residues": 151,
+      "waterOxygens": 46,
+      "disulfides": 0,
+      "ligands": [
+        {
+          "residue": [
+            "A",
+            154,
+            "",
+            "HEM"
+          ],
+          "heavyAtoms": 43,
+          "minimumProteinDistanceAngstrom": 2.063512781642024
+        },
+        {
+          "residue": [
+            "A",
+            155,
+            "",
+            "SO4"
+          ],
+          "heavyAtoms": 5,
+          "minimumProteinDistanceAngstrom": 2.7746632228074066
+        },
+        {
+          "residue": [
+            "A",
+            156,
+            "",
+            "SO4"
+          ],
+          "heavyAtoms": 5,
+          "minimumProteinDistanceAngstrom": 2.8561654363849445
+        },
+        {
+          "residue": [
+            "A",
+            157,
+            "",
+            "OXY"
+          ],
+          "heavyAtoms": 2,
+          "minimumProteinDistanceAngstrom": 2.9651119709043012
+        }
+      ],
+      "omittedGaps": [],
+      "maxCoordinateTransformError": 0,
+      "closed": true,
+      "neutralRGB": true
+    },
+    {
+      "id": "rvfv-nucleoprotein",
+      "pdb": "3LYF",
+      "points": 20450,
+      "triangles": 39464,
+      "residues": 244,
+      "waterOxygens": 64,
+      "disulfides": 0,
+      "ligands": [
+        {
+          "residue": [
+            "A",
+            246,
+            "",
+            "GOL"
+          ],
+          "heavyAtoms": 6,
+          "minimumProteinDistanceAngstrom": 2.5780839784615237
+        }
+      ],
+      "omittedGaps": [
+        {
+          "after": 16,
+          "before": 18,
+          "distanceAngstrom": 6.309994215528251
+        }
+      ],
+      "maxCoordinateTransformError": 0,
+      "closed": true,
+      "neutralRGB": true
+    },
+    {
+      "id": "hantaan-gn",
+      "pdb": "5OPG",
+      "points": 25575,
+      "triangles": 48584,
+      "residues": 334,
+      "waterOxygens": 43,
+      "disulfides": 7,
+      "ligands": [
+        {
+          "residue": [
+            "A",
+            401,
+            "",
+            "SO4"
+          ],
+          "heavyAtoms": 5,
+          "minimumProteinDistanceAngstrom": 2.4491316828623177
+        },
+        {
+          "residue": [
+            "A",
+            402,
+            "",
+            "SO4"
+          ],
+          "heavyAtoms": 5,
+          "minimumProteinDistanceAngstrom": 2.5073047281892187
+        },
+        {
+          "residue": [
+            "A",
+            403,
+            "",
+            "GOL"
+          ],
+          "heavyAtoms": 6,
+          "minimumProteinDistanceAngstrom": 3.0473965938157788
+        },
+        {
+          "residue": [
+            "A",
+            404,
+            "",
+            "GOL"
+          ],
+          "heavyAtoms": 6,
+          "minimumProteinDistanceAngstrom": 2.638101211098621
+        },
+        {
+          "residue": [
+            "A",
+            405,
+            "",
+            "GOL"
+          ],
+          "heavyAtoms": 6,
+          "minimumProteinDistanceAngstrom": 2.7107100545797946
+        },
+        {
+          "residue": [
+            "A",
+            406,
+            "",
+            "GOL"
+          ],
+          "heavyAtoms": 6,
+          "minimumProteinDistanceAngstrom": 3.1363324122292924
+        },
+        {
+          "residue": [
+            "A",
+            407,
+            "",
+            "NAG"
+          ],
+          "heavyAtoms": 14,
+          "minimumProteinDistanceAngstrom": 1.4398854121075102
+        }
+      ],
+      "omittedGaps": [
+        {
+          "after": 189,
+          "before": 198,
+          "distanceAngstrom": 9.430038918265392
+        },
+        {
+          "after": 280,
+          "before": 290,
+          "distanceAngstrom": 15.321749508460186
+        }
+      ],
+      "maxCoordinateTransformError": 0,
+      "closed": true,
+      "neutralRGB": true
+    }
+  ]
+}

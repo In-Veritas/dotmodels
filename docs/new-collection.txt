@@ -1,108 +1,54 @@
-DOTMODELS — NEW COLLECTION
-23 November 2026
+DOTMODELS — COLLECTION REVISION 18 — 24 NOVEMBER 2026
 
-Open ../collection.html in Zen Browser, directly from disk.
-The inspector offers ten studies: blue whale, southern right whale, humpback,
-vaquita, orca, juvenile/adult emperor angelfish, pike, a Darwin clownfish pair
-and insulin. Choose a model,
-pause/play motion, inspect its cycle, orbit, zoom, show faces or edges, and
-save a PNG. Model data can be downloaded as JSON. Open full scene removes
-the inspector panels; ?species=<id> selects the same specimen by URL.
+Open ../index.html or ../collection.html directly in Zen. Thirteen entries:
+blue, right, humpback, vaquita, orca, emperor-family, pike,
+clownfish-darwin-pair, insulin, human-myoglobin, whale-myoglobin,
+rvfv-nucleoprotein, hantaan-gn.
 
-This collection was made by parallel model and motion agents, coordinated
-through anatomical part ranges and pivots. Original whale models, the static
-viewer, the whale swimming study and the personal website remain separate.
-These new studies await visual review before any website integration.
+All models move while a six-second wave reveals their surface vertices.
+Names follow the wave; at most four labels track actual moving vertices.
+Points, edges, normals and depth use the same mesh. White/gray on black,
+original point size 2.2 and opacity .90; no additional caustic lighting.
+Pause, scrub, orbit, zoom, layer inspection and PNG/JSON exports remain.
+collection-render.html?species=<id> opens the standalone scene. Original
+three-whale static viewer: whales.html. Personal site: /home/veritas/in-veritas.
 
-IDs:
-vaquita          Phocoena sinus
-orca             Orcinus orca
-emperor-juvenile Pomacanthus imperator, juvenile pattern and proportions
-emperor-adult    Pomacanthus imperator, adult pattern and proportions
-pike             Esox lucius
-insulin          Experimental molecular structure, one A+B molecule + local water/Zn
-clownfish-darwin-pair  Amphiprion ocellaris, black/white Darwin morph
+Orca was rebuilt from observed female proportions. The clownfish pair keeps
+its approved bodies, with revised ocellaris fins/three bars and gentle pitch
+in addition to exchanges and short bursts. Emperor-family combines three
+juveniles and one adult, with coordinated swimming and four labels for age
+and pattern. It is a requested visual grouping, not a claim of natural
+parental care. Individual emperor assets remain builder inputs. Their old
+URLs resolve to the group. Pike defaults to a 24-second cruise/burst/cruise
+loop; Cruise is still an alternative. The darting URL is an alias.
 
-Animal meshes are artistic reconstructions informed by references, not scans.
-Each displayed point belongs to the indexed surface; the same triangles are
-used for shading and occlusion. Pectorals, fins, limbs and other parts retain
-their own ranges so their motions can preserve anatomical structure.
+Insulin 1MSO A+B and its approved motion are unchanged. Additional proteins:
+3RGK human myoglobin (deposited K45R/C110A variant); 1A6M sperm-whale myoglobin;
+3LYF chain A RVFV nucleoprotein N; 5OPG chain A Hantaan Gn ectodomain.
+Only observed coordinates are shown; gaps remain gaps. Context includes
+source-supported heme, ligands, glycans, ions and selected crystal waters.
+Molecular controls offer only categories present in the selected structure.
+Motion is an illustrative cyclic deformation, not a calculated MD trajectory.
 
-Insulin uses PDB 1MSO chains A and B (51 amino-acid residues), rendered with a
-backbone trace, side chains and its three disulfide connections. Deposited
-nearby crystal waters and zinc provide local context. Subtle cyclic molecular
-fluctuations are illustrative, not a calculated molecular-dynamics trajectory.
-Its display is normalized for comparison on screen, not to an animal's scale.
+Sources and implementation:
+  new-mammals.txt: orca/vaquita anatomy and references
+  clownfish-anatomy-r3.txt: ocellaris proportions and preserved bodies
+  fish-school-motion.txt: emperor group, pike and pair motion
+  protein-collection.txt: four PDB selections, limits and reproduction
+  insulin-detail.txt: preserved insulin source
+  ../new-model-motion.js: animal and original insulin rigs
+  ../protein-motion.js: new molecular rigs, isolated from insulin
+  ../tools/build_emperor_family.py: group composition
+  ../tools/build_protein_collection.py: observed protein geometry
 
-Sources, geometry choices and limits:
-new-mammals.txt       Vaquita, orca and giant anteater
-new-fish-protein.txt  Angelfish, pike and insulin, including original PDB
-new-model-motion.txt  Motion contracts, cycles and gait limitations
-
-Implementation:
-collection.html / collection.css / collection-viewer.js: independent inspector
-collection-render.html: full scene using the same renderer
-new-model-motion.js: locomotion/rigid inspection animation, separate from assets
-models/experiments/<id>/<id>.js: offline mesh scripts
-models/experiments/<id>/<id>.json: source metadata and decoded mesh arrays
-tools/build_new_mammals.py and tools/build_new_fish_protein.py: animal generators
-tools/build_insulin_detail.py: detailed insulin, source selection and manifest
-
-The rest assets are unchanged by animation. Animated positions and rebuilt
-normals feed the exact point/face/depth buffers. Reduced-motion preferences
-start on a paused full model; explicit Play motion starts it on request.
-
-Final validation (23 November 2026):
-Chromium model previews and native Zen 1.24.3b passed for all seven models.
-The native test checks visible WebGL pixels in two phases, pause/resume,
-selection state and mobile width. Screenshots were visually inspected.
-Motion checks cover 81 phases, cycle closure, unit normals and unchanged
-rest assets. Tests and reports:
-  node tests/check_new_mammals.cjs
-  node tools/new_fish_protein_preview.cjs
-  node tests/check_new_model_motion.cjs
-  node tests/check_collection_zen.cjs
-  previews/new-mammals/, new-fish-protein/, new-model-motion/, collection/
-
-Monochrome detail revision (23 November 2026)
-All current model viewers, their lettering, wave highlights and interface use
-neutral white/gray on black. The original three whale meshes are unchanged;
-their renderer converts the retained surface colors to luminance. New animal
-and molecular exports store neutral RGB values directly.
-
-The new animal models have revised anatomical proportions and additional
-surface detail. Detailed insulin source selection and animation limits are in
-insulin-detail.txt. The molecular-detail controls independently show side
-chains, crystal waters, and zinc/coordination; molecular fluctuations can be
-turned off. Hiding a layer also removes it from depth/occlusion, faces, edges
-and points; the visible vertex count follows the selection. PNG captures use
-the selected layers. JSON downloads retain the complete rest model.
-
-Current vertex counts after the anatomy/detail revision:
-  vaquita 3724; orca 4290; juvenile emperor 6282; adult emperor 6182;
-  pike 4876; insulin 18337; giant anteater 4999.
-
-The insulin camera keeps solvent and the complete molecule inside the normal
-view throughout its rotation, with a stable framing radius and manual zoom.
-Molecular fluctuations can be paused with the scene or independently disabled.
-The default source molecules remain unchanged by animation.
-
-Final integrated check: Chromium and Zen 1.24.3b passed for the revised models.
-The native check verifies neutral pixels, all seven assets in two motion
-phases, molecular layer toggles and fluctuation toggles, mobile width and the
-original offline whale pages. Model/source and 81-phase motion checks passed.
-Captures in previews/collection/ and previews/insulin-detail/ were inspected.
-
-Revision 17: one main viewer, six-second wave while moving, names after the
-wave, and no more than four anatomical/molecular labels. Anteater removed at
-the user’s request. Pike offers Cruise / Predatory dart; Darwin pair exchanges
-places with independent short bursts. The static whales remain in whales.html.
-
-ATUALIZAÇÃO FINAL DE 23/11 — BASE VISUAL ANTIGA
-
-Após a unificação, restauramos globalmente size 2.2 e opacity .90, o shader
-e a iluminação de viewer.js, sem a cáustica adicional. Nome científico
-volta à Georgia original no canvas; a escolha Geist se aplica ao site pessoal.
-Os olhos novos variam por espécie, com contraste reduzido, seguindo fotos
-individuais. Corpos/padrões aprovados e as três baleias originais preservados.
-Referências: fish-eye-references.json, fish-revision3.txt, new-mammals.txt.
+Checks and reports:
+  tests/check_orca_clown_geometry.py
+  tests/check_fish_groups.cjs
+  tests/check_protein_collection.py
+  tests/check_protein_motion.cjs
+  tests/check_collection_zen.cjs
+  previews/new-mammals/, new-fish-protein/, protein-collection/, collection/
+Numerical checks cover source consistency, closed geometry, rest immutability,
+cycle closure, finite/unit normals, movement bounds and contact deformation.
+Browser checks inspect real monochrome pixels, all thirteen entries, movement,
+labels, molecular toggles, offline loading and desktop/mobile layout.

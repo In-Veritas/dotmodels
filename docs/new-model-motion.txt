@@ -1,5 +1,11 @@
 MOVIMENTOS DA NOVA COLEÇÃO — 23 NOVEMBRO 2026
 
+ATUALIZAÇÃO DE 24/11: docs/fish-school-motion.txt substitui os contratos de
+grupos e variantes de peixe abaixo. emperor-family reúne três juvenis e um
+adulto em ciclo de 24 s; o pike abre na sequência contínua de cruzeiro/ataque;
+o par Darwin mantém troca/bursts e acrescenta pitch suave. O ramo aprovado da
+insulina permanece inalterado. Proteínas novas usam protein-motion.js separado.
+
 ATUALIZAÇÃO: variante darting do pike, par Darwin e ondas de nadadeiras
 documentados em docs/swimming-video-study.txt. Essa atualização contém os
 contratos atuais de variantes, membros, enquadramento e as fontes em vídeo

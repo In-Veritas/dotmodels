@@ -9,7 +9,7 @@ fs.mkdirSync(out,{recursive:true});
   const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[],results=[];
   page.on('pageerror',e=>errors.push(e.message));
   try {
-    for(const id of process.argv.length>2?process.argv.slice(2):['emperor-juvenile','emperor-adult','pike']){
+    for(const id of process.argv.length>2?process.argv.slice(2):['emperor-family','pike','clownfish-darwin-pair']){
       await page.goto(pathToFileURL(path.join(root,'collection-render.html')).href+'?species='+id);
       await page.waitForFunction(id=>window.dotmodels?.state.model?.id===id,id);
       await page.evaluate(()=>{dotmodels.finishReveal();dotmodels.setSwimPlaying(false);dotmodels.setSwimPhase(0);dotmodels.state.size=2.2;dotmodels.state.opacity=.9;});
@@ -27,6 +27,18 @@ fs.mkdirSync(out,{recursive:true});
         await page.waitForTimeout(120);
         const head=await page.evaluate(()=>document.getElementById('scene').toDataURL('image/png'));
         fs.writeFileSync(path.join(out,id+(faces?'-head-faces.png':'-head.png')),Buffer.from(head.split(',')[1],'base64'));
+      }
+      if(['emperor-family','pike','clownfish-darwin-pair'].includes(id)) {
+        for(const phase of [0,.22,.255,.5,.75,.99]) {
+          await page.evaluate(phase=>{dotmodels.setView('perspective');dotmodels.setSwimPhase(phase);dotmodels.state.faces=false;dotmodels.state.landmarks=false;dotmodels.render();},phase);
+          await page.waitForTimeout(70);
+          const pose=await page.evaluate(()=>document.getElementById('scene').toDataURL('image/png'));
+          fs.writeFileSync(path.join(out,`${id}-phase-${phase}.png`),Buffer.from(pose.split(',')[1],'base64'));
+        }
+        if(id==='emperor-family') {
+          await page.evaluate(()=>{dotmodels.setSwimPhase(.2);dotmodels.state.landmarks=true;dotmodels.render();});
+          await page.waitForTimeout(70);await page.screenshot({path:path.join(out,'emperor-family-labels.png')});
+        }
       }
       const result=await page.evaluate(()=>{
         const c=document.getElementById('scene'),g=c.getContext('webgl2'),p=new Uint8Array(c.width*c.height*4);g.readPixels(0,0,c.width,c.height,g.RGBA,g.UNSIGNED_BYTE,p);

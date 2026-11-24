@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "models": [
+    {
+      "id": "human-myoglobin",
+      "phases": 81,
+      "period": 28,
+      "minEdgeRatio": 0.9896634656646395,
+      "maxEdgeRatio": 1.0103394952142133,
+      "maxBondRelativeError": 0.00962540586835797,
+      "maxMetalContactErrorAngstrom": 0.001867906123804719,
+      "maxAtomDisplacementAngstrom": 0.21756217622035545,
+      "maxRadius": 5.089793263667722,
+      "framingRadius": 5.22293408209093
+    },
+    {
+      "id": "whale-myoglobin",
+      "phases": 81,
+      "period": 28,
+      "minEdgeRatio": 0.9893904054055827,
+      "maxEdgeRatio": 1.010610049921826,
+      "maxBondRelativeError": 0.009435967088914895,
+      "maxMetalContactErrorAngstrom": 0.012595911552065076,
+      "maxAtomDisplacementAngstrom": 0.22711582214807222,
+      "maxRadius": 5.297904903622941,
+      "framingRadius": 5.422507095223488
+    },
+    {
+      "id": "rvfv-nucleoprotein",
+      "phases": 81,
+      "period": 28,
+      "minEdgeRatio": 0.990899894603854,
+      "maxEdgeRatio": 1.0091017219558456,
+      "maxBondRelativeError": 0.007981704209876556,
+      "maxMetalContactErrorAngstrom": 0,
+      "maxAtomDisplacementAngstrom": 0.19920807625237616,
+      "maxRadius": 4.771597803600322,
+      "framingRadius": 4.905490241951201
+    },
+    {
+      "id": "hantaan-gn",
+      "phases": 81,
+      "period": 28,
+      "minEdgeRatio": 0.9933082330427052,
+      "maxEdgeRatio": 1.0066922221805565,
+      "maxBondRelativeError": 0.00586590265106728,
+      "maxMetalContactErrorAngstrom": 0,
+      "maxAtomDisplacementAngstrom": 0.1896545825570174,
+      "maxRadius": 5.110305589303191,
+      "framingRadius": 5.250108723623997
+    }
+  ]
+}

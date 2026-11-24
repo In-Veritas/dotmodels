@@ -274,109 +274,97 @@ class Cetacean:
 
 
 class OrcaRebuild:
-    """Independent revision-three reconstruction, not a porpoise-shaped base.
+    """Revision four: newly authored adult-female silhouette and appendages.
 
-    A broad jaw-level section and independent melon/mandible profiles give the
-    cranium its own structure. A separate planform describes each appendage.
-    The NOAA photographs and real Alaska footage informed proportions; this is
-    an authored representative adult male, not a scan of an identified animal.
+    Independent dorsal/ventral/breadth curves are based on observed underwater
+    frames, not inherited from the porpoise or the rejected male reconstruction.
+    Coordinates express proportions, not measurements of an identified whale.
     """
     def __init__(self):
-        self.x0,self.x1=-4.65,3.65
-        self.root=(-2.43,-.64,.69)
-        self.tail_pivot=(3.55,0.,0.)
-        # u, half breadth, dorsal contour, ventral contour, jaw margin.
-        self.profile=Profile([
-            (0,0,-.14,-.14,-.14),(.014,.28,.10,-.37,-.145),
-            (.035,.44,.30,-.49,-.15),(.065,.58,.64,-.59,-.16),
-            (.105,.70,.88,-.73,-.185),(.16,.82,1.025,-.88,-.215),
-            (.235,.93,1.10,-1.04,-.25),(.32,.97,1.12,-1.10,-.27),
-            (.41,.92,1.065,-1.06,-.24),(.50,.83,.96,-.94,-.17),
-            (.60,.68,.79,-.76,-.06),(.70,.49,.61,-.55,0.),
-            (.80,.29,.435,-.37,.01),(.88,.15,.32,-.25,.02),
-            (.95,.086,.235,-.17,.02),(1,.065,.16,-.11,.02)])
-        # Base deeply intersects the back. The anterior border is convex, the
-        # rear border increasingly erect; the apex has finite chord and radius.
-        self.fin=Profile([(0,-1.08,1.12,.61,.19),(.13,-.86,.85,1.08,.155),
-            (.31,-.61,.57,1.60,.115),(.53,-.34,.38,2.15,.08),
-            (.72,-.12,.30,2.60,.05),(.88,.035,.27,2.91,.03),
-            (.97,.12,.23,3.045,.012),(1,.185,.185,3.06,0.)])
-        self.tail=Profile([(0,3.28,4.03,0.),(.09,3.12,4.18,.012),
-            (.27,2.98,4.29,.025),(.49,3.03,4.33,.044),
-            (.71,3.24,4.34,.069),(.89,3.58,4.28,.087),
-            (.97,3.89,4.16,.093),(1,4.10,4.10,.095)])
-        self.eye_u=.115;self.eye_v=1.29/TAU
+        self.x0,self.x1=-4.50,3.70
+        self.root=(-2.70,-.49,.58)
+        self.tail_pivot=(3.58,0.,0.)
+        # x, half breadth, back, lower jaw/belly, jaw margin. The long caudal
+        # stock and modest abdominal depth replace the previous egg-like trunk.
+        stations=[(-4.50,0,-.08,-.08,-.08),(-4.47,.17,.14,-.17,-.085),
+            (-4.40,.31,.23,-.30,-.09),(-4.24,.44,.41,-.38,-.11),
+            (-4.05,.51,.63,-.43,-.13),(-3.75,.60,.78,-.49,-.16),
+            (-3.25,.68,.90,-.58,-.22),(-2.50,.75,.99,-.73,-.30),
+            (-1.50,.81,1.00,-.86,-.26),(-.30,.75,.91,-.81,-.13),
+            (.70,.61,.77,-.63,-.03),(1.60,.43,.58,-.42,.03),
+            (2.40,.25,.39,-.24,.035),(3.20,.105,.23,-.15,.03),
+            (3.70,.065,.15,-.105,.02)]
+        self.profile=Profile([((x-self.x0)/(self.x1-self.x0),w,t,b,m) for x,w,t,b,m in stations])
+        # A moderate falcate female dorsal: broad insertion, convex anterior
+        # edge and concave posterior edge. It is not a scaled male triangle.
+        self.fin=Profile([(0,-1.15,1.03,.61,.155),(.14,-1.02,.88,.91,.12),
+            (.32,-.80,.65,1.26,.09),(.52,-.48,.57,1.61,.06),
+            (.70,-.11,.58,1.89,.039),(.85,.24,.63,2.085,.023),
+            (.95,.46,.66,2.16,.011),(1,.61,.61,2.18,0.)])
+        self.tail=Profile([(0,3.40,3.94,0.),(.10,3.25,4.13,.012),
+            (.29,3.13,4.30,.025),(.52,3.22,4.35,.043),
+            (.73,3.46,4.34,.062),(.88,3.77,4.28,.078),
+            (.97,4.05,4.21,.087),(1,4.16,4.16,.09)])
+        self.eye_u=.105;self.eye_v=1.36/TAU
 
     def body(self,u,v):
-        w,top,bottom,mouth=self.profile(u);ct=math.cos(TAU*v);st=math.sin(TAU*v)
-        if u<.065:
-            # One continuous rounded cranial cap, as in the underwater film.
-            # A short tip cap plus a steep later rise produced a false beak.
-            rw,rt,rb,rm=self.profile(.065);r=math.sqrt(max(0,1-(1-u/.065)**2))
-            w=rw*r;top=-.14+(rt+.14)*r;bottom=-.14+(rb+.14)*r
-        if u<.30:
-            # One uninterrupted forehead-to-back arc: no local melon mound or
-            # flat cap junction. This keeps the user's approved uniform head.
-            arc=-.14+1.26*math.sqrt(max(0,1-((u-.26)/.26)**2))
-            blend=smooth(.20,.30,u);top=arc*(1-blend)+top*blend
-        head=1-smooth(.16,.29,u)
+        w,top,bottom,mouth=self.profile(u);theta=TAU*v
+        ct,st=math.cos(theta),math.sin(theta)
+        # A short rounded rostral pad; the forehead joins the back through the
+        # authored stations without a separate bulge or a spherical melon.
+        cap=.0122
+        if u<cap:
+            rw,rt,rb,rm=self.profile(cap);r=math.sqrt(max(0,1-(1-u/cap)**2))
+            w=rw*r;top=-.08+(rt+.08)*r;bottom=-.08+(rb+.08)*r
+        if u<.23:
+            # A single continuous forecranial arc avoids visible station
+            # corners while retaining the independently drawn lower jaw.
+            forehead=-.08+1.01*math.sqrt(max(0,1-((u-.19)/.19)**2))
+            t=smooth(.15,.23,u);top=forehead*(1-t)+top*t
+        head=1-smooth(.17,.31,u)
         seam=mouth*head+(top+bottom)*.5*(1-head)
-        # Independent upper and lower contours form a low broad jaw, rounded
-        # melon and a full mandibular ramus rather than an elliptical nose.
-        y=seam+(top-seam)*max(ct,0)**(1-.16*head)-(seam-bottom)*max(-ct,0)**(1+.23*head)
-        z=w*st*(1+.06*head*max(-ct,0))
-        angle=abs(math.atan2(st,ct));gate=smooth(.005,.02,u)*(1-smooth(.175,.215,u))
-        crease=math.exp(-((angle-math.pi/2)/.055)**2)*gate
-        lower_lip=math.exp(-((angle-1.72)/.12)**2)*gate
-        z+=st*(-.038*crease+.022*lower_lip)
-        # The melon recedes slightly from the broad rostral pad, with no beak.
-        x=self.x0+(self.x1-self.x0)*u
-        # Small real surface details: mandibular angle, blowhole recess, paired
-        # caudal keels. No invented wrinkles, scales or decorative dot texture.
-        ramus=.032*math.exp(-((u-.19)/.055)**2)*math.exp(-((angle-1.9)/.5)**2)
-        z+=st*ramus*smooth(.01,.03,u)
-        blow=math.exp(-((u-.203)/.014)**2-(angle/.14)**2)
-        y-=.045*blow
-        keel=.018*smooth(.72,.88,u)*(1-smooth(.98,1,u))*abs(ct)**8
-        y+=math.copysign(keel,ct)
-        return (x,y,z)
+        y=seam+(top-seam)*max(ct,0)**(1-.13*head)-(seam-bottom)*max(-ct,0)**(1+.21*head)
+        z=w*st*(1+.025*head*max(-ct,0))
+        angle=abs(math.atan2(st,ct));jaw=smooth(.004,.018,u)*(1-smooth(.20,.24,u))
+        crease=math.exp(-((angle-math.pi/2)/.052)**2)*jaw
+        z-=st*.023*crease
+        # A shallow mandibular margin and blowhole are actual mesh relief.
+        z+=st*.011*math.exp(-((angle-1.73)/.12)**2)*jaw
+        blow=math.exp(-((u-.195)/.012)**2-(angle/.14)**2)
+        y-=.026*blow
+        y+=math.copysign(.013*smooth(.73,.89,u)*(1-smooth(.98,1,u))*abs(ct)**8,ct)
+        return self.x0+(self.x1-self.x0)*u,y,z
 
     def color(self,u,v,p):
         angle=abs(math.atan2(math.sin(TAU*v),math.cos(TAU*v)))
-        # Closed jaw bounds the chin patch. Behind the throat, a narrow ventral
-        # band widens into the characteristic post-dorsal flank tongue.
-        border=1.585+.99*smooth(.14,.31,u)
-        border-=.93*math.exp(-((u-.665)/.079)**2)
-        white=smooth(border-.035,border+.035,angle)*(1-smooth(.84,.91,u))
-        c=mix(grey(.30),grey(.96),white)
-        # Pigment is evaluated in actual X/Y, keeping the eye patch horizontal
-        # and oval instead of a tiny diamond inherited from the UV lattice.
-        x,y,z=p;dx=(x+3.03)/.78
-        patch=dx*dx+((y-(.35+.055*dx))/.29)**2
-        side=smooth(.30,.58,abs(z))
-        c=mix(c,grey(.97),(1-smooth(.84,1.06,patch))*side)
-        # A two-lobed saddle starts immediately aft of the dorsal insertion.
-        saddle=((u-.635)/.071)**2+((angle-.57)/.49)**2
-        saddle_gate=smooth(.565,.59,u)*(1-smooth(.71,.74,u))
-        c=mix(c,grey(.66),(1-smooth(.65,1.15,saddle))*saddle_gate)
-        seam=math.exp(-((angle-math.pi/2)/.07)**2)*(1-smooth(.175,.215,u))
-        c=mix(c,grey(.11),seam*.8)
-        blow=math.exp(-((u-.203)/.014)**2-(angle/.17)**2)
-        return mix(c,grey(.10),blow*.9)
+        # The white chin follows the closed mouth, narrowing to a belly ribbon;
+        # the flank tongue rises behind the dorsal, not in the middle of the ribcage.
+        border=1.58+1.02*smooth(.16,.33,u)-.93*math.exp(-((u-.715)/.074)**2)
+        white=smooth(border-.025,border+.025,angle)*(1-smooth(.87,.97,u))
+        c=mix(grey(.28),grey(.92),white)
+        x,y,z=p;dx=(x+3.04)/.65
+        patch=dx*dx+((y-(.34+.045*dx))/.215)**2
+        c=mix(c,grey(.94),(1-smooth(.74,1.20,patch))*smooth(.32,.51,abs(z)))
+        saddle=((u-.635)/.071)**2+((angle-.54)/.43)**2
+        c=mix(c,grey(.56),(1-smooth(.65,1.14,saddle))*smooth(.55,.59,u))
+        jaw=math.exp(-((angle-math.pi/2)/.06)**2)*(1-smooth(.20,.24,u))
+        c=mix(c,grey(.13),jaw*.75)
+        blow=math.exp(-((u-.195)/.012)**2-(angle/.16)**2)
+        return mix(c,grey(.12),blow*.8)
 
     def pectoral(self,side):
-        # Broad adult-male paddle, swept mildly aft and down. Unlike the old
-        # oval, width stays substantial through the distal half before its cap.
         x,y,z=self.root
-        controls=[(x,y,side*z),(x-.03,y-.40,side*1.12),
-            (x+.43,y-.93,side*1.88),(x+.89,y-1.04,side*2.24)]
-        widths=[(0,.76),(.12,1.06),(.29,1.31),(.47,1.37),
-            (.65,1.22),(.80,.96),(.91,.59),(.97,.29),(1,0)]
-        return paddle(controls,widths,.135,side)
+        # A fleshy root followed by an elongated rounded paddle. Chord stays
+        # broad proximally, then decreases; no circular hanging plate.
+        controls=[(x,y,side*z),(x+.02,y-.27,side*.99),
+            (x+.40,y-.75,side*1.54),(x+.79,y-.88,side*1.82)]
+        widths=[(0,.62),(.13,.86),(.30,.98),(.49,.95),
+            (.67,.80),(.82,.57),(.93,.29),(1,0)]
+        return paddle(controls,widths,.092,side)
 
     def dorsal(self,u,v):
         lead,trail,y,t=self.fin(u);ca,sa=foil_section(v)
-        return (lead+(trail-lead)*(1-ca)*.5,1.03+(y-1.03)*.80-.14*(1-smooth(0,.15,u)),t*foil(ca,sa))
+        return lead+(trail-lead)*(1-ca)*.5,y,t*foil(ca,sa)
 
     def fluke(self,side):
         def surface(u,v):
@@ -384,43 +372,40 @@ class OrcaRebuild:
             if u>.955:
                 a,b,_=self.tail(.955);half=(b-a)*.5*math.sqrt(max(0,1-((u-.955)/.045)**2))
                 mid=(lead+trail)*.5;lead,trail=mid-half,mid+half
-            camber=.025*math.sin(math.pi*u)*(1-ca*ca)
-            return (lead+(trail-lead)*(1-ca)*.5,y+camber+.10*(1-u)**.75*foil(ca,sa),side*1.78*u)
+            camber=.015*math.sin(math.pi*u)*(1-ca*ca)
+            return lead+(trail-lead)*(1-ca)*.5,y+camber+.075*(1-u)**.75*foil(ca,sa),side*1.56*u
         return surface
 
     def build(self):
-        spec=dict(name='Orca',scientificName='Orcinus orca',referenceLengthM=7.5,
-            referenceLabel='Illustrative adult male: 7.5 m',
-            description='A new adult-male reconstruction with a broad rostral pad, independent melon and lower-jaw contours, robust shoulders, large rounded pectoral paddles, an erect dorsal fin and broad notched flukes. Monochrome skin markings follow the eye patch, chin, belly and saddle.',
-            features=['Broad short rostrum and closed horizontal jaw','Oval eye patches above and behind the single-point eyes',
-                'Large rounded adult-male pectoral paddles','Tall erect dorsal fin and post-dorsal saddle',
-                'Laterally compressed peduncle and broad notched flukes'],
+        spec=dict(name='Orca',scientificName='Orcinus orca',referenceLengthM=5.8,
+            referenceLabel='Representative adult female: 5.8 m',
+            description='A fresh adult-female reconstruction from underwater photographs and film: a continuous rounded forehead above a short broad rostrum, restrained abdominal depth, a long compressed caudal stock, a falcate dorsal and elongated pectoral paddles. The eye is a small subdued point separate from the pale postocular patch.',
+            features=['Continuous forehead, broad rostral pad and closed jaw','Moderate falcate female dorsal with an embedded root',
+                'Elongated rounded pectorals and narrow caudal stock','Curved flukes with a shallow central notch',
+                'Postocular, chin, ventral and saddle markings in neutral gray'],
             references=['https://www.fisheries.noaa.gov/species/killer-whale',
-                'https://www.fisheries.noaa.gov/s3/dam-migration/agendaitemb3adhochealthbodycondition.pdf',
-                'https://videos.fisheries.noaa.gov/detail/video/1092315332001/b-roll:-killer-whales-in-alaska'])
-        mesh=Mesh('orca',spec,.095);mesh.revision=3
+                'https://commons.wikimedia.org/wiki/File:Killer_whales_swimming_in_the_wild.webm',
+                'https://photocontest.smithsonianmag.com/photocontest/detail/family-ties-2/'],
+            referenceNotes='Author-observed real underwater footage: Fair Projects / Steve Hathaway / Orca Research Trust, New Zealand (2012), frames14-19s. Female photographs: Brittany Ilardi, Baja2024, Family Ties. Proportions are authored and not measured scans; no ecotype or identified individual is claimed.')
+        mesh=Mesh('orca',spec,.095);mesh.revision=4
         anchors=[(self.eye_u,(side*self.eye_v)%1) for side in (-1,1)]
-        anchors.extend((u,v) for u in (.03,.06,.09,.12,.15,.18) for v in (.25,.75))
-        anchors.append((.203,0.))
+        anchors.extend((u,v) for u in (.025,.05,.08,.11,.14,.18,.21) for v in (.25,.75))
+        anchors.append((.195,0.))
         mesh.sweep('body',self.body,self.color,anchors,(0.,.25,.5,.75))
         for side in (-1,1):
-            # The real eye is anterior/below the white patch. Keep the existing
-            # body sampling unchanged, selecting the nearest existing vertex.
-            mesh.mark_eye(self.body(.108,(side*1.46/TAU)%1),side)
-            # The much smaller orca eye is reduced to one subdued skin vertex;
-            # it must not resemble a white reflection beside the actual patch.
-            mesh.eyes[-1]['size']=1.35
-            mesh.colors[mesh.eyes[-1]['center']]=grey(.52)
-            mesh.sweep(f'pectoral_{side}',self.pectoral(side),lambda u,v,p:grey(.33))
-            mesh.sweep(f'fluke_{side}',self.fluke(side),lambda u,v,p:grey(.89 if math.sin(TAU*v)<0 else .34))
-        mesh.sweep('dorsal',self.dorsal,lambda u,v,p:grey(.31))
-        mesh.parts[-1]['pivot']=[.02,1.03,0.]
-        mesh.landmarks=[dict(name='Melon',position=self.body(.08,0)),
-            dict(name='Eye',position=self.body(.108,1.46/TAU)),
-            dict(name='Closed jaw',position=self.body(.075,.25)),
-            dict(name='Blowhole',position=self.body(.203,0)),
-            dict(name='Pectoral paddle',position=self.pectoral(1)(.55,0)),
-            dict(name='Dorsal fin',position=self.dorsal(.80,0)),
+            mesh.mark_eye(self.body(self.eye_u,(side*self.eye_v)%1),side)
+            mesh.eyes[-1]['size']=1.25;mesh.colors[mesh.eyes[-1]['center']]=grey(.45)
+            mesh.sweep(f'pectoral_{side}',self.pectoral(side),lambda u,v,p:grey(.30))
+            mesh.parts[-1]['pivot']=[self.root[0],self.root[1],side*self.root[2]]
+            mesh.sweep(f'fluke_{side}',self.fluke(side),lambda u,v,p:grey(.86 if math.sin(TAU*v)<0 else .30))
+        mesh.sweep('dorsal',self.dorsal,lambda u,v,p:grey(.28))
+        mesh.parts[-1]['pivot']=[-.06,.88,0.]
+        mesh.landmarks=[dict(name='Forehead and rostrum',position=self.body(.065,0)),
+            dict(name='Eye',position=self.body(self.eye_u,self.eye_v)),
+            dict(name='Closed jaw',position=self.body(.08,.25)),
+            dict(name='Blowhole',position=self.body(.195,0)),
+            dict(name='Pectoral flipper',position=self.pectoral(1)(.55,0)),
+            dict(name='Dorsal fin',position=self.dorsal(.78,0)),
             dict(name='Saddle patch',position=self.body(.64,.09)),
             dict(name='Caudal peduncle',position=self.body(.90,0)),
             dict(name='Tail flukes',position=self.fluke(1)(.61,0))]

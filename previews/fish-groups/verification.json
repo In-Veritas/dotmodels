@@ -1,0 +1,33 @@
+{
+  "school": {
+    "members": 4,
+    "period": 24,
+    "minimumSeparatingGap": 0.28424135027246433,
+    "maxRadius": 4.437518343669854,
+    "framingRadius": 5.4,
+    "sourceUnchanged": true
+  },
+  "pair": {
+    "minimumSeparatingGap": 2.0289026746515475,
+    "pitchRangeRadians": [
+      -0.10809072873964777,
+      0.10812852592312913
+    ],
+    "exchangeAndBurstsRetained": true
+  },
+  "pike": {
+    "defaultVariant": "sequence",
+    "period": 24,
+    "forwardSpeedRange": [
+      0.44500000000000006,
+      2.6949999999999994
+    ],
+    "maximumBoundaryVelocity": 9.957849979400635,
+    "cycleCloses": true
+  },
+  "insulin": {
+    "positionsAndNormalsBitIdenticalToPreviousRig": true,
+    "phases": 101,
+    "fluctuationsOnAndOff": true
+  }
+}

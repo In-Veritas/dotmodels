@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 23 de novembro de 2026. **Revisão 17: dez modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, dois imperadores, lúcio, par Darwin e insulina. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Interface monocromática; vídeo específico para LinkedIn com cores por componente autorizado separadamente. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
+Atualizado em 24 de novembro de 2026. **Revisão 18: treze modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina e quatro proteínas adicionais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Interface monocromática; vídeo específico para LinkedIn com cores por componente autorizado separadamente. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
 
 
 ## Projeto e objetivo
@@ -33,7 +33,7 @@ Atualizado em 23 de novembro de 2026. **Revisão 17: dez modelos no visualizador
 | --- | --- |
 | `spaced-2` | 0.1250 |
 
-O catálogo original de baleias tem três malhas, uma por espécie; a biblioteca principal inclui também os experimentos listados na revisão 17. Os passos são distâncias na geometria, não pixels; projeção, curvatura e zoom alteram a distância aparente na tela. Os exports usam comprimentos de referência de 27 m para a azul, 16 m para a franca e 15 m para a jubarte. São interpretações artísticas de referências, não digitalizações ou medidas certificadas de indivíduos.
+O catálogo original de baleias tem três malhas, uma por espécie; a biblioteca principal inclui também os experimentos listados na revisão 18. Os passos são distâncias na geometria, não pixels; projeção, curvatura e zoom alteram a distância aparente na tela. Os exports usam comprimentos de referência de 27 m para a azul, 16 m para a franca e 15 m para a jubarte. São interpretações artísticas de referências, não digitalizações ou medidas certificadas de indivíduos.
 
 ## Revisão 6: resultado aprovado
 
@@ -440,3 +440,70 @@ Verificação após os olhos individuais e a restauração dos parâmetros: suit
 Zen 1.24.3b passou nos dez modelos (file://, monocromia, natação, variante
 do lúcio, filtros moleculares, limites de quatro marcos e layout móvel).
 Rigs passaram em 81 fases cada. Insulina JS/JSON/builder conferidos por hash.
+
+
+## Orca, grupo de imperadores e novas proteínas — revisão 18
+
+Pedido de 24/11, executado em paralelo pelos agentes de geometria, movimento e
+proteínas. Catálogo público de treze entradas: blue, right, humpback, vaquita,
+orca, emperor-family, pike, clownfish-darwin-pair, insulin, human-myoglobin,
+whale-myoglobin, rvfv-nucleoprotein, hantaan-gn. index.html e collection.html
+permanecem iguais; collection-render.html usa a mesma lista. Links antigos
+emperor-juvenile/emperor-adult abrem emperor-family. Assets individuais seguem
+como fontes do grupo; não são duas entradas adicionais do seletor.
+
+- Orca reconstruída novamente, agora com referência de adulta feminina:
+  cabeça contínua, pedúnculo longo, dorsal/peitorais e manchas novas. 6156 pontos.
+  Referências e decisões em docs/new-mammals.txt. Vaquita não foi modificada.
+- Par Darwin: corpos aprovados conservados; dorsal contínua, anal/caudal
+  arredondadas e três faixas revistas após estudo de Amphiprion ocellaris.
+  Movimento conserva trocas/bursts e acrescenta inclinação para cima/baixo.
+  6736 pontos. Fontes: docs/clownfish-anatomy-r3.txt.
+- Imperadores: geometria por idade revisada, adulto com faixas longitudinais,
+  juvenis com círculos brancos. tools/build_emperor_family.py combina um adulto
+  e três juvenis em 23720 pontos. Movimento de grupo em 24 s com trajetórias
+  próximas, respostas desfasadas, corredores de profundidade separados e
+  ondulação das membranas. É composição visual solicitada, não alegação de
+  cuidado parental/cardume natural dessa espécie.
+- Quatro marcos do grupo: Juvenile, Adult, Juvenile white circles, Adult stripes.
+  Cada marco exporta vertex e member. Carregadores DEVEM preservar o vertex
+  explícito; category=life-stage não é uma categoria de parts e não deve
+  desviar o marco para um ponto de outro peixe.
+- Lúcio: sequence é o padrão tanto no site quanto no visualizador. Ciclo 24 s
+  de cruzeiro, arrancada para a frente, desaceleração e retorno nadando.
+  Cruise continua alternativa; links antigos motion=darting são aliases de
+  sequence. Enquadramento fixo, sem teletransporte no fechamento do ciclo.
+  Contratos e verificações: docs/fish-school-motion.txt.
+- Novas proteínas experimentais: mioglobina humana 3RGK (variante depositada
+  K45R/C110A, identificada no nome), mioglobina de cachalote 1A6M, nucleoproteína
+  N de RVFV 3LYF cadeia A e ectodomínio Gn de Hantaan 5OPG cadeia A. Representam
+  somente coordenadas observadas; lacunas não são inventadas. Heme, oxigênio,
+  açúcar, outros grupos cristalográficos e águas vêm dos respectivos arquivos.
+  Fontes, seleção e limites: docs/protein-collection.txt e source/ por modelo.
+- protein-motion.js é o helper separado para motion.kind=protein. Instanciar
+  DotmodelsProteinMotion; não passar esses modelos pelo ramo antigo da insulina.
+  Flutuações são ilustrativas, não simulação MD calculada. Insulina mantém
+  estrutura e movimento aprovados. Categorias adicionais cofactor e ligand
+  têm controles próprios; as categorias ausentes ficam ocultas.
+- Renderizador preserva size 2.2 / opacity .90 e luz original. Não aumentar
+  pontos para compensar enquadramento dos grupos. O site usa sua paleta Blue/Mono,
+  Geist e luz suave já aprovadas. Não levar o sweep colorido do vídeo ao site.
+
+O site pessoal foi preparado em /tmp/in-veritas-revision11 a partir do commit
+591996f. A instalação usa cópias com hashes, sem depender deste diretório em
+runtime. Verificar as treze entradas antes de instalar; documentação própria
+em /home/veritas/in-veritas/Agents.MD. As três baleias originais e a insulina
+aprovada permanecem preservadas.
+
+Validação da revisão 18 no projeto: Zen 1.24.3b passou nas treze entradas,
+por file://, duas poses, pixels neutros, quatro rótulos, ciclo do lúcio, filtros
+moleculares, layout móvel e páginas originais. Relatórios numéricos verificam
+geometria/fontes e movimento dos quatro novos modelos moleculares, escola
+sem interseção nos quadros amostrados e ciclos contínuos. A insulina conserva
+posições e normais bit a bit em 101 fases, com flutuações ligadas e desligadas.
+Capturas finais da orca, par, imperadores e proteínas foram inspecionadas.
+
+Integração pessoal revisão 11 também passou nos cinco relatórios (catálogo,
+modelos Chromium, regressão da página, tema e Zen), com as mesmas treze entradas.
+Amostras móveis, do grupo e das proteínas inspecionadas. Proveniência e helpers
+conferidos byte a byte antes da instalação.

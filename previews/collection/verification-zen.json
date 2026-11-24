@@ -19,81 +19,93 @@
       "pointCount": 3752
     },
     "orca": {
-      "visiblePixels": 11407,
-      "pointCount": 7746
+      "visiblePixels": 9194,
+      "pointCount": 6156
     },
-    "emperor-juvenile": {
-      "visiblePixels": 9582,
-      "pointCount": 6278
-    },
-    "emperor-adult": {
-      "visiblePixels": 10045,
-      "pointCount": 6064
+    "emperor-family": {
+      "visiblePixels": 9465,
+      "pointCount": 23720
     },
     "pike": {
-      "visiblePixels": 8193,
+      "visiblePixels": 1983,
       "pointCount": 6548
     },
     "clownfish-darwin-pair": {
-      "visiblePixels": 3910,
-      "pointCount": 6012
+      "visiblePixels": 3915,
+      "pointCount": 6736
     },
     "insulin": {
       "visiblePixels": 8171,
       "pointCount": 18337
+    },
+    "human-myoglobin": {
+      "visiblePixels": 11113,
+      "pointCount": 19394
+    },
+    "whale-myoglobin": {
+      "visiblePixels": 9776,
+      "pointCount": 18528
+    },
+    "rvfv-nucleoprotein": {
+      "visiblePixels": 13525,
+      "pointCount": 20450
+    },
+    "hantaan-gn": {
+      "visiblePixels": 10728,
+      "pointCount": 25575
     }
   },
   "darting": [
     {
-      "visible": 2172,
-      "minX": 441,
-      "maxX": 604,
-      "minY": 122,
-      "maxY": 161,
+      "visible": 1856,
+      "minX": 438,
+      "maxX": 581,
+      "minY": 120,
+      "maxY": 162,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
       "appError": null
     },
     {
-      "visible": 2186,
-      "minX": 425,
-      "maxX": 588,
-      "minY": 123,
-      "maxY": 160,
-      "titlePixels": 1415,
-      "colored": 0,
-      "error": 0,
-      "appError": null
-    },
-    {
-      "visible": 2053,
-      "minX": 428,
+      "visible": 1965,
+      "minX": 416,
       "maxX": 562,
-      "minY": 114,
-      "maxY": 171,
+      "minY": 122,
+      "maxY": 167,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
       "appError": null
     },
     {
-      "visible": 2405,
-      "minX": 426,
-      "maxX": 595,
-      "minY": 137,
-      "maxY": 178,
+      "visible": 2008,
+      "minX": 429,
+      "maxX": 567,
+      "minY": 127,
+      "maxY": 175,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
       "appError": null
     },
     {
-      "visible": 1340,
-      "minX": 531,
-      "maxX": 592,
-      "minY": 118,
-      "maxY": 191,
+      "visible": 2029,
+      "minX": 441,
+      "maxX": 596,
+      "minY": 134,
+      "maxY": 170,
+      "titlePixels": 1415,
+      "colored": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "visible": 1822,
+      "minX": 498,
+      "maxX": 634,
+      "minY": 128,
+      "maxY": 167,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
@@ -127,7 +139,7 @@
   },
   "originalPages": {
     "whales.html": 3857,
-    "swim.html": 3690,
+    "swim.html": 3682,
     "render.html": 599
   },
   "passed": true,

@@ -1,6 +1,7 @@
 DOTMODELS — NEW MAMMAL STUDIES
-23 November 2026
-Current assets: revision 3, rebuilt orca, simple vaquita eyes and monochrome.
+24 November 2026
+Current assets: orca revision 4 (new adult-female reconstruction), vaquita
+revision 3 unchanged, species-specific subdued eyes, monochrome.
 
 The active mammal meshes in this generator are the vaquita and orca.
 The giant anteater was deleted at the user's explicit request; earlier sections
@@ -51,11 +52,13 @@ Primary references:
   including rounded melon, closed jaw, eye position, flippers and tail stock.
 
 Orca — Orcinus orca
-The model depicts an adult-male-like silhouette with a tall upright dorsal fin,
-large rounded pectoral paddles and a robust trunk. The white eye patch is behind
-and above the actual eye; the underside, flank sweep and saddle provide other
-identifying marks. Pattern boundaries and proportions are artistic, without
-claiming a particular population or individual. Illustrative adult length 7.5 m.
+The current reconstruction represents an adult female with a moderate falcate
+dorsal, a longer taper into the tail stock, restrained abdominal depth and
+elongated rounded pectoral paddles. The former male reconstruction was rejected
+and replaced; it is not an approved baseline. The white patch is behind/above
+the small eye; the chin, belly, flank tongue and saddle provide other marks.
+The proportions are authored, without claiming an ecotype or identified animal.
+Illustrative adult length: 5.8 m, not a measurement taken from the references.
 Primary references:
   NOAA Fisheries, Killer Whale, Appearance:
   https://www.fisheries.noaa.gov/species/killer-whale
@@ -67,8 +70,9 @@ Primary references:
   NOAA, Tale of Two Killer Whale Species, illustrations by Uko Gorter:
   https://www.fisheries.noaa.gov/s3/2024-03/KillerWhaleComparison-Infographic-SWFSC-MMTD-Milstein.pdf
   Adult male/female profile illustrations reviewed for snout, jaw and fins.
-  The model remains a general Orcinus orca study; it does not identify an
-  individual or claim to reproduce a particular ecotype from the poster.
+  Additional current visual references, with direct observation notes, are
+  recorded in the revision-four section below. The poster is contextual;
+  real underwater photographs and film guide this reconstruction.
 
 Giant anteater — Myrmecophaga tridactyla
 The long tubular muzzle, pale forelegs, diagonal shoulder stripe and heavy
@@ -311,3 +315,68 @@ opening within its mask; the orca point remains separate from the white patch.
 All test frames are neutral gray, without JavaScript/WebGL errors, and the rest
 buffers remain unchanged during movement. See the refreshed verification.json,
 verification-geometry.json, PNGs and hashes in previews/new-mammals/.
+
+24 November 2026 — Orca revision 4, complete replacement
+
+The latest request rejected the previous orca and asked to begin again. The
+current OrcaRebuild class has freshly authored longitudinal breadth/back/belly
+stations and independent fin planforms. It does not derive the shape from the
+vaquita. A representative adult female provides a coherent moderately curved
+dorsal and smaller, longer paddles, rather than compressing the previous male
+fin. This choice is an interpretation from references; sex/length/ecotype were
+not measured from a scan.
+
+Visual evidence actually inspected this round:
+  Fair Projects / Steve Hathaway / Orca Research Trust, New Zealand, 2012.
+  Killer whales swimming in the wild, original Vimeo video36070966.
+  https://commons.wikimedia.org/wiki/File:Killer_whales_swimming_in_the_wild.webm
+  Real underwater film, not the NOAA animated anatomy diagram. Inspected
+  extracted frames14–19s at1-second intervals and20–64s at4-second intervals.
+  These show the broad short rostrum, continuous forehead/back, closed jaw,
+  elongated rounded paddles, postocular patch and long compressed tail stock.
+  They do not provide calibrated dimensions or a photogrammetric reconstruction.
+  Local temporary study sheets: /tmp/new-orca-r4-profile-14-19.jpg and
+  /tmp/new-orca-r4-profile20-64.jpg. CC BY3.0 source; film not bundled.
+
+  Brittany Ilardi, Family Ties, Baja Mexico, July2024.
+  https://photocontest.smithsonianmag.com/photocontest/detail/family-ties-2/
+  Photographer's own description identifies two females and a newborn. The
+  high-resolution underwater photograph was inspected for the female forehead,
+  jaw, postocular patch, paddle outline and curved dorsal. Perspective and
+  individual variation limit direct measurement; the calf is not our model.
+  Photograph copyright belongs to Brittany Ilardi; not redistributed.
+
+  NOAA / Durban-Fearnbach body-condition presentation, page4, also re-inspected:
+  https://www.fisheries.noaa.gov/s3/dam-migration/agendaitemb3adhochealthbodycondition.pdf
+  Aerial view and fin images corroborate the compressed stock and saddle region.
+
+Implementation choices:
+  - Narrower trunk and longer taper, with separate dorsal/ventral contours.
+  - One uninterrupted cranial arc, shallow closed-jaw relief, small blowhole.
+  - Newly drawn falcate dorsal with a broad embedded root and rounded apex.
+  - Longer oval pectorals, reduced chord, and independently drawn swept flukes.
+  - The postocular patch has softened sampling transitions. No texture image,
+    fake surface points, specular eye or iris was added.
+  - Every color is stored R=G=B. Eye is one existing surface vertex per side,
+    size1.25, gray.45, distinguishable from the much larger pale patch.
+
+Final geometry: 6,156 vertices, 12,288 triangles, six closed overlapping parts.
+Median edge0.0965, target spacing0.095. New pivots:
+  pectoral roots[-2.70,-0.49,+/-0.58]; tail[3.58,0,0];
+  dorsal part pivot[-0.06,0.88,0]; bendStart-0.2.
+Part names and the existing cetacean rig contract are unchanged. The motion
+owner was notified before finalization; no motion code was edited here.
+
+Validation:
+  python3 tools/build_new_mammals.py orca
+  python3 tests/check_orca_clown_geometry.py
+  node tests/check_new_mammals.cjs orca clownfish-darwin-pair
+The numeric check verifies finite/unit arrays, all vertex colors monochrome,
+closed oriented topology, complete part coverage and exact JS/JSON parity.
+The browser checks side/top/perspective/surface and two animated poses, using
+the original renderer settings2.2/.90. Screenshots and reports are in
+previews/new-mammals. The final report lists exact asset SHA-256 values.
+
+Preservation: vaquita, original blue/right/humpback whales, insulin and all
+unrelated model assets were not edited or regenerated by this revision.
+The removed anteater stays removed. Earlier sections in this file are history.

@@ -1,0 +1,66 @@
+DARWIN OCELLARIS PAIR — ANATOMY REVISION 3
+24 November2026
+
+Current files:
+  tools/build_clownfish_pair.py
+  models/experiments/clownfish-darwin-pair/clownfish-darwin-pair.js
+  models/experiments/clownfish-darwin-pair/clownfish-darwin-pair.json
+
+The user approved the two body shapes and requested more anatomical fins and
+stripes. Both body position arrays are unchanged (1,702 vertices each), as are
+member centers[-.80,-.72,.50]/[1.12,.85,-.40] and scales1/.78. The previous
+species-specific subdued eyes and their positions also remain unchanged.
+Only the fin surfaces and neutral pigment field were revised.
+
+Primary references actually consulted:
+  M. Hammer, Museum and Art Gallery of the Northern Territory (MAGNT), photo of
+  a black-and-white Darwin pair. Australian Society for Fish Biology, Lateral
+  Lines48(2), December2018, page42. The page image was visually inspected.
+  https://static1.squarespace.com/static/5ebb3517f3c03f0e621e7df5/t/5efad41f9ccddd50422e892b/1724907395129/Newsletter-Dec-2018%2B-%2Bpart%2B1.pdf
+  This is the reference for the retained dark morph, body character, curved
+  head bar, middle bar and high rounded dorsal/anal lobes.
+
+  D. J. Bray, Museums Victoria / Fishes of Australia, Amphiprion ocellaris.
+  https://fishesofaustralia.net.au/home/species/1275
+  Mark Rosenstein's Indonesian ocellaris photo hosted on that species page was
+  downloaded and visually inspected for dorsal notch, paired fins, caudal
+  rounding and bar positions. It is an orange individual of the same species,
+  used for anatomy; orange pigment is not introduced into the Darwin model.
+  Direct image: https://fishesofaustralia.net.au/images/image/AmphipOcellarMarkRosenstein.jpg
+  Museum meristics: dorsalX–XI plus13–17, analII plus11–13, pectoral16–18,
+  pelvicI plus5. These inform a reduced ray structure, not a diagnostic specimen.
+
+  USGS Nonindigenous Aquatic Species, Amphiprion ocellaris profile:
+  https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243
+  Consulted for the forward projection of the middle white bar and distinction
+  from A.percula. Individual outlines vary; the two fish retain slight pigment
+  differences rather than claiming a universally identical stripe mask.
+
+Reconstruction:
+  Continuous dorsal with a distinct raised spinous region, shallow notch and
+  broad rounded soft-rayed lobe. Anal lobe enlarged and rounded. The caudal fan
+  remains rounded, with a slightly greater vertical span. Pelvics extend below
+  the abdominal contour and pectorals remain short rounded fans.
+  Eleven leading dorsal divisions and15 posterior divisions, two leading anal
+  divisions and12 posterior divisions are suggested by shallow membrane relief;
+  there are no separate floating decorative rods. Color cues stay subdued.
+  The first white bar curves behind the cheek. The middle bar projects forward
+  on the upper flank and extends into the dorsal notch and anal membrane. The
+  third bar lies around the caudal peduncle and proximal caudal membrane.
+  All points remain vertices of the same shaded/occluding triangle mesh, RGB
+  components remain equal, and no uniform bright eye ring or catchlight exists.
+
+Rig contract:
+  Part prefixes/names, paired-fin pivots, centers, scales and tail roots remain
+  unchanged. FinProfiles metadata was regenerated to match the new membranes.
+  Member vertex counts changed; the rig must use current start/count values.
+  New swimming pitch/heading behavior is maintained by the separate motion
+  owner in new-model-motion.js, not by this geometry builder.
+
+Final asset: 6,736 vertices, 13,392 triangles,20 closed overlapping components.
+Checks: python3 tests/check_orca_clown_geometry.py verifies JS/JSON exact parity,
+monochrome/finite/unit arrays, closed oriented surfaces and SHA-256 of both
+approved body position arrays. Browser side/top/perspective/surface/two motion
+poses passed at the original renderer settings2.2/.90, with no app/GL errors.
+Reports and screenshots: previews/new-mammals. Reference images stay in /tmp;
+none are redistributed in the project. This is authored anatomy, not a scan.

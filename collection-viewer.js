@@ -7,14 +7,15 @@
   const composition = window.DOTMODELS_COMPOSITION;
   const swimStudy = Boolean(window.DotmodelsNewMotion);
   const whales = ["blue","right","humpback"];
-  const species = [...whales,"vaquita","orca","emperor-juvenile","emperor-adult","pike","clownfish-darwin-pair","insulin"];
+  const species = [...whales,"vaquita","orca","emperor-family","pike","clownfish-darwin-pair","insulin","human-myoglobin","whale-myoglobin","rvfv-nucleoprotein","hantaan-gn"];
+  const molecularModel = model => model?.id==='insulin' || model?.motion?.kind==='protein';
   const REVEAL_DELAY = .18, REVEAL_TAIL = 1.0, POINT_FADE = .50;
   const CREST_IN = .20, CREST_HOLD = .28, CREST_END = .80;
   const TYPE_INTERVAL = .055;
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: true, preserveDrawingBuffer: true });
   const state = { model: null, level: "spaced-2", pendingId: "blue", yaw: -.34, pitch: .38, zoom: 1, pan: [0, 0, 0], view: "perspective", size: 2.2, opacity: .90, network: false, faces: false, landmarks: true, xray: false, frames: 0,
     reveal: { elapsed: 0, duration: 6, running: false, paused: false, letteringElapsed:0, letteringDuration:0 },
-    molecular: { sidechain:true, water:true, ion:true },
+    molecular: { sidechain:true, water:true, ion:true, cofactor:true, ligand:true },
     swim: { fluctuations:true, enabled: swimStudy, playing: !matchMedia("(prefers-reduced-motion: reduce)").matches, elapsed: 0, speed: 1 } };
   state.landmarks = hasControls;
   if (composition) { state.size = composition.pointSize; state.opacity = 1; state.landmarks = false; }
@@ -145,21 +146,24 @@
     if (cache.has(key)) return Promise.resolve(cache.get(key));
     if (pending.has(key)) return pending.get(key);
     const promise = new Promise((resolve, reject) => {
-      const script = document.createElement("script"); script.src = assetBase(id,level)+".js?v=4";
+      const script = document.createElement("script"); script.src = assetBase(id,level)+".js?v=5";
       script.onload = () => {
         try {
           const source = window.DOTMODELS[key];
           const model = { ...source.meta, ...window.DOTMODELS_EN?.species[id], level };
           for (const name of ["positions", "normals", "colors", "sizes", "triangles", "lines"]) model[name] = decode(source[name], ["triangles", "lines"].includes(name) ? Uint32Array : Float32Array);
-          if(model.id==='insulin'){
+          if(molecularModel(model)){
             const center=model.motion?.center||[0,0,0];let radius=0;
             for(let i=0;i<model.positions.length;i+=3)radius=Math.max(radius,Math.hypot(model.positions[i]-center[0],model.positions[i+1]-center[1],model.positions[i+2]-center[2]));
             model.framingRadius=radius+.15;
-            addMolecularLabels(model);
+            if(model.id==='insulin')addMolecularLabels(model);
           }
           // Metadata landmarks are reference coordinates, not vertex indices.
           // Anchor each label to an actual surface vertex without changing it.
           model.landmarks = selectLabels(model).map(mark => {
+            if(Number.isInteger(mark.vertex)&&mark.vertex>=0&&mark.vertex<model.pointCount){
+              return {...mark,name:window.DOTMODELS_EN?.landmarks[mark.name]||mark.name,position:Array.from(model.positions.subarray(mark.vertex*3,mark.vertex*3+3))};
+            }
             let vertex = 0, nearest = Infinity;
             const ranges=mark.partName?model.parts.filter(p=>p.name===mark.partName):mark.category?model.parts.filter(p=>p.category===mark.category):[{start:0,count:model.pointCount}];
             for(const part of ranges)for (let i=part.start; i<part.start+part.count; i++) {
@@ -218,7 +222,7 @@
   }
   function selectLabels(model){
     const marks=model.landmarks||[];
-    if(whales.includes(model.id))return marks.slice(0,4);
+    if(whales.includes(model.id)||model.id==='emperor-family'||model.motion?.kind==='protein')return marks.slice(0,4);
     const preferred=model.id==='insulin'?[/^Chain A/,/^Chain B/,/^Disulfide/,/^Zn/]:
       model.id==='clownfish-darwin-pair'?[/larger.*eye/i,/larger.*caudal/i,/smaller.*eye/i,/smaller.*caudal/i]:
       model.id==='pike'?[/eye/i,/jaw|mouth/i,/operculum/i,/caudal/i]:[/eye/i,/pectoral/i,/dorsal/i,/caudal|fluke/i];
@@ -239,9 +243,31 @@
     if(hasControls){
       const visible=geometry.visible.reduce((sum,n)=>sum+n,0),total=state.model.pointCount;
       $('point-count').textContent=visible===total?total.toLocaleString('en-US'):`${visible.toLocaleString('en-US')} / ${total.toLocaleString('en-US')}`;
-      for(const category of Object.keys(state.molecular))$(`molecular-${category}`).checked=state.molecular[category];
+      for(const category of Object.keys(state.molecular)){
+        const control=$(`molecular-${category}`);control.checked=state.molecular[category];
+        control.closest('label').hidden=!(state.model.parts||[]).some(p=>(p.category==='coordination'?'ion':p.category)===category);
+      }
     }
     render();
+  }
+  function updateMolecularKey(model){
+    const definitions=model.id==='insulin'?[
+      ['Chains A + B','The two peptide chains of one insulin molecule: 21 and 30 residues.'],
+      ['Side chains','The chemical groups extending from the peptide backbone.'],
+      ['Disulfide bridges','Three sulfur–sulfur links: one within chain A and two connecting A to B.'],
+      ['Zinc and coordination','A zinc ion and its recorded contacts in the crystal. The full surrounding assembly is not shown.'],
+      ['Crystal waters','29 selected water oxygen positions from the structure; hydrogen atoms are not drawn.']
+    ]:[
+      ['backbone','Peptide backbone','The selected experimental chain or domain.'],
+      ['sidechain','Side chains','Representative side chains, with extra detail around bound molecules.'],
+      ['disulfide','Disulfide bridges','Sulfur–sulfur links in the selected structure.'],
+      ['cofactor','Cofactors','Recorded cofactors, including the heme group in myoglobin.'],
+      ['ligand','Bound molecules','Other molecules recorded in the crystal structure.'],
+      ['ion','Ions','Recorded ions and selected coordination contacts.'],
+      ['water','Crystal waters','Selected deposited water oxygen positions; hydrogen atoms are not drawn.']
+    ].filter(([category])=>(model.parts||[]).some(p=>p.category===category)).map(([,name,description])=>[name,description]);
+    $('molecular-key').querySelector('dl').replaceChildren(...definitions.flatMap(([name,description])=>[
+      Object.assign(document.createElement('dt'),{textContent:name}),Object.assign(document.createElement('dd'),{textContent:description})]));
   }
   function setMolecularLayer(category,visible) {
     if(!Object.hasOwn(state.molecular,category))return;
@@ -254,6 +280,7 @@
     render();
   }
   async function select(id, level = state.level, keepCamera = false) {
+    if(["emperor-juvenile","emperor-adult"].includes(id))id="emperor-family";
     if (!species.includes(id)) return;
     if (level !== "spaced-2") return;
     const serial = ++requestSerial;
@@ -264,7 +291,7 @@
       const model = await load(id,level);
       if (serial !== requestSerial) return;
       upload(model); state.model = model; state.level = level; api.error = null;
-      api.swim = swimStudy ? (whales.includes(id)?new window.DotmodelsSwimming(model):new window.DotmodelsNewMotion(model)) : null;
+      api.swim = swimStudy ? (whales.includes(id)?new window.DotmodelsSwimming(model):(model.motion?.kind==='protein'?new window.DotmodelsProteinMotion(model):new window.DotmodelsNewMotion(model))) : null;
       setMolecularFluctuations(state.swim.fluctuations);
       state.swim.elapsed = 0; lastSwimTick = null;
       canvas.setAttribute("aria-label", `${model.scientificName} — ${model.name}. ${composition ? "LinkedIn cover with a six-second wave reveal." : "3D point model with a six-second wave reveal. Drag to rotate; scroll to zoom. Arrow keys rotate; plus and minus control zoom."}`);
@@ -278,9 +305,10 @@
         $("open-render").href = `collection-render.html?species=${id}`;
         $("export-json").href = assetBase(id,level)+".json";
         document.title = model.name + " — dotmodels collection";
-        $('molecular-controls').hidden=model.id!=='insulin';
-        $('molecular-key').hidden=model.id!=='insulin';
-        $('landmark-label').textContent=model.id==='insulin'?'Molecular labels':'Anatomical labels';
+        $('molecular-controls').hidden=!molecularModel(model);
+        $('molecular-key').hidden=!molecularModel(model);
+        updateMolecularKey(model);
+        $('landmark-label').textContent=molecularModel(model)?'Molecular labels':'Anatomical labels';
         $('landmarks').checked=state.landmarks;
         updateMotionVariants();
         document.querySelectorAll("[data-species]").forEach((button) => { const active = button.dataset.species === id; button.classList.toggle("active", active); button.setAttribute("aria-pressed", active); });
@@ -553,6 +581,7 @@
     if(hasControls&&state.model)$('open-render').href=`collection-render.html?species=${state.model.id}`+(api.swim?.variant&&api.swim.variant!=='cruise'?`&motion=${api.swim.variant}`:'');
   }
   function setMotionVariant(id){
+    if(id==='darting'&&api.swim?.variants?.some(v=>v.id==='sequence'))id='sequence';
     if(!api.swim?.variants?.some(v=>v.id===id))return false;
     api.swim.setVariant(id);state.swim.elapsed=0;lastSwimTick=null;
     if(hasControls)$('motion-variant').value=api.swim.variant;
@@ -578,7 +607,7 @@
   const viewNames = { perspective:"PERSPECTIVE · ¾", side:"SIDE VIEW", top:"DORSAL VIEW", bottom:"VENTRAL VIEW", front:"FRONT VIEW", tail:"TAIL VIEW", head:"DETAIL · HEAD", free:"FREE ORBIT" };
   function setView(view) {
     if (!(view in viewNames)) return;
-    state.view = view; state.zoom = view === "head" ? 2.25 : 1; state.pan = view === "head" && state.model?.id!=="insulin" ? [-3.25,.1,0] : [0,0,0];
+    state.view = view; state.zoom = view === "head" ? 2.25 : 1; state.pan = view === "head" && !molecularModel(state.model) ? [-3.25,.1,0] : [0,0,0];
     state.yaw = view === "front" ? -Math.PI/2 : view === "tail" ? Math.PI/2 : ["perspective","head"].includes(view) ? -.34 : 0;
     state.pitch = view === "top" ? Math.PI/2-.001 : view === "bottom" ? -Math.PI/2+.001 : ["perspective","head"].includes(view) ? .38 : 0;
     if (composition) {
@@ -652,6 +681,7 @@
   new ResizeObserver(render).observe($("viewport"));
   window.addEventListener("resize",render);
   const initial = new URLSearchParams(location.search);
+  if(["emperor-juvenile","emperor-adult"].includes(initial.get("species")))initial.set("species","emperor-family");
   const initialSpecies = species.includes(initial.get("species")) ? initial.get("species") : "blue";
   api.ready=document.fonts.load('24px PlexMono').then(()=>select(initialSpecies)).then(()=>{if(initial.has('motion'))setMotionVariant(initial.get('motion'));});
 })();

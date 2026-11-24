@@ -1,48 +1,30 @@
 [
   {
-    "id": "vaquita",
-    "kind": "cetacean",
-    "period": 10.8,
-    "points": 3752,
-    "minEdgeRatio": 0.8119959359240657,
-    "maxEdgeRatio": 1.1883789289295317,
-    "maxCoordinateTravel": 1.439109742641449
-  },
-  {
-    "id": "orca",
-    "kind": "cetacean",
-    "period": 15.2,
-    "points": 7746,
-    "minEdgeRatio": 0.7810973692779032,
-    "maxEdgeRatio": 1.2195544149559259,
-    "maxCoordinateTravel": 1.2691627740859985
-  },
-  {
     "id": "emperor-juvenile",
     "kind": "fish",
     "period": 2.3,
-    "points": 6278,
-    "minEdgeRatio": 0.8844505513567389,
-    "maxEdgeRatio": 1.1210481876810523,
-    "maxCoordinateTravel": 0.5291782021522522
+    "points": 5901,
+    "minEdgeRatio": 0.8698767170565547,
+    "maxEdgeRatio": 1.1418698095096214,
+    "maxCoordinateTravel": 0.5688133835792542
   },
   {
     "id": "emperor-adult",
     "kind": "fish",
     "period": 2.8,
-    "points": 6064,
-    "minEdgeRatio": 0.9160176366850704,
-    "maxEdgeRatio": 1.0953406570338307,
-    "maxCoordinateTravel": 0.6194641590118408
+    "points": 6017,
+    "minEdgeRatio": 0.9039017798281239,
+    "maxEdgeRatio": 1.1338239721837164,
+    "maxCoordinateTravel": 0.6196520924568176
   },
   {
     "id": "pike",
     "kind": "fish",
-    "period": 3.1,
+    "period": 24,
     "points": 6548,
-    "minEdgeRatio": 0.9066829903856697,
-    "maxEdgeRatio": 1.0932941926954092,
-    "maxCoordinateTravel": 0.9137492179870605
+    "minEdgeRatio": 0.815635588455962,
+    "maxEdgeRatio": 1.1842858445046252,
+    "maxCoordinateTravel": 14.360932350158691
   },
   {
     "id": "insulin",
@@ -61,9 +43,27 @@
     "id": "clownfish-darwin-pair",
     "kind": "pair",
     "period": 14.4,
-    "points": 6012,
-    "minEdgeRatio": 0.8611946131012139,
-    "maxEdgeRatio": 1.138387087830946,
+    "points": 6736,
+    "minEdgeRatio": 0.8611931437786411,
+    "maxEdgeRatio": 1.1383867782529784,
     "maxCoordinateTravel": 6.822144985198975
+  },
+  {
+    "id": "emperor-family",
+    "kind": "school",
+    "period": 24,
+    "points": 23720,
+    "minEdgeRatio": 0.8702958547533594,
+    "maxEdgeRatio": 1.1413051603889517,
+    "maxCoordinateTravel": 0.8651979565620422
+  },
+  {
+    "id": "orca",
+    "kind": "cetacean",
+    "period": 15.2,
+    "points": 6120,
+    "minEdgeRatio": 0.7912386185855517,
+    "maxEdgeRatio": 1.210309055152071,
+    "maxCoordinateTravel": 1.245922565460205
   }
 ]

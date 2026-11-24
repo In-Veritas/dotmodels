@@ -8,7 +8,7 @@ import math
 import struct
 
 ROOT=Path(__file__).resolve().parents[1]
-IDS=['emperor-juvenile','emperor-adult','pike','clownfish-darwin-pair']
+IDS=['emperor-juvenile','emperor-adult','pike','clownfish-darwin-pair','emperor-family']
 results=[]
 eye_profiles={}
 for key in IDS:
@@ -58,7 +58,7 @@ for key in IDS:
         assert len(set(tones))>=4,(key,'uniform bright eye ring')
         eye_profiles[eye['shape']]=(tuple(eye['radii']),tones,len(eye['visibleVertices']))
     if 'members' in meta:
-        assert len(meta['members'])==2
+        assert len(meta['members'])==(4 if key=='emperor-family' else 2)
         cursor=0
         for member in meta['members']:
             assert member['start']==cursor and member['scale']>0

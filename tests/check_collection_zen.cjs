@@ -100,7 +100,7 @@ const pixelProbe = `(() => {
     await send('browsingContext.navigate', { context, url: pathToFileURL(path.join(root, 'index.html')).href, wait: 'complete' });
     for (let i=0;i<50;i++) { if(await evaluate('Boolean(window.dotmodels?.state.model && window.dotmodels.state.frames)'))break; await sleep(100); }
     const results={browser:session.capabilities.browserName,version:session.capabilities.browserVersion,models:{}};
-    for (const id of (argument('models')?.split(',') || ['blue','right','humpback','vaquita','orca','emperor-juvenile','emperor-adult','pike','clownfish-darwin-pair','insulin'])) {
+    for (const id of (argument('models')?.split(',') || ['blue','right','humpback','vaquita','orca','emperor-family','pike','clownfish-darwin-pair','insulin','human-myoglobin','whale-myoglobin','rvfv-nucleoprotein','hantaan-gn'])) {
       await evaluate(`(async()=>{await dotmodels.select(${JSON.stringify(id)});dotmodels.setView('perspective');return true;})()`);
       assert.ok(await evaluate('dotmodels.state.reveal.elapsed<6 && dotmodels.state.swim.playing'));
       assert.ok(await evaluate('dotmodels.state.model.landmarks.length<=4'));
@@ -117,10 +117,16 @@ const pixelProbe = `(() => {
       await screenshot('zen-'+id+'-down.png');
       assert.equal(await evaluate('dotmodels.state.landmarks'),true);
       assert.ok(await evaluate('document.querySelectorAll("#annotations .annotation:not([hidden])").length')>0,'Anatomical or molecular tags appear');
+      if(id==='emperor-family'){
+        assert.deepEqual(await evaluate('dotmodels.state.model.landmarks.map(m=>m.name).sort()'),['Adult','Adult stripes','Juvenile','Juvenile white circles']);
+        const members=await evaluate('dotmodels.state.model.motion.members.map(m=>m.sourceId)');
+        assert.equal(members.filter(id=>id==='emperor-juvenile').length,3);assert.equal(members.filter(id=>id==='emperor-adult').length,1);
+      }
       if(id==='pike'){
+        assert.equal(await evaluate('dotmodels.swim.variant'),'sequence','Cruise plus dart is the default');
         assert.equal(await evaluate('document.getElementById("motion-variant-control").hidden'),false);
-        await evaluate(`(()=>{const input=document.getElementById('motion-variant');input.value='darting';input.dispatchEvent(new Event('change'));dotmodels.setSwimPlaying(false);return true;})()`);
-        assert.equal(await evaluate('dotmodels.swim.variant'),'darting');
+        await evaluate(`(()=>{const input=document.getElementById('motion-variant');input.value='sequence';input.dispatchEvent(new Event('change'));dotmodels.setSwimPlaying(false);return true;})()`);
+        assert.equal(await evaluate('dotmodels.swim.variant'),'sequence');
         const phases=[];
         for(const phase of [.23,.29,.37,.55,.85]){
           await evaluate('(dotmodels.setSwimPhase('+phase+'),true)');await settle();await visible();
@@ -128,7 +134,7 @@ const pixelProbe = `(() => {
           phases.push(probe);
         }
         await evaluate('(dotmodels.setSwimPhase(.29),true)');await settle();await screenshot('zen-pike-darting.png');
-        assert.ok(await evaluate('document.getElementById("open-render").href.includes("motion=darting")'));
+        assert.ok(await evaluate('document.getElementById("open-render").href.includes("motion=sequence")'));
         await evaluate('(dotmodels.setMotionVariant("cruise"),true)');
         results.darting=phases;
       }else assert.equal(await evaluate('document.getElementById("motion-variant-control").hidden'),true);
@@ -165,6 +171,18 @@ const pixelProbe = `(() => {
         await evaluate('(dotmodels.state.zoom=1.6,dotmodels.render(),true)');await settle();
         await saveCanvas('insulin-close.png');
         await evaluate('(dotmodels.state.zoom=1,dotmodels.render(),true)');await settle();
+      }
+      if(await evaluate("dotmodels.state.model.motion?.kind==='protein'")){
+        assert.equal(await evaluate('document.getElementById("molecular-controls").hidden'),false);
+        assert.equal(await evaluate('dotmodels.state.model.landmarks.length'),4);
+        const labels=await evaluate('dotmodels.state.model.landmarks.map(m=>({category:m.category,part:m.partName,vertex:m.vertex}))');
+        assert.ok(labels.every(label=>Number.isInteger(label.vertex)));
+        await evaluate('(dotmodels.setSwimPhase(.31),true)');await settle();
+        const fluctuating=await evaluate('Array.from(dotmodels.swim.positions)');
+        await evaluate('(dotmodels.setMolecularFluctuations(false),true)');await settle();
+        const rigid=await evaluate('Array.from(dotmodels.swim.positions)');
+        assert.ok(rigid.some((v,i)=>Math.abs(v-fluctuating[i])>.001),'Illustrative fluctuations reach the geometry');
+        await evaluate('(dotmodels.setMolecularFluctuations(true),true)');await settle();
       }
       console.log(id,up,'visible neutral pixels; deformed poses render in native Gecko');
     }

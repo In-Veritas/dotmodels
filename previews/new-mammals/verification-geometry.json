@@ -10,13 +10,15 @@
     "passed": true
   },
   "orca": {
-    "points": 7746,
-    "triangles": 15468,
+    "points": 6156,
+    "triangles": 12288,
     "eyeStyles": [
       "single-point",
       "single-point"
     ],
-    "nonOcularPositionsUnchanged": true,
-    "passed": true
+    "anatomyRebuilt": true,
+    "revision": 4,
+    "passed": true,
+    "report": "orca-clown-r4-geometry.json"
   }
 }

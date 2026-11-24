@@ -1,0 +1,133 @@
+Emperor group and continuous fish motion — 24 November 2026
+
+This revision adds emperor-family (three juveniles and one larger adult),
+refines the two emperor source meshes, and updates pike/Darwin swimming.
+The original whales and approved insulin geometry/behavior are preserved.
+
+Emperor anatomy and references
+
+The juvenile and adult retain their different body proportions and eye designs.
+The forehead rises more steeply from a small terminal mouth, the cheek/trunk is
+slightly fuller laterally, and juvenile dorsal/anal membranes are less inflated.
+Adult dorsal height is more restrained. Pelvic rays are narrower; small closed
+preopercular spines meet the lower cheek. Continuous median-fin roots still
+follow the body with an internal overlap, avoiding a seam. Surface arc-length
+sampling remains unchanged: no duplicate contour rows or decorative particles.
+
+Re-examined actual photographs, not inferred from a generic fish silhouette:
+  Reef Life Survey, Ian Shaw, juvenile Bali (second photograph):
+  https://images.reeflife.org/0/species_da_57bd4cbd5f29a.w1000.h666.jpg
+  Reef Life Survey, Ian Shaw, adult Bali:
+  https://images.reeflife.org/0/species_07_5743aa11d2262.w1000.h666.jpg
+  Source page: https://reeflife.org/species/pomacanthus-imperator/
+  Supporting anatomical plate previously inspected, Daniel Golani / CIESM:
+  https://ciesm.org/atlas/fishes_2nd_edition/Pomacanthus_imperator.pdf
+
+Juveniles keep pale concentric circles; adults keep horizontal pale bands and
+the dark head mask. The adult band period is 0.46 local units rather than 0.37,
+with grayscale 0.030–0.920 outside the head, for clearer separation at the smaller
+group scale. This is a reduced graphic interpretation, not a literal stripe census.
+The shared viewer size/opacity/shader were not altered by this work.
+
+Files and reproducibility
+
+  python3 tools/build_new_fish_protein.py emperor-juvenile emperor-adult
+  python3 tools/build_emperor_family.py
+
+The group builder reads the two decoded JSON source assets; it does not sample
+another hidden mesh. The adult source contains 6017 points/11986 triangles;
+juvenile contains 5901/11754. The combined group contains 23720/47248. Individual
+assets remain available as source geometry even though the public catalog uses
+the group. All exports are neutral R=G=B. All components are closed.
+
+The group is a requested visual comparison of life stages. Its synchronized
+mixed-age formation is illustrative, not a claim about a typical family school
+in the wild. Uniform visual scales show an adult larger than all three juveniles;
+the placement is not a measured ecological size distribution.
+
+Group contract
+
+meta.motion.kind='school'; meta.members and meta.motion.members contain:
+  member_0: source emperor-adult, center [-1.05,-0.65,0.20], scale 0.72, 8 strokes
+  member_1: source emperor-juvenile, center [2.10,1.18,2.05], scale 0.34, 10 strokes
+  member_2: source emperor-juvenile, center [2.45,-1.42,-1.65], scale 0.30, 12 strokes
+  member_3: source emperor-juvenile, center [-0.65,2.02,-1.62], scale 0.27, 11 strokes
+Each includes sourceId, stage, start/count, partPrefix, phaseOffset and LOCAL
+motion parameters. Stored part pivots are global; the subrig uses member.motion.
+Shared heading, slight group pitch and small independent station-keeping drifts
+close in 24 seconds. Separate fin/caudal clocks prevent mechanical unison.
+Depth corridors keep the complete moving fins apart. Fixed framingRadius=5.4
+covers the group throughout its cycle, without per-frame zoom changes.
+
+There are exactly four labels, all anchored to existing surface vertices:
+  Juvenile — head of member_1
+  Adult — head of member_0
+  Juvenile white circles — a pale circular band on member_3
+  Adult stripes — a pale band on member_0
+Loaders must honor the exported vertex/member indices rather than selecting the
+nearest vertex across the whole group. The builder selects bright band vertices
+for the two pattern labels. Labels do not create extra points.
+
+Pike motion
+
+Default variant is 'sequence', label 'Cruise + predatory dart', period 24 seconds.
+'cruise' remains a steady inspection alternative. setVariant('darting') is an
+alias for 'sequence' so previous links continue working.
+
+A positive-speed track consists of two long straight segments and smooth turns.
+The fish cruises, prepares the posterior body, accelerates in a straight forward
+lane from t=5.0 to 6.1 seconds, coasts and resumes normal swimming through the return
+curve. Position, orientation and body oscillation join continuously at the loop.
+There is no translated backward retreat, teleport or pose reset. A cumulative
+stroke clock accelerates through the burst and finishes exactly ten strokes in
+the full loop; small jaw motion is limited to the capture interval. The tail
+curve preserves centerline arc length. World framingRadius=8 is fixed.
+
+The pike geometry, small interior teeth and eye asset are unchanged. The prior
+USFWS/CTDEEP photographs and sampled underwater video remain the shape/movement
+references documented in fish-revision3.txt. This gait is an artistic animation,
+not a measured speed, fluid calculation or filmed motion reconstruction.
+
+Darwin pair and membrane flow
+
+Position exchange and desynchronized bursts retain their 14.4-second loop.
+Independent pitch waves add a gentle upward/downward look; a small vertical
+drift adds variation without changing the orbital direction. Caudal rhythms
+remain six/eight strokes per group loop. Updated fin geometry belongs to the
+separate mammal/clownfish geometry agent; all member IDs and pivots are retained.
+
+Emperor median/paired membranes have slightly more visible free-tip movement
+(finWave 0.16). Roots stay fixed to their moving anatomical insertions. This is
+geometric fin motion; no added caustic shader or bright particle cloud was used.
+
+Verification
+
+  python3 tools/new_fish_protein_validate.py
+  node tests/check_new_model_motion.cjs
+  node tests/check_fish_groups.cjs
+  node tools/new_fish_protein_preview.cjs emperor-family pike clownfish-darwin-pair
+
+Numerical contracts cover finite positions/unit normals, closed topology,
+rest-asset immutability, source-member correspondence, cycle closure, fin/body
+edge distortion, separating axes for whole group members, forward pike travel,
+straight strike interval and velocity bounds around all transition times.
+The dedicated group test also compares insulin positions and normals bit for bit
+against the previous motion implementation at 101 phases, fluctuations on/off.
+Insulin JS/JSON/builder hashes and all molecular/rigid method text are unchanged.
+Browser previews use the old size 2.2 / opacity 0.9 and capture multiple phases plus
+the four group labels. Reports are in previews/fish-groups, previews/new-model-motion
+and previews/new-fish-protein. Browser validation establishes rendering behavior,
+not scientific certification of animal locomotion.
+
+Final numerical result: 121 sampled group phases retain a minimum separating
+gap of 0.2842 for the school and 2.0289 for the Darwin pair. The school's maximum
+radius is 4.4376, within fixed framing 5.4. Pair pitch spans approximately
+-0.1081 to +0.1081 radians. Pike translation speed stays positive at 0.445–2.695
+model units/second; the strongest finite-difference coordinate velocity across
+the tested transitions is 9.958, with an exact closed cycle. These are software
+geometry checks, not ecological measurements.
+
+Insulin preservation compares against repository checkpoint bfc1d36, so the
+regression does not depend on a temporary local file. The report records hashes
+of both approved insulin assets and its builder. All 202 pose comparisons
+(101 phases with fluctuations on, then off) match position/normal bytes exactly.

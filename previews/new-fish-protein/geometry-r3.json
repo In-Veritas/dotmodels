@@ -1,8 +1,8 @@
 [
   {
     "id": "emperor-juvenile",
-    "points": 6278,
-    "triangles": 12516,
+    "points": 5901,
+    "triangles": 11754,
     "closed": true,
     "neutralRGB": true,
     "finite": true,
@@ -20,8 +20,8 @@
   },
   {
     "id": "emperor-adult",
-    "points": 6064,
-    "triangles": 12088,
+    "points": 6017,
+    "triangles": 11986,
     "closed": true,
     "neutralRGB": true,
     "finite": true,
@@ -58,8 +58,8 @@
   },
   {
     "id": "clownfish-darwin-pair",
-    "points": 6012,
-    "triangles": 11944,
+    "points": 6736,
+    "triangles": 13392,
     "closed": true,
     "neutralRGB": true,
     "finite": true,
@@ -74,5 +74,24 @@
       0.17
     ],
     "members": 2
+  },
+  {
+    "id": "emperor-family",
+    "points": 23720,
+    "triangles": 47248,
+    "closed": true,
+    "neutralRGB": true,
+    "finite": true,
+    "unitNormals": true,
+    "jsJsonMatch": true,
+    "landmarks": 4,
+    "eyes": 8,
+    "eyeStyle": "reduced-species-eye",
+    "visibleEyeVertices": 10,
+    "eyeToneRange": [
+      0.035,
+      0.16
+    ],
+    "members": 4
   }
 ]

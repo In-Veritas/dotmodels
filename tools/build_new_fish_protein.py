@@ -284,16 +284,16 @@ def emperor(juvenile=False):
     # Juveniles are deeper discs with long rounded posterior membranes.
     if juvenile:
         start,length,tailroot=-3.60,6.0,2.40
-        profile=Profile([(0,0,-.10,-.10),(.014,.10,.13,-.30),(.05,.21,.60,-.70),
-            (.11,.34,1.15,-1.15),(.20,.43,1.75,-1.60),(.34,.48,2.08,-1.90),
-            (.52,.46,2.13,-1.92),(.70,.34,1.72,-1.52),(.84,.20,.80,-.76),
+        profile=Profile([(0,0,-.10,-.10),(.014,.12,.16,-.30),(.05,.24,.72,-.72),
+            (.11,.37,1.31,-1.19),(.20,.47,1.87,-1.65),(.34,.51,2.08,-1.91),
+            (.52,.48,2.10,-1.92),(.70,.37,1.72,-1.54),(.84,.21,.84,-.78),
             (.95,.11,.21,-.21),(1,.08,.14,-.14)])
         eye_uv=(.105,.205)
     else:
         start,length,tailroot=-4.18,6.78,2.60
-        profile=Profile([(0,0,.12,.12),(.014,.13,.30,-.05),(.05,.25,.58,-.45),
-            (.10,.38,1.0,-.85),(.17,.50,1.50,-1.30),(.30,.62,1.94,-1.70),
-            (.47,.63,2.03,-1.90),(.65,.50,1.75,-1.70),(.79,.30,1.10,-1.12),
+        profile=Profile([(0,0,.12,.12),(.014,.15,.32,-.065),(.05,.28,.74,-.47),
+            (.10,.42,1.22,-.87),(.17,.55,1.68,-1.32),(.30,.67,1.99,-1.73),
+            (.47,.67,2.03,-1.89),(.65,.54,1.79,-1.69),(.79,.32,1.14,-1.12),
             (.91,.14,.30,-.30),(1,.09,.17,-.17)])
         eye_uv=(.115,.205)
     base=loft(profile,start,length)
@@ -318,8 +318,10 @@ def emperor(juvenile=False):
             secondary=1-smooth(.035,.085,abs(phase-.69))
             shade=.045+.87*stripe+.16*secondary
         else:
-            stripe=1-smooth(.14,.23,abs(((y+.105*x+.025*x*x)/.37)%1-.5))
-            shade=.055+.84*stripe
+            # A slightly wider period survives the reduced group view without
+            # replacing the horizontal bands by an almost uniform gray field.
+            stripe=1-smooth(.14,.23,abs(((y+.105*x+.025*x*x)/.46)%1-.5))
+            shade=.030+.89*stripe
             if x<-1.55:
                 shade=.82
                 mask=abs(x+3.40+.20*(y-.40)**2)
@@ -339,25 +341,25 @@ def emperor(juvenile=False):
             'Continuous dorsal and anal membranes with raised rays','Rounded caudal fan; swept paired fins','Reduced eye structure specific to this life stage'],
         motion=dict(kind='fish',bendStart=-.4,tailRoot=tailroot),
         references=['https://reeflife.org/species/pomacanthus-imperator/','https://ciesm.org/atlas/fishes_2nd_edition/Pomacanthus_imperator.pdf','https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/06.html'])
-    meta['anatomyRevision']=3
+    meta['anatomyRevision']=4
     meta['description']=('A deep juvenile disc with a small head, thin caudal fan and long rounded dorsal/anal membranes.' if juvenile else
         'An oval adult angelfish with a small protractile mouth, shallow forehead concavity, extended soft dorsal fin and tapered pelvic rays.')
-    meta['features'][:2]=['Stage-specific compressed body and fin silhouette','A projecting mouth and anatomically placed eye points']
+    meta['features'][:2]=['Stage-specific steep forehead, full cheek and compressed trunk','A projecting mouth, preopercular spine and anatomically placed eyes']
     mesh=Mesh(key,meta,.116)
     anchors=[eye_uv,(eye_uv[0],1-eye_uv[1])]
     points,faces,uv,_=sample_surface(body,mesh.step,anchors=anchors,contours=(0.,.25,.5,.75))
     mesh.component('body',points,faces,[color(u,v,p) for (u,v),p in zip(uv,points)])
     if juvenile:
-        dorsal=[(0,-2.56,1.40,1.40),(.16,-1.90,1.76,2.26),(.36,-.90,2.04,2.80),
-            (.56,.25,1.98,2.90),(.75,1.25,1.0,2.72),(.88,1.94,.25,2.26),
-            (.96,2.29,.11,1.15),(1,2.39,.10,.10)]
-        anal=[(0,-2.07,-1.59,-1.59),(.2,-1.26,-1.84,-2.30),(.43,-.02,-1.83,-2.70),
-            (.66,1.13,-1.04,-2.70),(.84,1.96,-.23,-2.20),(.96,2.29,-.11,-1.0),(1,2.39,-.10,-.10)]
+        dorsal=[(0,-2.56,1.40,1.40),(.16,-1.90,1.76,2.23),(.36,-.90,2.04,2.52),
+            (.56,.25,1.98,2.58),(.75,1.25,1.0,2.49),(.88,1.94,.25,2.13),
+            (.96,2.29,.11,1.20),(1,2.39,.10,.10)]
+        anal=[(0,-2.07,-1.59,-1.59),(.2,-1.26,-1.84,-2.22),(.43,-.02,-1.83,-2.48),
+            (.66,1.13,-1.04,-2.49),(.84,1.96,-.23,-2.06),(.96,2.29,-.11,-1.0),(1,2.39,-.10,-.10)]
         tail=[(0,-.76,2.98,2.98),(.15,-.65,2.48,3.42),(.5,0,2.29,3.56),(.85,.65,2.48,3.42),(1,.76,2.98,2.98)]
         tailcolor=lambda u,v,p:fish_gray(.39+.10*math.cos(v*TAU)**2)
     else:
-        dorsal=[(0,-3.02,1.39,1.39),(.16,-2.14,1.77,2.12),(.35,-.91,1.99,2.42),
-            (.55,.36,1.68,2.40),(.73,1.42,.65,2.13),(.87,2.14,.18,1.63),
+        dorsal=[(0,-3.02,1.39,1.39),(.16,-2.14,1.77,2.13),(.35,-.91,1.99,2.30),
+            (.55,.36,1.68,2.31),(.73,1.42,.65,2.10),(.87,2.14,.18,1.63),
             (.95,2.47,.11,1.18),(1,2.59,.10,.10)]
         anal=[(0,-1.87,-1.64,-1.64),(.19,-.94,-1.86,-2.08),(.43,.27,-1.60,-2.30),
             (.66,1.35,-.80,-2.22),(.84,2.06,-.20,-1.72),(.95,2.46,-.11,-.70),(1,2.59,-.10,-.10)]
@@ -371,7 +373,18 @@ def emperor(juvenile=False):
         pivot=[-1.75,-.10,side*(.43 if juvenile else .55)];pivots[str(side)]=pivot
         fish_paired_fin(mesh,'pectoral',side,pivot,.63,.58,1.12,lambda u,v,p:fish_gray(.55),rays=20)
         pivot=[-1.31,-1.62,side*.25];pelvic[str(side)]=pivot
-        fish_paired_fin(mesh,'pelvic',side,pivot,.16,.55 if juvenile else .86,.80,color,rays=12)
+        fish_paired_fin(mesh,'pelvic',side,pivot,.11,.52 if juvenile else .92,.58,color,rays=12)
+        # A small posteriorly directed preopercular spine, characteristic of
+        # angelfishes; its root overlaps the cheek, not an ornamental dot line.
+        target=(gill_x(-.55),-.55,side*.45)
+        bodypart=mesh.parts[0]
+        root=min(mesh.positions[:bodypart['count']],key=lambda p:math.dist(p,target))
+        points=[(root[0]-.035,root[1]-.04,root[2]-.015*side),
+            (root[0]-.035,root[1]+.045,root[2]-.015*side),
+            (root[0]-.035,root[1],root[2]+.025*side),
+            (root[0]+.24,root[1]-.12,root[2]+.035*side)]
+        mesh.component(f'opercular_spine_{side}',points,[(0,1,2),(0,3,1),(1,3,2),(2,3,0)],
+            [fish_gray(.28)]*4,pointSize=.72)
         fish_mark_eye(mesh,body,(eye_uv[0],eye_uv[1] if side==1 else 1-eye_uv[1]),side,key)
     meta['motion'].update(pectoralPivots=pivots,pelvicPivots=pelvic)
     dorsal_mid=dorsal[len(dorsal)//2];anal_mid=anal[len(anal)//2]

@@ -11,8 +11,9 @@
   const presets = {
     vaquita: {kind:'cetacean',period:10.8,strokeCycles:4,bank:.055,bend:.61,feather:.39,lag:.53,trim:.022,flipper:.065,bendStart:-.6,tailPivot:[3.15,0,0],root:[-2.10,-.42,.58]},
     orca: {kind:'cetacean',period:15.2,strokeCycles:4,bank:.040,bend:.58,feather:.40,lag:.48,trim:.020,flipper:.060,bendStart:-.45,tailPivot:[3.45,0,0],root:[-2.05,-.53,.77]},
-    'emperor-juvenile': {kind:'fish',period:2.3,bend:.15,feather:.18,lag:.85,trim:.008,flipper:.32,pelvic:.045,finWave:.13,sway:.030,bendStart:.6,tailPivot:[3.0,0,0]},
-    'emperor-adult': {kind:'fish',period:2.8,bend:.17,feather:.20,lag:.85,trim:.008,flipper:.30,pelvic:.045,finWave:.13,sway:.030,bendStart:.6,tailPivot:[3.0,0,0]},
+    'emperor-juvenile': {kind:'fish',period:2.3,bend:.15,feather:.18,lag:.85,trim:.008,flipper:.34,pelvic:.045,finWave:.16,sway:.035,bendStart:.6,tailPivot:[3.0,0,0]},
+    'emperor-adult': {kind:'fish',period:2.8,bend:.17,feather:.20,lag:.85,trim:.008,flipper:.32,pelvic:.045,finWave:.16,sway:.035,bendStart:.6,tailPivot:[3.0,0,0]},
+    'emperor-family': {kind:'school',period:24},
     pike: {kind:'fish',period:3.1,bend:.29,feather:.27,lag:1.05,trim:.009,flipper:.085,pelvic:.040,finWave:.10,sway:.018,bendStart:-1.1,tailPivot:[3.5,0,0]},
     'clownfish-darwin': {kind:'fish',period:2.4,bend:.18,feather:.23,lag:.85,trim:.012,flipper:.21,pelvic:.035,pectoralRate:2,bendStart:.2,tailPivot:[2.8,0,0]},
     'clownfish-darwin-pair': {kind:'pair',period:14.4},
@@ -27,11 +28,12 @@
       const base=presets[model.id] || {kind:'static',period:12};
       this.config={...base};
       const kind=this.motion.kind || this.motion.type;
-      if(kind && ['cetacean','fish','pair','rigid','molecule','static'].includes(kind))this.config.kind=kind;
+      if(kind && ['cetacean','fish','pair','school','rigid','molecule','static'].includes(kind))this.config.kind=kind;
       if(model.id==='insulin')this.config.kind='molecule';
-      this.variant='cruise';
-      this.variants=model.id==='pike'?[{id:'cruise',label:'Cruise'},{id:'darting',label:'Predatory dart'}]:[{id:'cruise',label:'Default motion'}];
+      this.variant=model.id==='pike'?'sequence':'cruise';
+      this.variants=model.id==='pike'?[{id:'sequence',label:'Cruise + predatory dart'},{id:'cruise',label:'Steady cruise'}]:[{id:'cruise',label:'Default motion'}];
       this.cruisePeriod=this.config.period;
+      if(model.id==='pike')this.config.period=24;
       this.framingRadius=null;
       this.positions=new Float32Array(model.positions);
       this.normals=new Float32Array(model.normals || model.positions.length);
@@ -94,7 +96,7 @@
       const tail=this.motion.tailPivot ?? this.motion.tailRoot ?? this.config.tailPivot ?? [3.5,0,0];
       this.tail=typeof tail==='number'?[tail,0,0]:tail;
       this.members=[];
-      if(this.config.kind==='pair') {
+      if(this.config.kind==='pair' || this.config.kind==='school') {
         for(const [index,member] of (model.members || this.motion.members || []).entries()) {
           const localPositions=model.positions.slice(member.start*3,(member.start+member.count)*3);
           for(let i=0;i<localPositions.length;i++)localPositions[i]=(localPositions[i]-member.center[i%3])/member.scale;
@@ -105,15 +107,16 @@
           }
           const parts=this.parts.filter(part=>part.name.startsWith(member.partPrefix)).map(part=>({
             ...part,name:part.name.slice(member.partPrefix.length),start:part.start-member.start,pivot:undefined}));
-          const localModel={id:'clownfish-darwin',positions:localPositions,normals:model.normals.slice(member.start*3,(member.start+member.count)*3),
+          const localModel={id:member.sourceId || 'clownfish-darwin',positions:localPositions,normals:model.normals.slice(member.start*3,(member.start+member.count)*3),
             triangles:new Uint32Array(triangles),pointCount:member.count,parts,motion:member.motion};
           const rig=new window.DotmodelsNewMotion(localModel);
-          rig.config.period=index===0?2.4:1.8;
-          this.members.push({...member,rig,phaseOffset:index===0?.25:1.65,burstOffset:index===0?0:1.1});
+          rig.config.period=this.config.kind==='school'?this.config.period/member.strokeCycles:index===0?2.4:1.8;
+          this.members.push({...member,rig,phaseOffset:member.phaseOffset ?? (index===0?.25:1.65),burstOffset:index===0?0:1.1});
         }
         // Fixed complete-orbit framing, independent of the instantaneous pose.
-        this.framingRadius=4.6;
+        this.framingRadius=this.config.kind==='school'?5.4:4.8;
       }
+      if(model.id==='pike') { this.buildPikePath(); this.framingRadius=8; }
     }
 
     update(time) {
@@ -125,6 +128,7 @@
       const kind=this.config.kind;
       if(kind==='cetacean' || kind==='fish')this.aquatic(phase,kind==='fish');
       else if(kind==='pair')this.pair(time,phase);
+      else if(kind==='school')this.school(time,phase);
       else if(kind==='molecule')this.molecule(phase);
       else if(kind==='rigid')this.rigid(phase);
       else this.positions.set(this.model.positions);
@@ -133,15 +137,12 @@
     }
 
     setVariant(id) {
+      if(id==='darting')id='sequence';
       if(!this.variants.some(item=>item.id===id))return false;
       if(this.variant===id)return false;
-      this.variant=id;this.config.period=id==='darting'?14:this.cruisePeriod;
+      this.variant=id;this.config.period=id==='sequence'?24:this.cruisePeriod;
       this.framingRadius=null;
-      if(id==='darting') {
-        let radius=0;
-        for(let i=0;i<this.model.positions.length;i+=3)radius=Math.max(radius,Math.hypot(this.model.positions[i],this.model.positions[i+1],this.model.positions[i+2]));
-        this.framingRadius=radius+2.5;
-      }
+      if(id==='sequence')this.framingRadius=8;
       this.lastTime=NaN;
       return true;
     }
@@ -153,11 +154,16 @@
       const pulseIntegral=p=>.4*(56/70*Math.sin(2*p+offset)+28/140*Math.sin(4*p+2*offset)+8/210*Math.sin(6*p+3*offset)+1/280*Math.sin(8*p+4*offset));
       const travel=phase+pulseIntegral(phase)-pulseIntegral(0);
       const theta=2.45+index*Math.PI+travel,co=Math.cos(theta),si=Math.sin(theta);
-      const center=[.16+2.2*co,.065+.75*co,.05+2.2*si];
+      const center=[.16+2.2*co,.065+.75*co+.08*Math.sin(2*phase+index*1.7),.05+2.2*si];
       const tangent=[-2.2*si,-.75*si,2.2*co];
-      const aft=unit(tangent.map(v=>-v)),lateral=unit(cross(aft,[0,1,0])),up=cross(lateral,aft);
+      const baseAft=unit(tangent.map(v=>-v)),lateral=unit(cross(baseAft,[0,1,0])),baseUp=cross(lateral,baseAft);
+      // A small independent pitch is an exploratory look, layered over the
+      // trajectory heading. It does not replace the established position swap.
+      const pitch=.085*Math.sin(2*phase+index*1.7)+.028*Math.sin(3*phase-.6*index);
+      const cp=Math.cos(pitch),sp=Math.sin(pitch);
+      const aft=baseAft.map((v,k)=>v*cp+baseUp[k]*sp),up=baseUp.map((v,k)=>v*cp-baseAft[k]*sp);
       const rate=.6+(128*.4/35)*((1+Math.cos(2*phase+offset))/2)**4;
-      return {center,aft,up,lateral,travel,rate,theta};
+      return {center,aft,up,lateral,travel,rate,theta,pitch};
     }
 
     pair(time,phase) {
@@ -175,38 +181,80 @@
       }
     }
 
-    dartFrame(phase) {
-      const t=phase/TAU*14;
-      let x=1.4,z=-.7,yaw=t>=13.8?-TAU:0,stage='stalk';
-      if(t>=1.8 && t<2.75)stage='prepare';
-      if(t>=2.75 && t<4.4) {
-        stage=t<3.5?'strike':'coast';
-        const samples=[[2.75,0,0],[3.03,1,5],[3.50,2.4,1],[4.40,2.8,0]];
-        let j=0;while(j<samples.length-2 && t>samples[j+1][0])j++;
-        const a=samples[j],b=samples[j+1],dt=b[0]-a[0],u=(t-a[0])/dt,d=b[1]-a[1],v0=a[2]*dt,v1=b[2]*dt;
-        const displacement=a[1]+v0*u+(10*d-6*v0-4*v1)*u**3+(-15*d+8*v0+7*v1)*u**4+(6*d-3*v0-3*v1)*u**5;
-        x=1.4-displacement;
-      } else if(t>=4.4 && t<7.4) {
-        stage='turn';const u=smooth((t-4.4)/3);yaw=-Math.PI*u;x=-1.4-.7*Math.sin(Math.PI*u);z=-.7*Math.cos(Math.PI*u);
-      } else if(t>=7.4 && t<10.8) {
-        stage='return';const u=smooth((t-7.4)/3.4);yaw=-Math.PI;x=-1.4+2.8*u;z=.7;
-      } else if(t>=10.8 && t<13.8) {
-        stage='turn';const u=smooth((t-10.8)/3);yaw=-Math.PI-Math.PI*u;x=1.4+.7*Math.sin(Math.PI*u);z=.7*Math.cos(Math.PI*u);
+    school(time,phase) {
+      // Shared direction keeps a coherent group; each local body/fin clock and
+      // small station-keeping drift remain independent and close at 24 seconds.
+      const yaw=.14*Math.sin(phase),pitch=.045*Math.sin(2*phase+.3);
+      const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+      const aft=[cy*cp,sp,sy*cp],up=[-cy*sp,cp,-sy*sp],lateral=[-sy,0,cy];
+      const shift=[.24*Math.sin(phase+.4),.10*Math.sin(phase*2),.12*Math.cos(phase)];
+      this.frame={aft,up,lateral,center:shift};
+      for(const [index,member] of this.members.entries()) {
+        member.rig.update(time+member.phaseOffset*member.rig.config.period/TAU);
+        const drift=[.09*Math.sin(phase*2+index*1.3),.055*Math.sin(phase*3+index*.9),.07*Math.sin(phase*2+index*1.7)];
+        const center=member.center.map((v,k)=>v+drift[k]);
+        member.frame={center:center.map((v,k)=>shift[k]+center[0]*aft[k]+center[1]*up[k]+center[2]*lateral[k]),aft,up,lateral,localCenter:center};
+        const pose=member.rig.positions;
+        for(let i=0;i<member.count;i++) {
+          const local=i*3,k=(member.start+i)*3;
+          const x=center[0]+pose[local]*member.scale,y=center[1]+pose[local+1]*member.scale,z=center[2]+pose[local+2]*member.scale;
+          for(let d=0;d<3;d++)this.positions[k+d]=shift[d]+x*aft[d]+y*up[d]+z*lateral[d];
+        }
       }
-      return {time:t,x,z,yaw,stage};
+    }
+
+    pikeHeading(q) {
+      q=((q%1)+1)%1;
+      // Long straight sections bracket two smooth half-turns. Curvature and
+      // its derivative vanish at the joins, avoiding an abrupt corner.
+      if(q<.34)return 0;
+      if(q<.5)return -Math.PI*smooth((q-.34)/.16);
+      if(q<.84)return -Math.PI;
+      return -Math.PI-Math.PI*smooth((q-.84)/.16);
+    }
+
+    buildPikePath() {
+      const n=2048,length=12;
+      this.pikePath=new Float64Array((n+1)*2);this.pikePathSamples=n;
+      let x=0,z=0;
+      for(let i=1;i<=n;i++) {
+        const a=this.pikeHeading((i-.5)/n);
+        x-=length/n*Math.cos(a);z-=length/n*Math.sin(a);
+        this.pikePath[i*2]=x;this.pikePath[i*2+1]=z;
+      }
+      const xs=[],zs=[];
+      for(let i=0;i<=n;i++){xs.push(this.pikePath[i*2]);zs.push(this.pikePath[i*2+1]);}
+      const cx=(Math.min(...xs)+Math.max(...xs))/2,cz=(Math.min(...zs)+Math.max(...zs))/2;
+      for(let i=0;i<=n;i++){this.pikePath[i*2]-=cx;this.pikePath[i*2+1]-=cz;}
+    }
+
+    dartFrame(phase) {
+      // Positive path speed everywhere: cruise → straight strike → coast →
+      // ordinary swimming through the turn. No position or pose reset.
+      const t=phase/TAU*24,burstProgress=smooth((t-5)/1.1);
+      const progress=.89*t/24+.11*burstProgress,q=((progress%1)+1)%1;
+      const sample=q*this.pikePathSamples,j=Math.min(this.pikePathSamples-1,Math.floor(sample)),f=sample-j;
+      const x=this.pikePath[j*2]+(this.pikePath[(j+1)*2]-this.pikePath[j*2])*f;
+      const z=this.pikePath[j*2+1]+(this.pikePath[(j+1)*2+1]-this.pikePath[j*2+1])*f;
+      const u=clamp((t-5)/1.1,0,1),speed=12*(.89/24+.11/1.1*30*u*u*(1-u)*(1-u));
+      const stage=t<4?'cruise':t<5?'prepare':t<6.1?'strike':t<7.6?'coast':'cruise';
+      const strokePhase=TAU*(8*t/24+2*smooth((t-4.8)/2.6));
+      return {time:t,x,z,yaw:this.pikeHeading(q),stage,progress,speed,strokePhase};
     }
 
     buildDartCurve(phase) {
-      const t=phase/TAU*14,N=this.samples,ds=(this.tail[0]-this.start)/N;
-      const prep=smooth((t-1.8)/.95)*(1-smooth((t-2.75)/.18));
-      const burst=smooth((t-2.72)/.16)*(1-smooth((t-3.55)/.85));
+      const frame=this.dartFrame(phase),t=frame.time,N=this.samples,c=this.config,ds=(this.tail[0]-this.start)/N;
+      this.frame=frame;
+      const prep=smooth((t-4)/.9)*(1-smooth((t-5)/.22));
+      const burst=smooth((t-4.9)/.28)*(1-smooth((t-6.0)/1.5));
       this.curveX[0]=this.start;this.curveY[0]=0;
       for(let i=0;i<=N;i++) {
-        const u=i/N;
-        const cruise=.10*u*u*Math.sin(phase*5-this.config.lag*u);
-        const coil=.80*prep*u**1.4*Math.sin(TAU*u);
-        const stroke=.65*burst*u*u*Math.sin((t-2.75)*TAU*3.3-1.8*u);
-        this.curveAngle[i]=cruise+coil+stroke;
+        const u=i/N,stroke=frame.strokePhase;
+        const bend=(c.bend+.25*burst)*u*u*Math.sin(stroke-c.lag*u);
+        const tailAngle=-(c.feather+.24*burst)*Math.cos(stroke-c.lag);
+        const cruise=bend+smooth((u-.76)/.24)*(tailAngle-bend);
+        const coil=.45*prep*u**1.4*Math.sin(TAU*u);
+        this.curveAngle[i]=cruise+coil;
         if(i){const angle=(this.curveAngle[i-1]+this.curveAngle[i])/2;this.curveX[i]=this.curveX[i-1]+ds*Math.cos(angle);this.curveY[i]=this.curveY[i-1]+ds*Math.sin(angle);}
       }
       this.ds=ds;
@@ -271,7 +319,7 @@
     }
 
     buildCurve(phase) {
-      if(this.variant==='darting'){this.buildDartCurve(phase);return;}
+      if(this.variant==='sequence'){this.buildDartCurve(phase);return;}
       const c=this.config,N=this.samples,ds=(this.tail[0]-this.start)/N;
       const tailAngle=-c.feather*Math.cos(phase-c.lag);
       this.curveX[0]=this.start;this.curveY[0]=0;
@@ -293,7 +341,7 @@
       const cyclePhase=phase;
       if(!fish)phase*=this.config.strokeCycles || 1;
       this.buildCurve(phase);
-      if(this.variant==='darting')phase=cyclePhase*5;
+      if(this.variant==='sequence')phase=this.frame.strokePhase;
       const c=this.config,src=this.model.positions,out=this.positions,N=this.samples;
       const trim=-c.trim*Math.sin(phase-c.lag*.6),ct=Math.cos(trim),st=Math.sin(trim);
       const heave=fish?0:-.018*Math.sin(phase-c.lag*.6);
@@ -314,8 +362,8 @@
       for(let i=0;i<this.count;i++) {
         const k=i*3,pi=this.vertexPart[i],part=this.parts[pi];
         let x=src[k],y=src[k+1],z=src[k+2];
-        if(this.variant==='darting' && (this.motion.jawParts || ['jaw']).includes(part?.name) && this.motion.jawPivot) {
-          const t=cyclePhase/TAU*14,open=.13*smooth((t-2.83)/.12)*(1-smooth((t-3.22)/.20));
+        if(this.variant==='sequence' && (this.motion.jawParts || ['jaw']).includes(part?.name) && this.motion.jawPivot) {
+          const t=this.frame.time,open=.07*smooth((t-5.16)/.16)*(1-smooth((t-5.75)/.30));
           const pivot=this.motion.jawPivot,dx=x-pivot[0],dy=y-pivot[1],co=Math.cos(open),si=Math.sin(open);
           x=pivot[0]+dx*co-dy*si;y=pivot[1]+dx*si+dy*co;
         }
@@ -362,8 +410,8 @@
           out[k]=x*ct-y*st;out[k+1]=yy*co-z*si;out[k+2]=yy*si+z*co;
         }
       }
-      if(this.variant==='darting') {
-        const frame=this.dartFrame(cyclePhase),co=Math.cos(frame.yaw),si=Math.sin(frame.yaw);
+      if(this.variant==='sequence') {
+        const frame=this.frame,co=Math.cos(frame.yaw),si=Math.sin(frame.yaw);
         this.frame=frame;
         for(let i=0;i<this.count;i++) {
           const k=i*3,x=out[k],z=out[k+2];

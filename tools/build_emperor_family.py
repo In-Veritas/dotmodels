@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def build_family():
     meta=dict(name='Emperor angelfish group',scientificName='Pomacanthus imperator',
         referenceLengthM=.35,referenceLabel='Three juveniles and one adult · comparative life-stage study',
-        description='Three smaller juveniles with pale concentric circles swim beside one larger striped adult.',
+        description='Three smaller juveniles with pale concentric circles weave above, below and alongside one larger striped adult.',
         features=['Three juvenile members and one adult with separate fin rhythms',
             'Juvenile pale concentric circles versus adult horizontal stripes',
             'Stage-specific forehead, compressed trunk, operculum and fin silhouettes',
@@ -21,14 +21,14 @@ def build_family():
         references=['https://reeflife.org/species/pomacanthus-imperator/',
             'https://ciesm.org/atlas/fishes_2nd_edition/Pomacanthus_imperator.pdf'],
         referenceNotes='The coordinated group is an illustrative comparison requested by the user; it is not a claim of a typical mixed-age family school in nature.',
-        anatomyRevision=4,motion=dict(kind='school',period=24),members=[])
+        anatomyRevision=4,motion=dict(kind='school',period=32),members=[])
     mesh=Mesh('emperor-family',meta,.116)
     # Depth-separated lanes and unequal juvenile sizes keep the complete fins
     # clear of their neighbors, including during the local swimming strokes.
-    layout=[('emperor-adult',[-1.05,-.65,.20],.72,8,.50),
-        ('emperor-juvenile',[2.10,1.18,2.05],.34,10,2.10),
-        ('emperor-juvenile',[2.45,-1.42,-1.65],.30,12,4.20),
-        ('emperor-juvenile',[-.65,2.02,-1.62],.27,11,1.30)]
+    layout=[('emperor-adult',[-1.05,-.65,.20],.72,12,.50),
+        ('emperor-juvenile',[2.10,1.18,2.05],.34,16,2.10),
+        ('emperor-juvenile',[2.45,-1.42,-1.65],.30,18,4.20),
+        ('emperor-juvenile',[-.65,2.02,-1.62],.27,17,1.30)]
     sources={}
     for index,(source_id,center,scale,strokes,phase) in enumerate(layout):
         if source_id not in sources:

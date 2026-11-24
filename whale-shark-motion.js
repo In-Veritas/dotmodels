@@ -9,17 +9,20 @@
    this.model=model;this.motion=model.motion||{};
    this.config={kind:'whale-shark',period:12,strokeCycles:4};
    this.positions=new Float32Array(model.positions);this.normals=new Float32Array(model.normals);
+   this.feeding=this.motion.feeding||null;this.closedDeltas=new Float32Array(model.positions.length);
+   if(this.feeding)for(let i=0,d=this.feeding.closedDeltas;i<d.length;i+=4){const k=d[i]*3;this.closedDeltas[k]=d[i+1];this.closedDeltas[k+1]=d[i+2];this.closedDeltas[k+2]=d[i+3];}
    this.parts=model.parts;this.vertexPart=new Int16Array(model.positions.length/3);
    this.parts.forEach((p,j)=>this.vertexPart.fill(j,p.start,p.start+p.count));
    this.start=this.motion.bendStart??-1.45;this.tail=this.motion.tailPivot||[3.48,0,0];
    this.samples=192;this.curveX=new Float64Array(193);this.curveZ=new Float64Array(193);this.angle=new Float64Array(193);
-   this.lastTime=NaN;this.variants=[{id:'cruise',label:'Slow cruising'}];this.variant='cruise';
+   this.lastTime=NaN;this.variants=[{id:'cruise',label:'Cruising and filter feeding'}];this.variant='cruise';
    let radius=0;for(let i=0;i<model.positions.length;i+=3)radius=Math.max(radius,Math.hypot(...model.positions.subarray(i,i+3)));
    this.framingRadius=radius+.5;
   }
   update(time){
    if(!Number.isFinite(time))time=0;if(time===this.lastTime)return false;this.lastTime=time;
    const phase=((time/this.config.period)%1+1)%1*TAU,stroke=phase*4;
+   const feeding=this.feedingAt(time),closed=1-feeding.gape;this.feedingFrame=feeding;
    // A small slow modulation supplies variation without a sudden glide or
    // a stop/start reset. Most bending remains behind the pectoral insertion.
    const effort=.92+.08*Math.sin(phase-.5),N=this.samples,ds=(this.tail[0]-this.start)/N;
@@ -32,7 +35,7 @@
    }
    const src=this.model.positions,out=this.positions,headYaw=.009*Math.sin(stroke-.7),cy=Math.cos(headYaw),sy=Math.sin(headYaw),roll=.012*Math.sin(phase+.3),cr=Math.cos(roll),sr=Math.sin(roll);
    for(let i=0;i<this.vertexPart.length;i++){
-    const k=i*3,part=this.parts[this.vertexPart[i]];let x=src[k],y=src[k+1],z=src[k+2];
+    const k=i*3,part=this.parts[this.vertexPart[i]];let x=src[k]+this.closedDeltas[k]*closed,y=src[k+1]+this.closedDeltas[k+1]*closed,z=src[k+2]+this.closedDeltas[k+2]*closed;
     const paired=part.name.startsWith('pectoral_')||part.name.startsWith('pelvic_');
     if(paired){
      const root=part.pivot,side=z<0?-1:1,span=part.name.startsWith('pectoral')?1.70:.70;
@@ -54,9 +57,19 @@
    }
    this.rebuildNormals();this.flowFrame=this.flowAt(time);return true;
   }
+  feedingAt(time){
+   const t=((time%12)+12)%12;
+   if(!this.feeding)return {gape:0,stage:'cruise'};
+   const open=smooth((t-1.65)/1.95),close=1-smooth((t-6.8)/2);
+   // Suction/filtration is a broad gentle expansion with a quiet open dwell,
+   // then gradual recovery. A tiny intake modulation avoids a frozen plateau.
+   const dwell=smooth((t-3.6)/.7)*(1-smooth((t-6.1)/.7));
+   const gape=open*close*(1-.055*dwell*(.5-.5*Math.cos(TAU*(t-3.6)/2.5)));
+   return {gape,stage:t<1.65||t>8.8?'cruise':t<3.6?'intake':t<6.8?'filtering':'recovery'};
+  }
   flowAt(time){
    const speed=.52,cameraCenter=[-speed*time,0,0];
-   return {center:[0,0,0],worldCenter:cameraCenter,velocity:[-speed,0,0],displayVelocity:[0,0,0],cameraVelocity:[-speed,0,0],cameraCenter,forward:[-1,0,0],speed,stage:'cruise'};
+   return {center:[0,0,0],worldCenter:cameraCenter,velocity:[-speed,0,0],displayVelocity:[0,0,0],cameraVelocity:[-speed,0,0],cameraCenter,forward:[-1,0,0],speed,stage:this.feedingAt(time).stage};
   }
   rebuildNormals(){
    const n=this.normals,p=this.positions,t=this.model.triangles;n.fill(0);

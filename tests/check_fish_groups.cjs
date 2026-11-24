@@ -33,18 +33,35 @@ for(const member of m.members){
   const source=load(member.sourceId).model;assert.equal(source.pointCount,member.count);
   for(let i=0;i<source.positions.length;i++)assert.ok(Math.abs(m.positions[member.start*3+i]-(member.center[i%3]+member.scale*source.positions[i]))<5e-7,'Source mesh used without extra decorative sampling');
 }
-const source=new Float32Array(m.positions);let schoolClearance=Infinity,schoolRadius=0,initial;
+const source=new Float32Array(m.positions);let schoolClearance=Infinity,schoolRadius=0,initial,maxSchoolFlowError=0,maxAvoidance=0;
+const excursions=r.members.slice(1).map(()=>({x:[Infinity,-Infinity],y:[Infinity,-Infinity],z:[Infinity,-Infinity]}));
 for(let frame=0;frame<=120;frame++){
   r.update(frame/120*r.config.period);if(!frame)initial=new Float32Array(r.positions);
   assert.ok(r.positions.every(Number.isFinite));
-  const axes=[r.frame.aft,r.frame.up,r.frame.lateral];
-  for(let a=0;a<r.members.length;a++)for(let b=a+1;b<r.members.length;b++)schoolClearance=Math.min(schoolClearance,separation(r.positions,r.members[a],r.members[b],axes));
+  for(let a=0;a<r.members.length;a++)for(let b=a+1;b<r.members.length;b++){
+    const aa=[r.members[a].frame.aft,r.members[a].frame.up,r.members[a].frame.lateral],bb=[r.members[b].frame.aft,r.members[b].frame.up,r.members[b].frame.lateral];
+    const axes=[...aa,...bb,...aa.flatMap(x=>bb.map(y=>cross(x,y)))];
+    schoolClearance=Math.min(schoolClearance,separation(r.positions,r.members[a],r.members[b],axes));
+  }
   for(let i=0;i<r.positions.length;i+=3)schoolRadius=Math.max(schoolRadius,Math.hypot(r.positions[i],r.positions[i+1],r.positions[i+2]));
+  const time=frame/120*r.config.period,previous=r.flowAt(time-.0001),next=r.flowAt(time+.0001);
+  r.members.forEach((member,index)=>{
+    const f=member.frame;maxAvoidance=Math.max(maxAvoidance,f.avoidance);
+    assert.ok(dot(f.aft,f.forward)<-.999999,'Each fish heads along its own physical path');
+    assert.ok(f.speed>.6,'School members keep swimming through turns');
+    assert.ok(Math.abs(f.strokeRate/f.speed-member.strokeCycles/member.strokeClock.total)<1e-12);
+    for(let k=0;k<3;k++)maxSchoolFlowError=Math.max(maxSchoolFlowError,Math.abs((next.members[index].worldCenter[k]-previous.members[index].worldCenter[k])/.0002-f.velocity[k]));
+    if(index)for(const [k,axis] of ['x','y','z'].entries()){
+      const value=f.center[k]-r.members[0].frame.center[k],range=excursions[index-1][axis];range[0]=Math.min(range[0],value);range[1]=Math.max(range[1],value);
+    }
+  });
 }
 assert.ok(schoolClearance>.1,`School clearance ${schoolClearance}`);
 assert.ok(schoolRadius<r.framingRadius,'Fixed school framing contains all geometry');
 assert.ok(r.positions.every((v,i)=>Math.abs(v-initial[i])<1e-5));assert.ok(equalSource(source,m.positions));
-results.school={members:4,period:r.config.period,minimumSeparatingGap:schoolClearance,maxRadius:schoolRadius,framingRadius:r.framingRadius,sourceUnchanged:true};
+assert.ok(maxAvoidance>.1&&maxSchoolFlowError<.001,'Neighbour response and water motion reach the actual trajectories');
+for(const range of excursions){assert.ok(range.x[0]<-1&&range.x[1]>1,'Juvenile advances and falls back');assert.ok(range.y[0]<-2.5&&range.y[1]>2.5,'Juvenile passes below and above adult');assert.ok(range.z[0]<-1.5&&range.z[1]>1.5,'Depth crossing is real, not a 2D shift');}
+results.school={members:4,period:r.config.period,minimumSeparatingGap:schoolClearance,maxRadius:schoolRadius,framingRadius:r.framingRadius,sourceUnchanged:true,excursions,maxAvoidance,maxSchoolFlowError};
 
 const pair=load('clownfish-darwin-pair');let pairClearance=Infinity,minPitch=Infinity,maxPitch=-Infinity,maxRadius=0,maxHeadingAngle=0,maxFlowError=0;
 assert.equal(pair.rig.config.period,14.4);
@@ -119,7 +136,7 @@ assert.deepEqual(p.flowAt(3.123),p.flowAt(3.123),'Flow is independent of update/
 // posterior recovery. Use the identical burst with only feeding channels off
 // as the counterfactual, so forward travel and body bends cancel out.
 const closed=load('pike').rig,feedingFrame=closed.dartFrame.bind(closed);
-closed.dartFrame=(...args)=>({...feedingFrame(...args),jawAngle:0,cranialElevation:0,buccalExpansion:0,hyoidDepression:0,opercularExpansion:0});
+closed.dartFrame=(...args)=>({...feedingFrame(...args),jawAngle:0,cranialElevation:0,buccalExpansion:0,hyoidDepression:0,opercularExpansion:0,gularExpansion:0});
 const nearest=(name,target)=>{const part=p.parts.find(a=>a.name===name);let result=part.start,best=Infinity;for(let i=part.start;i<part.start+part.count;i++){const d=target.reduce((sum,v,k)=>sum+(p.model.positions[i*3+k]-v)**2,0);if(d<best){best=d;result=i;}}return result;};
 const upper=nearest('body',[-4.65,.12,.12]),lower=nearest('jaw',[-4.65,-.2,.12]);
 const left=nearest('body',[-2.6,-.08,-.50]),right=nearest('body',[-2.6,-.08,.50]);

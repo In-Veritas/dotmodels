@@ -23,7 +23,7 @@
       "pointCount": 6260
     },
     "emperor-family": {
-      "visiblePixels": 9465,
+      "visiblePixels": 9525,
       "pointCount": 23720
     },
     "pike": {
@@ -55,15 +55,15 @@
       "pointCount": 25575
     },
     "whale-shark": {
-      "visiblePixels": 4162,
-      "pointCount": 6791
+      "visiblePixels": 4336,
+      "pointCount": 7512
     },
     "euphyllia-glabrescens": {
-      "visiblePixels": 10189,
+      "visiblePixels": 9809,
       "pointCount": 11948
     },
     "corallium-rubrum": {
-      "visiblePixels": 18260,
+      "visiblePixels": 17683,
       "pointCount": 21746
     }
   },
@@ -91,7 +91,7 @@
       "appError": null
     },
     {
-      "visible": 8145,
+      "visible": 8138,
       "minX": 358,
       "maxX": 645,
       "minY": 99,
@@ -102,11 +102,11 @@
       "appError": null
     },
     {
-      "visible": 8032,
+      "visible": 7956,
       "minX": 350,
       "maxX": 643,
       "minY": 98,
-      "maxY": 185,
+      "maxY": 181,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
@@ -151,7 +151,7 @@
   },
   "originalPages": {
     "whales.html": 3857,
-    "swim.html": 3679,
+    "swim.html": 3692,
     "render.html": 599
   },
   "passed": true,

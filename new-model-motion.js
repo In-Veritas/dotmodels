@@ -7,6 +7,11 @@
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const smooth = x => { const t = clamp(x, 0, 1); return t*t*t*(t*(t*6-15)+10); };
   const smoothRate = x => x<=0 || x>=1 ? 0 : 30*x*x*(1-x)*(1-x);
+  const feedingPulse=(time,start,peak,end)=>{
+    if(time<=start||time>=end)return 0;
+    const u=(time-start)/(end-start),mode=(peak-start)/(end-start),a=3,b=a*(1-mode)/mode;
+    return (u/mode)**a*((1-u)/(1-mode))**b;
+  };
   const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
   const unit = a => { const n=Math.hypot(...a)||1; return a.map(v=>v/n); };
   const presets = {
@@ -14,7 +19,7 @@
     orca: {kind:'cetacean',period:15.2,strokeCycles:4,bank:.040,bend:.58,feather:.40,lag:.48,trim:.020,flipper:.060,bendStart:-.45,tailPivot:[3.45,0,0],root:[-2.05,-.53,.77]},
     'emperor-juvenile': {kind:'fish',period:2.3,bend:.15,feather:.18,lag:.85,trim:.008,flipper:.34,pelvic:.045,finWave:.16,sway:.035,bendStart:.6,tailPivot:[3.0,0,0]},
     'emperor-adult': {kind:'fish',period:2.8,bend:.17,feather:.20,lag:.85,trim:.008,flipper:.32,pelvic:.045,finWave:.16,sway:.035,bendStart:.6,tailPivot:[3.0,0,0]},
-    'emperor-family': {kind:'school',period:24},
+    'emperor-family': {kind:'school',period:32},
     pike: {kind:'fish',period:3.1,bend:.29,feather:.27,lag:1.05,trim:.009,flipper:.085,pelvic:.040,finWave:.10,sway:.018,bendStart:-1.1,tailPivot:[3.5,0,0]},
     'clownfish-darwin': {kind:'fish',period:2.4,bend:.18,feather:.23,lag:.85,trim:.012,flipper:.21,pelvic:.035,pectoralRate:2,bendStart:.2,tailPivot:[2.8,0,0]},
     'clownfish-darwin-pair': {kind:'pair',period:14.4},
@@ -121,6 +126,7 @@
         for(const member of this.members){member.rig.start=-1.12;member.rig.turnBend=-.18;}
         this.buildPairStrokeClocks();
       }
+      if(this.config.kind==='school')this.buildSchoolPaths();
       // Use precisely the cruise camera fit. Its existing side margin already
       // contains this short feeding displacement; a radius override shrinks it.
       if(model.id==='pike')this.framingExtra=.46;
@@ -140,7 +146,7 @@
       else if(kind==='rigid')this.rigid(phase);
       else this.positions.set(this.model.positions);
       this.rebuildNormals();
-      if(this.model.id==='pike' || kind==='pair')this.flowFrame=this.flowAt(time);
+      if(this.model.id==='pike' || kind==='pair' || kind==='school')this.flowFrame=this.flowAt(time);
       return true;
     }
 
@@ -210,24 +216,95 @@
       }
     }
 
+    schoolTargets(time) {
+      const p=time/this.config.period*TAU;
+      const adult=[-.15+.18*Math.sin(p),-.08+.12*Math.sin(2*p),.10*Math.sin(p+.6)];
+      return [adult,...this.members.slice(1).map((member,j)=>{
+        const offset=j*TAU/3,angle=p+offset+.20*Math.sin(2*p+offset*1.3);
+        return [adult[0]+1.60*Math.sin(p+offset*.7)+.35*Math.sin(3*p+offset)+.30*(j-1),
+          adult[1]+(3.22+.12*Math.sin(p+offset))*Math.cos(angle),
+          adult[2]+(2.32+.12*Math.sin(2*p+offset))*Math.sin(angle)];
+      })];
+    }
+
+    schoolCenters(time) {
+      const centers=this.schoolTargets(time),future=this.schoolTargets(time+.65);
+      // Anticipate a neighbour's path, instead of attaching four fixed lanes
+      // to one transform. Juveniles yield more; the larger adult only trims.
+      const response=centers.map(()=>[0,0,0]);
+      for(let a=0;a<centers.length;a++)for(let b=a+1;b<centers.length;b++){
+        const radii=a===0?[4.5,3.1,1.65]:[2.7,2.15,1.15];
+        const delta=future[a].map((v,k)=>v-future[b][k]);
+        const distance=Math.hypot(...delta.map((v,k)=>v/radii[k]));
+        const near=smooth((1.65-distance)/.9),n=unit(delta.map((v,k)=>v/(radii[k]*radii[k])));
+        const drift=future[b].map((v,k)=>(v-centers[b][k])-(future[a][k]-centers[a][k]));
+        for(let k=0;k<3;k++){
+          const steer=.26*near*n[k]-.10*near*drift[k];
+          response[a][k]+=(a===0?.14:.5)*steer;
+          response[b][k]-=(a===0?.86:.5)*steer;
+        }
+      }
+      for(let i=0;i<centers.length;i++)for(let k=0;k<3;k++)centers[i][k]+=response[i][k];
+      // Smooth rounded exclusion volumes protect body/fin clearance. This is
+      // a display steering model, not a claim about wild mixed-age schooling.
+      for(let pass=0;pass<3;pass++)for(let a=0;a<centers.length;a++)for(let b=a+1;b<centers.length;b++){
+        const radii=a===0?[4.6,3.15,1.70]:[2.7,2.2,1.2];
+        const delta=centers[a].map((v,k)=>v-centers[b][k]);
+        const distance=Math.pow(delta.reduce((sum,v,k)=>sum+Math.pow(Math.abs(v)/radii[k],8),0),1/8);
+        const shift=.18*smooth((1.18-distance)/.28)/Math.max(.01,distance);
+        for(let k=0;k<3;k++){
+          centers[a][k]+=(a===0?.04:.5)*delta[k]*shift;
+          centers[b][k]-=(a===0?.96:.5)*delta[k]*shift;
+        }
+      }
+      return centers;
+    }
+
+    buildSchoolPaths() {
+      const n=768,dt=this.config.period/n;
+      this.schoolSpeed=1.55;
+      this.schoolPaths=this.members.map(()=>({positions:new Float64Array(n*3),tangents:new Float64Array(n*3),n,dt}));
+      for(let j=0;j<n;j++)this.schoolCenters(j*dt).forEach((center,i)=>this.schoolPaths[i].positions.set(center,j*3));
+      for(const path of this.schoolPaths)for(let j=0;j<n;j++)for(let k=0;k<3;k++)path.tangents[j*3+k]=(path.positions[((j+1)%n)*3+k]-path.positions[((j+n-1)%n)*3+k])/(2*dt);
+      this.members.forEach((member,i)=>{
+        const distance=new Float64Array(n+1),velocity=new Float64Array(n+1);
+        member.strokeCycles=[12,16,18,17][i];
+        for(let j=0;j<=n;j++)velocity[j]=this.schoolKinematics(i,j*dt).speed;
+        for(let j=1;j<=n;j++)distance[j]=distance[j-1]+dt*(velocity[j-1]+4*this.schoolKinematics(i,(j-.5)*dt).speed+velocity[j])/6;
+        member.strokeClock={distance,velocity,dt,total:distance[n],samples:n};
+      });
+    }
+
+    schoolKinematics(index,time) {
+      const path=this.schoolPaths[index],q=((time/this.config.period)%1+1)%1*path.n,j=Math.floor(q),next=(j+1)%path.n,f=q-j,f2=f*f,f3=f2*f;
+      const center=[],displayVelocity=[];
+      for(let k=0;k<3;k++){
+        const a=path.positions[j*3+k],b=path.positions[next*3+k],u=path.tangents[j*3+k],v=path.tangents[next*3+k];
+        center[k]=(2*f3-3*f2+1)*a+(-2*f3+3*f2)*b+path.dt*((f3-2*f2+f)*u+(f3-f2)*v);
+        displayVelocity[k]=((6*f2-6*f)*a+(-6*f2+6*f)*b)/path.dt+(3*f2-4*f+1)*u+(3*f2-2*f)*v;
+      }
+      const cameraVelocity=[-this.schoolSpeed,0,0],cameraCenter=cameraVelocity.map(v=>v*time),velocity=displayVelocity.map((v,k)=>v+cameraVelocity[k]);
+      const speed=Math.hypot(...velocity),forward=velocity.map(v=>v/speed),aft=forward.map(v=>-v),lateral=unit(cross(aft,[0,1,0])),up=cross(lateral,aft);
+      return {center,displayVelocity,velocity,worldCenter:center.map((v,k)=>v+cameraCenter[k]),cameraCenter,cameraVelocity,speed,forward,aft,up,lateral,pitch:Math.asin(forward[1])};
+    }
+
     school(time,phase) {
-      // Shared direction keeps a coherent group; each local body/fin clock and
-      // small station-keeping drift remain independent and close at 24 seconds.
-      const yaw=.14*Math.sin(phase),pitch=.045*Math.sin(2*phase+.3);
-      const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-      const aft=[cy*cp,sp,sy*cp],up=[-cy*sp,cp,-sy*sp],lateral=[-sy,0,cy];
-      const shift=[.24*Math.sin(phase+.4),.10*Math.sin(phase*2),.12*Math.cos(phase)];
-      this.frame={aft,up,lateral,center:shift};
-      for(const [index,member] of this.members.entries()) {
-        member.rig.update(time+member.phaseOffset*member.rig.config.period/TAU);
-        const drift=[.09*Math.sin(phase*2+index*1.3),.055*Math.sin(phase*3+index*.9),.07*Math.sin(phase*2+index*1.7)];
-        const center=member.center.map((v,k)=>v+drift[k]);
-        member.frame={center:center.map((v,k)=>shift[k]+center[0]*aft[k]+center[1]*up[k]+center[2]*lateral[k]),aft,up,lateral,localCenter:center};
+      this.frame={aft:[1,0,0],up:[0,1,0],lateral:[0,0,1],center:[0,0,0]};
+      for(const [index,member] of this.members.entries()){
+        const frame=this.schoolKinematics(index,time),clock=member.strokeClock,s=(phase/TAU)*clock.samples,j=Math.min(clock.samples-1,Math.floor(s)),f=s-j,f2=f*f,f3=f2*f;
+        const distance=clock.distance[j]*(2*f3-3*f2+1)+clock.distance[j+1]*(-2*f3+3*f2)+clock.dt*(clock.velocity[j]*(f3-2*f2+f)+clock.velocity[j+1]*(f3-f2));
+        frame.strokeProgress=distance/clock.total;frame.strokeRate=member.strokeCycles*frame.speed/clock.total;
+        const effort=clamp(frame.speed/(clock.total/this.config.period)-1,-.45,.65);
+        Object.assign(member.rig.config,{bend:.16*(1+.6*effort),feather:.20*(1+.5*effort),flipper:.34*(1+.5*effort),finWave:.17+.035*Math.max(0,effort)});
+        const left=this.schoolKinematics(index,time-.04),right=this.schoolKinematics(index,time+.04);
+        const turn=(right.forward[2]-left.forward[2])/.08;
+        member.rig.turnBend=clamp(-.16*turn,-.10,.10);
+        member.rig.update(frame.strokeProgress*member.strokeCycles*member.rig.config.period+member.phaseOffset*member.rig.config.period/TAU);
+        member.frame={...frame,localCenter:frame.center.slice(),avoidance:Math.hypot(...frame.center.map((v,k)=>v-this.schoolTargets(time)[index][k]))};
         const pose=member.rig.positions;
-        for(let i=0;i<member.count;i++) {
-          const local=i*3,k=(member.start+i)*3;
-          const x=center[0]+pose[local]*member.scale,y=center[1]+pose[local+1]*member.scale,z=center[2]+pose[local+2]*member.scale;
-          for(let d=0;d<3;d++)this.positions[k+d]=shift[d]+x*aft[d]+y*up[d]+z*lateral[d];
+        for(let i=0;i<member.count;i++){
+          const local=i*3,k=(member.start+i)*3,x=pose[local]*member.scale,y=pose[local+1]*member.scale,z=pose[local+2]*member.scale;
+          for(let d=0;d<3;d++)this.positions[k+d]=frame.center[d]+x*frame.aft[d]+y*frame.up[d]+z*frame.lateral[d];
         }
       }
     }
@@ -248,14 +325,15 @@
       // Capture expands from the oral aperture towards the gill chamber.
       // Stagger peaks and relaxation: never hold a rigid hinged mouth open.
       // Times are deliberately slowed for this illustrative cruise/burst loop.
-      const pulse=(start,peak,end)=>t<=peak?smooth((t-start)/(peak-start)):1-smooth((t-peak)/(end-peak));
+      const pulse=(start,peak,end)=>feedingPulse(t,start,peak,end);
       const jawAngle=.365*pulse(5.20,5.49,6.06);
       const cranialElevation=.085*pulse(5.23,5.53,6.11);
       const buccalExpansion=pulse(5.29,5.58,6.18);
       const hyoidDepression=pulse(5.28,5.60,6.22);
-      const opercularExpansion=pulse(5.38,5.72,6.36);
+      const opercularExpansion=pulse(5.38,5.84,6.36);
+      const gularExpansion=pulse(5.30,5.64,6.34);
       const stage=boost>0?'strike':t>=5.87&&t<9.7?'recenter':'cruise';
-      return {time:t,x,z,yaw,stage,progress,speed:Math.hypot(.42-displaySpeed,lateralSpeed),displaySpeed,lateralSpeed,strokePhase,boost,jawAngle,cranialElevation,buccalExpansion,hyoidDepression,opercularExpansion};
+      return {time:t,x,z,yaw,stage,progress,speed:Math.hypot(.42-displaySpeed,lateralSpeed),displaySpeed,lateralSpeed,strokePhase,boost,jawAngle,cranialElevation,buccalExpansion,hyoidDepression,opercularExpansion,gularExpansion};
     }
 
     buildDartCurve(phase) {
@@ -285,6 +363,11 @@
         const cameraCenter=cameraVelocity.map(v=>v*time),worldCenter=center.map((v,k)=>v+cameraCenter[k]);
         const velocity=[-.42+frame.displaySpeed,0,frame.lateralSpeed],speed=Math.hypot(...velocity);
         return {center,worldCenter,velocity,displayVelocity,cameraVelocity,cameraCenter,forward:velocity.map(v=>v/speed),speed,stage:frame.stage,jawAngle:frame.jawAngle};
+      }
+      if(this.config.kind==='school'){
+        const members=this.members.map((member,index)=>({...this.schoolKinematics(index,time),index,start:member.start,count:member.count}));
+        const cameraVelocity=[-this.schoolSpeed,0,0],cameraCenter=cameraVelocity.map(v=>v*time);
+        return {center:[0,0,0],worldCenter:cameraCenter,velocity:cameraVelocity,displayVelocity:[0,0,0],cameraVelocity,cameraCenter,forward:[-1,0,0],speed:this.schoolSpeed,members,stage:'school'};
       }
       if(this.config.kind==='pair') {
         const members=this.members.map((member,index)=>({...this.pairKinematics(index,time),index,start:member.start,count:member.count}));
@@ -406,6 +489,7 @@
             // Keep the dentary and its teeth rigid; the hinge follows a
             // small ventral displacement while soft throat tissue expands.
             x=pivot[0]+dx*co-dy*si;
+            x+=.014*f.gularExpansion;
             y=pivot[1]+dx*si+dy*co-.020*f.hyoidDepression;
           }else if(head){
             const skull=1-smooth((x+2.9)/1.05);
@@ -419,6 +503,16 @@
               const lateral=1-smooth((src[k+1]-.10)/.50),floor=1-smooth((src[k+1]+.60)/1.15);
               z*=1+lateral*(.14*f.buccalExpansion*cheek+.09*f.opercularExpansion*gill);
               y-=.10*f.hyoidDepression*cheek*floor+.020*f.opercularExpansion*gill*floor;
+              if(cheek>0&&f.gularExpansion>0){
+                // A small local pressure bulge travels backwards through the
+                // gular floor. Left/right timing differs by only a few ms;
+                // the bony jaws remain rigid and the snout never telescopes.
+                const along=clamp((src[k]+3.50)/1.65,0,1),side=Math.tanh(src[k+2]*3);
+                const pressure=f.gularExpansion*feedingPulse(f.time-.10*along-.012*side,5.30,5.60,6.21);
+                z*=1+.020*pressure*cheek*lateral;
+                y-=.018*pressure*cheek*floor;
+                x+=.009*pressure*cheek*floor;
+              }
             }
           }
         }

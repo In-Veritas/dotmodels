@@ -1,0 +1,80 @@
+DARWIN OCELLARIS PAIR — FOUR ANATOMICAL LABELS
+24 November 2026
+
+Scope
+  tools/build_clownfish_pair.py now exports four landmarks across the two
+  members, without eye labels or duplicated Larger/Smaller prefixes. The
+  stored model remains anatomyRevision=3; landmarkRevision=1 records this
+  metadata-only revision. No mesh, pigment, point-size, eye or rig change.
+
+Exact anchors (zero-based exported vertex indices)
+  Spinous dorsal fin | member 0 | member_0/dorsal     | vertex 1755
+  Pectoral fin       | member 0 | member_0/pectoral_1 | vertex 3198
+  White body bar     | member 1 | member_1/body       | vertex 4435
+  Rounded caudal fin | member 1 | member_1/caudal     | vertex 6092
+
+Every landmark exports its exact vertex, position, member and fully prefixed
+partName, plus an explanatory detail and source reference. The dorsal anchor
+is on the anterior spinous lobe, rather than the posterior soft-rayed lobe.
+The white-bar anchor is on a pale existing vertex of the middle body bar,
+not on a fin or eye. Two anchors belong to each member. Renderers must retain
+the explicit indices so the leaders follow the animated surface correctly.
+These four labels describe anatomy shared by both fish; their distribution
+does not imply that only one individual has a particular structure.
+
+Sources consulted in this revision
+  Roux et al. (2019), Staging and normal table of postembryonic development
+  of the clownfish (Amphiprion ocellaris), Developmental Dynamics 248:545-568.
+  https://doi.org/10.1002/dvdy.46
+  Primary developmental microscopy. Sections 3.3.1 and 3.3.3 distinguish the
+  paired pectoral fins, anterior dorsal spines and posterior dorsal soft rays;
+  the caudal fin contains soft rays. Fin counts describe the species, not a
+  claim that this reduced artistic mesh resolves every anatomical ray.
+
+  Salis et al. (2019), Developmental and comparative transcriptomic
+  identification of iridophore contribution to white barring in clownfish,
+  Pigment Cell & Melanoma Research 32:391-402.
+  https://doi.org/10.1111/pcmr.12766
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC6483885/
+  Primary microscopy, transcriptomics and experimental evidence that the
+  white bars of A. ocellaris contain densely packed iridophores. The label
+  identifies the body bar; individual pigment cells are not modelled.
+
+  D. J. Bray, Museums Victoria / Fishes of Australia, Amphiprion ocellaris.
+  https://fishesofaustralia.net.au/home/species/1275
+  Curated species account, meristics and photographs, retained from anatomy
+  revision 3; supporting reference for the existing adult fin silhouette.
+  Darwin-pair photographic provenance remains in docs/clownfish-anatomy-r3.txt.
+
+Generation and verification
+  Regenerated with: python3 tools/build_clownfish_pair.py
+  Same 6,736 vertices, 13,392 triangles and 20 closed overlapping components.
+  Compared all six arrays against a snapshot taken before this edit:
+  positions, normals, colors, sizes, triangles and lines are exactly equal
+  in JSON and byte-for-byte identical in the packed JS representation.
+  Metadata differences are restricted to landmarks, reference URLs and the
+  new landmarkRevision field. Members, motion data, eyes and parts are equal.
+  Existing tests/check_orca_clown_geometry.py verify('clownfish-darwin-pair')
+  passed: JS/JSON parity, finite unit normals, closed oriented components,
+  neutral pigment and both approved body-position hashes. Exact anchors,
+  member/part ownership and pale pigment at the bar were also checked.
+  No browser test was run for this metadata-only subtask. Rendering/selection
+  integration is owned by the main agent. No commit was made here.
+
+Related research supplied to the group-motion owner, with no rig edits
+  Fricke (1980), Juvenile-adult Colour Patterns and Coexistence in the
+  Territorial Coral Reef Fish Pomacanthus imperator, Marine Ecology 1:133-141.
+  https://doi.org/10.1111/j.1439-0485.1980.tb00215.x
+  Publisher abstract consulted: territorial juvenile/adult coexistence in
+  the Red Sea and divergent coloration. It does not establish parental
+  schooling or escort of juveniles.
+
+  Thresher (1982), Courtship and spawning in the emperor angelfish
+  Pomacanthus imperator, with comments on reproduction by other pomacanthid
+  fishes, Marine Biology 70:149-156.
+  https://doi.org/10.1007/BF00397679
+  Publisher abstract consulted: field observations at Enewetak, spawning
+  into the water column and male defence of harems. This is reproductive
+  social organization, not evidence for an adult caring for three juveniles.
+  The project's one-adult/three-juvenile arrangement remains an artistic
+  grouping requested by the user, not a biological parental-family claim.

@@ -1,0 +1,72 @@
+REFINED FEEDING AND REACTIVE DISPLAY PATHS — REVISION 23
+24 November 2026
+
+PIKE
+The 12.4 s sequence retains the approved steady cruise and short forward burst.
+Feeding channels now use normalized asymmetric beta envelopes: their peaks
+are rounded rather than flat-topped smoothstep joins. Mandible, cranial roof,
+cheeks and gill chamber still peak separately. Maximum jaw angle remains .365
+rad; the gill expansion now peaks later, at 5.84 s, and relaxes after closure.
+A small pressure deformation propagates backwards along the gular floor, with
+only .020 extra lateral scale, .018 vertical displacement and .009 posterior
+travel. A .012 s left/right delay avoids perfect mechanical symmetry. The
+lower bony jaw translates together by at most .014 units; its teeth remain
+rigidly attached. The head is not made into a protrusible feeding tube.
+Source mesh, forward transport and all cruise-only poses are unchanged.
+These amplitudes/timings are authored. Anatomical evidence and viewing limits
+remain documented in pike-feeding-r22.txt; no new feeding movie was fitted.
+
+EMPEROR GROUP
+A 32 s display loop replaces the nearly rigid four-member station arrangement.
+Three juveniles weave vertically and in depth around the adult, advance and
+fall back relative to it, and follow separate varying paths. The animal's
+forward physical velocity includes the shared moving water frame (-1.55 X
+units/s), so a fish falling behind on screen is still swimming forwards.
+
+Neighbour anticipation samples the targets .65 s ahead. Nearby movement
+influences steering; juveniles yield more strongly than the adult. Smooth
+rounded exclusion regions then preserve body and fin clearance. The resulting
+periodic paths are sampled once at 768 stations and evaluated with cubic
+Hermite interpolation. This gives deterministic seeking/replay without a
+variable-frame-rate physics integration or a loop-position reset.
+
+Each member faces its own physical velocity. Local body and fin effort vary
+with speed, the caudal clock integrates travelled distance, and modest body
+curvature accompanies turning. The four loops contain 12/16/18/17 caudal
+strokes respectively. Sparse water particles now use the same camera travel.
+Rest geometry and pigmentation are unchanged; period/stroke metadata is kept
+in tools/build_emperor_family.py and its assets. Fixed framingRadius remains 5.4.
+
+This mixed-age group is a requested artistic comparison, not an assertion
+that three juveniles naturally school with or are raised by one adult.
+Primary sources whose official abstracts were consulted:
+Fricke (1980), juvenile/adult territorial coexistence and divergent coloration:
+https://doi.org/10.1111/j.1439-0485.1980.tb00215.x
+Thresher (1982), reproductive organisation, courtship and water-column spawning:
+https://doi.org/10.1007/BF00397679
+Neither source validates a parental school or the chosen display trajectories.
+Neighbour steering here is a geometric animation device, not a fitted ethogram.
+
+OTHER CHANGES
+Corals: articulated spines, stronger variable current, independent tentacles,
+polyp bodies, eight-arm crowns and pinnules; exact attachments and segment
+lengths. See coral-motion.txt for sources, algorithm, measurements and limits.
+Whale shark: integrated oral cavity and opening/filtration loop, enhanced local
+white spots without enlarging global points. See whale-shark.txt.
+Clownfish: four informative labels on actual vertices, no eye labels; geometry
+and established swimming remain unchanged. See clownfish-labels-r23.txt.
+
+VERIFICATION
+check_fish_groups.cjs tests actual oriented separating volumes for every pair,
+above/below and depth crossings, neighbour response, physical heading, water
+transport and speed-driven strokes. Measured school minimum gap .5775, maximum
+radius 5.0147 inside 5.4. Pike retains 41 cruise pose hashes, 110 matching frames
+outside capture and 202 approved insulin poses. New pike edge ratios stay
+.796–1.254, school .822–1.207. Focused Chromium checks cover mouth phases,
+coral current poses, six school phases, four labels and hover/backspacing,
+mobile and Home reset in the integrated renderers. Desktop/mobile/landscape
+layout passed for all 16 entries. Native Zen 1.24.3b passed all 16 models in
+both site and inspector, with no JS/WebGL errors. See previews/behavior-r23/
+here and the site's previews/r17/behavior/ and previews/r17/layout/ reports.
+The earlier full-model, reference-click and marine colour-stage suites were
+not repeated: colour helpers/order and reference logic are unchanged.

@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 24 de novembro de 2026. **Revisão 22: dezesseis modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e dois corais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
+Atualizado em 24 de novembro de 2026. **Revisão 23: dezesseis modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e dois corais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
 
 
 ## Projeto e objetivo
@@ -707,3 +707,48 @@ Contagens finais: whale-shark 6791; euphyllia-glabrescens 11948;
 corallium-rubrum 21746. Nenhum asset anterior foi regenerado nesta revisão.
 Pontos de todos os modelos continuam vértices da superfície de ocultação.
 Helpers e modelos do site conferidos byte a byte com a origem.
+
+
+## Correntes individuais, alimentação e trajetórias — revisão 23 / site 17
+
+Pedido: corais mais fluidos/independentes, boca aberta com interior no tubarão,
+manchas brancas, tags informativas do ocellaris, captura sutilmente mais macia
+no lúcio, imperadores alternando frente/trás/cima/baixo e reagindo entre si.
+
+- coral-motion.js usa espinhas articuladas e hierarquia pólipo→braço→pínula.
+  Metadados spine/stationParameters/sides/motionParent/motionSeed nos parts
+  precisam acompanhar o helper. Não carregar assets antigos com rig novo.
+  Mesmo repouso, cores, tamanhos, triangles e colorOrder; corrente em rajadas
+  pseudoaleatórias suaves, determinística no ciclo de 24 s. Esqueleto/raízes fixos.
+- Whale shark r2: 7512 pontos, cavidade integrada com 649 vértices internos;
+  motion.feeding.closedDeltas transforma a mesma superfície entre fechada e
+  aberta. Abertura máxima em 3,6 s, fecha em 8,8 s, ciclo de 12 s. Palato/piso/paredes reais
+  participam da profundidade. Manchas locais reforçadas sem pontos maiores.
+- new-model-motion: grupo com ciclo de 32 s, trajetórias 3D individuais e antecipação dos
+  vizinhos; heading e batidas acompanham velocidade, flowFrame integra água.
+  Adulto e 3 juvenis continuam comparação artística, não cuidado parental.
+  Lúcio: envelopes arredondados, onda gular pequena, recuperação posterior
+  tardia. Cruzeiro, avanço, malha do lúcio e nado do casal preservados.
+- Par Darwin só muda landmarks/metadados: Spinous dorsal fin, Pectoral fin,
+  White body bar, Rounded caudal fin. Dois em cada indivíduo, vertex/partName
+  exatos. Seletores dos dois renderers mantêm estes quatro diretamente.
+- Catálogo ainda com 16 entradas, Geist/cores/onda/hover/partículas/links/Next
+  mantidos. Referências em docs/behavior-r23.txt e docs específicos dos modelos.
+  Bases: dotmodels 82791ed e site 9f681ab; stage /tmp/in-veritas-revision17.
+
+Validação final desta revisão: corais passaram 97 fases, com todas as ligações
+preservadas e movimento local em cada tentáculo, pólipo, braço e pínula;
+tubarão-baleia passou 121 poses e testes de profundidade da cavidade. Lúcio
+preserva 41 poses de cruzeiro e 110 quadros fora da captura; insulina mantém
+202 poses aprovadas. Escola mantém separação entre volumes orientados e
+fechamento contínuo do ciclo. Detalhes numéricos em docs/behavior-r23.txt.
+
+Chromium passou behavior/detail nos dois renderers e layout das 16 entradas,
+com desktop, mobile, landscape, zoom, partículas, Home e hover/apagamento.
+Zen 1.24.3b passou as 16 entradas no site e no inspetor, por file://, sem erros
+JS/WebGL. Capturas de boca aberta/fechada, superfície, corais, escola e marcos
+inspecionadas. Relatórios em previews/r17/ no site e previews/behavior-r23/
+no dotmodels. Suítes completas históricas de modelos, cliques externos,
+check-site/check-theme e marine de cores não foram repetidas nesta revisão.
+Helpers compartilhados, assets e hashes de proveniência conferidos.
+Instalação local com backup /tmp/in-veritas-before-r17; sem publicação externa.

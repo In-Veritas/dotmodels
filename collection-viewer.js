@@ -164,7 +164,7 @@
     if (cache.has(key)) return Promise.resolve(cache.get(key));
     if (pending.has(key)) return pending.get(key);
     const promise = new Promise((resolve, reject) => {
-      const script = document.createElement("script"); script.src = assetBase(id,level)+".js?v=5";
+      const script = document.createElement("script"); script.src = assetBase(id,level)+".js?v=6";
       script.onload = () => {
         try {
           const source = window.DOTMODELS[key];
@@ -254,9 +254,8 @@
   }
   function selectLabels(model){
     const marks=model.landmarks||[];
-    if(whales.includes(model.id)||model.id==='emperor-family'||model.motion?.kind==='protein')return marks.slice(0,4);
+    if(whales.includes(model.id)||['emperor-family','clownfish-darwin-pair'].includes(model.id)||model.motion?.kind==='protein')return marks.slice(0,4);
     const preferred=model.id==='insulin'?[/^Chain A/,/^Chain B/,/^Disulfide/,/^Zn/]:
-      model.id==='clownfish-darwin-pair'?[/larger.*eye/i,/larger.*caudal/i,/smaller.*eye/i,/smaller.*caudal/i]:
       model.id==='pike'?[/eye/i,/jaw|mouth/i,/operculum/i,/caudal/i]:[/eye/i,/pectoral/i,/dorsal/i,/caudal|fluke/i];
     const chosen=[];
     for(const expression of preferred){const mark=marks.find(m=>expression.test(m.name)&&!chosen.includes(m));if(mark)chosen.push(mark);}

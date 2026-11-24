@@ -46,7 +46,7 @@ class CoralMesh:
 
     def surface(self,name,path,radius,rings,sides,color,order,**meta):
         """Closed tube using sampled centerline and a low-density surface grid."""
-        start=len(self.positions);vertices=[];tris=[];params=[]
+        start=len(self.positions);vertices=[];tris=[];params=[];spine=[];station_params=[]
         # Arc length reparameterization avoids crowding at curved controls.
         samples=[path(i/300) for i in range(301)];lengths=[0.]
         for a,b in zip(samples,samples[1:]):lengths.append(lengths[-1]+math.dist(a,b))
@@ -58,17 +58,17 @@ class CoralMesh:
                 else:hi=mid
             t=(target-lengths[lo])/max(1e-12,lengths[hi]-lengths[lo])
             return mix(samples[lo],samples[hi],t)
-        vertices.append(center(0));params.append(0.)
+        vertices.append(center(0));params.append(0.);spine.append(center(0));station_params.append(0.)
         for j in range(rings):
             s=(j+.5)/rings;c=center(s);axis=unit(sub(center(min(1,s+.005)),center(max(0,s-.005))))
-            u,v=frame(axis);r=radius(s)
+            u,v=frame(axis);r=radius(s);spine.append(c);station_params.append(s)
             for k in range(sides):
                 angle=TAU*k/sides
                 # Subtle half-cell stagger reduces long vertical bead columns.
                 angle+=.22*math.sin(j*.77)
                 vertices.append(add(c,mul(add(mul(u,math.cos(angle)),mul(v,math.sin(angle))),r)))
                 params.append(s)
-        end=len(vertices);vertices.append(center(1));params.append(1.)
+        end=len(vertices);vertices.append(center(1));params.append(1.);spine.append(center(1));station_params.append(1.)
         for k in range(sides):
             tris.append((0,1+(k+1)%sides,1+k))
             for j in range(rings-1):
@@ -80,7 +80,8 @@ class CoralMesh:
         if volume<0:tris=[(a,c,b) for a,b,c in tris]
         self.positions.extend(vertices);self.triangles.extend(tuple(start+i for i in tri) for tri in tris)
         self.colors.extend(color(s,p) for s,p in zip(params,vertices));self.order.extend(order(s,p) for s,p in zip(params,vertices));self.sizes.extend([1.]*len(vertices))
-        self.parts.append(dict(name=name,start=start,count=len(vertices),**meta))
+        self.parts.append(dict(name=name,start=start,count=len(vertices),rings=rings,sides=sides,
+            spine=[v for p in spine for v in p],stationParameters=station_params,**meta))
         return self.parts[-1]
 
     def ellipsoid(self,name,center,axes,radii,color,order,**meta):
@@ -119,11 +120,11 @@ class CoralMesh:
         bounds=[[min(p[k] for p in self.positions) for k in range(3)],[max(p[k] for p in self.positions) for k in range(3)]]
         edge_lengths=sorted(math.dist(self.positions[a],self.positions[b]) for a,b in self.edges)
         max_extent=max(b-a for a,b in zip(*bounds))
-        meta=dict(self.spec,id=self.key,level='spaced-2',levelLabel='02 · Medium',revision=1,static=True,
+        meta=dict(self.spec,id=self.key,level='spaced-2',levelLabel='02 · Medium',revision=2,static=True,
             pointCount=len(self.positions),triangleCount=len(self.triangles),edgeCount=len(self.edges),
             parts=self.parts,landmarks=self.landmarks,bounds=bounds,eyes=[],
             units=dict(viewer='normalized',metersPerUnit=self.spec['referenceLengthM']/max_extent),
-            motion=dict(kind='coral',type='coral',period=24.,flowDirection=[1,0,.32],reference='Kinematic soft-tissue response; no CFD or measured trajectory fit.'),
+            motion=dict(kind='coral',type='coral',period=24.,flowDirection=[1,0,.32],rig='hierarchical-inextensible-spines',reference='Independent, rooted soft tissues in a coherent variable current; kinematic approximation, not CFD or measured trajectories.'),
             colorPresentation=dict(kind='colony-growth',duration=8.5,source='colorOrder',note='Illustrative appearance transition, not pigment growth or a bioluminescent signal.'),
             topology=dict(type='indexed-triangle-mesh',pointsAreVertices=True,occlusionUsesSameVertices=True,note='Closed anatomical components intersect at their tissue attachments.'),
             spacing=dict(method='arc-length tube surfaces',target=.095,medianEdge=edge_lengths[len(edge_lengths)//2]))
@@ -218,19 +219,19 @@ def build_red():
             colony_order=max(0,min(.82,(c[1]+2.7)/5.2*.80))
             part_meta=dict(polypId=polyp_count,root=list(root),axis=list(axis),length=length,phase=phase)
             body=m.surface(f'polyp_{polyp_count}',lambda a,root=root,axis=axis,length=length:add(root,mul(axis,a*length*.65)),lambda a:.065+.012*math.sin(math.pi*a),8,8,lambda a,p:(.83,.81,.76),lambda a,p,o=colony_order:min(.96,o+.08+a*.04),category='polyp',**part_meta)
-            mouth=m.ellipsoid(f'mouth_{polyp_count}',body_top,(u,v,axis),(.065,.065,.025),lambda a,p:(.40,.38,.33),lambda a,p,o=colony_order:min(.98,o+.12),category='mouth',**part_meta)
+            mouth=m.ellipsoid(f'mouth_{polyp_count}',body_top,(u,v,axis),(.065,.065,.025),lambda a,p:(.40,.38,.33),lambda a,p,o=colony_order:min(.98,o+.12),category='mouth',motionParent=f'polyp_{polyp_count}',**part_meta)
             for arm in range(8):
                 angle=TAU*arm/8;radial=add(mul(u,math.cos(angle)),mul(v,math.sin(angle)));side=unit(cross(axis,radial))
                 arm_root=add(body_top,mul(radial,.045));reach=.25+rng.random()*.040
                 arm_end=add(body_top,add(mul(radial,reach),mul(axis,length*.32)))
                 controls_arm=[arm_root,add(body_top,add(mul(radial,reach*.36),mul(axis,.16))),add(arm_end,mul(axis,.07)),arm_end]
-                ap=m.surface(f'tentacle_{polyp_count}_{arm}',lambda a,c=controls_arm:bezier(c,a),lambda a:.024*(1-.55*a),8,4,lambda a,p:(.91,.90,.86),lambda a,p,o=colony_order:min(.99,o+.12+.06*a),category='tentacle',**part_meta)
+                ap=m.surface(f'tentacle_{polyp_count}_{arm}',lambda a,c=controls_arm:bezier(c,a),lambda a:.024*(1-.55*a),8,4,lambda a,p:(.91,.90,.86),lambda a,p,o=colony_order:min(.99,o+.12+.06*a),category='tentacle',motionParent=f'polyp_{polyp_count}',motionSeed=phase+arm*1.827,**part_meta)
                 # Bilateral pinnules remain small actual surface components.
                 for n,q in enumerate([.28,.51,.73]):
                     pc=bezier(controls_arm,q);plen=(.065+.030*math.sin(math.pi*q))
                     for sign in (-1,1):
                         tip=add(pc,add(mul(side,sign*plen),mul(radial,.03)))
-                        m.surface(f'pinnule_{polyp_count}_{arm}_{n}_{sign}',lambda a,pc=pc,tip=tip:mix(pc,tip,a),lambda a:.012*(1-.82*a),2,3,lambda a,p:(.88,.88,.84),lambda a,p,o=colony_order,q=q:min(1.,o+.14+.06*q),category='pinnule',**part_meta)
+                        m.surface(f'pinnule_{polyp_count}_{arm}_{n}_{sign}',lambda a,pc=pc,tip=tip:mix(pc,tip,a),lambda a:.012*(1-.82*a),2,3,lambda a,p:(.88,.88,.84),lambda a,p,o=colony_order,q=q:min(1.,o+.14+.06*q),category='pinnule',motionParent=f'tentacle_{polyp_count}_{arm}',motionSeed=phase+arm*1.827+n*.79+sign*.31,**part_meta)
                 if polyp_count==8 and arm==2:m.mark('Eight pinnate tentacles',ap,bezier(controls_arm,.65))
             if polyp_count==2:m.mark('Retractile white polyps',body,body_top)
             if polyp_count==10:m.mark('Central polyp mouth',mouth,body_top)

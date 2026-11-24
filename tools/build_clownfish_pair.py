@@ -5,6 +5,8 @@ from build_new_fish_protein import Mesh, Profile, loft, fish_gray, fish_export, 
 
 REFERENCE='https://static1.squarespace.com/static/5ebb3517f3c03f0e621e7df5/t/5efad41f9ccddd50422e892b/1724907395129/Newsletter-Dec-2018%2B-%2Bpart%2B1.pdf'
 SPECIES_REFERENCE='https://fishesofaustralia.net.au/home/species/1275'
+FIN_REFERENCE='https://doi.org/10.1002/dvdy.46'
+BAR_REFERENCE='https://pmc.ncbi.nlm.nih.gov/articles/PMC6483885/'
 
 
 def ocellaris_median_fin(mesh,name,rows,color,profile):
@@ -110,13 +112,20 @@ def individual(index):
         fish_paired_fin(mesh,'pelvic',side,pivot,.19,.56,.56,lambda u,v,p:fish_gray(.055),rays=6)
         fish_mark_eye(mesh,body,(eye_uv[0],eye_uv[1] if side==1 else 1-eye_uv[1]),side,'darwin')
     motion.update(pectoralPivots=pectoral,pelvicPivots=pelvic)
-    mesh.landmarks=[fish_landmark(mesh,'eye',mesh.eyes[-1]['position'],'eye_1'),
-        fish_landmark(mesh,'mouth',body(.025,.25),'body'),
-        fish_landmark(mesh,'operculum',[-1.3,0,.4],'body'),
-        fish_landmark(mesh,'dorsal fin',[.65,1.49,0],'dorsal'),
-        fish_landmark(mesh,'anal fin',[.65,-1.32,0],'anal'),
-        fish_landmark(mesh,'caudal fin',[2.65,.1,0],'caudal'),
-        fish_landmark(mesh,'pectoral fin',[-.75,-.3,.7],'pectoral_1')]
+    # Four informative anchors across the pair; target only existing surface
+    # vertices in the named component, without changing geometry or pigment.
+    if index==0:
+        labels=[('Spinous dorsal fin',[-1.22,1.40,0],'dorsal',
+            'Anterior dorsal lobe supported by spines; soft rays support the posterior lobe.',FIN_REFERENCE),
+            ('Pectoral fin',[-.75,-.3,.7],'pectoral_1',
+            'One of the paired lateral fins, just behind the gill cover.',FIN_REFERENCE)]
+    else:
+        labels=[('White body bar',[-.20,.20,.48],'body',
+            'The middle of three pale bars; reflective iridophores produce the white colour.',BAR_REFERENCE),
+            ('Rounded caudal fin',[2.65,.10,0],'caudal',
+            'The rounded tail fin, supported by soft rays.',FIN_REFERENCE)]
+    mesh.landmarks=[dict(fish_landmark(mesh,name,target,part),partName=part,
+        detail=detail,reference=reference) for name,target,part,detail,reference in labels]
     return mesh
 
 
@@ -127,8 +136,9 @@ def build_pair():
         features=['Two complete fish with separate geometry and fin pivots','Three white bars on dark neutral-gray bodies',
             'Rounded caudal fins, continuous notched dorsals and paired fin fans','Subdued small eyes based on black Darwin fish',
             'Offset depth and size; independent swimming periods and phases'],
-        anatomyRevision=3,motion=dict(kind='fish-pair'),members=[],
-        references=[REFERENCE,SPECIES_REFERENCE,'https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243'],
+        anatomyRevision=3,landmarkRevision=1,motion=dict(kind='fish-pair'),members=[],
+        references=[REFERENCE,SPECIES_REFERENCE,'https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243',
+            FIN_REFERENCE,BAR_REFERENCE],
         referenceNotes='Body and member placements preserved. Fin contours and curved bars revised after visual inspection of M. Hammer, MAGNT, Darwin pair (ASFB48(2), December2018, p42) and Mark Rosenstein ocellaris photograph hosted by Museums Victoria. Museum meristics inform simplified ray regions; pigment differs among real individuals. No reference image is redistributed.')
     pair=Mesh('clownfish-darwin-pair',meta,.10)
     placements=[([-.80,-.72,.50],1.),([1.12,.85,-.40],.78)]
@@ -150,7 +160,7 @@ def build_pair():
             partPrefix=prefix,motion=source.meta['motion'],referenceLengthM=.09*scale)
         meta['members'].append(member)
         for landmark in source.landmarks:
-            pair.landmarks.append(dict(landmark,name=('Larger ' if index==0 else 'Smaller ')+landmark['name'],
+            pair.landmarks.append(dict(landmark,partName=prefix+landmark['partName'],
                 position=transform(landmark['position']),vertex=landmark['vertex']+offset,member=index))
     meta['motion']['members']=meta['members']
     return fish_export(pair)

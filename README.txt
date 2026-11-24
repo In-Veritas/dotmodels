@@ -1,4 +1,4 @@
-DOTMODELS — REVISION 22
+DOTMODELS — REVISION 23
 ======================
 Open index.html in Zen Browser: all sixteen models share one inspector.
 collection.html opens the same library. Both work directly from disk.
@@ -191,3 +191,10 @@ has rigid red branches and small white octocoral polyps. Their pigments spread
 through local anatomy after the point wave, independently of the protein scan.
 The pike now expands its mouth cavity in staggered stages during capture.
 See docs/pike-feeding-r22.txt, docs/whale-shark.txt and docs/coral-motion.txt.
+
+REFINED WATER AND BEHAVIOUR — REVISION23
+Coral tentacles/polyps bend independently in variable currents. Whale shark
+feeding opens a true oral cavity and its white spots are clearer. Emperor
+juveniles weave around the adult with neighbour steering; pike capture has
+a softer local expansion. Ocellaris labels now identify fins and a body bar.
+See docs/behavior-r23.txt for implementation, references and limitations.

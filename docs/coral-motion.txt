@@ -76,6 +76,12 @@ Crown reach was reduced to .25-.29 normalized units after reference comparison.
 Euphyllia: 11,948 points, 23,496 triangles, 100 parts, 3 polyps, 90 tentacles.
 Corallium: 21,746 points, 38,580 triangles, 1,228 parts, 21 polyps, 168 tentacles.
 Four landmarks per model; all attach to actual mesh vertices.
+Motion revision 2 retains every position, normal, colour, size, triangle, edge
+and colour-order value from revision 1. Only metadata was added to the assets:
+part.spine gives the rest centerline stations, stationParameters gives their
+arc-length fractions, rings/sides identify the corresponding surface vertices.
+motionParent links each red-coral mouth/arm to its polyp and each pinnule to its
+arm; motionSeed varies the response of neighbouring soft-tissue structures.
 
 Motion interface
 Load coral-motion.js after the asset decoder. Construct:
@@ -86,17 +92,41 @@ source model arrays remain unchanged. update returns false for unchanged time.
 rig.config.kind is 'coral', config.period is 24 seconds. framingRadius includes
 soft-tissue motion. motion.kind in both assets is 'coral'.
 
-All calcified skeleton vertices stay exactly fixed. Torch tentacle displacement
-increases from anchored base to tip with squared weight, broad shared current,
-small per-tentacle phase offsets and a weaker secondary flutter. Corallium soft
-tissues use a much smaller shared local bending/opening map per polyp, keeping
-mouth, eight arms and their pinnules attached. Normals are recomputed from the
-deformed triangles. Integer harmonics close the 24 s loop without a reset jump.
+All calcified skeleton vertices stay exactly fixed. The revised rig uses an
+articulated centerline rather than translating rings sideways. Each segment
+is rotated and accumulated at its original length; surface rings rotate with
+their station and keep their radius. Stronger bending therefore does not turn
+the tentacles into stretching rubber tubes. Normals are recomputed from the
+actual deformed triangles.
+
+The shared current combines broad direction-changing waves, spatial delay and
+three smooth unequal gust envelopes over the 24 s cycle. Neighbouring points
+sample coherent water rather than unrelated per-vertex random forces. A stable
+hash assigns each tentacle its own flexibility and response delay. Smaller
+phase-offset bending and tip flutter add individual detail; all signals are
+continuous, deterministic and periodic. No new random sample is drawn per frame.
+
+All 90 torch tentacles bend independently with response increasing toward the
+tip. The oral discs remain attached to the stony cups. The red coral uses a
+hierarchy: 21 compliant polyp bodies -> 168 individually flexing crown arms ->
+1,008 independently bending pinnules. Each child root binds to a local frame
+on its undeformed parent and follows that same frame after deformation. The
+mouth follows its polyp without an unrelated wobble. Per-arm curling creates
+variation across a crown instead of moving it as one rigid white tuft. The
+same local current drives the hierarchy, but no whole-colony rotation occurs.
+
+The readable helper methods flowAt(time, point), spines and spinesByName expose
+the current and attachment/centerline state for verification. They are optional
+diagnostics; the renderer's established update/positions/normals API is unchanged.
 
 This is an economical, anatomically informed kinematic illustration. It is not
 CFD, a fitted biomechanical material model, measured species trajectories or a
-simulation of feeding physiology. The small repeating opening variation is
-artistic; rapid synchronized whole-colony pumping is deliberately absent.
+simulation of feeding physiology. The amplitudes, gust envelopes and timing
+are artistic, not fitted to the time-lapse. Surface-tube collisions and tissue
+volume conservation are not solved. The centerline length and cross-section
+radius constraints are exact, but the finite surface triangles still compress
+on the inside of a bend and extend on its outside. Rapid synchronized
+whole-colony pumping is deliberately absent.
 
 Colour presentation metadata
 The assets supply final RGB colours plus colorOrder (Float32, one per vertex).
@@ -115,14 +145,32 @@ Validation
 97 phases per model check immutable sources, fixed skeleton, finite unit
 normals, framing bounds, closed loop, bounded local deformation, four labels,
 correct per-vertex colour order and exactly eight arms per red-coral polyp.
+They also check every centerline segment's length, each child attachment,
+cross-section radius, local movement of every tentacle/pinnule/polyp, matching
+velocity across the loop seam, deterministic seeking and spatially coherent
+water samples. Geometry and colour arrays were compared to the approved
+revision-1 assets and remain unchanged.
 Final numerical results are in previews/corals/verification.json.
-Edge length ratios across the cycle: torch .779-1.235; red coral .738-1.262.
-These bounds expose the limits of the reduced kinematic approximation.
+Edge length ratios across the cycle: torch .914-1.086; red coral .772-1.220.
+Maximum centerline relative-length error was below 1.5e-13; attachment error
+was zero; ring-radius error from Float32 output stayed below 1.4e-7 units.
+Maximum motion from the starting pose rose from .51 to 1.64 units for torch
+and from .08 to .45 units for red coral. Rest geometry and dot sizes did not
+change. framingRadius is 3.580620 for torch and 2.967399 for red coral.
+
+A local warm Node benchmark of update() without assertions averaged about
+1.8 ms/frame for torch and 4.7 ms/frame for red coral. This is CPU rig timing
+on the development machine, not a browser FPS guarantee. The verification
+JSON's rigAndChecksMs includes expensive assertions and is not a render budget.
 
 Integration tests live in the personal site's tests/check-marine.cjs, invoked
 by tests/check-models.cjs --marine-only. They exercise both renderers, actual
 GPU colour stages, anatomy-fixed reveal order, replay and mobile. Native Zen
 checks live in tests/check_collection_zen.cjs here and tests/check-zen.cjs in
 the site. Reports distinguish source/rig checks from browser checks.
+Revision 23 additionally passed focused Chromium checks at four current poses
+per coral in both renderers, mobile views and the native Zen catalogue checks.
+See previews/behavior-r23/ and the site's previews/r17/behavior/. The existing
+marine colour-stage suite was not rerun; colour helpers/order are unchanged.
 The optional --browser path in check_corals.cjs can inspect the current
 collection renderer; routine numerical checks require no browser.

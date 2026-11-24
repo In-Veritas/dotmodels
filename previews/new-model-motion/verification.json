@@ -5,7 +5,16 @@
     "period": 12.4,
     "points": 6548,
     "minEdgeRatio": 0.7959588841646706,
-    "maxEdgeRatio": 1.2783342542541005,
+    "maxEdgeRatio": 1.254296090489484,
     "maxCoordinateTravel": 1.4065996706485748
+  },
+  {
+    "id": "emperor-family",
+    "kind": "school",
+    "period": 32,
+    "points": 23720,
+    "minEdgeRatio": 0.8224174143683048,
+    "maxEdgeRatio": 1.2072989197979198,
+    "maxCoordinateTravel": 7.398995399475098
   }
 ]

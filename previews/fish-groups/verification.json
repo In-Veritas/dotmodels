@@ -1,11 +1,57 @@
 {
   "school": {
     "members": 4,
-    "period": 24,
-    "minimumSeparatingGap": 0.28424135027246433,
-    "maxRadius": 4.437518343669854,
+    "period": 32,
+    "minimumSeparatingGap": 0.5774900867065821,
+    "maxRadius": 5.014696527203356,
     "framingRadius": 5.4,
-    "sourceUnchanged": true
+    "sourceUnchanged": true,
+    "excursions": [
+      {
+        "x": [
+          -1.7600127245206203,
+          1.107739837672605
+        ],
+        "y": [
+          -3.603639349839678,
+          3.6022235221364087
+        ],
+        "z": [
+          -2.321747185270415,
+          2.3213665051405075
+        ]
+      },
+      {
+        "x": [
+          -1.9153929695370955,
+          1.9145226918464768
+        ],
+        "y": [
+          -3.6027840170320995,
+          3.604491569160724
+        ],
+        "z": [
+          -2.37106834898194,
+          2.370356597770044
+        ]
+      },
+      {
+        "x": [
+          -1.653110099751052,
+          2.313763806906049
+        ],
+        "y": [
+          -3.6053361927253977,
+          3.6024713633146805
+        ],
+        "z": [
+          -2.2238323967507414,
+          2.2142419308052466
+        ]
+      }
+    ],
+    "maxAvoidance": 0.892740275853771,
+    "maxSchoolFlowError": 0.000007726485541370565
   },
   "pair": {
     "period": 14.4,
@@ -24,10 +70,10 @@
     "exchangeAndBurstsRetained": true
   },
   "feeding": {
-    "maxGapeRatio": 3.982453810413689,
-    "maxCheekRatio": 1.2173193321019766,
-    "lateCheekRatio": 1.0182493552516865,
-    "headLift": 0.1971721351146698
+    "maxGapeRatio": 3.9677298729475075,
+    "maxCheekRatio": 1.1948729943148317,
+    "lateCheekRatio": 1.0193757016035088,
+    "headLift": 0.19177748262882233
   },
   "pike": {
     "defaultVariant": "sequence",
@@ -42,8 +88,8 @@
     "cycleCloses": true,
     "matchedCruiseFrames": 110,
     "maxCruiseError": 2.384185791015625e-7,
-    "maxJawAngle": 0.365,
-    "jawTravel": 0.8860921859741211,
+    "maxJawAngle": 0.3649999999999996,
+    "jawTravel": 0.883010983467102,
     "approvedCruisePoseHashes": 41
   },
   "insulin": {

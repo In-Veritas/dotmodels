@@ -4,19 +4,35 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'previews/whale-shark
 const data=JSON.parse(fs.readFileSync(path.join(root,'models/experiments/whale-shark/whale-shark.json'))),m={...data.meta};
 for(const k of ['positions','normals','colors','sizes','triangles','lines'])m[k]=new (['triangles','lines'].includes(k)?Uint32Array:Float32Array)(data[k]);
 const context={window:{},Math,Float32Array,Float64Array,Int16Array};vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'whale-shark-motion.js'),'utf8'),context);
-const rig=new context.window.DotmodelsWhaleSharkMotion(m),source=m.positions.slice(),edges=[];
+const rig=new context.window.DotmodelsWhaleSharkMotion(m),source=m.positions.slice(),sourceNormals=m.normals.slice(),edges=[];
 for(let i=0;i<m.lines.length;i+=2){const a=m.lines[i]*3,b=m.lines[i+1]*3;edges.push([a,b,Math.hypot(m.positions[a]-m.positions[b],m.positions[a+1]-m.positions[b+1],m.positions[a+2]-m.positions[b+2])]);}
-let min=Infinity,max=0,radius=0,movement=0,first;
+let min=Infinity,max=0,oralMin=Infinity,oralMax=0,radius=0,movement=0,first,minArea=Infinity;
+const feeding=m.motion.feeding;assert.ok(feeding&&feeding.interiorVertices.length>200,'Sampled oral cavity is present');
+const morphVertices=new Set();for(let i=0;i<feeding.closedDeltas.length;i+=4)morphVertices.add(feeding.closedDeltas[i]);
 for(let f=0;f<=120;f++){
  rig.update(f/120*rig.config.period);if(!f)first=rig.positions.slice();
  for(let i=0;i<rig.positions.length;i+=3){assert.ok(rig.positions.subarray(i,i+3).every(Number.isFinite));assert.ok(Math.abs(Math.hypot(...rig.normals.subarray(i,i+3))-1)<1e-5);radius=Math.max(radius,Math.hypot(...rig.positions.subarray(i,i+3)));movement=Math.max(movement,Math.hypot(rig.positions[i]-first[i],rig.positions[i+1]-first[i+1],rig.positions[i+2]-first[i+2]));}
- for(const [a,b,length]of edges)if(length>1e-8){const ratio=Math.hypot(rig.positions[a]-rig.positions[b],rig.positions[a+1]-rig.positions[b+1],rig.positions[a+2]-rig.positions[b+2])/length;min=Math.min(min,ratio);max=Math.max(max,ratio);}
+ for(const [a,b,length]of edges)if(length>1e-8){const ratio=Math.hypot(rig.positions[a]-rig.positions[b],rig.positions[a+1]-rig.positions[b+1],rig.positions[a+2]-rig.positions[b+2])/length;if(morphVertices.has(a/3)||morphVertices.has(b/3)){oralMin=Math.min(oralMin,ratio);oralMax=Math.max(oralMax,ratio);}else{min=Math.min(min,ratio);max=Math.max(max,ratio);}}
+ for(let i=0;i<m.triangles.length;i+=3){const p=rig.positions,a=m.triangles[i]*3,b=m.triangles[i+1]*3,c=m.triangles[i+2]*3,ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[c]-p[a],vy=p[c+1]-p[a+1],vz=p[c+2]-p[a+2];minArea=Math.min(minArea,Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/2);}
 }
 assert.ok(min>.72&&max<1.28,'Mesh deformation distortion '+min+' / '+max);
-assert.ok(rig.positions.every((v,i)=>Math.abs(v-first[i])<1e-6),'Cycle closes exactly');assert.deepEqual(m.positions,source);
+assert.ok(oralMin>.025&&oralMax<1.5,'Oral folds compress without collapsing or excessive stretching '+oralMin+' / '+oralMax);assert.ok(minArea>1e-8,'No collapsed feeding triangles');
+assert.ok(rig.positions.every((v,i)=>Math.abs(v-first[i])<1e-6),'Cycle closes exactly');assert.deepEqual(m.positions,source);assert.deepEqual(m.normals,sourceNormals);
 assert.ok(radius<rig.framingRadius);assert.ok(movement>.5);assert.equal(m.landmarks.length,4);assert.equal(m.eyes.length,2);
 assert.ok(m.colors.every((v,i)=>Math.abs(v-m.colors[i-i%3])<1e-7));
-const report={points:m.pointCount,triangles:m.triangleCount,period:rig.config.period,minEdgeRatio:min,maxEdgeRatio:max,maxRadius:radius,framingRadius:rig.framingRadius,maxTravel:movement,passed:true};
+assert.ok(m.sizes.every((v,i)=>m.eyes.some(e=>e.center===i)||v===1),'Spot emphasis never enlarges points');
+const body=m.parts.find(p=>p.name==='body'),dorsal=[];for(let i=body.start;i<body.start+body.count;i++){const k=i*3;if(m.positions[k]>-2.8&&m.positions[k]<2.5&&m.positions[k+1]>.16)dorsal.push(m.colors[k]);}
+assert.ok(dorsal.filter(c=>c>.88).length>dorsal.length*.09,'Distinct white spots across the back');assert.ok(dorsal.filter(c=>c<.36).length>dorsal.length*.4,'Dark base skin still separates spots');
+const point=(p,i)=>Array.from(p.subarray(i*3,i*3+3));
+function firstHit(p,origin){
+ let nearest=Infinity;for(let i=0;i<m.triangles.length;i+=3){const a=point(p,m.triangles[i]),b=point(p,m.triangles[i+1]),c=point(p,m.triangles[i+2]),u=b.map((v,k)=>v-a[k]),v=c.map((q,k)=>q-a[k]),h=[0,-v[2],v[1]],det=u.reduce((s,q,k)=>s+q*h[k],0);if(Math.abs(det)<1e-10)continue;
+ const s=origin.map((q,k)=>q-a[k]),uu=s.reduce((q,w,k)=>q+w*h[k],0)/det;if(uu<0||uu>1)continue;const q=[s[1]*u[2]-s[2]*u[1],s[2]*u[0]-s[0]*u[2],s[0]*u[1]-s[1]*u[0]],vv=q[0]/det;if(vv<0||uu+vv>1)continue;const d=v.reduce((s,w,k)=>s+w*q[k],0)/det;if(d>0)nearest=Math.min(nearest,d);
+ }return origin[0]+nearest;
+}
+const mouth=[];for(const time of [0,2.5,3.6,5.0,7.8,9.2]){rig.update(time);const [upper,right,lower,left]=feeding.lipVertices.map(i=>point(rig.positions,i)),center=upper.map((v,k)=>(v+lower[k])/2);const front=Math.min(upper[0],lower[0]),hits=[];for(const dy of [-.12,0,.12])for(const dz of [-.32,0,.32])hits.push(firstHit(rig.positions,[-6,center[1]+dy,center[2]+dz]));mouth.push({time,gape:rig.feedingFrame.gape,height:Math.hypot(...upper.map((v,k)=>v-lower[k])),width:Math.hypot(...right.map((v,k)=>v-left[k])),center,front,cavityHits:hits});}
+assert.ok(mouth[0].height<.09&&mouth[2].height>.78,'Lips close and open a broad feeding aperture');
+assert.ok(mouth[2].cavityHits.every(x=>Number.isFinite(x)&&x-mouth[2].front>.55),'Open mouth rays enter the cavity, not a hidden front cap');
+const report={points:m.pointCount,triangles:m.triangleCount,period:rig.config.period,minEdgeRatio:min,maxEdgeRatio:max,oralMinEdgeRatio:oralMin,oralMaxEdgeRatio:oralMax,minTriangleArea:minArea,maxRadius:radius,framingRadius:rig.framingRadius,maxTravel:movement,oralPoints:feeding.interiorVertices.length,mouth,passed:true};
 fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(report,null,2)+'\n');console.log(report);
 if(process.argv.includes('--browser'))(async()=>{
  const {chromium}=require('/home/veritas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');

@@ -1,0 +1,907 @@
+{
+  "intro": {
+    "liftFrames": 71,
+    "startY": 388,
+    "endY": 248,
+    "stages": [
+      {
+        "stage": "loading",
+        "t": 226.69999999995343
+      },
+      {
+        "stage": "typing-name",
+        "t": 483.69999999995343
+      },
+      {
+        "stage": "holding-name",
+        "t": 2200.3000000000466
+      },
+      {
+        "stage": "erasing-name",
+        "t": 2950.1999999999534
+      },
+      {
+        "stage": "typing-brand",
+        "t": 4083.600000000093
+      },
+      {
+        "stage": "raising-brand",
+        "t": 5617
+      },
+      {
+        "stage": "ready",
+        "t": 6800.100000000093
+      }
+    ]
+  },
+  "desktop": {
+    "blue": {
+      "id": "blue",
+      "kind": "immersive",
+      "area": {
+        "x": 0,
+        "y": 75,
+        "width": 1440,
+        "height": 850
+      },
+      "bounds": {
+        "left": 144.01834125841305,
+        "right": 1184.240156097459,
+        "top": 416.2276143748168,
+        "bottom": 648.5435504536035
+      },
+      "navBottom": 612,
+      "groupCenter": 500,
+      "height": 1000,
+      "name": {
+        "x": 488.62924867793606,
+        "y": 666.5435504536035,
+        "width": 291,
+        "height": 66
+      },
+      "aboveNav": 8429,
+      "modelPixels": 14238,
+      "error": 0,
+      "letters": "Balaenoptera musculus",
+      "tags": []
+    },
+    "right": {
+      "id": "right",
+      "kind": "immersive",
+      "area": {
+        "x": 0,
+        "y": 75,
+        "width": 1440,
+        "height": 850
+      },
+      "bounds": {
+        "left": 144.11795594126824,
+        "right": 1207.5118868229938,
+        "top": 380.92951685709437,
+        "bottom": 689.0808629980667
+      },
+      "navBottom": 612,
+      "groupCenter": 500,
+      "height": 1000,
+      "name": {
+        "x": 513.314921382131,
+        "y": 707.0808629980667,
+        "width": 265,
+        "height": 66
+      },
+      "aboveNav": 13641,
+      "modelPixels": 20193,
+      "error": 0,
+      "letters": "Eubalaena australis",
+      "tags": []
+    },
+    "humpback": {
+      "id": "humpback",
+      "kind": "immersive",
+      "area": {
+        "x": 0,
+        "y": 75,
+        "width": 1440,
+        "height": 850
+      },
+      "bounds": {
+        "left": 143.40386466306072,
+        "right": 1220.2007869211536,
+        "top": 323.7792460367035,
+        "bottom": 799.9818091380406
+      },
+      "navBottom": 612,
+      "groupCenter": 500,
+      "height": 1000,
+      "name": {
+        "x": 499.8023257921071,
+        "y": 817.9818091380406,
+        "width": 304,
+        "height": 66
+      },
+      "aboveNav": 10708,
+      "modelPixels": 18373,
+      "error": 0,
+      "letters": "Megaptera novaeangliae",
+      "tags": []
+    },
+    "vaquita": {
+      "id": "vaquita",
+      "kind": "compact",
+      "area": {
+        "x": 170,
+        "y": 496,
+        "width": 1100,
+        "height": 399,
+        "labelTop": 480
+      },
+      "bounds": {
+        "left": 554.3606722472283,
+        "right": 886.8476128874096,
+        "top": 628.2672432419274,
+        "bottom": 762.4596405035315
+      },
+      "navBottom": 472,
+      "groupCenter": 360,
+      "height": 1000,
+      "name": {
+        "x": 597.604142567319,
+        "y": 780.4596405035315,
+        "width": 186,
+        "height": 64
+      },
+      "aboveNav": 0,
+      "modelPixels": 13050,
+      "error": 0,
+      "letters": "Phocoena sinus",
+      "tags": []
+    },
+    "orca": {
+      "id": "orca",
+      "kind": "immersive",
+      "area": {
+        "x": 0,
+        "y": 75,
+        "width": 1440,
+        "height": 850
+      },
+      "bounds": {
+        "left": 143.20337672624575,
+        "right": 1237.1358790023996,
+        "top": 239.9589500971307,
+        "bottom": 800.7643234438829
+      },
+      "navBottom": 612,
+      "groupCenter": 500,
+      "height": 1000,
+      "name": {
+        "x": 573.1696278643227,
+        "y": 818.7643234438829,
+        "width": 174,
+        "height": 66
+      },
+      "aboveNav": 13251,
+      "modelPixels": 17819,
+      "error": 0,
+      "letters": "Orcinus orca",
+      "tags": []
+    },
+    "emperor-family": {
+      "id": "emperor-family",
+      "kind": "compact",
+      "area": {
+        "x": 170,
+        "y": 496,
+        "width": 1100,
+        "height": 399,
+        "labelTop": 480
+      },
+      "bounds": {
+        "left": 606.2480517619795,
+        "right": 847.6797210995749,
+        "top": 566.0682678592491,
+        "bottom": 836.68196032904
+      },
+      "navBottom": 472,
+      "groupCenter": 360,
+      "height": 1000,
+      "name": {
+        "x": 561.9638864307772,
+        "y": 854,
+        "width": 270,
+        "height": 64
+      },
+      "aboveNav": 0,
+      "modelPixels": 25860,
+      "error": 0,
+      "letters": "Pomacanthus imperator",
+      "tags": []
+    },
+    "pike": {
+      "id": "pike",
+      "kind": "compact",
+      "area": {
+        "x": 170,
+        "y": 496,
+        "width": 1100,
+        "height": 399,
+        "labelTop": 480
+      },
+      "bounds": {
+        "left": 509.01850565042,
+        "right": 855.8223989924655,
+        "top": 639.4809179239578,
+        "bottom": 762.5165000347137
+      },
+      "navBottom": 472,
+      "groupCenter": 360,
+      "height": 1000,
+      "name": {
+        "x": 577.4204523214428,
+        "y": 780.5165000347137,
+        "width": 150,
+        "height": 64
+      },
+      "aboveNav": 0,
+      "modelPixels": 16014,
+      "error": 0,
+      "letters": "Esox lucius",
+      "tags": []
+    },
+    "clownfish-darwin-pair": {
+      "id": "clownfish-darwin-pair",
+      "kind": "compact",
+      "area": {
+        "x": 170,
+        "y": 496,
+        "width": 1100,
+        "height": 399,
+        "labelTop": 480
+      },
+      "bounds": {
+        "left": 613.1910730065761,
+        "right": 838.6937218774327,
+        "top": 618.8450889606343,
+        "bottom": 758.5771994783013
+      },
+      "navBottom": 472,
+      "groupCenter": 360,
+      "height": 1000,
+      "name": {
+        "x": 566.9423974420044,
+        "y": 776.5771994783013,
+        "width": 258,
+        "height": 64
+      },
+      "aboveNav": 0,
+      "modelPixels": 10226,
+      "error": 0,
+      "letters": "Amphiprion ocellaris",
+      "tags": []
+    },
+    "insulin": {
+      "id": "insulin",
+      "kind": "compact",
+      "area": {
+        "x": 170,
+        "y": 496,
+        "width": 1100,
+        "height": 399,
+        "labelTop": 480
+      },
+      "bounds": {
+        "left": 606.6152927367738,
+        "right": 812.7570435260546,
+        "top": 601.010668039022,
+        "bottom": 817.852854364174
+      },
+      "navBottom": 472,
+      "groupCenter": 360,
+      "height": 1000,
+      "name": {
+        "x": 538.6861681314142,
+        "y": 827,
+        "width": 282,
+        "height": 91
+      },
+      "aboveNav": 0,
+      "modelPixels": 36391,
+      "error": 0,
+      "letters": "Insulin · chains A + B",
+      "tags": [
+        [
+          658.4466908051354,
+          677.1991371751942
+        ],
+        [
+          796.4878062403476,
+          631.3977061104227
+        ]
+      ]
+    },
+    "human-myoglobin": {
+      "id": "human-myoglobin",
+      "kind": "compact",
+      "area": {
+        "x": 170,
+        "y": 496,
+        "width": 1100,
+        "height": 399,
+        "labelTop": 480
+      },
+      "bounds": {
+        "left": 594.8795517405322,
+        "right": 826.7626442416517,
+        "top": 539.5384454423616,
+        "bottom": 823.4578155156522
+      },
+      "navBottom": 472,
+      "groupCenter": 360,
+      "height": 1000,
+      "name": {
+        "x": 527.821097991092,
+        "y": 827,
+        "width": 306,
+        "height": 91
+      },
+      "aboveNav": 0,
+      "modelPixels": 44799,
+      "error": 0,
+      "letters": "Homo sapiens · myoglobin",
+      "tags": [
+        [
+          674.2497718726856,
+          578.9983138293643
+        ],
+        [
+          728.7233563081959,
+          639.9834292844125
+        ]
+      ]
+    },
+    "whale-myoglobin": {
+      "id": "whale-myoglobin",
+      "kind": "compact",
+      "area": {
+        "x": 170,
+        "y": 496,
+        "width": 1100,
+        "height": 399,
+        "labelTop": 480
+      },
+      "bounds": {
+        "left": 596.3904427294999,
+        "right": 826.183975312821,
+        "top": 574.3654994007125,
+        "bottom": 831.0007482682546
+      },
+      "navBottom": 472,
+      "groupCenter": 360,
+      "height": 1000,
+      "name": {
+        "x": 468.2872090211604,
+        "y": 827,
+        "width": 426,
+        "height": 91
+      },
+      "aboveNav": 0,
+      "modelPixels": 44370,
+      "error": 0,
+      "letters": "Physeter macrocephalus · myoglobin",
+      "tags": [
+        [
+          688.8861707546932,
+          586.9350480845377
+        ],
+        [
+          726.5865084278932,
+          651.100038511589
+        ]
+      ]
+    },
+    "rvfv-nucleoprotein": {
+      "id": "rvfv-nucleoprotein",
+      "kind": "compact",
+      "area": {
+        "x": 170,
+        "y": 496,
+        "width": 1100,
+        "height": 399,
+        "labelTop": 480
+      },
+      "bounds": {
+        "left": 573.7093793926105,
+        "right": 868.3909970172463,
+        "top": 579.4500667016143,
+        "bottom": 825.3664908124998
+      },
+      "navBottom": 472,
+      "groupCenter": 360,
+      "height": 1000,
+      "name": {
+        "x": 520.0501882049284,
+        "y": 827,
+        "width": 342,
+        "height": 91
+      },
+      "aboveNav": 0,
+      "modelPixels": 51120,
+      "error": 0,
+      "letters": "Rift Valley fever virus · N",
+      "tags": [
+        [
+          759.6777460737156,
+          736.0685538861601
+        ],
+        [
+          691.8925421727574,
+          652.354298708614
+        ]
+      ]
+    },
+    "hantaan-gn": {
+      "id": "hantaan-gn",
+      "kind": "compact",
+      "area": {
+        "x": 170,
+        "y": 496,
+        "width": 1100,
+        "height": 399,
+        "labelTop": 480
+      },
+      "bounds": {
+        "left": 624.6772615106852,
+        "right": 821.2452957751201,
+        "top": 611.9060950193178,
+        "bottom": 822.879329928985
+      },
+      "navBottom": 472,
+      "groupCenter": 360,
+      "height": 1000,
+      "name": {
+        "x": 575.9612786429027,
+        "y": 827,
+        "width": 234,
+        "height": 91
+      },
+      "aboveNav": 0,
+      "modelPixels": 42125,
+      "error": 0,
+      "letters": "Hantaan virus · Gn",
+      "tags": [
+        [
+          711.0078415954109,
+          613.5647933985445
+        ],
+        [
+          784.392381844544,
+          741.4504644185386
+        ]
+      ]
+    },
+    "whale-shark": {
+      "id": "whale-shark",
+      "kind": "immersive",
+      "area": {
+        "x": 0,
+        "y": 75,
+        "width": 1440,
+        "height": 850
+      },
+      "bounds": {
+        "left": 144.5457092311204,
+        "right": 1209.4902182522374,
+        "top": 279.7832456229144,
+        "bottom": 790.2239463565128
+      },
+      "navBottom": 612,
+      "groupCenter": 500,
+      "height": 1000,
+      "name": {
+        "x": 540.5179637416788,
+        "y": 808.2239463565128,
+        "width": 213,
+        "height": 66
+      },
+      "aboveNav": 13328,
+      "modelPixels": 23035,
+      "error": 0,
+      "letters": "Rhincodon typus",
+      "tags": []
+    },
+    "euphyllia-glabrescens": {
+      "id": "euphyllia-glabrescens",
+      "kind": "compact",
+      "area": {
+        "x": 170,
+        "y": 496,
+        "width": 1100,
+        "height": 399,
+        "labelTop": 480
+      },
+      "bounds": {
+        "left": 580.6793398223633,
+        "right": 850.9654676519615,
+        "top": 579.4248807754651,
+        "bottom": 815.8041193094523
+      },
+      "navBottom": 472,
+      "groupCenter": 360,
+      "height": 1000,
+      "name": {
+        "x": 550.8224037371624,
+        "y": 833.8041193094523,
+        "width": 270,
+        "height": 64
+      },
+      "aboveNav": 0,
+      "modelPixels": 23253,
+      "error": 0,
+      "letters": "Euphyllia glabrescens",
+      "tags": []
+    },
+    "corallium-rubrum": {
+      "id": "corallium-rubrum",
+      "kind": "compact",
+      "area": {
+        "x": 170,
+        "y": 496,
+        "width": 1100,
+        "height": 399,
+        "labelTop": 480
+      },
+      "bounds": {
+        "left": 556.354306474381,
+        "right": 875.3291530156174,
+        "top": 544.3323424069847,
+        "bottom": 850.1240131388056
+      },
+      "navBottom": 472,
+      "groupCenter": 360,
+      "height": 1000,
+      "name": {
+        "x": 580.8417297449992,
+        "y": 854,
+        "width": 210,
+        "height": 64
+      },
+      "aboveNav": 0,
+      "modelPixels": 49563,
+      "error": 0,
+      "letters": "Corallium rubrum",
+      "tags": []
+    }
+  },
+  "zoom": {
+    "id": "insulin",
+    "kind": "compact",
+    "area": {
+      "x": 170,
+      "y": 496,
+      "width": 1100,
+      "height": 399,
+      "labelTop": 480
+    },
+    "bounds": {
+      "left": 332.46975236139053,
+      "right": 1156.2619047967269,
+      "top": 342.81017786036006,
+      "bottom": 1214.8771408769114
+    },
+    "navBottom": 472,
+    "groupCenter": 360,
+    "height": 1000,
+    "name": {
+      "x": 573.3658285790586,
+      "y": 827,
+      "width": 282,
+      "height": 91
+    },
+    "aboveNav": 5166,
+    "modelPixels": 80458,
+    "error": 0,
+    "letters": "Insulin · chains A + B",
+    "tags": []
+  },
+  "waterVisible": 4,
+  "responsive": [
+    {
+      "id": "blue",
+      "kind": "immersive",
+      "area": {
+        "x": 0,
+        "y": 75,
+        "width": 390,
+        "height": 694
+      },
+      "bounds": {
+        "left": 38.95065726994147,
+        "right": 337.8323698511388,
+        "top": 398.0953987974772,
+        "bottom": 461.2605273590701
+      },
+      "navBottom": 483.703125,
+      "groupCenter": 421.9921875,
+      "height": 844,
+      "name": {
+        "x": 44.39151356054015,
+        "y": 479.2605273590701,
+        "width": 228,
+        "height": 61
+      },
+      "aboveNav": 1803,
+      "modelPixels": 5630,
+      "error": 0,
+      "letters": "Balaenoptera musculus",
+      "tags": [],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "id": "pike",
+      "kind": "compact",
+      "area": {
+        "x": 0,
+        "y": 383.543125,
+        "width": 390,
+        "height": 310.456875,
+        "labelTop": 373.543125
+      },
+      "bounds": {
+        "left": 38.729781866977554,
+        "right": 317.3748234614213,
+        "top": 496.9055094428835,
+        "bottom": 568.3773142185997
+      },
+      "navBottom": 365.5431213378906,
+      "groupCenter": 303.8321838378906,
+      "height": 844,
+      "name": {
+        "x": 84.0523026641994,
+        "y": 586.3773142185997,
+        "width": 128,
+        "height": 61
+      },
+      "aboveNav": 0,
+      "modelPixels": 4608,
+      "error": 0,
+      "letters": "Esox lucius",
+      "tags": [],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "id": "clownfish-darwin-pair",
+      "kind": "compact",
+      "area": {
+        "x": 0,
+        "y": 383.543125,
+        "width": 390,
+        "height": 310.456875,
+        "labelTop": 373.543125
+      },
+      "bounds": {
+        "left": 108.9546115396988,
+        "right": 272.9425890520966,
+        "top": 477.83782085439714,
+        "bottom": 609.4880521252651
+      },
+      "navBottom": 365.5431213378906,
+      "groupCenter": 303.8321838378906,
+      "height": 844,
+      "name": {
+        "x": 51.948600295897705,
+        "y": 627.4880521252651,
+        "width": 218,
+        "height": 61
+      },
+      "aboveNav": 0,
+      "modelPixels": 5354,
+      "error": 0,
+      "letters": "Amphiprion ocellaris",
+      "tags": [],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "id": "insulin",
+      "kind": "compact",
+      "area": {
+        "x": 0,
+        "y": 383.543125,
+        "width": 390,
+        "height": 310.456875,
+        "labelTop": 373.543125
+      },
+      "bounds": {
+        "left": 101.42252203042234,
+        "right": 278.9273864072334,
+        "top": 449.92229437699007,
+        "bottom": 634.2033147813324
+      },
+      "navBottom": 365.5431213378906,
+      "groupCenter": 303.8321838378906,
+      "height": 844,
+      "name": {
+        "x": 41.17495421882788,
+        "y": 652.2033147813324,
+        "width": 238,
+        "height": 87
+      },
+      "aboveNav": 0,
+      "modelPixels": 11892,
+      "error": 0,
+      "letters": "Insulin · chains A + B",
+      "tags": [
+        [
+          142.45755845393847,
+          549.900601851138
+        ],
+        [
+          274.622650989081,
+          463.6387907074521
+        ]
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "id": "blue",
+      "kind": "immersive",
+      "area": {
+        "x": 0,
+        "y": 75,
+        "width": 844,
+        "height": 240
+      },
+      "bounds": {
+        "left": 85.17483761815899,
+        "right": 649.5006493210451,
+        "top": 156.8147449294419,
+        "bottom": 280.9844802657463
+      },
+      "navBottom": 269.25,
+      "groupCenter": 195,
+      "height": 390,
+      "name": {
+        "x": 191.83774346960206,
+        "y": 242,
+        "width": 291,
+        "height": 66
+      },
+      "aboveNav": 7092,
+      "modelPixels": 8210,
+      "error": 0,
+      "letters": "Balaenoptera musculus",
+      "tags": [],
+      "viewport": {
+        "width": 844,
+        "height": 390
+      }
+    },
+    {
+      "id": "pike",
+      "kind": "compact",
+      "area": {
+        "x": 32,
+        "y": 189.7,
+        "width": 780,
+        "height": 95.30000000000001,
+        "labelTop": 173.7
+      },
+      "bounds": {
+        "left": 374.0302030994253,
+        "right": 459.56503005449093,
+        "top": 224.4985104673745,
+        "bottom": 246.43799144562504
+      },
+      "navBottom": 165.6999969482422,
+      "groupCenter": 109.19999694824219,
+      "height": 390,
+      "name": {
+        "x": 311.79761657695815,
+        "y": 244,
+        "width": 150,
+        "height": 64
+      },
+      "aboveNav": 0,
+      "modelPixels": 4346,
+      "error": 0,
+      "letters": "Esox lucius",
+      "tags": [],
+      "viewport": {
+        "width": 844,
+        "height": 390
+      }
+    },
+    {
+      "id": "clownfish-darwin-pair",
+      "kind": "compact",
+      "area": {
+        "x": 32,
+        "y": 189.7,
+        "width": 780,
+        "height": 95.30000000000001,
+        "labelTop": 173.7
+      },
+      "bounds": {
+        "left": 395.5869070242246,
+        "right": 445.925801161169,
+        "top": 218.64535703445526,
+        "bottom": 259.0576247132188
+      },
+      "navBottom": 165.6999969482422,
+      "groupCenter": 109.19999694824219,
+      "height": 390,
+      "name": {
+        "x": 261.7563540926968,
+        "y": 244,
+        "width": 258,
+        "height": 64
+      },
+      "aboveNav": 0,
+      "modelPixels": 4738,
+      "error": 0,
+      "letters": "Amphiprion ocellaris",
+      "tags": [],
+      "viewport": {
+        "width": 844,
+        "height": 390
+      }
+    },
+    {
+      "id": "insulin",
+      "kind": "compact",
+      "area": {
+        "x": 32,
+        "y": 189.7,
+        "width": 780,
+        "height": 95.30000000000001,
+        "labelTop": 173.7
+      },
+      "bounds": {
+        "left": 393.2748048052667,
+        "right": 447.762935816734,
+        "top": 210.0762139259825,
+        "bottom": 266.64439364136115
+      },
+      "navBottom": 165.6999969482422,
+      "groupCenter": 109.19999694824219,
+      "height": 390,
+      "name": {
+        "x": 249.51887031100034,
+        "y": 217,
+        "width": 282,
+        "height": 91
+      },
+      "aboveNav": 0,
+      "modelPixels": 6538,
+      "error": 0,
+      "letters": "Insulin · chains A + B",
+      "tags": [
+        [
+          405.87120526066025,
+          240.76624822398534
+        ],
+        [
+          446.44152467389165,
+          214.2867247688823
+        ]
+      ],
+      "viewport": {
+        "width": 844,
+        "height": 390
+      }
+    }
+  ],
+  "reducedMotion": true,
+  "passed": true
+}

@@ -13,7 +13,9 @@ for(const id of ids){
  for(let i=0;i<m.lines.length;i+=2){const a=m.lines[i]*3,b=m.lines[i+1]*3;edges.push([a,b,Math.hypot(src[a]-src[b],src[a+1]-src[b+1],src[a+2]-src[b+2])]);}
  const polyps=new Set(m.parts.filter(p=>p.category==='polyp').map(p=>p.polypId));
  if(id==='corallium-rubrum')for(const n of polyps)assert.equal(m.parts.filter(p=>p.category==='tentacle'&&p.polypId===n).length,8,'Octocoral crown');
- let min=Infinity,max=0,travel=0,radius=0,first;
+ let min=Infinity,max=0,travel=0,radius=0,first,centerlineError=0,attachmentError=0,ringRadiusError=0;
+ const ownTravel=new Map(rig.spines.map(s=>[s.part.name,0]));
+ const rotate=(v,q)=>{const[x,y,z]=v,[a,b,c,w]=q,tx=2*(b*z-c*y),ty=2*(c*x-a*z),tz=2*(a*y-b*x);return[x+w*tx+b*tz-c*ty,y+w*ty+c*tx-a*tz,z+w*tz+a*ty-b*tx];};
  const started=performance.now();
  for(let f=0;f<=96;f++){
   rig.update(f/96*rig.config.period);if(!f)first=rig.positions.slice();assert.equal(rig.update(f/96*rig.config.period),false);
@@ -23,10 +25,44 @@ for(const id of ids){
   }
   for(const i of skeleton)for(let k=0;k<3;k++)assert.equal(rig.positions[i+k],src[i+k],'Rigid calcified skeleton');
   for(const[a,b,length]of edges){const ratio=Math.hypot(rig.positions[a]-rig.positions[b],rig.positions[a+1]-rig.positions[b+1],rig.positions[a+2]-rig.positions[b+2])/length;min=Math.min(min,ratio);max=Math.max(max,ratio);}
+  for(const s of rig.spines){
+   for(let j=1;j<s.count;j++){
+    const i=j*3,restLength=Math.hypot(s.rest[i]-s.rest[i-3],s.rest[i+1]-s.rest[i-2],s.rest[i+2]-s.rest[i-1]);
+    const length=Math.hypot(s.centers[i]-s.centers[i-3],s.centers[i+1]-s.centers[i-2],s.centers[i+2]-s.centers[i-1]);
+    centerlineError=Math.max(centerlineError,Math.abs(length/restLength-1));
+   }
+   const parent=s.parent?s.parent.sample(s.attachment):{position:s.rest.subarray(0,3),rotation:[0,0,0,1]};
+   attachmentError=Math.max(attachmentError,Math.hypot(s.centers[0]-parent.position[0],s.centers[1]-parent.position[1],s.centers[2]-parent.position[2]));
+   const i=s.rest.length-3,local=rotate([s.rest[i]-s.rest[0],s.rest[i+1]-s.rest[1],s.rest[i+2]-s.rest[2]],parent.rotation);
+   const independent=Math.hypot(s.centers[i]-parent.position[0]-local[0],s.centers[i+1]-parent.position[1]-local[1],s.centers[i+2]-parent.position[2]-local[2]);
+   ownTravel.set(s.part.name,Math.max(ownTravel.get(s.part.name),independent));
+   // A transverse ring keeps its radius even when its centerline is bent.
+   for(let j=1;j<s.part.count-1;j+=s.part.sides){
+    const k=(s.part.start+j)*3,c=s.stations[j]*3,actual=Math.hypot(rig.positions[k]-s.centers[c],rig.positions[k+1]-s.centers[c+1],rig.positions[k+2]-s.centers[c+2]);
+    const expected=Math.hypot(s.offsets[j*3],s.offsets[j*3+1],s.offsets[j*3+2]);
+    ringRadiusError=Math.max(ringRadiusError,Math.abs(actual-expected));
+   }
+  }
  }
- assert.ok(min>.72&&max<1.28,`Distortion ${id}: ${min}..${max}`);assert.ok(travel>(id==='euphyllia-glabrescens'?.3:.04));assert.ok(radius<rig.framingRadius);
+ assert.ok(min>.74&&max<1.25,`Distortion ${id}: ${min}..${max}`);assert.ok(travel>(id==='euphyllia-glabrescens'?1.2:.30));assert.ok(radius<rig.framingRadius);
  assert.ok(rig.positions.every((v,i)=>Math.abs(v-first[i])<1e-6),'Continuous loop closure');assert.deepEqual(m.positions,src);assert.deepEqual(m.normals,normals);
- report.models.push({id,points:m.pointCount,triangles:m.triangleCount,polyps:polyps.size,period:rig.config.period,phases:97,minEdgeRatio:min,maxEdgeRatio:max,maxTravel:travel,maxRadius:radius,framingRadius:rig.framingRadius,rigAndChecksMs:(performance.now()-started)/97});
+ assert.ok(centerlineError<1e-10,'Inextensible centerline');assert.ok(attachmentError<1e-10,'Attached child roots');assert.ok(ringRadiusError<3e-7,'No inflated or squashed rings');
+ const categoryMotion={};
+ for(const s of rig.spines){
+  const c=s.category,v=ownTravel.get(s.part.name);(categoryMotion[c]??=[]).push(v);
+  if(c==='tentacle')assert.ok(v>(id==='euphyllia-glabrescens'?.2:.03),'Every tentacle flexes independently');
+  if(c==='pinnule')assert.ok(v>.003,'Every pinnule flexes independently');
+  if(c==='polyp')assert.ok(v>.01,'Every red polyp flexes independently');
+ }
+ for(const[c,values]of Object.entries(categoryMotion))categoryMotion[c]={count:values.length,min:Math.min(...values),max:Math.max(...values)};
+ // Match the velocity on both sides of the seamless period boundary.
+ const eps=1e-4;rig.update(24-eps);const before=rig.positions.slice();rig.update(0);const at=rig.positions.slice();rig.update(eps);let seamVelocityError=0;
+ for(let i=0;i<at.length;i++)seamVelocityError=Math.max(seamVelocityError,Math.abs((at[i]-before[i])/eps-(rig.positions[i]-at[i])/eps));
+ assert.ok(seamVelocityError<.008,'Smooth velocity at loop seam');
+ // Deterministic seeking and nearby water samples remain coherent.
+ rig.update(3.719);const sought=rig.positions.slice();rig.update(17.53);rig.update(3.719);assert.deepEqual(rig.positions,sought);
+ const flow=rig.flowAt(8,[0,0,0]),near=rig.flowAt(8,[.05,0,.05]);assert.ok(Math.hypot(...flow.map((v,i)=>v-near[i]))<.04);
+ report.models.push({id,points:m.pointCount,triangles:m.triangleCount,polyps:polyps.size,period:rig.config.period,phases:97,minEdgeRatio:min,maxEdgeRatio:max,maxTravel:travel,maxRadius:radius,framingRadius:rig.framingRadius,maxRelativeCenterlineLengthError:centerlineError,maxAttachmentError:attachmentError,maxRingRadiusError:ringRadiusError,seamVelocityError,independentTipMotion:categoryMotion,rigAndChecksMs:(performance.now()-started)/97});
 }
 report.passed=true;fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(report,null,2)+'\n');console.log(report);
 if(process.argv.includes('--browser'))(async()=>{

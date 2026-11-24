@@ -1,5 +1,5 @@
 WHALE SHARK — ANATOMY AND DISPLAY MOTION
-24 November 2026
+24 November 2026 — asset revision 2: filter-feeding cavity
 
 Species: Rhincodon typus. Illustrative large animal, 10 m reference length.
 Generated with tools/build_whale_shark.py; independent authored geometry,
@@ -34,15 +34,39 @@ observed median stroke frequencies varied around 0.35–0.65 Hz for their animal
 I read the study and its description of video-validated accelerometry. I did
 not watch the supplementary deployment videos or derive a measured trajectory.
 
+FEEDING REFERENCES EXAMINED FOR REVISION 2
+Motta et al. (2010), Feeding anatomy, filter-feeding rate, and diet of whale
+sharks Rhincodon typus during surface ram filter feeding off the Yucatan
+Peninsula, Mexico. Zoology 113:199–212. Abstract consulted via PubMed:
+https://doi.org/10.1016/j.zool.2009.12.001
+https://pubmed.ncbi.nlm.nih.gov/20817493/
+Reports 20 filtering pads, a supported reticulated filtering surface, and
+cross-flow filtration. The authored oral folds only suggest these banks;
+they do not reconstruct the fine 1.2 mm mesh or a specimen's internal scan.
+
+Georgia Aquarium's primary husbandry/anatomical account:
+https://www.georgiaaquarium.org/animal/whale-shark/
+Describes a terminal mouth, oral velums, small non-predatory teeth and both
+open-mouth ram feeding and cyclic suction feeding. The looping gesture here
+is an illustrative suction/filtration bout during forward swimming; opening
+durations and geometry are authored, not measured from a feeding video.
+Official lateral and near-frontal photographs were downloaded and examined:
+https://www.georgiaaquarium.org/wp-content/uploads/2018/09/whale-shark-3.jpg
+https://www.georgiaaquarium.org/wp-content/uploads/2018/09/whale-shark-8-750x750.jpg
+The near-frontal photograph informed the wide transverse slit, thick lower
+lip and relatively stationary broad upper head. No video was claimed viewed.
+
 IMPLEMENTATION
-Body: flattened broad rostrum with transverse mouth groove, modestly deeper
+Body: flattened broad rostrum with a transverse feeding aperture, modestly deeper
 shoulders, progressively narrowing peduncle. Three raised keels on each side;
 five recessed gill slits with anchored vertices. Small single-point eyes.
 Appendages: large falcate pectorals, smaller paired pelvics, first/second dorsal,
 anal fin, two separate closed caudal lobes in the vertical plane. Overlapping
 roots are intentional; components are not boolean-unioned for manufacturing.
-Pigmentation: gray skin, light spots and faint bars plus a pale underside;
-spots change vertex tone only, never point size or density. No added glow.
+Pigmentation: gray skin (base .27), distinct white spots (peak .94) and faint
+bars plus a pale underside. Revision 2 gently broadens each spot's pigment
+footprint so multiple adjacent surface vertices can describe it. Spots change
+vertex tone only, never point size or density. No added glow.
 Four annotations: terminal filtering mouth, five gill slits, first dorsal fin,
 heterocercal tail. Global rendering parameters remain the host viewer's choice.
 
@@ -57,7 +81,34 @@ the peduncle tangent, median fins stay rigid in local frames, paired fins trim
 subtly. Slow amplitude/roll variation adds life without large turns. Rest assets
 stay immutable and deformed normals are rebuilt from the same surface faces.
 flowAt provides continuous forward camera travel for sparse water particles.
-No dynamic mouth gulping, tooth forest, remoras or physiological simulation.
+No predatory tooth forest, remoras or physiological simulation.
+
+ORAL TOPOLOGY AND FEEDING
+The body is one closed, consistently oriented indexed component. Its surface
+starts at the recessed pharyngeal end, runs forward through the buccal walls
+to the lip ring, rolls around the thick lip, then continues along the external
+skin to the caudal stock. There is no separate front disk or invisible cap.
+The cavity has 649 actual surface vertices, with palate, floor, side walls,
+and subtle paired rows of five pharyngeal folds per side (20 schematic pads).
+Everything participates in the same point rendering and depth triangles.
+
+The asset is sampled open, retaining useful spacing inside the cavity.
+motion.feeding.closedDeltas records a sparse corresponding closed shape;
+the rig blends that shape continuously on the same vertices. Lower jaw and
+buccal floor depress together; the upper lip elevates less, and the external
+chin retains thickness. Nothing is detached or telescoped forward. Most
+interior points become occluded naturally when the lips close.
+
+12 s cycle: cruise through 1.65 s, open over 1.95 s, gently filter until 6.8 s,
+close over 2 s, cruise again. A subdued 5.5% modulation avoids a frozen open
+dwell. feedingAt(time) and feedingFrame expose gape/stage; flowAt retains
+continuous forward movement and now reports the feeding stage. The aperture
+is approximately 2.02 units wide, 0.05 high at rest, 0.82 high when fully open.
+These are model dimensions, not measurements of a living individual.
+
+For visual QA use the front view or a head-facing three-quarter view at 3.6 s
+(phase .30) and 5 s (phase .4167). Compare 0 s (closed), 2.5 s (opening), 7.8 s
+(closing), and 9.2 s (closed). The cavity looks into +X from the head at -X.
 
 VALIDATION
 Run node tests/check_whale_shark.cjs for 121 phases, topology-independent motion
@@ -65,3 +116,15 @@ checks, immutable source data, finite/unit normals, bounding radius and loop
 closure. --browser uses a temporary fixture and injects the collection renderer
 without modifying shared production files. Output: previews/whale-shark/.
 The builder validates closed, consistently oriented component topology.
+Revision 2: 7,512 vertices / 14,984 triangles, median edge .0993. Numerical
+test passed 121 phases; swim-only edge ratios .8984–1.1016, oral morph edge
+ratios .1764–1.2736 (fold compression when closed), smallest triangle area
+.000169. Source arrays remain immutable, normals finite/unit, loop closes.
+Nine frontal rays through the open aperture reach recessed surfaces at least
+.55 units behind the lip; this guards against an accidentally sealed mouth.
+White spot coverage and unchanged ordinary point sizes are also checked.
+Integrated Chromium checks passed five frontal mouth phases, perspective/top
+views and a cavity surface view in both renderers, plus close-ups at 2.4x zoom.
+Native Zen 1.24.3b also passed both renderers. Current feeding captures are in
+previews/behavior-r23/ and the site's previews/r17/behavior/. Older standalone
+PNGs under previews/whale-shark/ remain revision 1 references.

@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 24 de novembro de 2026. **Revisão 23: dezesseis modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e dois corais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
+Atualizado em 25 de novembro de 2026. **Revisão 24: dezesseis modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e dois corais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
 
 
 ## Projeto e objetivo
@@ -752,3 +752,41 @@ no dotmodels. Suítes completas históricas de modelos, cliques externos,
 check-site/check-theme e marine de cores não foram repetidas nesta revisão.
 Helpers compartilhados, assets e hashes de proveniência conferidos.
 Instalação local com backup /tmp/in-veritas-before-r17; sem publicação externa.
+
+
+## Pontos dos juvenis e expansão dos corais — revisão 24 / site 18
+
+25/11/2026. O usuário aprovou as trajetórias dos imperadores, mas rejeitou o
+aspecto denso dos pontos juvenis. Agora o juvenil usa passo .18 em vez de
+.116: 2450 vértices por indivíduo e 13367 no grupo. Mesmas funções anatômicas,
+cores e tamanhos de sprites; só a amostragem muda. Adulto idêntico e
+new-model-motion.js preservado byte a byte. Não tornar a unir os pontos
+juvenis em faixas contínuas. Detalhes em docs/juvenile-dots-r24.txt.
+
+Whale shark motion r3: peitorais com atraso suave da base à ponta; corpo e
+cauda respondem à abertura da boca, com leve pitch, roll e deslocamento
+vertical. Mesma cavidade, manchas, asset de 7512 pontos, ciclo e enquadramento.
+flowAt reflete o deslocamento vertical, mantendo a câmera longitudinal e as
+poucas partículas. Não se trata de uma simulação hidrodinâmica medida.
+
+Euphyllia asset r3: aparência comercial Dragon Soul, mesma espécie. Cinco
+cabeças e 140 tentáculos, comprimento médio +26,3%; bases violetas, flancos
+ouro/âmbar e pontas verde-lima. 22832 vértices / 45040 faces. Corallium r3:
+18 ramos e 29 pólipos, 30258 vértices / 53716 faces; novos ramos curtos com
+raízes nos ramos existentes. coral-motion.js e coral-reveal.js preservados;
+articulação independente, esqueleto rígido e pigmentação local gradual.
+Fontes e limites em docs/coral-motion.txt e docs/whale-shark.txt.
+
+Validação: 81 poses dos juvenis/grupo e regressão das trajetórias aprovadas;
+97 fases por coral, paleta, número de cabeças/ramos e ligações; 121 poses do
+tubarão, cavidade, movimento das peitorais e continuidade. Catálogo confere
+16 entradas, hashes e enquadramento. Chromium: antes/depois dos juvenis e
+suíte --refinement-only nos dois renderers, boca em cinco fases/duas vistas,
+quatro estágios de cor, correntes, mobile, replay e reduced motion. Zen 1.24.3b:
+16 modelos no site e inspetor, partículas, links, hover/apagamento e mar.
+Capturas inspecionadas; relatórios em previews/r18/ no site e
+previews/refinement-r24/ no dotmodels. Suítes gerais Chromium antigas não
+foram repetidas; interface, navegação, proteínas e demais modelos intactos.
+
+Bases: dotmodels b79a994 / site d40907f. Stage /tmp/in-veritas-revision18,
+backup /tmp/in-veritas-before-r18. Instalação local; sem publicação externa.

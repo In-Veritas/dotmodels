@@ -21,11 +21,11 @@
   }
   update(time){
    if(!Number.isFinite(time))time=0;if(time===this.lastTime)return false;this.lastTime=time;
-   const phase=((time/this.config.period)%1+1)%1*TAU,stroke=phase*4;
+   const water=this.waterAt(time),{phase,stroke}=water;this.waterFrame=water;
    const feeding=this.feedingAt(time),closed=1-feeding.gape;this.feedingFrame=feeding;
-   // A small slow modulation supplies variation without a sudden glide or
-   // a stop/start reset. Most bending remains behind the pectoral insertion.
-   const effort=.92+.08*Math.sin(phase-.5),N=this.samples,ds=(this.tail[0]-this.start)/N;
+   // Feeding load reaches the fins and posterior body after a short lag.
+   // Preserve the slow lateral stroke instead of adding a second fast flap.
+   const effort=(.92+.08*Math.sin(phase-.5))*(1+.18*water.load),N=this.samples,ds=(this.tail[0]-this.start)/N;
    this.curveX[0]=this.start;this.curveZ[0]=0;
    const feather=-.25*effort*Math.cos(stroke-1.05);
    for(let i=0;i<=N;i++){
@@ -33,14 +33,21 @@
     this.angle[i]=bend+smooth((u-.78)/.22)*(feather-bend);
     if(i){const a=(this.angle[i-1]+this.angle[i])/2;this.curveX[i]=this.curveX[i-1]+ds*Math.cos(a);this.curveZ[i]=this.curveZ[i-1]+ds*Math.sin(a);}
    }
-   const src=this.model.positions,out=this.positions,headYaw=.009*Math.sin(stroke-.7),cy=Math.cos(headYaw),sy=Math.sin(headYaw),roll=.012*Math.sin(phase+.3),cr=Math.cos(roll),sr=Math.sin(roll);
+   const src=this.model.positions,out=this.positions,cy=Math.cos(water.yaw),sy=Math.sin(water.yaw),cr=Math.cos(water.roll),sr=Math.sin(water.roll),cp=Math.cos(water.pitch),sp=Math.sin(water.pitch);
    for(let i=0;i<this.vertexPart.length;i++){
     const k=i*3,part=this.parts[this.vertexPart[i]];let x=src[k]+this.closedDeltas[k]*closed,y=src[k+1]+this.closedDeltas[k+1]*closed,z=src[k+2]+this.closedDeltas[k+2]*closed;
     const paired=part.name.startsWith('pectoral_')||part.name.startsWith('pelvic_');
     if(paired){
-     const root=part.pivot,side=z<0?-1:1,span=part.name.startsWith('pectoral')?1.70:.70;
-     const w=smooth((Math.abs(z)-Math.abs(root[2]))/span),a=side*w*(.026*Math.sin(phase+.4)+.018*Math.sin(stroke-1));
+     const pectoral=part.name.startsWith('pectoral'),root=part.pivot,side=z<0?-1:1,span=pectoral?1.70:.70;
+     const w=smooth((Math.abs(z)-Math.abs(root[2]))/span),lag=pectoral?0:.55;
+     // The bases stay seated in the body; distal membrane and trailing span
+     // follow the water with a small phase delay, not a rigid hinged flap.
+     const trim=.055*Math.sin(phase+.4-lag)+.030*Math.sin(stroke-.45-.55*w-lag)
+       +.065*water.load+.025*water.intake+.022*water.load*Math.sin(stroke-.8-.7*w-lag)
+       +side*.012*Math.sin(phase-.3);
+     const a=side*w*trim*(pectoral?1:.60);
      const c=Math.cos(a),s=Math.sin(a),dy=y-root[1],dz=z-root[2];y=root[1]+dy*c-dz*s;z=root[2]+dy*s+dz*c;
+     y+=w*w*(pectoral?1:.4)*(.008+.012*water.load)*Math.sin(stroke-1.35*w+side*.18-lag);
     }
     // Median fins follow a single local frame; they do not shear from tip to
     // insertion. The complete tail follows the peduncle's terminal tangent.
@@ -53,7 +60,8 @@
      const dx=(tail||median)?x-at:Math.max(0,x-this.tail[0]);x=cx+dx*c-z*s;z=cz+dx*s+z*c;
     }
     const xx=x*cy-z*sy,zz=x*sy+z*cy;
-    out[k]=xx;out[k+1]=y*cr-zz*sr;out[k+2]=y*sr+zz*cr;
+    const yy=y*cr-zz*sr;
+    out[k]=xx*cp+yy*sp;out[k+1]=yy*cp-xx*sp+water.heave;out[k+2]=y*sr+zz*cr;
    }
    this.rebuildNormals();this.flowFrame=this.flowAt(time);return true;
   }
@@ -67,9 +75,20 @@
    const gape=open*close*(1-.055*dwell*(.5-.5*Math.cos(TAU*(t-3.6)/2.5)));
    return {gape,stage:t<1.65||t>8.8?'cruise':t<3.6?'intake':t<6.8?'filtering':'recovery'};
   }
+  waterAt(time){
+   const phase=((time/this.config.period)%1+1)%1*TAU,load=this.feedingAt(time-.24).gape;
+   const rate=(this.feedingAt(time+.09).gape-this.feedingAt(time-.09).gape)/.18;
+   const intake=smooth(rate/.9),stroke=phase*4+.12*load;
+   return {phase,stroke,load,intake,
+    yaw:.014*Math.sin(stroke-.7)+.010*load*Math.sin(phase-.6),
+    roll:.018*Math.sin(phase+.3)+.011*load*Math.sin(stroke-1),
+    pitch:.008*Math.sin(phase-.6)+.031*load+.007*intake,
+    heave:.024*Math.sin(phase-.8)+.026*load*Math.sin(phase-1.2)};
+  }
   flowAt(time){
-   const speed=.52,cameraCenter=[-speed*time,0,0];
-   return {center:[0,0,0],worldCenter:cameraCenter,velocity:[-speed,0,0],displayVelocity:[0,0,0],cameraVelocity:[-speed,0,0],cameraCenter,forward:[-1,0,0],speed,stage:this.feedingAt(time).stage};
+   const travelSpeed=.52,cameraCenter=[-travelSpeed*time,0,0],heave=this.waterAt(time).heave;
+   const vy=(this.waterAt(time+.001).heave-this.waterAt(time-.001).heave)/.002,velocity=[-travelSpeed,vy,0],speed=Math.hypot(...velocity);
+   return {center:[0,heave,0],worldCenter:[cameraCenter[0],heave,0],velocity,displayVelocity:[0,vy,0],cameraVelocity:[-travelSpeed,0,0],cameraCenter,forward:velocity.map(v=>v/speed),speed,stage:this.feedingAt(time).stage};
   }
   rebuildNormals(){
    const n=this.normals,p=this.positions,t=this.model.triangles;n.fill(0);

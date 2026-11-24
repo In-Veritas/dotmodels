@@ -1,5 +1,5 @@
 WHALE SHARK — ANATOMY AND DISPLAY MOTION
-24 November 2026 — asset revision 2: filter-feeding cavity
+25 November 2026 — asset revision 2; motion revision 3
 
 Species: Rhincodon typus. Illustrative large animal, 10 m reference length.
 Generated with tools/build_whale_shark.py; independent authored geometry,
@@ -128,3 +128,40 @@ views and a cavity surface view in both renderers, plus close-ups at 2.4x zoom.
 Native Zen 1.24.3b also passed both renderers. Current feeding captures are in
 previews/behavior-r23/ and the site's previews/r17/behavior/. Older standalone
 PNGs under previews/whale-shark/ remain revision 1 references.
+
+WATER RESPONSE — MOTION REVISION 3, 25 NOVEMBER 2026
+Requested refinement: visibly more aquatic motion, especially while the
+mouth opens. The approved asset, cavity, gape envelope, pigmentation, sizes
+and four landmarks are unchanged. The same low-power swimming study above
+was revisited; this remains authored visual motion, not measured fin angles
+or a hydrodynamic simulation. No new feeding video was viewed.
+
+The pectoral bases remain embedded while the distal span trims more clearly.
+Spanwise phase lag and a small membrane deflection soften the fin response;
+left/right trim differs slightly, and smaller pelvic fins follow later.
+Opening adds a brief, smooth intake response, then the feeding load reaches
+the fins and posterior body after .24 s. Lateral propulsion gains up to 18%
+amplitude with .12 rad of smoothly accumulated phase advance while feeding.
+The four strokes still close on the same 12 s cycle, with no restart.
+
+The complete animal pitches upward about 2.2 degrees during the feeding
+dwell, with a subtle roll and small vertical excursion (under .05 units).
+These rigid body motions preserve the cavity and aperture exactly. They
+settle gradually with jaw closure, rather than leaving the head fixed while
+only the mouth moves. waterAt(time)/waterFrame expose the shared pose state.
+flowAt retains its interface and continuous .52 units/s camera travel, now
+reporting the matching display/world vertical motion and velocity. The
+particle generator, density and camera transport are not changed here.
+
+Numerical verification passed 121 phases, cavity rays, unchanged source
+arrays and mouth dimensions, finite unit normals, and point-size checks.
+Swim edge ratios .8798–1.1201; oral ratios .1764–1.2736; smallest triangle area
+.000169. Maximum radius 5.7295 remains inside the unchanged framingRadius
+6.2175. A centered seam velocity check differs by .00833 units/s over a
+.004 s sample, below .04; frame velocities match world-center derivatives.
+Both pectoral tips deflect over .10 units during the opening/feeding pose.
+Useful QA times: 0, 2.6, 3.6, 6 and 8.8 s, from front and head-facing 3/4.
+Integrated Chromium checks passed those five feeding phases from both views
+in both renderers, plus the site's mobile view. Native Zen 1.24.3b passed all
+16 models in the site and inspector. Current captures and reports are in
+previews/refinement-r24/ here and the site's previews/r18/refinement/.

@@ -1,4 +1,4 @@
-DOTMODELS — REVISION 23
+DOTMODELS — REVISION 24
 ======================
 Open index.html in Zen Browser: all sixteen models share one inspector.
 collection.html opens the same library. Both work directly from disk.
@@ -198,3 +198,10 @@ feeding opens a true oral cavity and its white spots are clearer. Emperor
 juveniles weave around the adult with neighbour steering; pike capture has
 a softer local expansion. Ocellaris labels now identify fins and a body bar.
 See docs/behavior-r23.txt for implementation, references and limitations.
+
+REVISION 24 / SITE 18
+Juvenile emperor dots are more openly spaced; approved swimming is unchanged.
+Whale-shark fins and body respond more clearly during mouth opening. Dragon
+Soul torch coral has five heads and longer tentacles; red coral has eighteen
+branches. Colour reveals and independent currents remain. See docs/ and the
+latest refinement previews for sources, measurements and verification.

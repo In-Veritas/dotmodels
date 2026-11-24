@@ -1,17 +1,18 @@
 CORAL SURFACE MODELS AND FLOW MOTION
-2026-11-24
+2026-11-25 — Dragon Soul appearance and expanded colonies
 
 Scope and representation
-Euphyllia glabrescens is a small authored torch-coral colony with three separate
-corallites and fleshy polyps, 30 simple tubular tentacles per polyp, and rounded
-terminal knobs. The selected appearance is a green fluorescent colour morph
-under blue-rich light. The green ramp is lifted for legibility on small
-point displays without changing global point size or adding a glow halo.
-Fluorescence requires incident excitation light; this
-model does not claim autonomous bioluminescence.
+Euphyllia glabrescens is an authored torch-coral colony with five separate
+corallites and fleshy polyps, 28 simple tubular tentacles per polyp, and rounded
+terminal knobs. The selected appearance interprets the Dragon Soul trade morph:
+violet proximal tissue, gold-amber longitudinal flanks and lime-green terminal
+knobs under blue-rich light. Dragon Soul is a commercial appearance name, not
+a separate species or a taxonomic identification established from these images.
+Fluorescence requires incident excitation light; the model does not claim
+autonomous bioluminescence. No global dot-size change or glow halo was added.
 
 Corallium rubrum is the correct species name for the requested "corallum rubrum".
-The authored branching colony has a rigid red axis and 21 white feeding polyps.
+The authored branching colony has 18 rigid red branches and 29 white polyps.
 Each crown has eight tentacles and three reduced pairs of pinnules per tentacle.
 The branches are genuinely three dimensional rather than a single flat fan.
 
@@ -60,6 +61,20 @@ Sources examined
    fixed. The described experiment is 18 C / 3 cm/s. Recording sampled only
    three images per minute: this is a time-lapse, not evidence of real-time
    tentacle frequency or a 13.4 s biological cycle. No timing was fitted to it.
+8. BB Corals, Dragon Soul Torch (aquaculture specimen photograph/description):
+   https://bbcorals.com/products/dragon-soul-torch
+   Photograph inspected directly on 2026-11-25. It shows purple basal tissue,
+   pale gold/green along the extended tubes and bright green-cyan terminal
+   knobs. The page identifies the animal as Euphyllia glabrescens.
+9. Pacific East Aquaculture, Dragon Soul Torch (own specimen photograph):
+   https://pacificeastaquaculture.com/products/dragon-soul-torch
+   EEMA0511.jpg inspected directly on 2026-11-25. Long narrow tentacles retain
+   violet areas, broad golden longitudinal areas and lime-green knobs. Multiple
+   fleshy heads overlap naturally above a branching skeleton. This photograph
+   guided the violet/gold/lime balance and the longer, less stubby silhouette.
+   These two commercial sources are first-hand appearance references, not
+   peer-reviewed colour measurements. Their blue lighting and processing differ;
+   RGB values, five-head arrangement and lengths here are authored choices.
 
 No reference photographs or source video are embedded in the distributed assets.
 
@@ -73,15 +88,31 @@ particles. Red-axis sampling is 48x12 on the trunk and 36x12 on branches so the
 red remains legible against the fine white crowns without enlarging dot size.
 Crown reach was reduced to .25-.29 normalized units after reference comparison.
 
-Euphyllia: 11,948 points, 23,496 triangles, 100 parts, 3 polyps, 90 tentacles.
-Corallium: 21,746 points, 38,580 triangles, 1,228 parts, 21 polyps, 168 tentacles.
+Euphyllia: 22,832 points, 45,040 triangles, 156 parts, 5 polyps, 140 tentacles.
+Corallium: 30,258 points, 53,716 triangles, 1,700 parts, 29 polyps, 232 tentacles.
 Four landmarks per model; all attach to actual mesh vertices.
-Motion revision 2 retains every position, normal, colour, size, triangle, edge
-and colour-order value from revision 1. Only metadata was added to the assets:
+The first articulated-motion update (asset revision 2) added metadata without
+changing geometry. Asset revision 3 now expands both colonies and recolours the
+torch, preserving that articulation metadata and the unchanged motion helper:
 part.spine gives the rest centerline stations, stationParameters gives their
 arc-length fractions, rings/sides identify the corresponding surface vertices.
 motionParent links each red-coral mouth/arm to its polyp and each pinnule to its
 arm; motionSeed varies the response of neighbouring soft-tissue structures.
+
+The five torch heads occupy staggered heights/depths rather than a radial flat
+disc. Ten inner and eighteen outer tentacles per head avoid simply doubling
+the density of the earlier three-head colony. Mean actual centerline length
+increased from 1.8086 to 2.2849 normalized units, approximately 26.3%; the range
+is 1.8563-2.7063. Twenty-four axial sections instead of nineteen support the
+longer curves with similar point spacing. Oral discs are slightly fuller.
+The violet/gold tissue transitions into green only near each terminal knob;
+per-head colour-order offsets remain within 0..1 for the existing local reveal.
+
+The red coral gained eight short secondary forks rooted at exact points on
+existing branches. They use depth offsets and tapered ends, preserving an
+irregular three-dimensional colony. Each new fork carries one complete polyp,
+so added white crowns do not overwhelm the new red branch structure. Original
+branches still use 48x12/36x12 stations/sides; the shorter forks use 24x10.
 
 Motion interface
 Load coral-motion.js after the asset decoder. Construct:
@@ -106,10 +137,10 @@ hash assigns each tentacle its own flexibility and response delay. Smaller
 phase-offset bending and tip flutter add individual detail; all signals are
 continuous, deterministic and periodic. No new random sample is drawn per frame.
 
-All 90 torch tentacles bend independently with response increasing toward the
+All 140 torch tentacles bend independently with response increasing toward the
 tip. The oral discs remain attached to the stony cups. The red coral uses a
-hierarchy: 21 compliant polyp bodies -> 168 individually flexing crown arms ->
-1,008 independently bending pinnules. Each child root binds to a local frame
+hierarchy: 29 compliant polyp bodies -> 232 individually flexing crown arms ->
+1,392 independently bending pinnules. Each child root binds to a local frame
 on its undeformed parent and follows that same frame after deformation. The
 mouth follows its polyp without an unrelated wobble. Per-arm curling creates
 variation across a crown instead of moving it as one rigid white tuft. The
@@ -135,7 +166,7 @@ Torch order starts near each oral disc and progresses toward tentacle tips,
 with staggered arrivals between polyps. Red-coral order progresses up the axis
 and its branches, followed by each attached cream-white polyp/crown.
 parts retain category, polypId, root, axis, length and phase for soft tissues;
-torch tentacles also retain tipStart=.82. Skeleton parts are explicitly marked.
+torch tentacles also retain tipStart=.83. Skeleton parts are explicitly marked.
 The renderer owns the reveal timing. Appearance of colour is a graphical
 transition, not growth, pigment synthesis or a real propagating light signal.
 
@@ -148,18 +179,19 @@ correct per-vertex colour order and exactly eight arms per red-coral polyp.
 They also check every centerline segment's length, each child attachment,
 cross-section radius, local movement of every tentacle/pinnule/polyp, matching
 velocity across the loop seam, deterministic seeking and spatially coherent
-water samples. Geometry and colour arrays were compared to the approved
-revision-1 assets and remain unchanged.
+water samples. Revision 3 additionally checks the five heads, 140 long
+tentacles, violet/gold/lime colour regions, eighteen branches and 29 red-coral
+polyps. coral-motion.js is unchanged from the approved articulated rig.
 Final numerical results are in previews/corals/verification.json.
-Edge length ratios across the cycle: torch .914-1.086; red coral .772-1.220.
-Maximum centerline relative-length error was below 1.5e-13; attachment error
-was zero; ring-radius error from Float32 output stayed below 1.4e-7 units.
-Maximum motion from the starting pose rose from .51 to 1.64 units for torch
-and from .08 to .45 units for red coral. Rest geometry and dot sizes did not
-change. framingRadius is 3.580620 for torch and 2.967399 for red coral.
+Edge length ratios across the cycle: torch .933-1.069; red coral .770-1.233.
+Maximum centerline relative-length error was below 1.8e-13; attachment error
+was zero; ring-radius error from Float32 output stayed below 1.7e-7 units.
+Maximum motion from the starting pose is 2.2771 units for torch and .4530 for
+red coral. framingRadius is 4.448354 for torch and 3.385137 for red coral;
+actual sampled maximum radii are 4.079646 and 3.226406. Dot sizes are unchanged.
 
 A local warm Node benchmark of update() without assertions averaged about
-1.8 ms/frame for torch and 4.7 ms/frame for red coral. This is CPU rig timing
+3.8 ms/frame for torch and 4.6 ms/frame for red coral. This is CPU rig timing
 on the development machine, not a browser FPS guarantee. The verification
 JSON's rigAndChecksMs includes expensive assertions and is not a render budget.
 
@@ -174,3 +206,11 @@ See previews/behavior-r23/ and the site's previews/r17/behavior/. The existing
 marine colour-stage suite was not rerun; colour helpers/order are unchanged.
 The optional --browser path in check_corals.cjs can inspect the current
 collection renderer; routine numerical checks require no browser.
+
+Revision 24 integration passed four actual GPU colour stages, violet/gold
+palette presence, anatomy-fixed colour order, three current poses, replay,
+mobile and reduced motion. Both renderers were exercised in Chromium, and
+all 16 catalogue entries passed native Zen 1.24.3b in the site and inspector.
+Current reports and selected captures: previews/refinement-r24/ here and
+previews/r18/refinement/ in the personal site. This focused suite replaces
+the earlier green-morph marine assertions for this revision.

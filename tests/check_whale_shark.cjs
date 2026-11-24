@@ -32,7 +32,20 @@ function firstHit(p,origin){
 const mouth=[];for(const time of [0,2.5,3.6,5.0,7.8,9.2]){rig.update(time);const [upper,right,lower,left]=feeding.lipVertices.map(i=>point(rig.positions,i)),center=upper.map((v,k)=>(v+lower[k])/2);const front=Math.min(upper[0],lower[0]),hits=[];for(const dy of [-.12,0,.12])for(const dz of [-.32,0,.32])hits.push(firstHit(rig.positions,[-6,center[1]+dy,center[2]+dz]));mouth.push({time,gape:rig.feedingFrame.gape,height:Math.hypot(...upper.map((v,k)=>v-lower[k])),width:Math.hypot(...right.map((v,k)=>v-left[k])),center,front,cavityHits:hits});}
 assert.ok(mouth[0].height<.09&&mouth[2].height>.78,'Lips close and open a broad feeding aperture');
 assert.ok(mouth[2].cavityHits.every(x=>Number.isFinite(x)&&x-mouth[2].front>.55),'Open mouth rays enter the cavity, not a hidden front cap');
-const report={points:m.pointCount,triangles:m.triangleCount,period:rig.config.period,minEdgeRatio:min,maxEdgeRatio:max,oralMinEdgeRatio:oralMin,oralMaxEdgeRatio:oralMax,minTriangleArea:minArea,maxRadius:radius,framingRadius:rig.framingRadius,maxTravel:movement,oralPoints:feeding.interiorVertices.length,mouth,passed:true};
+const pectoralTips=m.parts.filter(p=>p.name.startsWith('pectoral_')).map(part=>{let tip=part.start;for(let i=part.start;i<part.start+part.count;i++)if(Math.abs(source[i*3+2])>Math.abs(source[tip*3+2]))tip=i;return tip;});
+const water=[];for(const time of [0,1.2,2.6,3.6,4.8,6,7.8,8.8,10.8]){
+ rig.update(time);const w=rig.waterFrame,f=rig.flowFrame,dt=.001,left=rig.flowAt(time-dt),right=rig.flowAt(time+dt);
+ for(let k=0;k<3;k++){assert.ok(Math.abs(f.worldCenter[k]-f.center[k]-f.cameraCenter[k])<1e-7);assert.ok(Math.abs((right.worldCenter[k]-left.worldCenter[k])/(2*dt)-f.velocity[k])<1e-5);}
+ assert.ok(Math.abs(Math.hypot(...f.forward)-1)<1e-8);assert.ok(Math.abs(w.pitch)<.05&&Math.abs(w.roll)<.04&&Math.abs(w.heave)<.06,'Modest water response');
+ const tipDeflection=pectoralTips.map(i=>{const [x,y,z]=point(rig.positions,i),yy=x*Math.sin(w.pitch)+(y-w.heave)*Math.cos(w.pitch);return yy*Math.cos(w.roll)+z*Math.sin(w.roll)-source[i*3+1];});
+ const [upper,,lower]=feeding.lipVertices.map(i=>point(rig.positions,i));assert.ok(Math.abs(Math.hypot(...upper.map((v,k)=>v-lower[k]))-(.05+.77*rig.feedingFrame.gape))<1e-5,'Water motion preserves approved oral shape');
+ water.push({time,load:w.load,intake:w.intake,pitchDegrees:w.pitch*180/Math.PI,rollDegrees:w.roll*180/Math.PI,heave:w.heave,pectoralTipDeflection:tipDeflection});
+}
+assert.ok(water.find(w=>w.time===3.6).pectoralTipDeflection.every(y=>y<-.10),'Both pectorals visibly trim during feeding');
+const epsilon=.004;rig.update(-epsilon);const before=rig.positions.slice();rig.update(0);const seam=rig.positions.slice();rig.update(epsilon);let seamVelocityMismatch=0;
+for(let i=0;i<before.length;i++)seamVelocityMismatch=Math.max(seamVelocityMismatch,Math.abs((rig.positions[i]-seam[i])-(seam[i]-before[i]))/epsilon);
+assert.ok(seamVelocityMismatch<.04,'No velocity discontinuity at loop seam');
+const report={points:m.pointCount,triangles:m.triangleCount,period:rig.config.period,minEdgeRatio:min,maxEdgeRatio:max,oralMinEdgeRatio:oralMin,oralMaxEdgeRatio:oralMax,minTriangleArea:minArea,maxRadius:radius,framingRadius:rig.framingRadius,maxTravel:movement,oralPoints:feeding.interiorVertices.length,mouth,water,seamVelocityMismatch,passed:true};
 fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(report,null,2)+'\n');console.log(report);
 if(process.argv.includes('--browser'))(async()=>{
  const {chromium}=require('/home/veritas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');

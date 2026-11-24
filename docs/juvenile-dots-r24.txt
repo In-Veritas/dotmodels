@@ -1,0 +1,25 @@
+JUVENILE EMPEROR POINT SPACING — REVISION 24
+25 November 2026
+
+The three juveniles had the full-sized fish sampling density despite being
+displayed at .34/.30/.27 scale. Their bright circles merged into dense bands.
+The juvenile now samples the same analytic body and fin shapes at .18 units
+instead of .116. It has 2,450 surface vertices instead of 5,901; the complete
+group has 13,367 instead of 23,720. No decorative points or hidden dense mesh
+were added: the same vertices serve points, faces, edges and occlusion.
+
+Point sizes, round sprite shader, colours, anatomy functions and eye structure
+retain their existing settings. The adult's positions, normals, colours and
+sizes are byte-for-byte unchanged in the assembled group. The movement helper
+is unchanged, preserving the approved 32-second trajectories and fin rhythms.
+
+Rebuild the juvenile, then assemble the group:
+  python3 tools/build_new_fish_protein.py emperor-juvenile
+  python3 tools/build_emperor_family.py
+
+Validation: check_fish_groups.cjs passed separation, three-dimensional paths,
+heading, neighbour response, water transport and loop closure. Minimum group
+gap .57746, radius 5.01462 within the unchanged 5.4 fit. Motion checks passed
+81 poses per asset; edge ratios .884–1.131 for the standalone juvenile and
+.842–1.193 for the group. Before/after Chromium captures at identical camera
+and time are in the site's previews/r18/dots/.

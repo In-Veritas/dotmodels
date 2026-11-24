@@ -1,0 +1,28 @@
+{
+  "points": 13367,
+  "members": [
+    {
+      "count": 6017,
+      "scale": 0.72,
+      "pointSize": 1
+    },
+    {
+      "count": 2450,
+      "scale": 0.34,
+      "pointSize": 1
+    },
+    {
+      "count": 2450,
+      "scale": 0.3,
+      "pointSize": 1
+    },
+    {
+      "count": 2450,
+      "scale": 0.27,
+      "pointSize": 1
+    }
+  ],
+  "period": 32,
+  "errors": [],
+  "passed": true
+}

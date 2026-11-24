@@ -21,7 +21,7 @@ def build_family():
         references=['https://reeflife.org/species/pomacanthus-imperator/',
             'https://ciesm.org/atlas/fishes_2nd_edition/Pomacanthus_imperator.pdf'],
         referenceNotes='The coordinated group is an illustrative comparison requested by the user; it is not a claim of a typical mixed-age family school in nature.',
-        anatomyRevision=4,motion=dict(kind='school',period=32),members=[])
+        anatomyRevision=5,motion=dict(kind='school',period=32),members=[])
     mesh=Mesh('emperor-family',meta,.116)
     # Depth-separated lanes and unequal juvenile sizes keep the complete fins
     # clear of their neighbors, including during the local swimming strokes.

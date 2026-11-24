@@ -2,8 +2,8 @@
   "school": {
     "members": 4,
     "period": 32,
-    "minimumSeparatingGap": 0.5774900867065821,
-    "maxRadius": 5.014696527203356,
+    "minimumSeparatingGap": 0.577456305850243,
+    "maxRadius": 5.01461706181682,
     "framingRadius": 5.4,
     "sourceUnchanged": true,
     "excursions": [

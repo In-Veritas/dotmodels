@@ -12,6 +12,20 @@ for(const id of ids){
  for(const p of m.parts)if(p.category==='skeleton')for(let i=p.start;i<p.start+p.count;i++)skeleton.push(i*3);
  for(let i=0;i<m.lines.length;i+=2){const a=m.lines[i]*3,b=m.lines[i+1]*3;edges.push([a,b,Math.hypot(src[a]-src[b],src[a+1]-src[b+1],src[a+2]-src[b+2])]);}
  const polyps=new Set(m.parts.filter(p=>p.category==='polyp').map(p=>p.polypId));
+ const tentacles=m.parts.filter(p=>p.category==='tentacle'),branches=m.parts.filter(p=>p.category==='skeleton');
+ const lengths=tentacles.map(p=>{let length=0;for(let j=3;j<p.spine.length;j+=3)length+=Math.hypot(p.spine[j]-p.spine[j-3],p.spine[j+1]-p.spine[j-2],p.spine[j+2]-p.spine[j-1]);return length;});
+ const anatomy={heads:polyps.size,tentacles:tentacles.length,branches:branches.length,minTentacleLength:Math.min(...lengths),meanTentacleLength:lengths.reduce((a,b)=>a+b,0)/lengths.length,maxTentacleLength:Math.max(...lengths)};
+ if(id==='euphyllia-glabrescens'){
+  assert.equal(polyps.size,5);assert.equal(tentacles.length,140);assert.equal(m.colony.tradeMorph,'Dragon Soul');assert.ok(anatomy.meanTentacleLength>2.20,'Longer Dragon Soul tentacles (previous mean 1.81)');
+  for(const p of tentacles){
+   const root=p.start*3,tip=(p.start+p.count-1)*3;
+   assert.ok(m.colors[root+2]>m.colors[root]&&m.colors[root]>m.colors[root+1]*2,'Violet proximal tissue');
+   assert.ok(m.colors[tip+1]>m.colors[tip]*1.5&&m.colors[tip+1]>m.colors[tip+2]*4,'Lime fluorescent terminal knob');
+   const mid=(p.start+1+Math.floor(p.rings*.65)*p.sides)*3;
+   assert.ok(m.colors[mid]>m.colors[mid+2]*1.5&&m.colors[mid+1]>m.colors[mid+2],'Gold-amber shaft');
+   assert.ok(m.colorOrder[p.start+p.count-1]>m.colorOrder[p.start]+.5,'Local base-to-tip colour reveal');
+  }
+ }else{assert.equal(branches.length,18);assert.equal(polyps.size,29);}
  if(id==='corallium-rubrum')for(const n of polyps)assert.equal(m.parts.filter(p=>p.category==='tentacle'&&p.polypId===n).length,8,'Octocoral crown');
  let min=Infinity,max=0,travel=0,radius=0,first,centerlineError=0,attachmentError=0,ringRadiusError=0;
  const ownTravel=new Map(rig.spines.map(s=>[s.part.name,0]));
@@ -62,7 +76,7 @@ for(const id of ids){
  // Deterministic seeking and nearby water samples remain coherent.
  rig.update(3.719);const sought=rig.positions.slice();rig.update(17.53);rig.update(3.719);assert.deepEqual(rig.positions,sought);
  const flow=rig.flowAt(8,[0,0,0]),near=rig.flowAt(8,[.05,0,.05]);assert.ok(Math.hypot(...flow.map((v,i)=>v-near[i]))<.04);
- report.models.push({id,points:m.pointCount,triangles:m.triangleCount,polyps:polyps.size,period:rig.config.period,phases:97,minEdgeRatio:min,maxEdgeRatio:max,maxTravel:travel,maxRadius:radius,framingRadius:rig.framingRadius,maxRelativeCenterlineLengthError:centerlineError,maxAttachmentError:attachmentError,maxRingRadiusError:ringRadiusError,seamVelocityError,independentTipMotion:categoryMotion,rigAndChecksMs:(performance.now()-started)/97});
+ report.models.push({id,points:m.pointCount,triangles:m.triangleCount,polyps:polyps.size,anatomy,period:rig.config.period,phases:97,minEdgeRatio:min,maxEdgeRatio:max,maxTravel:travel,maxRadius:radius,framingRadius:rig.framingRadius,maxRelativeCenterlineLengthError:centerlineError,maxAttachmentError:attachmentError,maxRingRadiusError:ringRadiusError,seamVelocityError,independentTipMotion:categoryMotion,rigAndChecksMs:(performance.now()-started)/97});
 }
 report.passed=true;fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(report,null,2)+'\n');console.log(report);
 if(process.argv.includes('--browser'))(async()=>{

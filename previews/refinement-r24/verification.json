@@ -1,0 +1,524 @@
+{
+  "site": {
+    "school": {
+      "lit": 27286,
+      "colored": 0,
+      "purple": 0,
+      "gold": 0,
+      "red": 0,
+      "error": 0
+    },
+    "shark": [
+      {
+        "view": "perspective",
+        "time": 0,
+        "frame": {
+          "gape": 0,
+          "stage": "cruise"
+        },
+        "pixels": {
+          "lit": 24875,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "perspective",
+        "time": 2.6,
+        "frame": {
+          "gape": 0.4759720726365217,
+          "stage": "intake"
+        },
+        "pixels": {
+          "lit": 24959,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "perspective",
+        "time": 3.6,
+        "frame": {
+          "gape": 1.0000000000000013,
+          "stage": "intake"
+        },
+        "pixels": {
+          "lit": 25141,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "perspective",
+        "time": 6,
+        "frame": {
+          "gape": 0.9991360369310374,
+          "stage": "filtering"
+        },
+        "pixels": {
+          "lit": 25108,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "perspective",
+        "time": 8.8,
+        "frame": {
+          "gape": 0,
+          "stage": "recovery"
+        },
+        "pixels": {
+          "lit": 24928,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "front",
+        "time": 0,
+        "frame": {
+          "gape": 0,
+          "stage": "cruise"
+        },
+        "pixels": {
+          "lit": 23576,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "front",
+        "time": 2.6,
+        "frame": {
+          "gape": 0.4759720726365217,
+          "stage": "intake"
+        },
+        "pixels": {
+          "lit": 21017,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "front",
+        "time": 3.6,
+        "frame": {
+          "gape": 1.0000000000000013,
+          "stage": "intake"
+        },
+        "pixels": {
+          "lit": 19543,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "front",
+        "time": 6,
+        "frame": {
+          "gape": 0.9991360369310374,
+          "stage": "filtering"
+        },
+        "pixels": {
+          "lit": 19805,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "front",
+        "time": 8.8,
+        "frame": {
+          "gape": 0,
+          "stage": "recovery"
+        },
+        "pixels": {
+          "lit": 23486,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      }
+    ],
+    "euphyllia-glabrescens": {
+      "points": 22832,
+      "heads": 5,
+      "branches": 6,
+      "marks": 4,
+      "stages": [
+        {
+          "time": 0,
+          "lit": 36592,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        },
+        {
+          "time": 2.8,
+          "lit": 36336,
+          "colored": 98,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        },
+        {
+          "time": 5.6,
+          "lit": 34761,
+          "colored": 9767,
+          "purple": 4593,
+          "gold": 59,
+          "red": 22,
+          "error": 0
+        },
+        {
+          "time": 9.5,
+          "lit": 35270,
+          "colored": 30574,
+          "purple": 5001,
+          "gold": 13639,
+          "red": 717,
+          "error": 0
+        }
+      ]
+    },
+    "corallium-rubrum": {
+      "points": 30258,
+      "heads": 29,
+      "branches": 18,
+      "marks": 4,
+      "stages": [
+        {
+          "time": 0,
+          "lit": 55829,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        },
+        {
+          "time": 2.8,
+          "lit": 55890,
+          "colored": 1150,
+          "purple": 0,
+          "gold": 33,
+          "red": 723,
+          "error": 0
+        },
+        {
+          "time": 5.6,
+          "lit": 56841,
+          "colored": 17816,
+          "purple": 0,
+          "gold": 826,
+          "red": 11989,
+          "error": 0
+        },
+        {
+          "time": 9.5,
+          "lit": 57313,
+          "colored": 22732,
+          "purple": 0,
+          "gold": 1764,
+          "red": 15545,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "viewer": {
+    "school": {
+      "lit": 13284,
+      "colored": 0,
+      "purple": 0,
+      "gold": 0,
+      "red": 0,
+      "error": 0
+    },
+    "shark": [
+      {
+        "view": "perspective",
+        "time": 0,
+        "frame": {
+          "gape": 0,
+          "stage": "cruise"
+        },
+        "pixels": {
+          "lit": 6877,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "perspective",
+        "time": 2.6,
+        "frame": {
+          "gape": 0.4759720726365217,
+          "stage": "intake"
+        },
+        "pixels": {
+          "lit": 6989,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "perspective",
+        "time": 3.6,
+        "frame": {
+          "gape": 1.0000000000000013,
+          "stage": "intake"
+        },
+        "pixels": {
+          "lit": 7033,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "perspective",
+        "time": 6,
+        "frame": {
+          "gape": 0.9991360369310374,
+          "stage": "filtering"
+        },
+        "pixels": {
+          "lit": 7008,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "perspective",
+        "time": 8.8,
+        "frame": {
+          "gape": 0,
+          "stage": "recovery"
+        },
+        "pixels": {
+          "lit": 6873,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "front",
+        "time": 0,
+        "frame": {
+          "gape": 0,
+          "stage": "cruise"
+        },
+        "pixels": {
+          "lit": 6625,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "front",
+        "time": 2.6,
+        "frame": {
+          "gape": 0.4759720726365217,
+          "stage": "intake"
+        },
+        "pixels": {
+          "lit": 6405,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "front",
+        "time": 3.6,
+        "frame": {
+          "gape": 1.0000000000000013,
+          "stage": "intake"
+        },
+        "pixels": {
+          "lit": 6188,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "front",
+        "time": 6,
+        "frame": {
+          "gape": 0.9991360369310374,
+          "stage": "filtering"
+        },
+        "pixels": {
+          "lit": 6194,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      },
+      {
+        "view": "front",
+        "time": 8.8,
+        "frame": {
+          "gape": 0,
+          "stage": "recovery"
+        },
+        "pixels": {
+          "lit": 6630,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        }
+      }
+    ],
+    "euphyllia-glabrescens": {
+      "points": 22832,
+      "heads": 5,
+      "branches": 6,
+      "marks": 4,
+      "stages": [
+        {
+          "time": 0,
+          "lit": 18479,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        },
+        {
+          "time": 2.8,
+          "lit": 18409,
+          "colored": 67,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        },
+        {
+          "time": 5.6,
+          "lit": 17761,
+          "colored": 5511,
+          "purple": 2358,
+          "gold": 32,
+          "red": 13,
+          "error": 0
+        },
+        {
+          "time": 9.5,
+          "lit": 17816,
+          "colored": 15424,
+          "purple": 2597,
+          "gold": 7145,
+          "red": 447,
+          "error": 0
+        }
+      ]
+    },
+    "corallium-rubrum": {
+      "points": 30258,
+      "heads": 29,
+      "branches": 18,
+      "marks": 4,
+      "stages": [
+        {
+          "time": 0,
+          "lit": 48116,
+          "colored": 0,
+          "purple": 0,
+          "gold": 0,
+          "red": 0,
+          "error": 0
+        },
+        {
+          "time": 2.8,
+          "lit": 48131,
+          "colored": 715,
+          "purple": 0,
+          "gold": 30,
+          "red": 457,
+          "error": 0
+        },
+        {
+          "time": 5.6,
+          "lit": 48520,
+          "colored": 13096,
+          "purple": 0,
+          "gold": 997,
+          "red": 9268,
+          "error": 0
+        },
+        {
+          "time": 9.5,
+          "lit": 48806,
+          "colored": 17466,
+          "purple": 0,
+          "gold": 2258,
+          "red": 12367,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "passed": true
+}

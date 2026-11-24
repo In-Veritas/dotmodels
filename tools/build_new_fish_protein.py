@@ -345,7 +345,13 @@ def emperor(juvenile=False):
     meta['description']=('A deep juvenile disc with a small head, thin caudal fan and long rounded dorsal/anal membranes.' if juvenile else
         'An oval adult angelfish with a small protractile mouth, shallow forehead concavity, extended soft dorsal fin and tapered pelvic rays.')
     meta['features'][:2]=['Stage-specific steep forehead, full cheek and compressed trunk','A projecting mouth, preopercular spine and anatomically placed eyes']
-    mesh=Mesh(key,meta,.116)
+    # Juveniles are displayed at less than half the adult's linear size.
+    # Retaining the adult sampling density merges their dots into solid rings.
+    # Sample the same analytic anatomy more openly; all dots remain vertices.
+    if juvenile:
+        meta['anatomyRevision']=5
+        meta['samplingNotes']='Open surface sampling for the smaller juvenile display; unchanged analytic anatomy.'
+    mesh=Mesh(key,meta,.18 if juvenile else .116)
     anchors=[eye_uv,(eye_uv[0],1-eye_uv[1])]
     points,faces,uv,_=sample_surface(body,mesh.step,anchors=anchors,contours=(0.,.25,.5,.75))
     mesh.component('body',points,faces,[color(u,v,p) for (u,v),p in zip(uv,points)])

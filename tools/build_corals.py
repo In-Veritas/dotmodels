@@ -120,7 +120,7 @@ class CoralMesh:
         bounds=[[min(p[k] for p in self.positions) for k in range(3)],[max(p[k] for p in self.positions) for k in range(3)]]
         edge_lengths=sorted(math.dist(self.positions[a],self.positions[b]) for a,b in self.edges)
         max_extent=max(b-a for a,b in zip(*bounds))
-        meta=dict(self.spec,id=self.key,level='spaced-2',levelLabel='02 · Medium',revision=2,static=True,
+        meta=dict(self.spec,id=self.key,level='spaced-2',levelLabel='02 · Medium',revision=3,static=True,
             pointCount=len(self.positions),triangleCount=len(self.triangles),edgeCount=len(self.edges),
             parts=self.parts,landmarks=self.landmarks,bounds=bounds,eyes=[],
             units=dict(viewer='normalized',metersPerUnit=self.spec['referenceLengthM']/max_extent),
@@ -137,41 +137,49 @@ class CoralMesh:
 
 
 def build_torch():
-    spec=dict(name='Torch coral',scientificName='Euphyllia glabrescens',referenceLengthM=.18,
-        referenceLabel='Illustrative small phaceloid colony',
-        description='Three fleshy polyps cover separate branching corallites. Long unbranched tubular tentacles end in rounded acrospheres. A green fluorescent colour morph is represented under blue-rich illumination; fluorescence is not self-generated light.',
+    spec=dict(name='Torch coral',scientificName='Euphyllia glabrescens',referenceLengthM=.24,
+        referenceLabel='Illustrative five-head Dragon Soul colour morph',
+        description='Five fleshy polyps cover separate branching corallites. Long unbranched tubular tentacles end in rounded acrospheres. The Dragon Soul trade morph is interpreted with violet bases, gold-amber shafts and lime-green fluorescent tips under blue-rich illumination. The trade name is not a separate species, and fluorescence is not self-generated light.',
+        colony=dict(headCount=5,tentaclesPerHead=28,tradeMorph='Dragon Soul',palette=['violet','gold-amber','lime-green']),
         features=['Phaceloid hard skeleton with separate corallites','Fleshy oral discs and central mouths','Long unbranched tubular tentacles','Rounded fluorescent tentacle tips'],
-        references=['https://museum.wa.gov.au/online-collections/names/Euphyllia-glabrescens/','https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/euphyllia-glabrescens/','https://researchers.westernsydney.edu.au/en/studentTheses/investigation-of-the-effect-of-gfp-type-proteins-on-photoinduced/'],
-        referenceNotes='Authored green morph, based on the species morphology and published fluorescence observations. Tentacle bending is an artistic flow response, not measured dynamics.')
+        references=['https://museum.wa.gov.au/online-collections/names/Euphyllia-glabrescens/','https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/euphyllia-glabrescens/','https://researchers.westernsydney.edu.au/en/studentTheses/investigation-of-the-effect-of-gfp-type-proteins-on-photoinduced/','https://bbcorals.com/products/dragon-soul-torch','https://pacificeastaquaculture.com/products/dragon-soul-torch'],
+        referenceNotes='Authored Dragon Soul trade-morph interpretation informed by inspected aquaculture photographs; commercial lighting and colour vary. Tentacle bending is an artistic flow response, not measured dynamics.')
     m=CoralMesh('euphyllia-glabrescens',spec);rng=random.Random(6919)
-    heads=[((-1.05,-.38,.26),.65),((.81,-.17,-.38),.67),((.22,.12,.84),.58)]
+    heads=[((-1.12,-.35,.25),.64),((.82,-.18,-.43),.63),((.16,.06,.99),.56),
+        ((-.73,.10,-.83),.58),((1.25,-.40,.74),.55)]
     base=(0,-2.55,0)
     base_part=m.surface('skeletal_base',lambda s:bezier([base,(.10,-2.15,.04),(.10,-1.35,.15)],s),lambda s:.18+.12*math.sin(math.pi*s),15,12,lambda s,p:(.26,.24,.21),lambda s,p:.04+.13*s,category='skeleton',polypId=-1)
     for h,(c,r) in enumerate(heads):
         axis=unit((c[0]*.08,1,c[2]*.10));u,v=frame(axis)
         stalk=m.surface(f'corallite_{h}',lambda s,c=c:bezier([(.05,-1.80,.10),(c[0]*.75,-1.45,c[2]*.75),sub(c,mul(axis,.15))],s),lambda s,r=r:.17+(r*.79-.17)*smooth(s),16,15,lambda s,p:(.27,.25,.21),lambda s,p,h=h:.10+h*.035+.10*s,category='skeleton',polypId=h)
-        disc=m.ellipsoid(f'oral_disc_{h}',c,(u,v,axis),(r,r*.92,.16),lambda s,p:(.025,.31,.13),lambda s,p,h=h:.20+h*.065,category='polyp',polypId=h,root=list(sub(c,mul(axis,.16))),axis=list(axis),length=.34,phase=h*.91)
-        mouth=m.ellipsoid(f'mouth_{h}',add(c,mul(axis,.15)),(u,v,axis),(.14,.045,.024),lambda s,p:(.025,.11,.08),lambda s,p,h=h:.19+h*.065,category='mouth',polypId=h,root=list(c),axis=list(axis),length=.32,phase=h*.91)
-        for j in range(30):
-            ring=0 if j<11 else 1;index=j if ring==0 else j-11;n=11 if ring==0 else 19
+        disc=m.ellipsoid(f'oral_disc_{h}',c,(u,v,axis),(r,r*.92,.19),lambda s,p:(.25,.09,.36),lambda s,p,h=h:.22+h*.045,category='polyp',polypId=h,root=list(sub(c,mul(axis,.19))),axis=list(axis),length=.40,phase=h*.91)
+        mouth=m.ellipsoid(f'mouth_{h}',add(c,mul(axis,.18)),(u,v,axis),(.14,.045,.024),lambda s,p:(.12,.045,.18),lambda s,p,h=h:.20+h*.045,category='mouth',polypId=h,root=list(c),axis=list(axis),length=.38,phase=h*.91)
+        for j in range(28):
+            ring=0 if j<10 else 1;index=j if ring==0 else j-10;n=10 if ring==0 else 18
             theta=TAU*(index+.13*h)/n+rng.uniform(-.075,.075)
             radial=add(mul(u,math.cos(theta)),mul(v,math.sin(theta)))
-            root=add(c,add(mul(radial,r*(.38 if ring==0 else .80)),mul(axis,.10)))
-            length=(1.45 if ring==0 else 1.70)+rng.random()*.55
-            spread=(.35 if ring==0 else .72)+rng.random()*.30
-            drift=(.22,0,.08)
+            root=add(c,add(mul(radial,r*(.38 if ring==0 else .80)),mul(axis,.14)))
+            length=(1.90 if ring==0 else 2.20)+rng.random()*(.60 if ring==0 else .70)
+            spread=(.43 if ring==0 else .80)+rng.random()*.30
+            drift=(.27,0,.10)
             tip=add(root,add(add(mul(axis,length*(.94 if ring==0 else .82)),mul(radial,spread)),drift))
-            controls=[root,add(root,mul(axis,length*.36)),add(tip,add(mul(axis,-.31),mul(radial,-.15))),tip]
+            controls=[root,add(root,mul(axis,length*.36)),add(tip,add(mul(axis,-.40),mul(radial,-.18))),tip]
             thickness=.060+rng.random()*.017
             def radius(s,r=thickness):
                 shaft=r*(1-.19*s)
                 bulb=r*.36*math.exp(-((s-.90)/.065)**2)
                 cap=math.sqrt(max(0,1-((s-.91)/.09)**2)) if s>.91 else 1
                 return (shaft+bulb)*cap
-            def color(s,p,h=h):
-                shaft=mix((.045,.52,.20),(.18,.90,.38),smooth(s))
-                return mix(shaft,(.68,1.,.75),smooth((s-.82)/.13))
-            tentacle=m.surface(f'tentacle_{h}_{j}',lambda s,controls=controls:bezier(controls,s),radius,19,6,color,lambda s,p,h=h:.25+h*.075+.55*s,category='tentacle',polypId=h,root=list(root),axis=list(axis),length=length,phase=h*.91+j*1.827,tipStart=.82)
+            def color(s,p,h=h,j=j,controls=controls,radial=radial):
+                # A broad longitudinal gold flank over violet tissue, not a
+                # uniformly yellow cylinder. Pale green is limited to the knob.
+                center=bezier(controls,s);side=dot(sub(p,center),radial)
+                flank=.70+.22*math.tanh(side/.045)
+                violet=mix((.24,.075,.36),(.43,.18,.43),smooth(s))
+                gold=(.99,.67+.055*math.sin(j*.9+h),.14)
+                shaft=mix(violet,gold,smooth((s-.10)/.66)*flank)
+                return mix(shaft,(.56,1.,.15),smooth((s-.83)/.12))
+            tentacle=m.surface(f'tentacle_{h}_{j}',lambda s,controls=controls:bezier(controls,s),radius,24,6,color,lambda s,p,h=h:.24+h*.045+.55*s,category='tentacle',polypId=h,root=list(root),axis=list(axis),length=length,phase=h*.91+j*1.827,tipStart=.83)
             if h==0 and j==15:m.mark('Rounded fluorescent tips',tentacle,tip)
             if h==1 and j==7:m.mark('Flexible tentacles',tentacle,bezier(controls,.55))
         if h==0:m.mark('Oral disc and mouth',mouth,add(c,mul(axis,.17)))
@@ -182,6 +190,7 @@ def build_torch():
 def build_red():
     spec=dict(name='Mediterranean red coral',scientificName='Corallium rubrum',referenceLengthM=.20,
         referenceLabel='Illustrative branching colony',
+        colony=dict(branchCount=18,polypCount=29),
         description='A rigid red calcified branching axis supports separate white feeding polyps. Each polyp has eight tentacles bearing bilateral pinnules. Only the living soft tissue responds visibly to the surrounding current.',
         features=['Rigid red calcified branching axis','White retractile feeding polyps','Eight pinnate tentacles per polyp','Mouth within each tentacle crown'],
         references=['https://www.fao.org/fishery/docs/CDrom/ARTFIMED/ArtFiWeb/descript/Species/CORCORUB.HTML','https://images.cnrs.fr/photo/20110001_0654','https://doi.org/10.7717/peerj.7076'],
@@ -198,17 +207,27 @@ def build_red():
         ([(.13,.68,.06),(-.25,1.11,.18),(-.64,1.61,.29),(-.59,2.17,.30)],.13,.057),
         ([(.02,-.83,.04),(.03,-.24,.75),(.35,.45,1.05),(.23,1.21,1.19)],.15,.06),
         ([(-.04,-1.28,.03),(-.31,-.80,-.63),(-.64,-.10,-.88),(-.52,.54,-.98)],.16,.07)]
+    # Short secondary forks use real points on existing branches as their
+    # roots. Depth offsets retain an irregular bush instead of a flat red fan.
+    forks=[(1,.57,(-2.15,1.18,.60)),(2,.62,(-2.50,.73,-.34)),
+        (3,.58,(-2.03,2.05,.34)),(4,.57,(1.15,1.54,.38)),
+        (5,.66,(2.38,1.83,-.18)),(6,.60,(.94,2.10,-.48)),
+        (8,.62,(.87,1.61,1.12)),(9,.62,(-1.18,.92,-.85))]
+    for parent,s,tip in forks:
+        root=bezier(branches[parent][0],s);delta=sub(tip,root)
+        controls=[root,add(root,add(mul(delta,.30),(0,.07,0))),add(root,add(mul(delta,.72),(0,-.03,.025))),tip]
+        branches.append((controls,.088,.038))
     for b,(controls,r0,r1) in enumerate(branches):
         order=lambda s,p:max(0,min(.83,(p[1]+2.7)/5.2*.80))
         radius=lambda s,r0=r0,r1=r1:(lerp(r0,r1,s)*(1+.035*math.sin(s*21)))* (math.sqrt(max(0,1-((s-.94)/.06)**2)) if s>.94 else 1)
         # Dense enough to keep the red axis legible beside the tiny white
         # pinnules; this does not enlarge the points in the shared renderer.
-        branch=m.surface(f'red_axis_{b}',lambda s,c=controls:bezier(c,s),radius,48 if b==0 else 36,12,lambda s,p:(.83+.06*math.sin(p[1]*2),.045,.035),order,category='skeleton',branchId=b,polypId=-1)
+        branch=m.surface(f'red_axis_{b}',lambda s,c=controls:bezier(c,s),radius,48 if b==0 else 36 if b<10 else 24,12 if b<10 else 10,lambda s,p:(.83+.06*math.sin(p[1]*2),.045,.035),order,category='skeleton',branchId=b,polypId=-1)
         if b==0:m.mark('Rigid red axis',branch,(.02,-1.8,0))
     polyp_count=0
     for b,(controls,r0,r1) in enumerate(branches):
         # 2-3 crowns per branch: legible feathered structure rather than white fuzz.
-        for j,s in enumerate([.38,.70] if b else [.22,.55,.86]):
+        for j,s in enumerate([.64] if b>=10 else [.38,.70] if b else [.22,.55,.86]):
             c=bezier(controls,s);tangent=unit(sub(bezier(controls,min(1,s+.01)),bezier(controls,max(0,s-.01))))
             ex,ey=frame(tangent);theta=(polyp_count*2.39996)+.30
             # Most crowns face outwards and slightly forward, others give depth.

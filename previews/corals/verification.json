@@ -3,68 +3,84 @@
   "models": [
     {
       "id": "euphyllia-glabrescens",
-      "points": 11948,
-      "triangles": 23496,
-      "polyps": 3,
+      "points": 22832,
+      "triangles": 45040,
+      "polyps": 5,
+      "anatomy": {
+        "heads": 5,
+        "tentacles": 140,
+        "branches": 6,
+        "minTentacleLength": 1.8562698456531963,
+        "meanTentacleLength": 2.284942235122778,
+        "maxTentacleLength": 2.7063099893860003
+      },
       "period": 24,
       "phases": 97,
-      "minEdgeRatio": 0.9143540675082678,
-      "maxEdgeRatio": 1.0859359081004547,
-      "maxTravel": 1.6449380635359006,
-      "maxRadius": 3.1549687348436413,
-      "framingRadius": 3.5806200136544843,
+      "minEdgeRatio": 0.9328393410385579,
+      "maxEdgeRatio": 1.0693016040048808,
+      "maxTravel": 2.277083121456379,
+      "maxRadius": 4.0796459201219335,
+      "framingRadius": 4.448354047337513,
       "maxRelativeCenterlineLengthError": 1.6542323066914832e-14,
       "maxAttachmentError": 0,
-      "maxRingRadiusError": 1.3179234825688724e-7,
+      "maxRingRadiusError": 1.6078623216175814e-7,
       "seamVelocityError": 0.002384185791015625,
       "independentTipMotion": {
         "tentacle": {
-          "count": 90,
-          "min": 0.6868968065106195,
-          "max": 1.3097378769535024
+          "count": 140,
+          "min": 0.8590101570747515,
+          "max": 1.8370832933879915
         }
       },
-      "rigAndChecksMs": 22.739990649484536
+      "rigAndChecksMs": 41.809330938144335
     },
     {
       "id": "corallium-rubrum",
-      "points": 21746,
-      "triangles": 38580,
-      "polyps": 21,
+      "points": 30258,
+      "triangles": 53716,
+      "polyps": 29,
+      "anatomy": {
+        "heads": 29,
+        "tentacles": 232,
+        "branches": 18,
+        "minTentacleLength": 0.2974638932813047,
+        "meanTentacleLength": 0.31329554873204607,
+        "maxTentacleLength": 0.33076171476475663
+      },
       "period": 24,
       "phases": 97,
-      "minEdgeRatio": 0.7717362924620778,
-      "maxEdgeRatio": 1.2199489906119754,
+      "minEdgeRatio": 0.7703876914326129,
+      "maxEdgeRatio": 1.233104372856628,
       "maxTravel": 0.4530022347288184,
-      "maxRadius": 2.7856612984657567,
-      "framingRadius": 2.9673987682009866,
-      "maxRelativeCenterlineLengthError": 1.474376176702208e-13,
+      "maxRadius": 3.2264062462397556,
+      "framingRadius": 3.3851369155109423,
+      "maxRelativeCenterlineLengthError": 1.7574830479816228e-13,
       "maxAttachmentError": 0,
-      "maxRingRadiusError": 1.1946125734289825e-7,
+      "maxRingRadiusError": 1.5318512455297223e-7,
       "seamVelocityError": 0.002384185791015625,
       "independentTipMotion": {
         "polyp": {
-          "count": 21,
-          "min": 0.01665595967919494,
+          "count": 29,
+          "min": 0.012769169138577625,
           "max": 0.04351337430293788
         },
         "mouth": {
-          "count": 21,
+          "count": 29,
           "min": 5.229941350214628e-16,
-          "max": 3.04474134881927e-15
+          "max": 3.0816350652774154e-15
         },
         "tentacle": {
-          "count": 168,
+          "count": 232,
           "min": 0.07047372720391236,
           "max": 0.21871639712934918
         },
         "pinnule": {
-          "count": 1008,
+          "count": 1392,
           "min": 0.01946429401398276,
-          "max": 0.05432105870282254
+          "max": 0.05589712796669572
         }
       },
-      "rigAndChecksMs": 47.7111839072165
+      "rigAndChecksMs": 48.79541934020618
     }
   ]
 }

@@ -164,7 +164,7 @@
     if (cache.has(key)) return Promise.resolve(cache.get(key));
     if (pending.has(key)) return pending.get(key);
     const promise = new Promise((resolve, reject) => {
-      const script = document.createElement("script"); script.src = assetBase(id,level)+".js?v=6";
+      const script = document.createElement("script"); script.src = assetBase(id,level)+".js?v=7";
       script.onload = () => {
         try {
           const source = window.DOTMODELS[key];

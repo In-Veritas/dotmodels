@@ -1,0 +1,48 @@
+STRUCTURE REFERENCES USED BY THE SITE
+24 November 2026 — site revision 15 / dotmodels revision 21
+
+The user accepted PDB instead of UniProt and asked that the clickable reference
+identify the coordinates actually rendered. The visible caption therefore uses
+PDB <code>, linked to https://www.rcsb.org/structure/<code>. UniProt is retained
+as supporting metadata, not confused with a structure accession.
+
+Model                    PDB    Chains  UniProt
+insulin                  1MSO   A+B     P01308
+human-myoglobin          3RGK   A       P02144
+whale-myoglobin          1A6M   A       P02185
+rvfv-nucleoprotein       3LYF   A       D3K5I7
+hantaan-gn               5OPG   A       A0A077D153
+
+Verified against the deposited PDB DBREF/DBREF1/DBREF2 records, current RCSB
+structure pages and the official UniProt API. Source files:
+models/experiments/insulin/source/1MSO.pdb (DBREF around line 350)
+models/experiments/human-myoglobin/source/3RGK.pdb (DBREF/SEQADV around 353)
+models/experiments/whale-myoglobin/source/1A6M.pdb (DBREF around 283)
+models/experiments/rvfv-nucleoprotein/source/3LYF.pdb (DBREF around 380)
+models/experiments/hantaan-gn/source/5OPG.pdb (DBREF1/DBREF2 around 471)
+Selections: tools/build_insulin_detail.py and tools/build_protein_collection.py.
+
+1MSO is mature human insulin A (21 residues) plus B (30 residues), not the full
+precursor in UniProt. 3RGK is the deposited K45R/C110A human myoglobin variant;
+its existing displayed name retains that distinction. 1A6M is oxygenated sperm
+whale myoglobin (historical Physeter catodon, now P. macrocephalus). Do not copy
+its historical DBREF numbering into a modern UniProt residue range.
+3LYF is one RVFV N chain from strain ZH-501, without RNA, not a whole capsid.
+5OPG is only the Hantaan Gn ectodomain (334 observed residues); A0A077D153 is
+its complete 1135-aa M/envelopment polyprotein. No molecular asset changed.
+
+Animal captions link to the English Wikipedia species pages: Blue_whale,
+Southern_right_whale, Humpback_whale, Vaquita, Orca, Emperor_angelfish,
+Northern_pike and Ocellaris_clownfish. The last is the Darwin black morph's
+species; do not invent a separate Amphiprion darwini species page.
+
+ORCA REFINEMENT
+Reference visually inspected: NOAA Killer Whales — Ecotypes & Forms poster,
+https://www.fisheries.noaa.gov/s3/dam-migration/killer_whale_ecotypes_poster_final.pdf
+and https://www.fisheries.noaa.gov/species/killer-whale (appearance).
+Preserve the authored female direction and continuous forehead; slightly fuller
+rostral breadth and jaw, softer eye-patch boundary, broader/thicker round-tipped
+pectoral paddles, rounded dorsal tip and a compressed stock with wider flukes.
+Tail half-span 1.56 -> 1.68; the dorsal is not converted into a tall male fin.
+Same .095 sampling step, same point sizes/material/rig: 6260 vertices and
+12496 triangles. These are authored proportions, not measured animal scans.

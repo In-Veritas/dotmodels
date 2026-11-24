@@ -175,3 +175,7 @@ more lateral propulsion and a clearer feeding gape; Darwin pair circles again
 with stronger body strokes. Protein components acquire color over 7.2 seconds,
 with short nearby callouts. See docs/refinement-r20.txt. The personal site adds
 unclipped zoom behind its transparent masthead and names close to the models.
+
+Revisão 21: orca com anatomia refinada para a escala maior; demais modelos e rigs
+preservados. No site In:Veritas, nomes de animais abrem a Wikipedia e códigos
+PDB abrem a estrutura fonte. Referências: docs/references-r21.txt.

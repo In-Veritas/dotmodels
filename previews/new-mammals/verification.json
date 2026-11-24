@@ -1,47 +1,47 @@
 {
-  "vaquita": {
-    "points": 3736,
-    "triangles": 7440,
+  "orca": {
+    "points": 6260,
+    "triangles": 12496,
     "views": {
       "side": {
-        "visible": 7549,
+        "visible": 10613,
         "maxChroma": 0,
         "error": 0
       },
       "top": {
-        "visible": 8200,
+        "visible": 11850,
         "maxChroma": 0,
         "error": 0
       },
       "perspective": {
-        "visible": 7575,
+        "visible": 10300,
         "maxChroma": 0,
         "error": 0
       },
       "surface": {
-        "visible": 96992,
+        "visible": 127454,
         "maxChroma": 0,
         "error": 0
       },
       "side-surface": {
-        "visible": 135027,
+        "visible": 170712,
         "maxChroma": 0,
         "error": 0
       },
       "motion-a": {
-        "visible": 7617,
+        "visible": 10399,
         "maxChroma": 0,
         "error": 0
       },
       "motion-b": {
-        "visible": 7506,
+        "visible": 10174,
         "maxChroma": 0,
         "error": 0
       }
     },
     "motion": {
       "kind": "cetacean",
-      "period": 10.8,
+      "period": 15.2,
       "restIntact": true,
       "moved": true
     }

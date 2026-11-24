@@ -280,7 +280,7 @@ class Cetacean:
 
 
 class OrcaRebuild:
-    """Revision four: newly authored adult-female silhouette and appendages.
+    """Revision five: refined adult-female silhouette and appendages.
 
     Independent dorsal/ventral/breadth curves are based on observed underwater
     frames, not inherited from the porpoise or the rejected male reconstruction.
@@ -292,13 +292,13 @@ class OrcaRebuild:
         self.tail_pivot=(3.58,0.,0.)
         # x, half breadth, back, lower jaw/belly, jaw margin. The long caudal
         # stock and modest abdominal depth replace the previous egg-like trunk.
-        stations=[(-4.50,0,-.08,-.08,-.08),(-4.47,.17,.14,-.17,-.085),
-            (-4.40,.31,.23,-.30,-.09),(-4.24,.44,.41,-.38,-.11),
-            (-4.05,.51,.63,-.43,-.13),(-3.75,.60,.78,-.49,-.16),
-            (-3.25,.68,.90,-.58,-.22),(-2.50,.75,.99,-.73,-.30),
-            (-1.50,.81,1.00,-.86,-.26),(-.30,.75,.91,-.81,-.13),
-            (.70,.61,.77,-.63,-.03),(1.60,.43,.58,-.42,.03),
-            (2.40,.25,.39,-.24,.035),(3.20,.105,.23,-.15,.03),
+        stations=[(-4.50,0,-.08,-.08,-.08),(-4.47,.18,.14,-.19,-.075),
+            (-4.40,.33,.23,-.31,-.08),(-4.24,.46,.41,-.39,-.10),
+            (-4.05,.54,.63,-.44,-.12),(-3.75,.63,.78,-.50,-.15),
+            (-3.25,.71,.90,-.59,-.20),(-2.50,.77,.99,-.73,-.27),
+            (-1.50,.81,1.00,-.84,-.25),(-.30,.75,.91,-.79,-.13),
+            (.70,.61,.77,-.62,-.03),(1.60,.42,.58,-.40,.03),
+            (2.40,.235,.40,-.235,.035),(3.20,.105,.24,-.15,.03),
             (3.70,.065,.15,-.105,.02)]
         self.profile=Profile([((x-self.x0)/(self.x1-self.x0),w,t,b,m) for x,w,t,b,m in stations])
         # A moderate falcate female dorsal: broad insertion, convex anterior
@@ -306,7 +306,7 @@ class OrcaRebuild:
         self.fin=Profile([(0,-1.15,1.03,.61,.155),(.14,-1.02,.88,.91,.12),
             (.32,-.80,.65,1.26,.09),(.52,-.48,.57,1.61,.06),
             (.70,-.11,.58,1.89,.039),(.85,.24,.63,2.085,.023),
-            (.95,.46,.66,2.16,.011),(1,.61,.61,2.18,0.)])
+            (.95,.46,.66,2.15,.011),(1,.59,.59,2.17,0.)])
         self.tail=Profile([(0,3.40,3.94,0.),(.10,3.25,4.13,.012),
             (.29,3.13,4.30,.025),(.52,3.22,4.35,.043),
             (.73,3.46,4.34,.062),(.88,3.77,4.28,.078),
@@ -335,7 +335,8 @@ class OrcaRebuild:
         crease=math.exp(-((angle-math.pi/2)/.052)**2)*jaw
         z-=st*.023*crease
         # A shallow mandibular margin and blowhole are actual mesh relief.
-        z+=st*.011*math.exp(-((angle-1.73)/.12)**2)*jaw
+        # Keep the jaw readable at the larger Home scale without a separate lip.
+        z+=st*.014*math.exp(-((angle-1.73)/.12)**2)*jaw
         blow=math.exp(-((u-.195)/.012)**2-(angle/.14)**2)
         y-=.026*blow
         y+=math.copysign(.013*smooth(.73,.89,u)*(1-smooth(.98,1,u))*abs(ct)**8,ct)
@@ -350,7 +351,7 @@ class OrcaRebuild:
         c=mix(grey(.28),grey(.92),white)
         x,y,z=p;dx=(x+3.04)/.65
         patch=dx*dx+((y-(.34+.045*dx))/.215)**2
-        c=mix(c,grey(.94),(1-smooth(.74,1.20,patch))*smooth(.32,.51,abs(z)))
+        c=mix(c,grey(.94),(1-smooth(.60,1.26,patch))*smooth(.32,.51,abs(z)))
         saddle=((u-.635)/.071)**2+((angle-.54)/.43)**2
         c=mix(c,grey(.56),(1-smooth(.65,1.14,saddle))*smooth(.55,.59,u))
         jaw=math.exp(-((angle-math.pi/2)/.06)**2)*(1-smooth(.20,.24,u))
@@ -362,14 +363,18 @@ class OrcaRebuild:
         x,y,z=self.root
         # A fleshy root followed by an elongated rounded paddle. Chord stays
         # broad proximally, then decreases; no circular hanging plate.
-        controls=[(x,y,side*z),(x+.02,y-.27,side*.99),
-            (x+.40,y-.75,side*1.54),(x+.79,y-.88,side*1.82)]
-        widths=[(0,.62),(.13,.86),(.30,.98),(.49,.95),
-            (.67,.80),(.82,.57),(.93,.29),(1,0)]
-        return paddle(controls,widths,.092,side)
+        controls=[(x,y,side*z),(x-.035,y-.25,side*1.00),
+            (x+.28,y-.70,side*1.57),(x+.66,y-.82,side*1.86)]
+        widths=[(0,.64),(.13,.90),(.30,1.01),(.49,.99),
+            (.67,.87),(.82,.66),(.93,.39),(1,0)]
+        return paddle(controls,widths,.105,side)
 
     def dorsal(self,u,v):
         lead,trail,y,t=self.fin(u);ca,sa=foil_section(v)
+        if u>.94:
+            a,b,_,_=self.fin(.94)
+            half=(b-a)*.5*math.sqrt(max(0,1-((u-.94)/.06)**2))
+            mid=(lead+trail)*.5;lead,trail=mid-half,mid+half
         return lead+(trail-lead)*(1-ca)*.5,y,t*foil(ca,sa)
 
     def fluke(self,side):
@@ -379,21 +384,22 @@ class OrcaRebuild:
                 a,b,_=self.tail(.955);half=(b-a)*.5*math.sqrt(max(0,1-((u-.955)/.045)**2))
                 mid=(lead+trail)*.5;lead,trail=mid-half,mid+half
             camber=.015*math.sin(math.pi*u)*(1-ca*ca)
-            return lead+(trail-lead)*(1-ca)*.5,y+camber+.075*(1-u)**.75*foil(ca,sa),side*1.56*u
+            return lead+(trail-lead)*(1-ca)*.5,y+camber+.080*(1-u)**.75*foil(ca,sa),side*1.68*u
         return surface
 
     def build(self):
         spec=dict(name='Orca',scientificName='Orcinus orca',referenceLengthM=5.8,
             referenceLabel='Representative adult female: 5.8 m',
-            description='A fresh adult-female reconstruction from underwater photographs and film: a continuous rounded forehead above a short broad rostrum, restrained abdominal depth, a long compressed caudal stock, a falcate dorsal and elongated pectoral paddles. The eye is a small subdued point separate from the pale postocular patch.',
+            description='An adult-female interpretation with a continuous forehead, broad rounded rostrum and a defined closed jaw. Fleshy paddle-shaped pectorals, a rounded falcate dorsal tip and broad notched flukes join a compressed caudal stock. The small subdued eye remains separate from the pale postocular patch.',
             features=['Continuous forehead, broad rostral pad and closed jaw','Moderate falcate female dorsal with an embedded root',
                 'Elongated rounded pectorals and narrow caudal stock','Curved flukes with a shallow central notch',
                 'Postocular, chin, ventral and saddle markings in neutral gray'],
             references=['https://www.fisheries.noaa.gov/species/killer-whale',
+                'https://www.fisheries.noaa.gov/s3/dam-migration/killer_whale_ecotypes_poster_final.pdf',
                 'https://commons.wikimedia.org/wiki/File:Killer_whales_swimming_in_the_wild.webm',
                 'https://photocontest.smithsonianmag.com/photocontest/detail/family-ties-2/'],
             referenceNotes='Author-observed real underwater footage: Fair Projects / Steve Hathaway / Orca Research Trust, New Zealand (2012), frames14-19s. Female photographs: Brittany Ilardi, Baja2024, Family Ties. Proportions are authored and not measured scans; no ecotype or identified individual is claimed.')
-        mesh=Mesh('orca',spec,.095);mesh.revision=4
+        mesh=Mesh('orca',spec,.095);mesh.revision=5
         anchors=[(self.eye_u,(side*self.eye_v)%1) for side in (-1,1)]
         anchors.extend((u,v) for u in (.025,.05,.08,.11,.14,.18,.21) for v in (.25,.75))
         anchors.append((.195,0.))

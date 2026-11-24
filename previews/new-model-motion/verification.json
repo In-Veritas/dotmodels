@@ -1,29 +1,11 @@
 [
   {
-    "id": "pike",
-    "kind": "fish",
-    "period": 12.4,
-    "points": 6548,
-    "minEdgeRatio": 0.7959588841646706,
-    "maxEdgeRatio": 1.2039329776495722,
-    "maxCoordinateTravel": 1.4065996706485748
-  },
-  {
-    "id": "clownfish-darwin-pair",
-    "kind": "pair",
-    "period": 14.4,
-    "points": 6736,
-    "minEdgeRatio": 0.7545861712629297,
-    "maxEdgeRatio": 1.2475227028923273,
-    "maxCoordinateTravel": 6.816800355911255
-  },
-  {
-    "id": "vaquita",
+    "id": "orca",
     "kind": "cetacean",
-    "period": 10.8,
-    "points": 3736,
-    "minEdgeRatio": 0.8119959359240657,
-    "maxEdgeRatio": 1.1883789289295317,
-    "maxCoordinateTravel": 1.439109742641449
+    "period": 15.2,
+    "points": 6260,
+    "minEdgeRatio": 0.7832730383959972,
+    "maxEdgeRatio": 1.218418076618296,
+    "maxCoordinateTravel": 1.250683605670929
   }
 ]

@@ -1,0 +1,1046 @@
+{
+  "models": {
+    "blue": {
+      "href": "https://en.wikipedia.org/wiki/Blue_whale",
+      "hidden": false,
+      "label": "Balaenoptera musculus — Blue whale on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 488.84375,
+        "y": 665.703125,
+        "width": 291,
+        "height": 64,
+        "bottom": 729.703125,
+        "right": 779.84375
+      },
+      "next": {
+        "x": 791.84375,
+        "y": 673.703125,
+        "width": 48,
+        "height": 48,
+        "bottom": 721.703125,
+        "right": 839.84375
+      },
+      "name": {
+        "x": 488.8521653650562,
+        "y": 665.7153966224007,
+        "width": 291,
+        "height": 66
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 612,
+      "model": {
+        "left": 144.3461266844538,
+        "right": 1184.3582040456586,
+        "top": 423.6328024653569,
+        "bottom": 647.7153966224007
+      },
+      "error": 0
+    },
+    "right": {
+      "href": "https://en.wikipedia.org/wiki/Southern_right_whale",
+      "hidden": false,
+      "label": "Eubalaena australis — Southern right whale on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 512.90625,
+        "y": 709.15625,
+        "width": 265,
+        "height": 64,
+        "bottom": 773.15625,
+        "right": 777.90625
+      },
+      "next": {
+        "x": 789.90625,
+        "y": 717.15625,
+        "width": 48,
+        "height": 48,
+        "bottom": 765.15625,
+        "right": 837.90625
+      },
+      "name": {
+        "x": 512.9168544745513,
+        "y": 709.1710442804784,
+        "width": 265,
+        "height": 66
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 612,
+      "model": {
+        "left": 144.0443095264305,
+        "right": 1206.7893994226722,
+        "top": 381.1922549966433,
+        "bottom": 691.1710442804784
+      },
+      "error": 0
+    },
+    "humpback": {
+      "href": "https://en.wikipedia.org/wiki/Humpback_whale",
+      "hidden": false,
+      "label": "Megaptera novaeangliae — Humpback whale on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 491.65625,
+        "y": 820.078125,
+        "width": 304,
+        "height": 64,
+        "bottom": 884.078125,
+        "right": 795.65625
+      },
+      "next": {
+        "x": 807.65625,
+        "y": 828.078125,
+        "width": 48,
+        "height": 48,
+        "bottom": 876.078125,
+        "right": 855.65625
+      },
+      "name": {
+        "x": 491.6585998221801,
+        "y": 820.0805064862951,
+        "width": 304,
+        "height": 66
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 612,
+      "model": {
+        "left": 144.35804192722242,
+        "right": 1202.9591577171377,
+        "top": 354.5346965336812,
+        "bottom": 802.0805064862951
+      },
+      "error": 0
+    },
+    "vaquita": {
+      "href": "https://en.wikipedia.org/wiki/Vaquita",
+      "hidden": false,
+      "label": "Phocoena sinus — Vaquita on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 597.40625,
+        "y": 784.6875,
+        "width": 186,
+        "height": 63,
+        "bottom": 847.6875,
+        "right": 783.40625
+      },
+      "next": {
+        "x": 795.40625,
+        "y": 792.6875,
+        "width": 48,
+        "height": 48,
+        "bottom": 840.6875,
+        "right": 843.40625
+      },
+      "name": {
+        "x": 597.4114048524705,
+        "y": 784.6921396297205,
+        "width": 186,
+        "height": 64
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 472,
+      "model": {
+        "left": 554.4719631370046,
+        "right": 886.3508465679362,
+        "top": 628.9067335600588,
+        "bottom": 766.6921418627733
+      },
+      "error": 0
+    },
+    "orca": {
+      "href": "https://en.wikipedia.org/wiki/Orca",
+      "hidden": false,
+      "label": "Orcinus orca — Orca on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 564.9375,
+        "y": 823,
+        "width": 174,
+        "height": 64,
+        "bottom": 887,
+        "right": 738.9375
+      },
+      "next": {
+        "x": 750.9375,
+        "y": 831,
+        "width": 48,
+        "height": 48,
+        "bottom": 879,
+        "right": 798.9375
+      },
+      "name": {
+        "x": 564.9490135415642,
+        "y": 823.0132053867185,
+        "width": 174,
+        "height": 66
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 612,
+      "model": {
+        "left": 144.49655408952955,
+        "right": 1219.4014729935989,
+        "top": 237.05740790796614,
+        "bottom": 805.0132053867185
+      },
+      "error": 0
+    },
+    "emperor-family": {
+      "href": "https://en.wikipedia.org/wiki/Emperor_angelfish",
+      "hidden": false,
+      "label": "Pomacanthus imperator — Emperor angelfish · group on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 563.609375,
+        "y": 816.171875,
+        "width": 270,
+        "height": 63,
+        "bottom": 879.171875,
+        "right": 833.609375
+      },
+      "next": {
+        "x": 845.609375,
+        "y": 824.171875,
+        "width": 48,
+        "height": 48,
+        "bottom": 872.171875,
+        "right": 893.609375
+      },
+      "name": {
+        "x": 563.6158950333735,
+        "y": 816.1785855492208,
+        "width": 270,
+        "height": 64
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 472,
+      "model": {
+        "left": 569.19992865892,
+        "right": 888.031856385099,
+        "top": 582.2337198737284,
+        "bottom": 798.1785855492208
+      },
+      "error": 0
+    },
+    "pike": {
+      "href": "https://en.wikipedia.org/wiki/Northern_pike",
+      "hidden": false,
+      "label": "Esox lucius — Northern pike on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 593.125,
+        "y": 752.203125,
+        "width": 150,
+        "height": 63,
+        "bottom": 815.203125,
+        "right": 743.125
+      },
+      "next": {
+        "x": 755.125,
+        "y": 760.203125,
+        "width": 48,
+        "height": 48,
+        "bottom": 808.203125,
+        "right": 803.125
+      },
+      "name": {
+        "x": 593.1362372113174,
+        "y": 752.2093139210722,
+        "width": 150,
+        "height": 64
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 472,
+      "model": {
+        "left": 519.1530121110659,
+        "right": 877.1194623115689,
+        "top": 642.2890716184768,
+        "bottom": 734.2093139210722
+      },
+      "error": 0
+    },
+    "clownfish-darwin-pair": {
+      "href": "https://en.wikipedia.org/wiki/Ocellaris_clownfish",
+      "hidden": false,
+      "label": "Amphiprion ocellaris — Darwin clownfish · pair on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 555.75,
+        "y": 804.984375,
+        "width": 258,
+        "height": 63,
+        "bottom": 867.984375,
+        "right": 813.75
+      },
+      "next": {
+        "x": 825.75,
+        "y": 812.984375,
+        "width": 48,
+        "height": 48,
+        "bottom": 860.984375,
+        "right": 873.75
+      },
+      "name": {
+        "x": 555.7577790625331,
+        "y": 804.9915840748225,
+        "width": 258,
+        "height": 64
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 472,
+      "model": {
+        "left": 609.4162518682543,
+        "right": 820.0993062568119,
+        "top": 617.7581088005899,
+        "bottom": 786.9915840748225
+      },
+      "error": 0
+    },
+    "insulin": {
+      "href": "https://www.rcsb.org/structure/1MSO",
+      "hidden": false,
+      "label": "Insulin — PDB 1MSO (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 542.765625,
+        "y": 891.890625,
+        "width": 68,
+        "height": 24,
+        "bottom": 915.890625,
+        "right": 610.765625
+      },
+      "next": {
+        "x": 836.765625,
+        "y": 835,
+        "width": 48,
+        "height": 48,
+        "bottom": 883,
+        "right": 884.765625
+      },
+      "name": {
+        "x": 542.7687485453432,
+        "y": 827,
+        "width": 282,
+        "height": 91
+      },
+      "reference": "PDB 1MSO",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 472,
+      "model": {
+        "left": 599.6201209121227,
+        "right": 827.9173761785638,
+        "top": 581.7830071916837,
+        "bottom": 818.6561227127593
+      },
+      "error": 0
+    },
+    "human-myoglobin": {
+      "href": "https://www.rcsb.org/structure/3RGK",
+      "hidden": false,
+      "label": "Human myoglobin — PDB 3RGK (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 552.015625,
+        "y": 891.890625,
+        "width": 68,
+        "height": 24,
+        "bottom": 915.890625,
+        "right": 620.015625
+      },
+      "next": {
+        "x": 870.015625,
+        "y": 835,
+        "width": 48,
+        "height": 48,
+        "bottom": 883,
+        "right": 918.015625
+      },
+      "name": {
+        "x": 552.0199016896704,
+        "y": 827,
+        "width": 306,
+        "height": 91
+      },
+      "reference": "PDB 3RGK",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 472,
+      "model": {
+        "left": 630.8918655897286,
+        "right": 839.1479377896122,
+        "top": 542.1762766819089,
+        "bottom": 820.3592623238173
+      },
+      "error": 0
+    },
+    "whale-myoglobin": {
+      "href": "https://www.rcsb.org/structure/1A6M",
+      "hidden": false,
+      "label": "Sperm whale myoglobin — PDB 1A6M (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 481.96875,
+        "y": 891.890625,
+        "width": 68,
+        "height": 24,
+        "bottom": 915.890625,
+        "right": 549.96875
+      },
+      "next": {
+        "x": 919.96875,
+        "y": 835,
+        "width": 48,
+        "height": 48,
+        "bottom": 883,
+        "right": 967.96875
+      },
+      "name": {
+        "x": 481.9722726903749,
+        "y": 827,
+        "width": 426,
+        "height": 91
+      },
+      "reference": "PDB 1A6M",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 472,
+      "model": {
+        "left": 627.6364438952794,
+        "right": 822.3081014854703,
+        "top": 566.1090429637283,
+        "bottom": 818.6772565230973
+      },
+      "error": 0
+    },
+    "rvfv-nucleoprotein": {
+      "href": "https://www.rcsb.org/structure/3LYF",
+      "hidden": false,
+      "label": "Rift Valley fever virus N — PDB 3LYF (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 501.21875,
+        "y": 891.890625,
+        "width": 68,
+        "height": 24,
+        "bottom": 915.890625,
+        "right": 569.21875
+      },
+      "next": {
+        "x": 855.21875,
+        "y": 835,
+        "width": 48,
+        "height": 48,
+        "bottom": 883,
+        "right": 903.21875
+      },
+      "name": {
+        "x": 501.2261961382053,
+        "y": 827,
+        "width": 342,
+        "height": 91
+      },
+      "reference": "PDB 3LYF",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 472,
+      "model": {
+        "left": 563.5124298278791,
+        "right": 840.9399624485314,
+        "top": 571.1878180475613,
+        "bottom": 811.220167525154
+      },
+      "error": 0
+    },
+    "hantaan-gn": {
+      "href": "https://www.rcsb.org/structure/5OPG",
+      "hidden": false,
+      "label": "Hantaan virus Gn — PDB 5OPG (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 577.9375,
+        "y": 861.640625,
+        "width": 68,
+        "height": 24,
+        "bottom": 885.640625,
+        "right": 645.9375
+      },
+      "next": {
+        "x": 823.9375,
+        "y": 804.75,
+        "width": 48,
+        "height": 48,
+        "bottom": 852.75,
+        "right": 871.9375
+      },
+      "name": {
+        "x": 577.9391423503912,
+        "y": 796.75376223574,
+        "width": 234,
+        "height": 91
+      },
+      "reference": "PDB 5OPG",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 472,
+      "model": {
+        "left": 590.5170549522487,
+        "right": 859.3612297485336,
+        "top": 618.0629240293059,
+        "bottom": 778.75376223574
+      },
+      "error": 0
+    }
+  },
+  "responsive": [
+    {
+      "id": "orca",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "href": "https://en.wikipedia.org/wiki/Orca",
+      "hidden": false,
+      "label": "Orcinus orca — Orca on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 91.96875,
+        "y": 519.734375,
+        "width": 138,
+        "height": 59,
+        "bottom": 578.734375,
+        "right": 229.96875
+      },
+      "next": {
+        "x": 241.96875,
+        "y": 526.234375,
+        "width": 48,
+        "height": 48,
+        "bottom": 574.234375,
+        "right": 289.96875
+      },
+      "name": {
+        "x": 91.96916376422428,
+        "y": 519.7375606281016,
+        "width": 138,
+        "height": 61
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 483.703125,
+      "model": {
+        "left": 39.03525160063944,
+        "right": 342.90307592780914,
+        "top": 347.3310426864987,
+        "bottom": 501.7375606281016
+      },
+      "error": 0
+    },
+    {
+      "id": "whale-myoglobin",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "href": "https://www.rcsb.org/structure/1A6M",
+      "hidden": false,
+      "label": "Sperm whale myoglobin — PDB 1A6M (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 20,
+        "y": 704.8125,
+        "width": 68,
+        "height": 24,
+        "bottom": 728.8125,
+        "right": 88
+      },
+      "next": {
+        "x": 322,
+        "y": 660.53125,
+        "width": 48,
+        "height": 48,
+        "bottom": 708.53125,
+        "right": 370
+      },
+      "name": {
+        "x": 20,
+        "y": 652.5379207502912,
+        "width": 290,
+        "height": 77
+      },
+      "reference": "PDB 1A6M",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 365.5431213378906,
+      "model": {
+        "left": 123.14351520433651,
+        "right": 274.60442108729524,
+        "top": 438.0142221971186,
+        "bottom": 634.5379207502912
+      },
+      "error": 0
+    },
+    {
+      "id": "hantaan-gn",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "href": "https://www.rcsb.org/structure/5OPG",
+      "hidden": false,
+      "label": "Hantaan virus Gn — PDB 5OPG (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 60.84375,
+        "y": 682.359375,
+        "width": 68,
+        "height": 24,
+        "bottom": 706.359375,
+        "right": 128.84375
+      },
+      "next": {
+        "x": 288.84375,
+        "y": 629.46875,
+        "width": 48,
+        "height": 48,
+        "bottom": 677.46875,
+        "right": 336.84375
+      },
+      "name": {
+        "x": 60.84691761925953,
+        "y": 621.4732757829967,
+        "width": 216,
+        "height": 87
+      },
+      "reference": "PDB 5OPG",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 365.5431213378906,
+      "model": {
+        "left": 94.25202362279377,
+        "right": 303.44181161572527,
+        "top": 478.43788969245355,
+        "bottom": 603.4732757829967
+      },
+      "error": 0
+    },
+    {
+      "id": "pike",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "href": "https://en.wikipedia.org/wiki/Northern_pike",
+      "hidden": false,
+      "label": "Esox lucius — Northern pike on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 83.984375,
+        "y": 586.78125,
+        "width": 128,
+        "height": 59,
+        "bottom": 645.78125,
+        "right": 211.984375
+      },
+      "next": {
+        "x": 223.984375,
+        "y": 593.28125,
+        "width": 48,
+        "height": 48,
+        "bottom": 641.28125,
+        "right": 271.984375
+      },
+      "name": {
+        "x": 83.9997668165274,
+        "y": 586.7906823608033,
+        "width": 128,
+        "height": 61
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 365.5431213378906,
+      "model": {
+        "left": 38.724651375046165,
+        "right": 317.27488225800863,
+        "top": 497.27860283031634,
+        "bottom": 568.7906823608033
+      },
+      "error": 0
+    },
+    {
+      "id": "orca",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "href": "https://en.wikipedia.org/wiki/Orca",
+      "hidden": false,
+      "label": "Orcinus orca — Orca on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 57.765625,
+        "y": 453.375,
+        "width": 138,
+        "height": 59,
+        "bottom": 512.375,
+        "right": 195.765625
+      },
+      "next": {
+        "x": 207.765625,
+        "y": 459.875,
+        "width": 48,
+        "height": 48,
+        "bottom": 507.875,
+        "right": 255.765625
+      },
+      "name": {
+        "x": 57.78088497118722,
+        "y": 453.37724001675537,
+        "width": 138,
+        "height": 61
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 424.6875,
+      "model": {
+        "left": 32.027511544209766,
+        "right": 281.5342583981647,
+        "top": 308.6929165896796,
+        "bottom": 435.37724001675537
+      },
+      "error": 0
+    },
+    {
+      "id": "whale-myoglobin",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "href": "https://www.rcsb.org/structure/1A6M",
+      "hidden": false,
+      "label": "Sperm whale myoglobin — PDB 1A6M (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 20,
+        "y": 603.328125,
+        "width": 68,
+        "height": 24,
+        "bottom": 627.328125,
+        "right": 88
+      },
+      "next": {
+        "x": 252,
+        "y": 567.9375,
+        "width": 48,
+        "height": 48,
+        "bottom": 615.9375,
+        "right": 300
+      },
+      "name": {
+        "x": 20,
+        "y": 559.9425134826015,
+        "width": 220,
+        "height": 67
+      },
+      "reference": "PDB 1A6M",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 321.0874938964844,
+      "model": {
+        "left": 101.92530046783457,
+        "right": 224.33661257909307,
+        "top": 383.1112656420103,
+        "bottom": 541.9425134826015
+      },
+      "error": 0
+    },
+    {
+      "id": "hantaan-gn",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "href": "https://www.rcsb.org/structure/5OPG",
+      "hidden": false,
+      "label": "Hantaan virus Gn — PDB 5OPG (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 24,
+        "y": 595.734375,
+        "width": 68,
+        "height": 24,
+        "bottom": 619.734375,
+        "right": 92
+      },
+      "next": {
+        "x": 252,
+        "y": 542.828125,
+        "width": 48,
+        "height": 48,
+        "bottom": 590.828125,
+        "right": 300
+      },
+      "name": {
+        "x": 24,
+        "y": 534.8359382161449,
+        "width": 216,
+        "height": 87
+      },
+      "reference": "PDB 5OPG",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 321.0874938964844,
+      "model": {
+        "left": 78.57507264103639,
+        "right": 247.64311652403876,
+        "top": 415.7818343087938,
+        "bottom": 516.8359382161449
+      },
+      "error": 0
+    },
+    {
+      "id": "pike",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "href": "https://en.wikipedia.org/wiki/Northern_pike",
+      "hidden": false,
+      "label": "Esox lucius — Northern pike on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 52.25,
+        "y": 506.796875,
+        "width": 128,
+        "height": 59,
+        "bottom": 565.796875,
+        "right": 180.25
+      },
+      "next": {
+        "x": 192.25,
+        "y": 513.296875,
+        "width": 48,
+        "height": 48,
+        "bottom": 561.296875,
+        "right": 240.25
+      },
+      "name": {
+        "x": 52.26034187768448,
+        "y": 506.80533277824725,
+        "width": 128,
+        "height": 61
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 321.0874938964844,
+      "model": {
+        "left": 33.69762284181199,
+        "right": 258.82306091355696,
+        "top": 431.00897962403377,
+        "bottom": 488.80533277824725
+      },
+      "error": 0
+    },
+    {
+      "id": "orca",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "href": "https://en.wikipedia.org/wiki/Orca",
+      "hidden": false,
+      "label": "Orcinus orca — Orca on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 291.46875,
+        "y": 242,
+        "width": 174,
+        "height": 64,
+        "bottom": 306,
+        "right": 465.46875
+      },
+      "next": {
+        "x": 477.46875,
+        "y": 250,
+        "width": 48,
+        "height": 48,
+        "bottom": 298,
+        "right": 525.46875
+      },
+      "name": {
+        "x": 291.4843144519043,
+        "y": 242,
+        "width": 174,
+        "height": 66
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 269.25,
+      "model": {
+        "left": 238.84017417321365,
+        "right": 578.128454730595,
+        "top": 112.06350390970232,
+        "bottom": 292.367554552242
+      },
+      "error": 0
+    },
+    {
+      "id": "whale-myoglobin",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "href": "https://www.rcsb.org/structure/1A6M",
+      "hidden": false,
+      "label": "Sperm whale myoglobin — PDB 1A6M (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 180.1875,
+        "y": 281.890625,
+        "width": 68,
+        "height": 24,
+        "bottom": 305.890625,
+        "right": 248.1875
+      },
+      "next": {
+        "x": 618.1875,
+        "y": 225,
+        "width": 48,
+        "height": 48,
+        "bottom": 273,
+        "right": 666.1875
+      },
+      "name": {
+        "x": 180.18918022699052,
+        "y": 217,
+        "width": 426,
+        "height": 91
+      },
+      "reference": "PDB 1A6M",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 165.6999969482422,
+      "model": {
+        "left": 399.9424327863497,
+        "right": 446.4359276676313,
+        "top": 206.4208339140535,
+        "bottom": 266.7471071006297
+      },
+      "error": 0
+    },
+    {
+      "id": "hantaan-gn",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "href": "https://www.rcsb.org/structure/5OPG",
+      "hidden": false,
+      "label": "Hantaan virus Gn — PDB 5OPG (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 276.171875,
+        "y": 281.890625,
+        "width": 68,
+        "height": 24,
+        "bottom": 305.890625,
+        "right": 344.171875
+      },
+      "next": {
+        "x": 522.171875,
+        "y": 225,
+        "width": 48,
+        "height": 48,
+        "bottom": 273,
+        "right": 570.171875
+      },
+      "name": {
+        "x": 276.18087664110675,
+        "y": 217,
+        "width": 234,
+        "height": 91
+      },
+      "reference": "PDB 5OPG",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 165.6999969482422,
+      "model": {
+        "left": 391.0736994172474,
+        "right": 455.2880538649661,
+        "top": 218.82956390799174,
+        "bottom": 257.21129097980247
+      },
+      "error": 0
+    },
+    {
+      "id": "pike",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "href": "https://en.wikipedia.org/wiki/Northern_pike",
+      "hidden": false,
+      "label": "Esox lucius — Northern pike on Wikipedia (opens in a new tab)",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "link": {
+        "x": 311.78125,
+        "y": 244,
+        "width": 150,
+        "height": 63,
+        "bottom": 307,
+        "right": 461.78125
+      },
+      "next": {
+        "x": 473.78125,
+        "y": 252,
+        "width": 48,
+        "height": 48,
+        "bottom": 300,
+        "right": 521.78125
+      },
+      "name": {
+        "x": 311.78148999791597,
+        "y": 244,
+        "width": 150,
+        "height": 64
+      },
+      "reference": "",
+      "referenceFont": "14px GeistMono, ui-monospace, monospace",
+      "navBottom": 165.6999969482422,
+      "model": {
+        "left": 374.02863050720794,
+        "right": 459.53434948862406,
+        "top": 224.61303879839846,
+        "bottom": 246.56488211513465
+      },
+      "error": 0
+    }
+  ],
+  "keyboard": true,
+  "nextWhileSwimming": true,
+  "reducedMotion": true,
+  "errors": [],
+  "passed": true
+}

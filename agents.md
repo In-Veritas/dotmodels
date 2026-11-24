@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 24 de novembro de 2026. **Revisão 20: treze modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina e quatro proteínas adicionais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
+Atualizado em 24 de novembro de 2026. **Revisão 21: treze modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina e quatro proteínas adicionais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
 
 
 ## Projeto e objetivo
@@ -625,3 +625,35 @@ Capturas inspecionadas. Relatórios focados arquivados em previews/refinement;
 capturas completas na pasta previews/r14 do site. Check-site/check-theme e a
 regressão Chromium completa são históricos, não reexecutados nesta revisão.
 Helpers compartilhados idênticos; somente a malha da vaquita foi alterada.
+
+
+## Orca refinada e referências clicáveis — revisão 21
+
+Pedido: pequeno refinamento anatômico da orca agora no quadro grande; nomes
+animais abrem Wikipedia, proteínas abrem a fonte da estrutura, seta abaixo
+perto do render. Usuário aceitou PDB em lugar de UniProt: site mostra PDB.
+OrcaRebuild revisão 5: focinho/mandíbula mais cheios, peitorais arredondadas e
+mais espessas, ponta da dorsal arredondada, pedúnculo comprimido e lobos caudais
+mais largos. Passo .095 preservado: 6260 pontos / 12496 faces. Olhos simples,
+paleta monocromática, tamanho/brilho global dos pontos e rigs preservados. Só a orca muda.
+Fonte visual NOAA e mapeamento PDB/UniProt em docs/references-r21.txt.
+
+Site correspondente revisão 15: referências estão no catálogo local; nomes e
+PDB continuam desenhados e digitados no WebGL, com uma âncora HTML transparente
+sobre o texto para clique/teclado. PDB após o nome comum. Wikipedia no nome
+científico e popular do animal. Links abrem nova aba com noopener/noreferrer.
+Seta de próximo ao lado da legenda, abaixo do modelo, com alvo de 48 px.
+Legenda/links ficam estáveis durante natação automática para facilitar clique;
+recalculam posição no zoom/rotação/pan/resize/troca. Mantidos perto do render.
+
+Validação em 24/11/2026: orca fechada/orientada, normais unitárias, sete vistas
+Chromium e 81 fases de nado aprovadas (arestas .783–1.219 do repouso).
+Catálogo validou 13 malhas e hashes. Suíte --references-only passou por 13
+cliques externos reais interceptados no teste, Enter, Next durante nado,
+referência só após digitação, 12 casos responsivos (320/390/844 px), navegação
+e reduced motion. --layout-only passou intro, 13 modelos, zoom, quatro amostras
+de partículas, desktop/mobile/landscape. Zen 1.24.3b passou os 13 modelos com
+links PDB finais, nado, temas, hover/apagamento, mar persistente e mobile.
+Capturas inspecionadas. Testes históricos --fish-only/--presentation-only e
+check-site/check-theme não foram repetidos nesta revisão. Instalação local,
+backup /tmp/in-veritas-before-r15, sem publicação. Rigs e helpers idênticos.

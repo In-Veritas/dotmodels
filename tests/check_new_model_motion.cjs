@@ -52,7 +52,8 @@ for(const id of ids) {
     }
     if(rig.config.kind==='fish')for(let i=1;i<rig.positions.length;i+=3){
       const part=rig.parts[rig.vertexPart[(i-1)/3]],feedingJaw=id==='pike' && (rig.motion.jawParts || []).includes(part?.name);
-      assert.ok(Math.abs(rig.positions[i]-model.positions[i])<(feedingJaw?.9:.20),`${id} keeps vertical motion small while fins undulate/open the feeding jaw`);
+      const feedingSkull=id==='pike'&&model.positions[i-1]<-2.3&&['body','teeth_upper','eye_-1','eye_1'].includes(part?.name);
+      assert.ok(Math.abs(rig.positions[i]-model.positions[i])<(feedingJaw?.95:feedingSkull?.28:.20),`${id} keeps swimming vertical motion small while the feeding jaw/skull articulate`);
     }
     if(molecular) {
       const positions=new Map(molecularAtoms.map(atom=>[atom.serial,rig.sampleMolecularPosition(atom.viewerPosition,time,atom.serial)]));

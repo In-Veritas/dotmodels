@@ -1,11 +1,11 @@
 [
   {
-    "id": "orca",
-    "kind": "cetacean",
-    "period": 15.2,
-    "points": 6260,
-    "minEdgeRatio": 0.7832730383959972,
-    "maxEdgeRatio": 1.218418076618296,
-    "maxCoordinateTravel": 1.250683605670929
+    "id": "pike",
+    "kind": "fish",
+    "period": 12.4,
+    "points": 6548,
+    "minEdgeRatio": 0.7959588841646706,
+    "maxEdgeRatio": 1.2783342542541005,
+    "maxCoordinateTravel": 1.4065996706485748
   }
 ]

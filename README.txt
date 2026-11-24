@@ -1,11 +1,12 @@
-DOTMODELS — REVISION 19
+DOTMODELS — REVISION 22
 ======================
-Open index.html in Zen Browser: all thirteen models share one inspector.
+Open index.html in Zen Browser: all sixteen models share one inspector.
 collection.html opens the same library. Both work directly from disk.
 A six-second wave reveals each model while it moves, with temporary edges
 and up to four anatomical or molecular labels. Scientific and common names
-appear after the wave. Animals are white/gray on black. After the reveal, proteins gradually gain
-component colors, followed by paired animated labels.
+appear after the wave. Swimming animals are white/gray on black. After the reveal, proteins gradually gain
+component colors, followed by paired animated labels. Corals gain their own
+pigments by a slower local bloom along branches and tentacles.
 
 Replay wave repeats the entrance. Pause motion stops the pose; Inspect the
 cycle selects a phase and shows the full model. Show all completes the wave.
@@ -27,14 +28,15 @@ The user approved swimming for In:Veritas. This separate study now has
 more active pectorals for the southern right whale and humpback (revision 15).
 
 NEW MODELS AND MOTION
-Open index.html (or collection.html) for thirteen point studies in one viewer: vaquita, orca,
+Open index.html (or collection.html) for sixteen point studies in one viewer: vaquita, orca,
 blue/right/humpback whales, an emperor group (three juveniles + one adult), northern pike,
-a Darwin clownfish pair, insulin and four additional proteins.
+a Darwin clownfish pair, insulin and four additional proteins, a whale shark,
+Euphyllia glabrescens and Corallium rubrum.
 Each has motion, phase/speed controls, orbit, faces/edges, PNG and JSON export.
 collection-render.html shows the same scene without the inspector; use
 ?species=blue, right, humpback, vaquita, orca, emperor-family, pike,
 clownfish-darwin-pair, insulin, human-myoglobin, whale-myoglobin,
-rvfv-nucleoprotein or hantaan-gn. Both pages work offline in Zen, directly from disk.
+rvfv-nucleoprotein, hantaan-gn, whale-shark, euphyllia-glabrescens or corallium-rubrum. Both pages work offline in Zen, directly from disk.
 Insulin uses PDB 1MSO chains A+B, side chains, three disulfide links, zinc
 and 29 nearby crystal waters. It rotates with subtle molecular fluctuations;
 these are illustrative motions rather than a calculated MD trajectory.
@@ -44,10 +46,11 @@ copies of the same collection and motion helpers.
 See docs/new-collection.txt for sources, files and checks.
 
 MONOCHROME DISPLAY
-All active viewers now render white/gray tones on black, including the wave,
+Initial reveals use white/gray tones on black, including the wave,
 anatomical labels, specimen lettering and interface. Original whale model
 files retain their approved geometry; their shader uses neutral luminance.
-New animal/protein exports store neutral RGB values directly.
+Swimming animal/protein exports store neutral RGB values directly. Proteins
+and corals gain their own colors after the initial reveal.
 Insulin has controls for molecular fluctuations, side chains, crystal waters,
 and zinc/coordination. Layer selection affects points, faces and occlusion.
 Source selections and limits: docs/insulin-detail.txt.
@@ -179,3 +182,12 @@ unclipped zoom behind its transparent masthead and names close to the models.
 Revisão 21: orca com anatomia refinada para a escala maior; demais modelos e rigs
 preservados. No site In:Veritas, nomes de animais abrem a Wikipedia e códigos
 PDB abrem a estrutura fonte. Referências: docs/references-r21.txt.
+
+MARINE ADDITIONS — REVISION 22
+The whale shark has a broad terminal mouth, five gill slits per side, paired
+fins and a vertical heterocercal tail with lateral swimming. Euphyllia uses
+long fluorescent green tentacles with lagged water-driven bending. Corallium
+has rigid red branches and small white octocoral polyps. Their pigments spread
+through local anatomy after the point wave, independently of the protein scan.
+The pike now expands its mouth cavity in staggered stages during capture.
+See docs/pike-feeding-r22.txt, docs/whale-shark.txt and docs/coral-motion.txt.

@@ -1,0 +1,128 @@
+CORAL SURFACE MODELS AND FLOW MOTION
+2026-11-24
+
+Scope and representation
+Euphyllia glabrescens is a small authored torch-coral colony with three separate
+corallites and fleshy polyps, 30 simple tubular tentacles per polyp, and rounded
+terminal knobs. The selected appearance is a green fluorescent colour morph
+under blue-rich light. The green ramp is lifted for legibility on small
+point displays without changing global point size or adding a glow halo.
+Fluorescence requires incident excitation light; this
+model does not claim autonomous bioluminescence.
+
+Corallium rubrum is the correct species name for the requested "corallum rubrum".
+The authored branching colony has a rigid red axis and 21 white feeding polyps.
+Each crown has eight tentacles and three reduced pairs of pinnules per tentacle.
+The branches are genuinely three dimensional rather than a single flat fan.
+
+Sources examined
+1. Western Australian Museum, Euphyllia glabrescens species collection:
+   https://museum.wa.gov.au/online-collections/names/Euphyllia-glabrescens/
+   Species diagnosis: phaceloid separate corallites, tubular tentacles ending
+   in knob-like tips, fleshy tentacles covering the underlying skeleton, septa
+   plunging toward the central corallite. The 20-30 mm corallite diameter and
+   15-30 mm spacing describe the real animal, not measurements of this mesh.
+2. Veron et al., Corals of the World species diagnosis:
+   https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/euphyllia-glabrescens/
+   Consulted indexed species diagnosis for separate corallites, unbranched
+   tubular tentacles and pale terminal tips; full page request was unreliable.
+3. Western Sydney University research thesis, Investigation of the effect of
+   GFP-type proteins on photoinduced damage to coral photosynthesis:
+   https://researchers.westernsydney.edu.au/en/studentTheses/investigation-of-the-effect-of-gfp-type-proteins-on-photoinduced/
+   https://researchers-admin.westernsydney.edu.au/ws/portalfiles/portal/94890205/uws_51204.pdf
+   Research on highly fluorescent green and non-fluorescent E. glabrescens
+   morphs supports the green-morph choice. Colour is not a species-wide constant.
+4. Original underwater species photograph, Marine Life Photography:
+   https://www.marinelifephotography.com/corals/euphyllidae/euphyllia-glabrescens.htm
+   Inspected the photograph euphyllia-glabrescens-02.jpg locally: long crowded
+   tentacles, small pale round ends, covered central skeleton. This is a still
+   reference; no real-time torch-coral footage was examined for this revision.
+5. FAO Corallium rubrum species description:
+   https://www.fao.org/fishery/docs/CDrom/ARTFIMED/ArtFiWeb/descript/Species/CORCORUB.HTML
+   White/translucent polyps and eight tentacles bearing fine pinnules.
+6. CNRS Images, Frederic Zuberer, Corallium rubrum field photograph:
+   https://images.cnrs.fr/photo/20110001_0654
+   Inspected the actual macro photograph: red axis, short projecting soft polyp
+   bodies, cream-white crowns, bilateral pinnules along the eight arms. Red is
+   not represented as photosynthetic green symbionts. The reference supports
+   compact crowns rather than oversized white pom-poms obscuring the branches.
+7. Rossi, Rizzo and Duchene (2019), Polyp expansion of passive suspension
+   feeders: a red coral case study. PeerJ 7:e7076.
+   https://doi.org/10.7717/peerj.7076
+   https://pmc.ncbi.nlm.nih.gov/articles/PMC6625502/
+   Full-text XML read through Europe PMC. The study considers temperature,
+   food and flow in field and flume conditions; field flow ranged 2-30 cm/s,
+   experimental flow up to 6 cm/s. Expansion responds to current and food.
+   Video S1 was downloaded from the Europe PMC supplementary archive:
+   https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6625502/supplementaryFiles
+   Actual peerj-07-7076-s003.avi frames were inspected across the 13.4 s encoded
+   clip: white crowns progressively extend while the branching axis remains
+   fixed. The described experiment is 18 C / 3 cm/s. Recording sampled only
+   three images per minute: this is a time-lapse, not evidence of real-time
+   tentacle frequency or a 13.4 s biological cycle. No timing was fitted to it.
+
+No reference photographs or source video are embedded in the distributed assets.
+
+Geometry and detail choices
+tools/build_corals.py creates deterministic closed, indexed triangle components.
+Points, depth surfaces and edges use the same vertices. Components intersect at
+anatomical tissue attachments; they are not claimed to form one fused manifold.
+Per-component edge orientation and manifold closure are checked during export.
+Tiny pinnules use a reduced closed triangular section rather than disconnected
+particles. Red-axis sampling is 48x12 on the trunk and 36x12 on branches so the
+red remains legible against the fine white crowns without enlarging dot size.
+Crown reach was reduced to .25-.29 normalized units after reference comparison.
+
+Euphyllia: 11,948 points, 23,496 triangles, 100 parts, 3 polyps, 90 tentacles.
+Corallium: 21,746 points, 38,580 triangles, 1,228 parts, 21 polyps, 168 tentacles.
+Four landmarks per model; all attach to actual mesh vertices.
+
+Motion interface
+Load coral-motion.js after the asset decoder. Construct:
+  const rig = new window.DotmodelsCoralMotion(decodedModel);
+  rig.update(seconds);
+Use rig.positions and rig.normals. Both are private Float32Array outputs; the
+source model arrays remain unchanged. update returns false for unchanged time.
+rig.config.kind is 'coral', config.period is 24 seconds. framingRadius includes
+soft-tissue motion. motion.kind in both assets is 'coral'.
+
+All calcified skeleton vertices stay exactly fixed. Torch tentacle displacement
+increases from anchored base to tip with squared weight, broad shared current,
+small per-tentacle phase offsets and a weaker secondary flutter. Corallium soft
+tissues use a much smaller shared local bending/opening map per polyp, keeping
+mouth, eight arms and their pinnules attached. Normals are recomputed from the
+deformed triangles. Integer harmonics close the 24 s loop without a reset jump.
+
+This is an economical, anatomically informed kinematic illustration. It is not
+CFD, a fitted biomechanical material model, measured species trajectories or a
+simulation of feeding physiology. The small repeating opening variation is
+artistic; rapid synchronized whole-colony pumping is deliberately absent.
+
+Colour presentation metadata
+The assets supply final RGB colours plus colorOrder (Float32, one per vertex).
+JS encodes the arrays in little-endian base64; JSON has ordinary flat arrays.
+Torch order starts near each oral disc and progresses toward tentacle tips,
+with staggered arrivals between polyps. Red-coral order progresses up the axis
+and its branches, followed by each attached cream-white polyp/crown.
+parts retain category, polypId, root, axis, length and phase for soft tissues;
+torch tentacles also retain tipStart=.82. Skeleton parts are explicitly marked.
+The renderer owns the reveal timing. Appearance of colour is a graphical
+transition, not growth, pigment synthesis or a real propagating light signal.
+
+Validation
+  python3 tools/build_corals.py
+  /home/veritas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node tests/check_corals.cjs
+97 phases per model check immutable sources, fixed skeleton, finite unit
+normals, framing bounds, closed loop, bounded local deformation, four labels,
+correct per-vertex colour order and exactly eight arms per red-coral polyp.
+Final numerical results are in previews/corals/verification.json.
+Edge length ratios across the cycle: torch .779-1.235; red coral .738-1.262.
+These bounds expose the limits of the reduced kinematic approximation.
+
+Integration tests live in the personal site's tests/check-marine.cjs, invoked
+by tests/check-models.cjs --marine-only. They exercise both renderers, actual
+GPU colour stages, anatomy-fixed reveal order, replay and mobile. Native Zen
+checks live in tests/check_collection_zen.cjs here and tests/check-zen.cjs in
+the site. Reports distinguish source/rig checks from browser checks.
+The optional --browser path in check_corals.cjs can inspect the current
+collection renderer; routine numerical checks require no browser.

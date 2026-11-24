@@ -93,14 +93,14 @@ const pixelProbe = `(() => {
     const visible = async () => {
       await settle();
       const stats = await evaluate(pixelProbe);
-      assert.equal(stats.error, 0); assert.equal(stats.appError, null);if(await evaluate('Boolean(dotmodels.presentation?.model && dotmodels.presentation.frame.progress>0)'))assert.ok(stats.colored>50,'Protein component colors are visible');else assert.equal(stats.colored,0,'Animal pixels stay neutral');
+      assert.equal(stats.error, 0); assert.equal(stats.appError, null);if(await evaluate('Boolean(dotmodels.presentation?.model && dotmodels.presentation.frame.progress>0 || dotmodels.coral?.model && dotmodels.coral.progress(dotmodels.state.reveal.componentElapsed)>0)'))assert.ok(stats.colored>50,'Protein or coral colors are visible');else assert.equal(stats.colored,0,'Animal pixels stay neutral');
       assert.ok(stats.visible > 100, `Blank model despite no WebGL error: ${JSON.stringify(stats)}`);
       return stats.visible;
     };
     await send('browsingContext.navigate', { context, url: pathToFileURL(path.join(root, 'index.html')).href, wait: 'complete' });
     for (let i=0;i<50;i++) { if(await evaluate('Boolean(window.dotmodels?.state.model && window.dotmodels.state.frames)'))break; await sleep(100); }
     const results={browser:session.capabilities.browserName,version:session.capabilities.browserVersion,models:{}};
-    for (const id of (argument('models')?.split(',') || ['blue','right','humpback','vaquita','orca','emperor-family','pike','clownfish-darwin-pair','insulin','human-myoglobin','whale-myoglobin','rvfv-nucleoprotein','hantaan-gn'])) {
+    for (const id of (argument('models')?.split(',') || ['blue','right','humpback','vaquita','orca','emperor-family','pike','clownfish-darwin-pair','insulin','human-myoglobin','whale-myoglobin','rvfv-nucleoprotein','hantaan-gn','whale-shark','euphyllia-glabrescens','corallium-rubrum'])) {
       await evaluate(`(async()=>{await dotmodels.select(${JSON.stringify(id)});dotmodels.setView('perspective');return true;})()`);
       assert.ok(await evaluate('dotmodels.state.reveal.elapsed<6 && dotmodels.state.swim.playing'));
       assert.ok(await evaluate('dotmodels.state.model.landmarks.length<=4'));

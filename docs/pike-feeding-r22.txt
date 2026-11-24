@@ -1,0 +1,57 @@
+PIKE CAPTURE — ORAL EXPANSION, REVISION 22
+24 November 2026
+
+The rest mesh is unchanged. The approved steady cruise remains identical
+outside the feeding gesture, within the existing 12.4-second display cycle.
+The forward lunge and posterior body wave also remain unchanged.
+
+An opening jaw alone made capture look mechanical. The revised sequence has
+five overlapping, asymmetric smooth envelopes: lower-jaw opening, modest
+cranial elevation, widening of the suspensorial cheeks, hyoid/throat descent,
+and a slightly later opercular expansion. The mouth begins closing while the
+posterior cavity is still expanded. Smooth spatial masks blend the skull and
+soft-tissue response into the trunk.
+
+The dentary and its teeth rotate together around their existing pivot with
+only a small ventral hinge displacement. Upper teeth and eyes follow the
+cranium. There is no telescoping upper jaw. Max authored angles are .365 rad
+for the lower jaw and .085 rad for the cranium. Peaks occur at 5.49, 5.53,
+5.58, 5.60 and 5.72 seconds respectively; all feeding channels return to zero
+by 6.36 seconds. These deliberately readable timings are artistic choices,
+not measurements extracted from a feeding recording.
+
+PRIMARY RESEARCH CONSULTED
+Digital dissection of Esox lucius, Journal of Anatomy (2019):
+https://doi.org/10.1111/joa.13007
+Describes neurocranial elevation, hyoid depression and suspensorial abduction
+in buccal expansion, and distinguishes Esox from highly protrusible-jawed fish.
+
+Schriefer & Hale (2004), Journal of Experimental Biology:
+https://doi.org/10.1242/jeb.00789
+250-Hz feeding observations support posterior preparation and capture during
+the first propulsive stroke. They do not supply the exact envelope delays
+used in this model.
+
+Jolles et al. (2022), eLife, 120-fps predation study:
+https://elifesciences.org/articles/76344
+The lab's actual attack photo sequence was visually inspected:
+https://jollejolles.com/files/temporal-predator-attack.jpg
+Its overhead angle shows preparation and advance, but does not resolve the
+hyoid or permit lateral mouth measurements. No such side-view mouth movie
+was watched or fitted to the rig.
+
+Ferry et al. (2015), comparative feeding mechanics, especially figure 5:
+https://jan.ucc.nau.edu/acg/publications/Ferry_et_al_2015.pdf
+Esox has a large gape with intermediate closing velocity in the qualitative
+comparison. Anterior-to-posterior expansion and ram plus suction inform this
+interpretation; no fluid or prey dynamics are computed.
+
+VALIDATION
+tests/check_fish_groups.cjs compares the sequence to the approved cruise and
+checks aperture/cheek geometry against the same burst with feeding disabled.
+Final maximum aperture ratio: 3.98; maximum cheek width ratio: 1.217.
+The cheeks remain slightly expanded after jaw closure. Source coordinates
+stay immutable; 41 golden cruise poses and 202 insulin poses are preserved.
+tests/check_new_model_motion.cjs pike checks finite poses/normals and surface
+strain: edge ratios remain approximately .796–1.278 of the rest surface.
+The site marine test captures six stages of the mouth in both renderers.

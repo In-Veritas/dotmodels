@@ -7,7 +7,7 @@
   const composition = window.DOTMODELS_COMPOSITION;
   const swimStudy = Boolean(window.DotmodelsNewMotion);
   const whales = ["blue","right","humpback"];
-  const species = [...whales,"vaquita","orca","emperor-family","pike","clownfish-darwin-pair","insulin","human-myoglobin","whale-myoglobin","rvfv-nucleoprotein","hantaan-gn"];
+  const species = [...whales,"vaquita","orca","emperor-family","pike","clownfish-darwin-pair","insulin","human-myoglobin","whale-myoglobin","rvfv-nucleoprotein","hantaan-gn","whale-shark","euphyllia-glabrescens","corallium-rubrum"];
   const molecularModel = model => model?.id==='insulin' || model?.motion?.kind==='protein';
   const REVEAL_DELAY = .18, REVEAL_TAIL = 1.0, POINT_FADE = .50;
   const CREST_IN = .20, CREST_HOLD = .28, CREST_END = .80;
@@ -38,6 +38,7 @@
     layout(location=6) in vec3 componentColor;
     layout(location=7) in float componentOrder;
     uniform float componentProgress;
+    uniform float coralProgress, coralKind;
     uniform vec2 componentBounds;
     layout(location=5) in float layerVisible;
     uniform mat4 view, projection;
@@ -65,7 +66,7 @@
       facing = dot(mat3(view)*n,toEye);
       float light = .65 + .35*max(dot(n,normalize(vec3(-.3,.8,1.))),0.);
       float rim = pow(1.-abs(dot(n,normalize(camera-position))),2.5);
-      float tone = dot(color,vec3(.2126,.7152,.0722));
+      float tone = coralKind>.5?.76:dot(color,vec3(.2126,.7152,.0722));
       ink = vec3(.14 + pow(tone,.9)*light*.82 + .04*rim);
       float age = revealTime - (${REVEAL_DELAY} + birth * (revealDuration - ${REVEAL_TAIL.toFixed(1)}));
       revealAge = age;
@@ -76,6 +77,13 @@
       float screenOrder=(gl_Position.x/gl_Position.w-componentBounds.x)/max(.001,componentBounds.y-componentBounds.x);
       float mapped=componentProgress<=0.?0.:componentProgress>=1.?1.:smoothFade(screenOrder-.02,screenOrder+.02,componentProgress*1.06-.03);
       ink *= mix(vec3(1.),componentColor,mapped);
+      if(coralKind>.5){
+        // Pigment spreads through each polyp/branch in its own local order.
+        // A soft transient lift reaches the tips; there is no screen-space line.
+        float bloom=coralProgress<=0.?0.:coralProgress>=1.?1.:smoothFade(componentOrder,componentOrder+.26,coralProgress*1.26);
+        float pulse=4.*bloom*(1.-bloom);
+        ink=mix(ink,componentColor*(.83+.13*light+.10*pulse),bloom);
+      }
     }`;
   // Point-sprite coordinates only exist for POINTS. Keep them out of the
   // triangle/line program: sharing one linked program produced an empty point
@@ -131,7 +139,7 @@
     shaders.forEach((s) => gl.attachShader(program, s)); gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
     shaders.forEach((s) => gl.deleteShader(s));
-    const uniforms = Object.fromEntries(["view", "projection", "camera", "size", "dpr", "pointPass", "fixedPointSize", "opacity", "kind", "showBack", "revealTime", "revealDuration", "componentProgress", "componentBounds"].map((name) => [name, gl.getUniformLocation(program, name)]));
+    const uniforms = Object.fromEntries(["view", "projection", "camera", "size", "dpr", "pointPass", "fixedPointSize", "opacity", "kind", "showBack", "revealTime", "revealDuration", "componentProgress", "componentBounds", "coralProgress", "coralKind"].map((name) => [name, gl.getUniformLocation(program, name)]));
     return { program, uniforms };
   }
   let surfaceProgram, pointProgram, lettering;
@@ -142,6 +150,7 @@
   } catch (err) { fail(`Could not prepare the surface: ${err.message}`); return; }
   const drift=api.drift=new window.DotmodelsDrift(gl);
   const presentation=api.presentation=new window.DotmodelsProteinPresentation(canvas);
+  const coral=api.coral=new window.DotmodelsCoralReveal();
   let geometry = null, requestSerial = 0, queued = false, lastMatrix = null, lastTick = null, lastSwimTick = null;
   const cache = new Map(), pending = new Map();
   function decode(str, Type) {
@@ -161,6 +170,7 @@
           const source = window.DOTMODELS[key];
           const model = { ...source.meta, ...window.DOTMODELS_EN?.species[id], level };
           for (const name of ["positions", "normals", "colors", "sizes", "triangles", "lines"]) model[name] = decode(source[name], ["triangles", "lines"].includes(name) ? Uint32Array : Float32Array);
+          if(source.colorOrder)model.colorOrder=decode(source.colorOrder,Float32Array);
           if(molecularModel(model)){
             const center=model.motion?.center||[0,0,0];let radius=0;
             for(let i=0;i<model.positions.length;i+=3)radius=Math.max(radius,Math.hypot(model.positions[i]-center[0],model.positions[i+1]-center[1],model.positions[i+2]-center[2]));
@@ -191,6 +201,13 @@
     promise.finally(() => pending.delete(key)).catch(() => {});
     return promise;
   }
+  function makeMotion(model) {
+    if(model.motion?.kind==='whale-shark')return new window.DotmodelsWhaleSharkMotion(model);
+    if(model.motion?.kind==='coral')return new window.DotmodelsCoralMotion(model);
+    if(whales.includes(model.id))return new window.DotmodelsSwimming(model);
+    if(model.motion?.kind==='protein')return new window.DotmodelsProteinMotion(model);
+    return new window.DotmodelsNewMotion(model);
+  }
   function upload(model) {
     if (geometry) { geometry.buffers.forEach((b) => gl.deleteBuffer(b)); gl.deleteVertexArray(geometry.vao); }
     const vao = gl.createVertexArray(), buffers = []; gl.bindVertexArray(vao);
@@ -200,7 +217,8 @@
       gl.vertexAttribPointer(location, name === "sizes" ? 1 : 3, gl.FLOAT, false, 0, 0);
     });
     presentation.reset(composition ? {...model,id:'video-composition',motion:null} : model);
-    for(const [location,data,components] of [[6,presentation.colors,3],[7,presentation.order,1]]){
+    coral.reset(composition ? {...model,motion:null} : model);
+    for(const [location,data,components] of [[6,coral.model?coral.colors:presentation.colors,3],[7,coral.model?coral.order:presentation.order,1]]){
       const buffer=gl.createBuffer();buffers.push(buffer);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
       gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,components,gl.FLOAT,false,0,0);
     }
@@ -305,7 +323,7 @@
       const model = await load(id,level);
       if (serial !== requestSerial) return;
       upload(model); state.model = model; state.level = level; api.error = null;
-      api.swim = swimStudy ? (whales.includes(id)?new window.DotmodelsSwimming(model):(model.motion?.kind==='protein'?new window.DotmodelsProteinMotion(model):new window.DotmodelsNewMotion(model))) : null;
+      api.swim = swimStudy ? makeMotion(model) : null;
       setMolecularFluctuations(state.swim.fluctuations);
       state.swim.elapsed = 0; lastSwimTick = null;
       canvas.setAttribute("aria-label", `${model.scientificName} — ${model.name}. ${composition ? "LinkedIn cover with a six-second wave reveal." : "3D point model with a six-second wave reveal. Drag to rotate; scroll to zoom. Arrow keys rotate; plus and minus control zoom."}`);
@@ -419,13 +437,13 @@
     requestAnimationFrame((time) => {
       queued = false;
       const reveal = state.reveal;
-      const revealing=(reveal.running || reveal.letteringElapsed<reveal.letteringDuration || presentation.model&&state.swim.playing) && !reveal.paused && !document.hidden;
+      const revealing=(reveal.running || reveal.letteringElapsed<reveal.letteringDuration || (presentation.model||coral.model)&&state.swim.playing) && !reveal.paused && !document.hidden;
       if (revealing) {
         const delta=lastTick===null?0:Math.max(0,(time-lastTick)/1000),remaining=Math.max(0,reveal.duration-reveal.elapsed);
         if(reveal.running)reveal.elapsed=Math.min(reveal.duration,reveal.elapsed+delta);
         if(reveal.elapsed>=reveal.duration){
           reveal.letteringElapsed=Math.min(reveal.letteringDuration,reveal.letteringElapsed+Math.max(0,delta-remaining));
-          if(presentation.model&&state.swim.playing)reveal.componentElapsed+=Math.max(0,delta-remaining);
+          if((presentation.model||coral.model)&&state.swim.playing)reveal.componentElapsed+=Math.max(0,delta-remaining);
         }
         lastTick = time;
         if (reveal.elapsed >= reveal.duration) reveal.running = false;
@@ -473,7 +491,7 @@
     updateRevealControls(); render();
   }
   function finishReveal() {
-    state.reveal.componentElapsed=window.DotmodelsProteinPresentation.labelsStart+1.8;
+    state.reveal.componentElapsed=Math.max(window.DotmodelsProteinPresentation.labelsStart+1.8,window.DotmodelsCoralReveal.delay+window.DotmodelsCoralReveal.duration);
     state.reveal.elapsed = state.reveal.duration; state.reveal.running = false; state.reveal.paused = false; lastTick = null;
     state.reveal.letteringElapsed=state.reveal.letteringDuration;
     updateRevealControls(); render();
@@ -501,6 +519,8 @@
     gl.uniform1f(uniforms.revealTime,state.reveal.elapsed); gl.uniform1f(uniforms.revealDuration,state.reveal.duration);
     gl.uniform1f(uniforms.componentProgress,presentation.model?presentation.progress(state.reveal.componentElapsed):0);
     gl.uniform2fv(uniforms.componentBounds,presentation.scanBounds);
+    gl.uniform1f(uniforms.coralKind,coral.model?1:0);
+    gl.uniform1f(uniforms.coralProgress,coral.model?coral.progress(state.reveal.componentElapsed):0);
     return uniforms;
   }
   function draw() {

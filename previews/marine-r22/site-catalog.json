@@ -1,0 +1,139 @@
+{
+  "uniformBins": {
+    "blue": 100,
+    "right": 100,
+    "humpback": 100,
+    "vaquita": 100,
+    "orca": 100,
+    "emperor-family": 100,
+    "pike": 100,
+    "clownfish-darwin-pair": 100,
+    "insulin": 100,
+    "human-myoglobin": 100,
+    "whale-myoglobin": 100,
+    "rvfv-nucleoprotein": 100,
+    "hantaan-gn": 100,
+    "whale-shark": 100,
+    "euphyllia-glabrescens": 100,
+    "corallium-rubrum": 100
+  },
+  "models": [
+    {
+      "id": "blue",
+      "points": 2292,
+      "period": 5.3,
+      "maxRadius": 5.411703302608989,
+      "framingRadius": "original fit"
+    },
+    {
+      "id": "right",
+      "points": 3996,
+      "period": 5.8,
+      "maxRadius": 5.541252784121592,
+      "framingRadius": "original fit"
+    },
+    {
+      "id": "humpback",
+      "points": 3305,
+      "period": 4.4,
+      "maxRadius": 5.5490432588000855,
+      "framingRadius": "original fit"
+    },
+    {
+      "id": "vaquita",
+      "points": 3736,
+      "period": 10.8,
+      "maxRadius": 4.385729679783731,
+      "framingRadius": 4.847151648765356
+    },
+    {
+      "id": "orca",
+      "points": 6260,
+      "period": 15.2,
+      "maxRadius": 4.532459791543007,
+      "framingRadius": 4.9944292374318735
+    },
+    {
+      "id": "emperor-family",
+      "points": 23720,
+      "period": 24,
+      "maxRadius": 4.435834333579827,
+      "framingRadius": 5.4
+    },
+    {
+      "id": "pike",
+      "points": 6548,
+      "period": 12.4,
+      "maxRadius": 5.491973931655505,
+      "framingRadius": 5.502904852074881
+    },
+    {
+      "id": "clownfish-darwin-pair",
+      "points": 6736,
+      "period": 14.4,
+      "maxRadius": 3.8962571864180036,
+      "framingRadius": 4.8
+    },
+    {
+      "id": "insulin",
+      "points": 18337,
+      "period": 28,
+      "maxRadius": 5.719003256782757,
+      "framingRadius": 5.831384586221744
+    },
+    {
+      "id": "human-myoglobin",
+      "points": 19394,
+      "period": 28,
+      "maxRadius": 5.086591570279627,
+      "framingRadius": 5.22293408209093
+    },
+    {
+      "id": "whale-myoglobin",
+      "points": 18528,
+      "period": 28,
+      "maxRadius": 5.297904903622941,
+      "framingRadius": 5.422507095223488
+    },
+    {
+      "id": "rvfv-nucleoprotein",
+      "points": 20450,
+      "period": 28,
+      "maxRadius": 4.771597803600322,
+      "framingRadius": 4.905490241951201
+    },
+    {
+      "id": "hantaan-gn",
+      "points": 25575,
+      "period": 28,
+      "maxRadius": 5.1098496123858,
+      "framingRadius": 5.250108723623997
+    },
+    {
+      "id": "whale-shark",
+      "points": 6791,
+      "period": 12,
+      "maxRadius": 5.7140643758908345,
+      "framingRadius": 6.2175364457729625
+    },
+    {
+      "id": "euphyllia-glabrescens",
+      "points": 11948,
+      "period": 24,
+      "maxRadius": 3.2306014823813305,
+      "framingRadius": 3.5506200136544845
+    },
+    {
+      "id": "corallium-rubrum",
+      "points": 21746,
+      "period": 24,
+      "maxRadius": 2.7922895822262563,
+      "framingRadius": 2.9273987682009865
+    }
+  ],
+  "lightMultiplierBounds": [
+    0.975,
+    1.025
+  ],
+  "passed": true
+}

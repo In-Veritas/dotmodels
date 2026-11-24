@@ -23,6 +23,12 @@
     "maxAnalyticFlowError": 6.241950512020367e-9,
     "exchangeAndBurstsRetained": true
   },
+  "feeding": {
+    "maxGapeRatio": 3.982453810413689,
+    "maxCheekRatio": 1.2173193321019766,
+    "lateCheekRatio": 1.0182493552516865,
+    "headLift": 0.1971721351146698
+  },
   "pike": {
     "defaultVariant": "sequence",
     "period": 12.4,
@@ -36,8 +42,8 @@
     "cycleCloses": true,
     "matchedCruiseFrames": 110,
     "maxCruiseError": 2.384185791015625e-7,
-    "maxJawAngle": 0.34000000000000025,
-    "jawTravel": 0.8121817708015442,
+    "maxJawAngle": 0.365,
+    "jawTravel": 0.8860921859741211,
     "approvedCruisePoseHashes": 41
   },
   "insulin": {

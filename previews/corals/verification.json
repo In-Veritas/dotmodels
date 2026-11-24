@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "models": [
+    {
+      "id": "euphyllia-glabrescens",
+      "points": 11948,
+      "triangles": 23496,
+      "polyps": 3,
+      "period": 24,
+      "phases": 97,
+      "minEdgeRatio": 0.778644323426659,
+      "maxEdgeRatio": 1.234980066726732,
+      "maxTravel": 0.5105410599703742,
+      "maxRadius": 3.231293142426207,
+      "framingRadius": 3.5506200136544845,
+      "rigAndChecksMs": 27.173952463917523
+    },
+    {
+      "id": "corallium-rubrum",
+      "points": 21746,
+      "triangles": 38580,
+      "polyps": 21,
+      "period": 24,
+      "phases": 97,
+      "minEdgeRatio": 0.7379333825404973,
+      "maxEdgeRatio": 1.2623288047519754,
+      "maxTravel": 0.08203694033563126,
+      "maxRadius": 2.792896779561018,
+      "framingRadius": 2.9273987682009865,
+      "rigAndChecksMs": 43.10495122680412
+    }
+  ]
+}

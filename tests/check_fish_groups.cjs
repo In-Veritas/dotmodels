@@ -114,6 +114,29 @@ for(let i=0;i<p.count;i++)for(let k=0;k<3;k++){
 }
 assert.ok(jawTravel>.65 && otherTravel===0,'Only the jaw and its lower teeth open together');
 assert.deepEqual(p.flowAt(3.123),p.flowAt(3.123),'Flow is independent of update/replay order');
+
+// Actual buccal geometry must expand in three dimensions, with a delayed
+// posterior recovery. Use the identical burst with only feeding channels off
+// as the counterfactual, so forward travel and body bends cancel out.
+const closed=load('pike').rig,feedingFrame=closed.dartFrame.bind(closed);
+closed.dartFrame=(...args)=>({...feedingFrame(...args),jawAngle:0,cranialElevation:0,buccalExpansion:0,hyoidDepression:0,opercularExpansion:0});
+const nearest=(name,target)=>{const part=p.parts.find(a=>a.name===name);let result=part.start,best=Infinity;for(let i=part.start;i<part.start+part.count;i++){const d=target.reduce((sum,v,k)=>sum+(p.model.positions[i*3+k]-v)**2,0);if(d<best){best=d;result=i;}}return result;};
+const upper=nearest('body',[-4.65,.12,.12]),lower=nearest('jaw',[-4.65,-.2,.12]);
+const left=nearest('body',[-2.6,-.08,-.50]),right=nearest('body',[-2.6,-.08,.50]);
+const distance=(pose,a,b)=>Math.hypot(...[0,1,2].map(k=>pose[a*3+k]-pose[b*3+k]));
+let maxGapeRatio=0,maxCheekRatio=0,lateCheekRatio=0,headLift=0;
+for(const time of [5.35,5.49,5.60,5.72,5.95,6.15]){
+ p.update(time);closed.update(time);
+ maxGapeRatio=Math.max(maxGapeRatio,distance(p.positions,upper,lower)/distance(closed.positions,upper,lower));
+ const ratio=distance(p.positions,left,right)/distance(closed.positions,left,right);
+ maxCheekRatio=Math.max(maxCheekRatio,ratio);if(time===6.15)lateCheekRatio=ratio;
+ headLift=Math.max(headLift,p.positions[upper*3+1]-closed.positions[upper*3+1]);
+}
+assert.ok(maxGapeRatio>3&&headLift>.12,'Upper skull and lower jaw separate together');
+assert.ok(maxCheekRatio>1.12,'Suspensorial cheeks actually expand across the head');
+assert.ok(lateCheekRatio>1.005&&p.dartFrame(6.15/12.4*TAU).jawAngle===0,'Gill chamber relaxes after jaw closure');
+results.feeding={maxGapeRatio,maxCheekRatio,lateCheekRatio,headLift};
+
 results.pike={defaultVariant:p.variant,period:12.4,framingRadius:p.framingRadius,forwardSpeedRange:[minSpeed,maxSpeed],maxLocalShift,maximumBoundaryVelocity,cycleCloses:true,matchedCruiseFrames,maxCruiseError,maxJawAngle,jawTravel,approvedCruisePoseHashes:cruiseFixture.poses.length};
 
 {

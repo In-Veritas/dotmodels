@@ -1,13 +1,13 @@
-DOTMODELS — COLLECTION REVISION 18 — 24 NOVEMBER 2026
+DOTMODELS — COLLECTION REVISION 22 — 24 NOVEMBER 2026
 
-Open ../index.html or ../collection.html directly in Zen. Thirteen entries:
+Open ../index.html or ../collection.html directly in Zen. Sixteen entries:
 blue, right, humpback, vaquita, orca, emperor-family, pike,
 clownfish-darwin-pair, insulin, human-myoglobin, whale-myoglobin,
-rvfv-nucleoprotein, hantaan-gn.
+rvfv-nucleoprotein, hantaan-gn, whale-shark, euphyllia-glabrescens, corallium-rubrum.
 
 All models move while a six-second wave reveals their surface vertices.
 Names follow the wave; at most four labels track actual moving vertices.
-Points, edges, normals and depth use the same mesh. White/gray on black,
+Points, edges, normals and depth use the same mesh. Initial wave in white/gray on black,
 original point size 2.2 and opacity .90; no additional caustic lighting.
 Pause, scrub, orbit, zoom, layer inspection and PNG/JSON exports remain.
 collection-render.html?species=<id> opens the standalone scene. Original
@@ -19,7 +19,7 @@ in addition to exchanges and short bursts. Emperor-family combines three
 juveniles and one adult, with coordinated swimming and four labels for age
 and pattern. It is a requested visual grouping, not a claim of natural
 parental care. Individual emperor assets remain builder inputs. Their old
-URLs resolve to the group. Pike defaults to a 24-second cruise/burst/cruise
+URLs resolve to the group. Pike defaults to a 12.4-second cruise/burst/cruise
 loop; Cruise is still an alternative. The darting URL is an alias.
 
 Insulin 1MSO A+B and its approved motion are unchanged. Additional proteins:
@@ -61,3 +61,9 @@ same travelling reference frame. Proteins now gain component colors AFTER
 the six-second reveal, followed by a paired typewriter/erase label tour.
 protein-presentation.js/.css implement this visual layer without changing
 any experimental model coordinates. The site uses the same helper.
+
+Revision 22 adds whale shark (large frame on the site), Euphyllia glabrescens
+and Corallium rubrum. Coral color follows local branches/tentacles after the
+point wave; this is independent of the protein color scan. Rigid coral axes
+anchor deforming soft tissues. Pike now expands mouth/throat/cheeks in stages.
+Sources and motion: whale-shark.txt, coral-motion.txt, pike-feeding-r22.txt.

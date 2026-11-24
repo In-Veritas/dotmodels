@@ -1,0 +1,67 @@
+/* Whale shark: lateral, arc-length-preserving propulsion. Authored from
+ * Meekan et al. 2015; a deterministic display rig, not CFD. */
+"use strict";
+(() => {
+ const TAU=Math.PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const smooth=x=>{x=clamp(x,0,1);return x*x*x*(x*(x*6-15)+10);};
+ window.DotmodelsWhaleSharkMotion=class {
+  constructor(model){
+   this.model=model;this.motion=model.motion||{};
+   this.config={kind:'whale-shark',period:12,strokeCycles:4};
+   this.positions=new Float32Array(model.positions);this.normals=new Float32Array(model.normals);
+   this.parts=model.parts;this.vertexPart=new Int16Array(model.positions.length/3);
+   this.parts.forEach((p,j)=>this.vertexPart.fill(j,p.start,p.start+p.count));
+   this.start=this.motion.bendStart??-1.45;this.tail=this.motion.tailPivot||[3.48,0,0];
+   this.samples=192;this.curveX=new Float64Array(193);this.curveZ=new Float64Array(193);this.angle=new Float64Array(193);
+   this.lastTime=NaN;this.variants=[{id:'cruise',label:'Slow cruising'}];this.variant='cruise';
+   let radius=0;for(let i=0;i<model.positions.length;i+=3)radius=Math.max(radius,Math.hypot(...model.positions.subarray(i,i+3)));
+   this.framingRadius=radius+.5;
+  }
+  update(time){
+   if(!Number.isFinite(time))time=0;if(time===this.lastTime)return false;this.lastTime=time;
+   const phase=((time/this.config.period)%1+1)%1*TAU,stroke=phase*4;
+   // A small slow modulation supplies variation without a sudden glide or
+   // a stop/start reset. Most bending remains behind the pectoral insertion.
+   const effort=.92+.08*Math.sin(phase-.5),N=this.samples,ds=(this.tail[0]-this.start)/N;
+   this.curveX[0]=this.start;this.curveZ[0]=0;
+   const feather=-.25*effort*Math.cos(stroke-1.05);
+   for(let i=0;i<=N;i++){
+    const u=i/N,bend=.26*effort*u*u*Math.sin(stroke-1.10*u);
+    this.angle[i]=bend+smooth((u-.78)/.22)*(feather-bend);
+    if(i){const a=(this.angle[i-1]+this.angle[i])/2;this.curveX[i]=this.curveX[i-1]+ds*Math.cos(a);this.curveZ[i]=this.curveZ[i-1]+ds*Math.sin(a);}
+   }
+   const src=this.model.positions,out=this.positions,headYaw=.009*Math.sin(stroke-.7),cy=Math.cos(headYaw),sy=Math.sin(headYaw),roll=.012*Math.sin(phase+.3),cr=Math.cos(roll),sr=Math.sin(roll);
+   for(let i=0;i<this.vertexPart.length;i++){
+    const k=i*3,part=this.parts[this.vertexPart[i]];let x=src[k],y=src[k+1],z=src[k+2];
+    const paired=part.name.startsWith('pectoral_')||part.name.startsWith('pelvic_');
+    if(paired){
+     const root=part.pivot,side=z<0?-1:1,span=part.name.startsWith('pectoral')?1.70:.70;
+     const w=smooth((Math.abs(z)-Math.abs(root[2]))/span),a=side*w*(.026*Math.sin(phase+.4)+.018*Math.sin(stroke-1));
+     const c=Math.cos(a),s=Math.sin(a),dy=y-root[1],dz=z-root[2];y=root[1]+dy*c-dz*s;z=root[2]+dy*s+dz*c;
+    }
+    // Median fins follow a single local frame; they do not shear from tip to
+    // insertion. The complete tail follows the peduncle's terminal tangent.
+    const tail=part.name.startsWith('caudal'),median=['dorsal','second_dorsal','anal'].includes(part.name);
+    const at=tail?this.tail[0]:median?part.pivot[0]:x;
+    if(at>this.start){
+     const sample=clamp((at-this.start)/ds,0,N),j=Math.min(N-1,Math.floor(sample)),f=sample-j;
+     const angle=this.angle[j]+(this.angle[j+1]-this.angle[j])*f,c=Math.cos(angle),s=Math.sin(angle);
+     const cx=this.curveX[j]+(this.curveX[j+1]-this.curveX[j])*f,cz=this.curveZ[j]+(this.curveZ[j+1]-this.curveZ[j])*f;
+     const dx=(tail||median)?x-at:Math.max(0,x-this.tail[0]);x=cx+dx*c-z*s;z=cz+dx*s+z*c;
+    }
+    const xx=x*cy-z*sy,zz=x*sy+z*cy;
+    out[k]=xx;out[k+1]=y*cr-zz*sr;out[k+2]=y*sr+zz*cr;
+   }
+   this.rebuildNormals();this.flowFrame=this.flowAt(time);return true;
+  }
+  flowAt(time){
+   const speed=.52,cameraCenter=[-speed*time,0,0];
+   return {center:[0,0,0],worldCenter:cameraCenter,velocity:[-speed,0,0],displayVelocity:[0,0,0],cameraVelocity:[-speed,0,0],cameraCenter,forward:[-1,0,0],speed,stage:'cruise'};
+  }
+  rebuildNormals(){
+   const n=this.normals,p=this.positions,t=this.model.triangles;n.fill(0);
+   for(let i=0;i<t.length;i+=3){const a=t[i]*3,b=t[i+1]*3,c=t[i+2]*3,ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[c]-p[a],vy=p[c+1]-p[a+1],vz=p[c+2]-p[a+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;for(const k of [a,b,c]){n[k]+=nx;n[k+1]+=ny;n[k+2]+=nz;}}
+   for(let i=0;i<n.length;i+=3){const length=Math.hypot(n[i],n[i+1],n[i+2]);if(length>1e-12){n[i]/=length;n[i+1]/=length;n[i+2]/=length;}else{n[i]=0;n[i+1]=1;n[i+2]=0;}}
+  }
+ };
+})();

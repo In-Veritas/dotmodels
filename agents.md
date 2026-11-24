@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 24 de novembro de 2026. **Revisão 21: treze modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina e quatro proteínas adicionais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
+Atualizado em 24 de novembro de 2026. **Revisão 22: dezesseis modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e dois corais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
 
 
 ## Projeto e objetivo
@@ -657,3 +657,53 @@ links PDB finais, nado, temas, hover/apagamento, mar persistente e mobile.
 Capturas inspecionadas. Testes históricos --fish-only/--presentation-only e
 check-site/check-theme não foram repetidos nesta revisão. Instalação local,
 backup /tmp/in-veritas-before-r15, sem publicação. Rigs e helpers idênticos.
+
+
+## Captura do lúcio, tubarão-baleia e corais — revisão 22
+
+Pedido atual: expansão oral menos robótica, tubarão-baleia grande, Euphyllia
+glabrescens fluorescente e Corallium rubrum vermelho com pólipos na corrente.
+O nome taxonômico correto é Corallium, apesar de “corallum” no pedido.
+
+- Lúcio mantém malha, ciclo de 12,4 s, avanço e cruzeiro aprovados. Cinco
+  envelopes defasados abrem mandíbula, elevam crânio, expandem bochechas,
+  deprimem garganta e abrem região opercular. Sem mandíbula telescópica.
+  Dentes acompanham seu osso; retorno posterior persiste após fechar a boca.
+  Fonte anatômica, limites e testes: docs/pike-feeding-r22.txt.
+- Tubarão-baleia: asset próprio e DotmodelsWhaleSharkMotion, nado lateral
+  12 s, boca terminal larga, cinco fendas por lado, cauda vertical assimétrica.
+  Site usa enquadramento immersive como as baleias. docs/whale-shark.txt.
+- Corais: assets próprios e DotmodelsCoralMotion. Esqueleto rígido; tecidos
+  respondem a correntes com defasagem entre base e ponta, sem girar a colônia
+  inteira como uma proteína. docs/coral-motion.txt registra estudos e limites.
+- coral-reveal.js usa colorOrder ligado à anatomia, não à tela. Após os 6 s
+  iniciais há .65 s de espera e 8,6 s de pigmentação dos ramos/tentáculos,
+  com elevação luminosa discreta na transição; sem faixa de varredura.
+  Replay e seleção reiniciam cor; pausa e aba oculta congelam o relógio.
+  Show all completa as cores. Mesmo shader de profundidade/vértices reais.
+- Catálogo tem 16 entradas. Os três novos IDs são whale-shark,
+  euphyllia-glabrescens e corallium-rubrum. No máximo quatro marcos.
+  Malhas existentes e tamanho/brilho global dos pontos permanecem preservados.
+  Site revisão 16 recebe cópias verificadas e mantém referências/PDB/Next.
+
+Validação final em 24/11/2026: testes numéricos do lúcio mantêm 41 poses
+aprovadas de cruzeiro, 110 comparações fora da captura e 202 poses de insulina.
+Tubarão-baleia passou 121 fases e nove vistas Chromium; corais passaram 97
+fases por modelo, com esqueleto fixo e normais finitas/unitárias. Catálogo
+confere 16 entradas, sorteio uniforme, hashes, contagens e raio dos rigs.
+
+Chromium passou regressão de 16 modelos/Next/cores/hover/tema, links nativos e
+layout desktop/mobile/landscape. A suíte marine final verifica os dois
+renderers: cor inicialmente neutra, quatro estágios de pigmentação, ordem
+anatômica estável ao girar, seis poses da boca do lúcio, replay, retorno Home,
+mobile e reduced motion. Zen 1.24.3b passou as 16 entradas finais no site e
+no inspetor, sem erros JS/WebGL. Capturas finais inspecionadas. Relatórios
+focados no site previews/r16/ e cópia em dotmodels/previews/marine-r22/.
+Regressões completas/links/layout antecedem o ajuste final de amostragem
+dos ramos e verde da Euphyllia; marine, catálogo e ambos os Zen foram repetidos
+após esses ajustes. Check-site/check-theme históricos não foram repetidos.
+
+Contagens finais: whale-shark 6791; euphyllia-glabrescens 11948;
+corallium-rubrum 21746. Nenhum asset anterior foi regenerado nesta revisão.
+Pontos de todos os modelos continuam vértices da superfície de ocultação.
+Helpers e modelos do site conferidos byte a byte com a origem.

@@ -1,0 +1,67 @@
+WHALE SHARK — ANATOMY AND DISPLAY MOTION
+24 November 2026
+
+Species: Rhincodon typus. Illustrative large animal, 10 m reference length.
+Generated with tools/build_whale_shark.py; independent authored geometry,
+not a downloaded scan. All rendered points belong to the indexed surface used
+for depth occlusion. JS/JSON: models/experiments/whale-shark/whale-shark.*.
+
+REFERENCES EXAMINED
+Florida Museum, Discover Fishes: Whale Shark
+https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/whale-shark/
+The museum's Keri Wilk photograph and FAO lateral drawing were downloaded to
+/tmp and visually examined. Head/body proportions, five slits, fin positions,
+three lateral ridges, subdued checkerboard pigmentation and tail orientation
+informed the authored geometry. Photo and drawing URLs:
+https://www.floridamuseum.ufl.edu/wp-content/uploads/sites/66/2017/05/Rhincodon-typus-04.jpg
+https://www.floridamuseum.ufl.edu/wp-content/uploads/sites/66/2017/05/Rhindodon-typus-diagram.jpg
+Images are references only and are not distributed or used as model textures.
+
+Australian Government CITES identification sheet, text consulted:
+https://www.agriculture.gov.au/sites/default/files/documents/id-rhincodon-typus.pdf
+The caudal upper lobe exceeds the lower one, with a smaller difference in
+adults than juveniles. The model therefore has an upper lobe about 1.44 times
+as tall as the lower, not an exaggerated juvenile ribbon or horizontal flukes.
+The PDF download stalled; its illustrations were not examined locally.
+
+Meekan et al. (2015), primary biologging research:
+Swimming strategy and body plan of the world's largest fish: implications
+for foraging efficiency and thermoregulation. Frontiers in Marine Science 2:64.
+https://doi.org/10.3389/fmars.2015.00064
+https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2015.00064/full
+The authors report low swimming speeds, lateral propulsion and bouts of gliding;
+observed median stroke frequencies varied around 0.35–0.65 Hz for their animals.
+I read the study and its description of video-validated accelerometry. I did
+not watch the supplementary deployment videos or derive a measured trajectory.
+
+IMPLEMENTATION
+Body: flattened broad rostrum with transverse mouth groove, modestly deeper
+shoulders, progressively narrowing peduncle. Three raised keels on each side;
+five recessed gill slits with anchored vertices. Small single-point eyes.
+Appendages: large falcate pectorals, smaller paired pelvics, first/second dorsal,
+anal fin, two separate closed caudal lobes in the vertical plane. Overlapping
+roots are intentional; components are not boolean-unioned for manufacturing.
+Pigmentation: gray skin, light spots and faint bars plus a pale underside;
+spots change vertex tone only, never point size or density. No added glow.
+Four annotations: terminal filtering mouth, five gill slits, first dorsal fin,
+heterocercal tail. Global rendering parameters remain the host viewer's choice.
+
+whale-shark-motion.js exports window.DotmodelsWhaleSharkMotion. The model's
+motion.kind is 'whale-shark'. Interface: config.kind/config.period, positions,
+normals, update(time), variants, framingRadius, flowAt(time), flowFrame.
+A 12-second closed display cycle has four slow lateral strokes (0.333 Hz),
+chosen for readability near the low end of the studied behavior. It is not a
+claim that all whale sharks use this frequency. Strongest flexion is posterior;
+centerline integration preserves longitudinal arc length. Caudal lobes share
+the peduncle tangent, median fins stay rigid in local frames, paired fins trim
+subtly. Slow amplitude/roll variation adds life without large turns. Rest assets
+stay immutable and deformed normals are rebuilt from the same surface faces.
+flowAt provides continuous forward camera travel for sparse water particles.
+No dynamic mouth gulping, tooth forest, remoras or physiological simulation.
+
+VALIDATION
+Run node tests/check_whale_shark.cjs for 121 phases, topology-independent motion
+checks, immutable source data, finite/unit normals, bounding radius and loop
+closure. --browser uses a temporary fixture and injects the collection renderer
+without modifying shared production files. Output: previews/whale-shark/.
+The builder validates closed, consistently oriented component topology.

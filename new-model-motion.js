@@ -245,11 +245,17 @@
       const lateralPhase=TAU*(t-5.05)/1.12;
       const z=.11*boost*Math.sin(lateralPhase),lateralSpeed=.11*(boostRate*Math.sin(lateralPhase)+boost*Math.cos(lateralPhase)*TAU/1.12);
       const yaw=.035*boost*Math.sin(lateralPhase-.6);
-      // A clear gape during the first propulsive stroke, then a slower closing
-      // and lateral recovery. The approved cruise is exact outside this window.
-      const jawAngle=.34*smooth((t-5.20)/.18)*(1-smooth((t-5.64)/.42));
+      // Capture expands from the oral aperture towards the gill chamber.
+      // Stagger peaks and relaxation: never hold a rigid hinged mouth open.
+      // Times are deliberately slowed for this illustrative cruise/burst loop.
+      const pulse=(start,peak,end)=>t<=peak?smooth((t-start)/(peak-start)):1-smooth((t-peak)/(end-peak));
+      const jawAngle=.365*pulse(5.20,5.49,6.06);
+      const cranialElevation=.085*pulse(5.23,5.53,6.11);
+      const buccalExpansion=pulse(5.29,5.58,6.18);
+      const hyoidDepression=pulse(5.28,5.60,6.22);
+      const opercularExpansion=pulse(5.38,5.72,6.36);
       const stage=boost>0?'strike':t>=5.87&&t<9.7?'recenter':'cruise';
-      return {time:t,x,z,yaw,stage,progress,speed:Math.hypot(.42-displaySpeed,lateralSpeed),displaySpeed,lateralSpeed,strokePhase,boost,jawAngle};
+      return {time:t,x,z,yaw,stage,progress,speed:Math.hypot(.42-displaySpeed,lateralSpeed),displaySpeed,lateralSpeed,strokePhase,boost,jawAngle,cranialElevation,buccalExpansion,hyoidDepression,opercularExpansion};
     }
 
     buildDartCurve(phase) {
@@ -392,10 +398,29 @@
       for(let i=0;i<this.count;i++) {
         const k=i*3,pi=this.vertexPart[i],part=this.parts[pi];
         let x=src[k],y=src[k+1],z=src[k+2];
-        if(this.variant==='sequence' && (this.motion.jawParts || ['jaw']).includes(part?.name) && this.motion.jawPivot) {
-          const open=this.frame.jawAngle;
-          const pivot=this.motion.jawPivot,dx=x-pivot[0],dy=y-pivot[1],co=Math.cos(open),si=Math.sin(open);
-          x=pivot[0]+dx*co-dy*si;y=pivot[1]+dx*si+dy*co;
+        if(this.model.id==='pike' && this.variant==='sequence') {
+          const f=this.frame,lower=(this.motion.jawParts || ['jaw']).includes(part?.name);
+          const head=part?.name==='body'||part?.name==='teeth_upper'||part?.name?.startsWith('eye_');
+          if(lower && this.motion.jawPivot) {
+            const pivot=this.motion.jawPivot,dx=x-pivot[0],dy=y-pivot[1],co=Math.cos(f.jawAngle),si=Math.sin(f.jawAngle);
+            // Keep the dentary and its teeth rigid; the hinge follows a
+            // small ventral displacement while soft throat tissue expands.
+            x=pivot[0]+dx*co-dy*si;
+            y=pivot[1]+dx*si+dy*co-.020*f.hyoidDepression;
+          }else if(head){
+            const skull=1-smooth((x+2.9)/1.05);
+            const angle=-f.cranialElevation*skull,co=Math.cos(angle),si=Math.sin(angle),dx=x+2.30,dy=y-.08;
+            x=-2.30+dx*co-dy*si;y=.08+dx*si+dy*co;
+            if(part.name==='body'){
+              // Suspensorial cheeks widen before the more posterior opercula.
+              // Eyes/upper teeth follow the skull; no telescoping upper jaw.
+              const cheek=smooth((src[k]+3.50)/.55)*(1-smooth((src[k]+2.45)/.62));
+              const gill=smooth((src[k]+2.95)/.40)*(1-smooth((src[k]+2.05)/.48));
+              const lateral=1-smooth((src[k+1]-.10)/.50),floor=1-smooth((src[k+1]+.60)/1.15);
+              z*=1+lateral*(.14*f.buccalExpansion*cheek+.09*f.opercularExpansion*gill);
+              y-=.10*f.hyoidDepression*cheek*floor+.020*f.opercularExpansion*gill*floor;
+            }
+          }
         }
         const tr=transforms[pi];
         if(tr) {

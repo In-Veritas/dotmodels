@@ -1,0 +1,50 @@
+{
+  "points": 6791,
+  "triangles": 13542,
+  "period": 12,
+  "minEdgeRatio": 0.89842364053961,
+  "maxEdgeRatio": 1.1015565089061385,
+  "maxRadius": 5.715474071462856,
+  "framingRadius": 6.2175364457729625,
+  "maxTravel": 1.0341299357148306,
+  "passed": true,
+  "views": {
+    "side": {
+      "visible": 6449,
+      "error": 0
+    },
+    "surface": {
+      "visible": 51422,
+      "error": 0
+    },
+    "top": {
+      "visible": 7290,
+      "error": 0
+    },
+    "top-surface": {
+      "visible": 73330,
+      "error": 0
+    },
+    "front": {
+      "visible": 18793,
+      "error": 0
+    },
+    "perspective": {
+      "visible": 7001,
+      "error": 0
+    },
+    "perspective-surface": {
+      "visible": 54497,
+      "error": 0
+    },
+    "swim-a": {
+      "visible": 7097,
+      "error": 0
+    },
+    "swim-b": {
+      "visible": 7028,
+      "error": 0
+    }
+  },
+  "browserPassed": true
+}

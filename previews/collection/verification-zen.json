@@ -19,8 +19,8 @@
       "pointCount": 3736
     },
     "orca": {
-      "visiblePixels": 9194,
-      "pointCount": 6156
+      "visiblePixels": 9281,
+      "pointCount": 6260
     },
     "emperor-family": {
       "visiblePixels": 9465,
@@ -53,6 +53,18 @@
     "hantaan-gn": {
       "visiblePixels": 10169,
       "pointCount": 25575
+    },
+    "whale-shark": {
+      "visiblePixels": 4162,
+      "pointCount": 6791
+    },
+    "euphyllia-glabrescens": {
+      "visiblePixels": 10189,
+      "pointCount": 11948
+    },
+    "corallium-rubrum": {
+      "visiblePixels": 18260,
+      "pointCount": 21746
     }
   },
   "darting": [
@@ -68,7 +80,7 @@
       "appError": null
     },
     {
-      "visible": 8423,
+      "visible": 8422,
       "minX": 367,
       "maxX": 680,
       "minY": 103,
@@ -79,22 +91,22 @@
       "appError": null
     },
     {
-      "visible": 8165,
-      "minX": 357,
-      "maxX": 644,
+      "visible": 8145,
+      "minX": 358,
+      "maxX": 645,
       "minY": 99,
-      "maxY": 199,
+      "maxY": 201,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
       "appError": null
     },
     {
-      "visible": 8107,
-      "minX": 346,
-      "maxX": 640,
-      "minY": 99,
-      "maxY": 189,
+      "visible": 8032,
+      "minX": 350,
+      "maxX": 643,
+      "minY": 98,
+      "maxY": 185,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
@@ -139,7 +151,7 @@
   },
   "originalPages": {
     "whales.html": 3857,
-    "swim.html": 3697,
+    "swim.html": 3679,
     "render.html": 599
   },
   "passed": true,

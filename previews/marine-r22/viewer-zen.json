@@ -1,0 +1,159 @@
+{
+  "browser": "zen",
+  "version": "1.24.3b",
+  "models": {
+    "blue": {
+      "visiblePixels": 4080,
+      "pointCount": 2292
+    },
+    "right": {
+      "visiblePixels": 6936,
+      "pointCount": 3996
+    },
+    "humpback": {
+      "visiblePixels": 5578,
+      "pointCount": 3305
+    },
+    "vaquita": {
+      "visiblePixels": 6023,
+      "pointCount": 3736
+    },
+    "orca": {
+      "visiblePixels": 9281,
+      "pointCount": 6260
+    },
+    "emperor-family": {
+      "visiblePixels": 9465,
+      "pointCount": 23720
+    },
+    "pike": {
+      "visiblePixels": 8109,
+      "pointCount": 6548
+    },
+    "clownfish-darwin-pair": {
+      "visiblePixels": 4465,
+      "pointCount": 6736
+    },
+    "insulin": {
+      "visiblePixels": 7840,
+      "pointCount": 18337
+    },
+    "human-myoglobin": {
+      "visiblePixels": 10384,
+      "pointCount": 19394
+    },
+    "whale-myoglobin": {
+      "visiblePixels": 9070,
+      "pointCount": 18528
+    },
+    "rvfv-nucleoprotein": {
+      "visiblePixels": 12562,
+      "pointCount": 20450
+    },
+    "hantaan-gn": {
+      "visiblePixels": 10169,
+      "pointCount": 25575
+    },
+    "whale-shark": {
+      "visiblePixels": 4162,
+      "pointCount": 6791
+    },
+    "euphyllia-glabrescens": {
+      "visiblePixels": 10189,
+      "pointCount": 11948
+    },
+    "corallium-rubrum": {
+      "visiblePixels": 18260,
+      "pointCount": 21746
+    }
+  },
+  "darting": [
+    {
+      "visible": 8193,
+      "minX": 367,
+      "maxX": 666,
+      "minY": 102,
+      "maxY": 178,
+      "titlePixels": 1415,
+      "colored": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "visible": 8422,
+      "minX": 367,
+      "maxX": 680,
+      "minY": 103,
+      "maxY": 178,
+      "titlePixels": 1415,
+      "colored": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "visible": 8145,
+      "minX": 358,
+      "maxX": 645,
+      "minY": 99,
+      "maxY": 201,
+      "titlePixels": 1415,
+      "colored": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "visible": 8032,
+      "minX": 350,
+      "maxX": 643,
+      "minY": 98,
+      "maxY": 185,
+      "titlePixels": 1415,
+      "colored": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "visible": 8391,
+      "minX": 367,
+      "maxX": 674,
+      "minY": 106,
+      "maxY": 179,
+      "titlePixels": 1415,
+      "colored": 0,
+      "error": 0,
+      "appError": null
+    }
+  ],
+  "molecule": {
+    "categories": [
+      "backbone",
+      "sidechain",
+      "disulfide",
+      "water",
+      "ion",
+      "coordination"
+    ],
+    "filters": {
+      "sidechain": {
+        "full": 8210,
+        "reduced": 5733
+      },
+      "water": {
+        "full": 8210,
+        "reduced": 7782
+      },
+      "ion": {
+        "full": 8210,
+        "reduced": 8191
+      }
+    },
+    "fluctuation": 0.058583855628967285
+  },
+  "originalPages": {
+    "whales.html": 3857,
+    "swim.html": 3679,
+    "render.html": 599
+  },
+  "passed": true,
+  "errors": []
+}

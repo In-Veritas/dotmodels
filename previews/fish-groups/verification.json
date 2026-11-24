@@ -8,19 +8,19 @@
     "sourceUnchanged": true
   },
   "pair": {
-    "period": 36,
-    "minimumSeparatingGap": 0.3391258269548416,
-    "maxRadius": 4.192720781013841,
+    "period": 14.4,
+    "minimumSeparatingGap": 1.8298288877579243,
+    "maxRadius": 3.9185544794300684,
     "pitchRangeRadians": [
-      -0.3379515838854767,
-      0.5385795721332987
+      -0.32853655228207573,
+      0.32853655228207557
     ],
-    "maxHeadingAngleRadians": 0.5411452069938187,
+    "maxHeadingAngleRadians": 2.8128965216328936,
     "strokeCycles": [
-      15,
-      20
+      14,
+      18
     ],
-    "maxAnalyticFlowError": 1.4667750347641118e-10,
+    "maxAnalyticFlowError": 6.241950512020367e-9,
     "exchangeAndBurstsRetained": true
   },
   "pike": {
@@ -28,16 +28,16 @@
     "period": 12.4,
     "framingRadius": null,
     "forwardSpeedRange": [
-      0.1225862068965517,
-      1.7462950219907187
+      0.15046874999999998,
+      1.703932284920376
     ],
-    "maxLocalShift": 0.46,
-    "maximumBoundaryVelocity": 8.097663521766663,
+    "maxLocalShift": 0.46000000000000035,
+    "maximumBoundaryVelocity": 12.800991535186768,
     "cycleCloses": true,
-    "matchedCruiseFrames": 118,
-    "maxCruiseError": 2.2615942629755637e-7,
-    "maxJawAngle": 0.09000000000000012,
-    "jawTravel": 0.21786463260650635,
+    "matchedCruiseFrames": 110,
+    "maxCruiseError": 2.384185791015625e-7,
+    "maxJawAngle": 0.34000000000000025,
+    "jawTravel": 0.8121817708015442,
     "approvedCruisePoseHashes": 41
   },
   "insulin": {

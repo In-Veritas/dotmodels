@@ -17,7 +17,7 @@
     'emperor-family': {kind:'school',period:24},
     pike: {kind:'fish',period:3.1,bend:.29,feather:.27,lag:1.05,trim:.009,flipper:.085,pelvic:.040,finWave:.10,sway:.018,bendStart:-1.1,tailPivot:[3.5,0,0]},
     'clownfish-darwin': {kind:'fish',period:2.4,bend:.18,feather:.23,lag:.85,trim:.012,flipper:.21,pelvic:.035,pectoralRate:2,bendStart:.2,tailPivot:[2.8,0,0]},
-    'clownfish-darwin-pair': {kind:'pair',period:36},
+    'clownfish-darwin-pair': {kind:'pair',period:14.4},
     insulin: {kind:'molecule',period:28}
   };
 
@@ -117,7 +117,10 @@
         // Fixed complete-orbit framing, independent of the instantaneous pose.
         this.framingRadius=this.config.kind==='school'?5.4:4.8;
       }
-      if(this.config.kind==='pair')this.buildPairStrokeClocks();
+      if(this.config.kind==='pair'){
+        for(const member of this.members){member.rig.start=-1.12;member.rig.turnBend=-.18;}
+        this.buildPairStrokeClocks();
+      }
       // Use precisely the cruise camera fit. Its existing side margin already
       // contains this short feeding displacement; a radius override shrinks it.
       if(model.id==='pike')this.framingExtra=.46;
@@ -155,37 +158,35 @@
     pairKinematics(index,time) {
       const phase=((time/this.config.period)%1+1)%1*TAU;
       const member=this.members[index],offset=member.burstOffset;
-      const pulseIntegral=p=>.22*(56/70*Math.sin(2*p+offset)+28/140*Math.sin(4*p+2*offset)+8/210*Math.sin(6*p+3*offset)+1/280*Math.sin(8*p+4*offset));
+      const pulseIntegral=p=>.4*(56/70*Math.sin(2*p+offset)+28/140*Math.sin(4*p+2*offset)+8/210*Math.sin(6*p+3*offset)+1/280*Math.sin(8*p+4*offset));
       const travel=phase+pulseIntegral(phase)-pulseIntegral(0);
       const theta=2.45+index*Math.PI+travel,co=Math.cos(theta),si=Math.sin(theta);
-      const rate=.78+(128*.22/35)*((1+Math.cos(2*phase+offset))/2)**4;
-      const thetaRate=rate*TAU/this.config.period;
-      // A slow ellipse exchanges height/depth lanes in a frame travelling
-      // forward with the pair. Heading follows physical velocity, not a spin
-      // around the ellipse's centre; both fish continue swimming forwards.
-      const center=[.16+.85*co,.065+1.45*co,.05+1.40*si];
-      const displayVelocity=[-.85*si*thetaRate,-1.45*si*thetaRate,1.40*co*thetaRate];
-      const cameraVelocity=[-.90,0,0],velocity=displayVelocity.map((v,k)=>v+cameraVelocity[k]);
+      const rate=.6+(128*.4/35)*((1+Math.cos(2*phase+offset))/2)**4,thetaRate=rate*TAU/this.config.period;
+      // Restore the complete tilted circle. The fish faces its actual tangent;
+      // stronger body waves and distance-driven strokes supply the propulsion.
+      const center=[.16+2.2*co,.065+.75*co,.05+2.2*si];
+      const velocity=[-2.2*si*thetaRate,-.75*si*thetaRate,2.2*co*thetaRate];
       const speed=Math.hypot(...velocity),forward=velocity.map(v=>v/speed),aft=forward.map(v=>-v);
       const lateral=unit(cross(aft,[0,1,0])),up=cross(lateral,aft),pitch=Math.asin(forward[1]);
-      const cameraCenter=cameraVelocity.map(v=>v*time),worldCenter=center.map((v,k)=>v+cameraCenter[k]);
-      return {center,worldCenter,velocity,displayVelocity,cameraVelocity,cameraCenter,forward,speed,aft,up,lateral,travel,rate,theta,pitch};
+      return {center,worldCenter:center.slice(),velocity,displayVelocity:velocity.slice(),cameraVelocity:[0,0,0],cameraCenter:[0,0,0],forward,speed,aft,up,lateral,travel,rate,theta,pitch};
     }
 
     buildPairStrokeClocks() {
       const n=2048,dt=this.config.period/n;
       this.members.forEach((member,index)=>{
-        const distance=new Float64Array(n+1);
-        for(let i=1;i<=n;i++)distance[i]=distance[i-1]+this.pairKinematics(index,(i-.5)*dt).speed*dt;
-        member.strokeClock={distance,total:distance[n],samples:n};
-        member.strokeCycles=index===0?15:20;
+        const distance=new Float64Array(n+1),velocity=new Float64Array(n+1);
+        for(let i=0;i<=n;i++)velocity[i]=this.pairKinematics(index,i*dt).speed;
+        for(let i=1;i<=n;i++)distance[i]=distance[i-1]+(velocity[i-1]+4*this.pairKinematics(index,(i-.5)*dt).speed+velocity[i])*dt/6;
+        member.strokeClock={distance,velocity,dt,total:distance[n],samples:n};
+        member.strokeCycles=index===0?14:18;
       });
     }
 
     pairFrame(index,phase) {
       const time=phase/TAU*this.config.period,frame=this.pairKinematics(index,time),member=this.members[index],clock=member.strokeClock;
       const q=((phase/TAU)%1+1)%1,s=q*clock.samples,j=Math.min(clock.samples-1,Math.floor(s)),f=s-j;
-      const distance=clock.distance[j]+(clock.distance[j+1]-clock.distance[j])*f;
+      const f2=f*f,f3=f2*f;
+      const distance=clock.distance[j]*(2*f3-3*f2+1)+clock.distance[j+1]*(-2*f3+3*f2)+clock.dt*(clock.velocity[j]*(f3-2*f2+f)+clock.velocity[j+1]*(f3-f2));
       frame.strokeProgress=distance/clock.total;
       frame.strokeRate=member.strokeCycles*frame.speed/clock.total;
       frame.strokePhase=TAU*member.strokeCycles*frame.strokeProgress+member.phaseOffset;
@@ -197,6 +198,8 @@
         const frame=this.pairFrame(index,phase);
         // Arc distance, not orbit angle, drives propulsion. More travelled
         // distance always gives proportionally more tail strokes.
+        const effort=clamp((frame.rate-.6)/1.46,0,1);
+        Object.assign(member.rig.config,{bend:.32+.12*effort,feather:.40+.15*effort,flipper:.30+.12*effort,finWave:.13,trim:.018});
         member.rig.update(frame.strokeProgress*member.strokeCycles*member.rig.config.period+member.phaseOffset*member.rig.config.period/TAU);
         member.frame=frame;
         const pose=member.rig.positions;
@@ -230,17 +233,23 @@
     }
 
     dartFrame(phase,absoluteTime=phase/TAU*12.4) {
-      const t=((phase/TAU)%1+1)%1*12.4,u=(t-5.2)/.65,v=(t-6.25)/2.9;
+      const t=((phase/TAU)%1+1)%1*12.4,u=(t-5.15)/.72,v=(t-6.5)/3.2;
       const progress=smooth(u),returnProgress=smooth(v);
       const x=-.46*progress+.46*returnProgress;
-      const displaySpeed=-.46/.65*smoothRate(u)+.46/2.9*smoothRate(v);
-      const cruisePhase=((absoluteTime/this.cruisePeriod)%1+1)%1*TAU;
-      // One short extra caudal stroke rejoins the exact steady-cruise phase.
-      const strokePhase=progress>0 && progress<1?cruisePhase+TAU*progress:cruisePhase;
-      const boost=u>0 && u<1?Math.sin(Math.PI*u)**2:0;
-      const jawAngle=.09*smooth((t-5.23)/.16)*(1-smooth((t-5.62)/.23));
-      const stage=u>0 && u<1?'strike':t>=5.85 && t<9.15?'recenter':'cruise';
-      return {time:t,x,z:0,yaw:0,stage,progress,speed:.42-displaySpeed,displaySpeed,strokePhase,boost,jawAngle};
+      const displaySpeed=-.46/.72*smoothRate(u)+.46/3.2*smoothRate(v);
+      const cruisePhase=((absoluteTime/this.cruisePeriod)%1+1)%1*TAU,extra=smooth((t-5.15)/.9);
+      const strokePhase=extra>0&&extra<1?cruisePhase+TAU*extra:cruisePhase;
+      const rise=(t-5.05)/.16,fall=(t-5.95)/.48;
+      const boost=smooth(rise)*(1-smooth(fall));
+      const boostRate=smoothRate(rise)/.16*(1-smooth(fall))-smooth(rise)*smoothRate(fall)/.48;
+      const lateralPhase=TAU*(t-5.05)/1.12;
+      const z=.11*boost*Math.sin(lateralPhase),lateralSpeed=.11*(boostRate*Math.sin(lateralPhase)+boost*Math.cos(lateralPhase)*TAU/1.12);
+      const yaw=.035*boost*Math.sin(lateralPhase-.6);
+      // A clear gape during the first propulsive stroke, then a slower closing
+      // and lateral recovery. The approved cruise is exact outside this window.
+      const jawAngle=.34*smooth((t-5.20)/.18)*(1-smooth((t-5.64)/.42));
+      const stage=boost>0?'strike':t>=5.87&&t<9.7?'recenter':'cruise';
+      return {time:t,x,z,yaw,stage,progress,speed:Math.hypot(.42-displaySpeed,lateralSpeed),displaySpeed,lateralSpeed,strokePhase,boost,jawAngle};
     }
 
     buildDartCurve(phase) {
@@ -249,8 +258,9 @@
       this.curveX[0]=this.start;this.curveY[0]=0;
       for(let i=0;i<=N;i++) {
         const u=i/N,stroke=frame.strokePhase;
-        const bend=(c.bend+.09*frame.boost)*u*u*Math.sin(stroke-c.lag*u);
-        const tailAngle=-(c.feather+.075*frame.boost)*Math.cos(stroke-c.lag);
+        const bend=(c.bend+.36*frame.boost)*u*u*Math.sin(stroke-(c.lag+.8*frame.boost)*u)
+          +.20*frame.boost*Math.sin(Math.PI*u)*Math.sin(stroke-2.2*u+.5);
+        const tailAngle=-(c.feather+.31*frame.boost)*Math.cos(stroke-c.lag-.35*frame.boost);
         this.curveAngle[i]=bend+smooth((u-.76)/.24)*(tailAngle-bend);
         if(i){const angle=(this.curveAngle[i-1]+this.curveAngle[i])/2;this.curveX[i]=this.curveX[i-1]+ds*Math.cos(angle);this.curveY[i]=this.curveY[i-1]+ds*Math.sin(angle);}
       }
@@ -264,17 +274,17 @@
       if(!Number.isFinite(time))time=0;
       if(this.model.id==='pike') {
         const phase=((time/12.4)%1+1)%1*TAU;
-        const frame=this.variant==='sequence'?this.dartFrame(phase,time):{x:0,displaySpeed:0,jawAngle:0,stage:'cruise'};
-        const center=[frame.x,0,0],displayVelocity=[frame.displaySpeed,0,0],cameraVelocity=[-.42,0,0];
+        const frame=this.variant==='sequence'?this.dartFrame(phase,time):{x:0,z:0,displaySpeed:0,lateralSpeed:0,jawAngle:0,stage:'cruise'};
+        const center=[frame.x,0,frame.z],displayVelocity=[frame.displaySpeed,0,frame.lateralSpeed],cameraVelocity=[-.42,0,0];
         const cameraCenter=cameraVelocity.map(v=>v*time),worldCenter=center.map((v,k)=>v+cameraCenter[k]);
-        const velocity=[-.42+frame.displaySpeed,0,0];
-        return {center,worldCenter,velocity,displayVelocity,cameraVelocity,cameraCenter,forward:[-1,0,0],speed:-velocity[0],stage:frame.stage,jawAngle:frame.jawAngle};
+        const velocity=[-.42+frame.displaySpeed,0,frame.lateralSpeed],speed=Math.hypot(...velocity);
+        return {center,worldCenter,velocity,displayVelocity,cameraVelocity,cameraCenter,forward:velocity.map(v=>v/speed),speed,stage:frame.stage,jawAngle:frame.jawAngle};
       }
       if(this.config.kind==='pair') {
         const members=this.members.map((member,index)=>({...this.pairKinematics(index,time),index,start:member.start,count:member.count}));
         const mean=key=>[0,1,2].map(k=>members.reduce((sum,member)=>sum+member[key][k],0)/members.length);
         const velocity=mean('velocity'),speed=Math.hypot(...velocity);
-        return {center:mean('center'),worldCenter:mean('worldCenter'),velocity,displayVelocity:mean('displayVelocity'),cameraVelocity:[-.90,0,0],cameraCenter:[-.90*time,0,0],forward:velocity.map(v=>v/speed),speed,members};
+        return {center:mean('center'),worldCenter:mean('worldCenter'),velocity,displayVelocity:mean('displayVelocity'),cameraVelocity:[0,0,0],cameraCenter:[0,0,0],forward:speed>1e-8?velocity.map(v=>v/speed):[-1,0,0],speed,members,orbital:true};
       }
       return null;
     }
@@ -345,7 +355,8 @@
       for(let i=0;i<=N;i++) {
         const u=i/N,bend=c.bend*u*u*Math.sin(phase-c.lag*u);
         const blendStart=c.kind==='cetacean'?.64:.76;
-        const angle=bend+smooth((u-blendStart)/(1-blendStart))*(tailAngle-bend);
+        let angle=bend+smooth((u-blendStart)/(1-blendStart))*(tailAngle-bend);
+        if(this.turnBend)angle+=this.turnBend*smooth(u);
         this.curveAngle[i]=angle;
         if(i) {
           const mean=(this.curveAngle[i-1]+angle)/2;

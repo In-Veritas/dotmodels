@@ -47,7 +47,7 @@ assert.ok(r.positions.every((v,i)=>Math.abs(v-initial[i])<1e-5));assert.ok(equal
 results.school={members:4,period:r.config.period,minimumSeparatingGap:schoolClearance,maxRadius:schoolRadius,framingRadius:r.framingRadius,sourceUnchanged:true};
 
 const pair=load('clownfish-darwin-pair');let pairClearance=Infinity,minPitch=Infinity,maxPitch=-Infinity,maxRadius=0,maxHeadingAngle=0,maxFlowError=0;
-assert.equal(pair.rig.config.period,36);
+assert.equal(pair.rig.config.period,14.4);
 for(let frame=0;frame<=180;frame++){
   const time=frame/180*pair.rig.config.period;
   pair.rig.update(time);
@@ -61,23 +61,23 @@ for(let frame=0;frame<=180;frame++){
     const f=member.frame;
     minPitch=Math.min(minPitch,f.pitch);maxPitch=Math.max(maxPitch,f.pitch);
     assert.ok(dot(f.forward,f.aft)<-.999999,'Heading is tangent to physical forward travel');
-    assert.ok(f.velocity[0]<0,'Both individuals continue advancing');
+    assert.ok(f.speed>.2,'Continuous forward progress along the circular trajectory');
     maxHeadingAngle=Math.max(maxHeadingAngle,Math.acos(-f.forward[0]));
     for(let k=0;k<3;k++)maxFlowError=Math.max(maxFlowError,Math.abs((after.members[index].worldCenter[k]-before.members[index].worldCenter[k])/.0002-f.velocity[k]));
     assert.ok(Math.abs(f.strokeRate/f.speed-member.strokeCycles/member.strokeClock.total)<1e-12,'Caudal frequency is proportional to travelled distance');
-    const left=pair.rig.pairFrame(index,((time-.0001)/36%1+1)%1*TAU),right=pair.rig.pairFrame(index,((time+.0001)/36%1+1)%1*TAU);
+    const left=pair.rig.pairFrame(index,((time-.0001)/14.4%1+1)%1*TAU),right=pair.rig.pairFrame(index,((time+.0001)/14.4%1+1)%1*TAU);
     let delta=right.strokePhase-left.strokePhase;if(delta<0)delta+=TAU*member.strokeCycles;
     assert.ok(Math.abs(delta/.0002/TAU-f.strokeRate)<.002,'Stroke phase is coherent with physical velocity');
   }
 }
 assert.ok(pairClearance>.1,`Darwin clearance ${pairClearance}`);assert.ok(minPitch<-.07 && maxPitch>.07,'Both up/down explorations occur');
-assert.ok(maxRadius<pair.rig.framingRadius);assert.ok(maxHeadingAngle<.55,'No full-body pirouettes');assert.ok(maxFlowError<1e-4);
+assert.ok(maxRadius<pair.rig.framingRadius);assert.ok(maxHeadingAngle>2.7,'A complete circle is restored, with the nose on the path tangent');assert.ok(maxFlowError<1e-4);
 assert.ok(pair.rig.positions.every((v,i)=>Math.abs(v-initial[i])<1e-5),'Both caudal clocks close with the pair');
 for(let index=0;index<2;index++){
   const first=pair.rig.pairFrame(index,0),swapped=pair.rig.pairFrame(1-index,Math.PI);
   assert.ok(first.center.every((v,k)=>Math.abs(v-swapped.center[k])<1e-8),'Height/depth positions exchange after half a cycle');
 }
-results.pair={period:36,minimumSeparatingGap:pairClearance,maxRadius,pitchRangeRadians:[minPitch,maxPitch],maxHeadingAngleRadians:maxHeadingAngle,strokeCycles:pair.rig.members.map(m=>m.strokeCycles),maxAnalyticFlowError:maxFlowError,exchangeAndBurstsRetained:true};
+results.pair={period:14.4,minimumSeparatingGap:pairClearance,maxRadius,pitchRangeRadians:[minPitch,maxPitch],maxHeadingAngleRadians:maxHeadingAngle,strokeCycles:pair.rig.members.map(m=>m.strokeCycles),maxAnalyticFlowError:maxFlowError,exchangeAndBurstsRetained:true};
 
 const pike=load('pike'),p=pike.rig,cruise=load('pike').rig;cruise.setVariant('cruise');
 assert.equal(p.variant,'sequence');assert.equal(p.config.period,12.4);assert.equal(p.framingRadius,null);assert.equal(p.framingRadius,cruise.framingRadius);
@@ -89,20 +89,20 @@ for(let i=0;i<1240;i++){
   minSpeed=Math.min(minSpeed,flow.speed);maxSpeed=Math.max(maxSpeed,flow.speed);maxLocalShift=Math.max(maxLocalShift,Math.abs(frame.x));maxJawAngle=Math.max(maxJawAngle,frame.jawAngle);
   assert.ok(dot(flow.velocity,flow.forward)>0,'No physical backward translation');
   assert.ok(next.worldCenter[0]<flow.worldCenter[0],'Physical travel remains forward during camera recenter');
-  assert.equal(frame.yaw,0);assert.equal(frame.z,0);assert.ok(frame.x<=1e-12 && frame.x>=-.46000001);
-  if(i%10===0 && !(t>5.2 && t<5.85)){
+  assert.ok(Math.abs(frame.yaw)<.04&&Math.abs(frame.z)<.12);assert.ok(frame.x<=1e-12&&frame.x>=-.46000001);
+  if(i%10===0 && !(t>5.05 && t<6.43)){
     p.update(t);cruise.update(t);matchedCruiseFrames++;
     for(let k=0;k<p.positions.length;k++)maxCruiseError=Math.max(maxCruiseError,Math.abs(p.positions[k]-(cruise.positions[k]+(k%3===0?frame.x:0))));
     if(frame.x===0)assert.ok(equalSource(p.positions,cruise.positions),'Exact baseline outside the feeding/recenter interval');
   }
 }
-for(const t of [0,5.2,5.23,5.39,5.62,5.85,6.25,9.15,12.4]){
+for(const t of [0,5.05,5.15,5.20,5.38,5.64,5.87,6.05,6.06,6.43,6.5,9.7,12.4]){
   const h=.0001;p.update(t-h);const before=new Float32Array(p.positions);p.update(t+h);
   let velocity=0;for(let i=0;i<p.positions.length;i++)velocity=Math.max(velocity,Math.abs(p.positions[i]-before[i])/(2*h));
   maximumBoundaryVelocity=Math.max(maximumBoundaryVelocity,velocity);
   assert.ok(velocity<20,`No reset at t=${t}: ${velocity}`);
 }
-assert.ok(minSpeed>.10 && maxSpeed>1.5);assert.ok(maxCruiseError<1e-6);assert.ok(maxJawAngle>=.08);
+assert.ok(minSpeed>.1 && maxSpeed>1.5);assert.ok(maxCruiseError<1e-6);assert.ok(maxJawAngle>=.33);
 p.update(0);initial=new Float32Array(p.positions);p.update(12.4);
 assert.ok(p.positions.every((v,i)=>Math.abs(v-initial[i])<1e-5));
 const closedMouth=load('pike');closedMouth.rig.motion={...closedMouth.rig.motion,jawParts:[]};
@@ -112,7 +112,7 @@ for(let i=0;i<p.count;i++)for(let k=0;k<3;k++){
   const delta=Math.abs(p.positions[i*3+k]-closedMouth.rig.positions[i*3+k]);
   if(jawParts.has(p.parts[p.vertexPart[i]]?.name))jawTravel=Math.max(jawTravel,delta);else otherTravel=Math.max(otherTravel,delta);
 }
-assert.ok(jawTravel>.15 && otherTravel===0,'Only the jaw and its lower teeth open together');
+assert.ok(jawTravel>.65 && otherTravel===0,'Only the jaw and its lower teeth open together');
 assert.deepEqual(p.flowAt(3.123),p.flowAt(3.123),'Flow is independent of update/replay order');
 results.pike={defaultVariant:p.variant,period:12.4,framingRadius:p.framingRadius,forwardSpeedRange:[minSpeed,maxSpeed],maxLocalShift,maximumBoundaryVelocity,cycleCloses:true,matchedCruiseFrames,maxCruiseError,maxJawAngle,jawTravel,approvedCruisePoseHashes:cruiseFixture.poses.length};
 

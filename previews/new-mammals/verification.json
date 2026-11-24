@@ -1,94 +1,47 @@
 {
-  "orca": {
-    "points": 6156,
-    "triangles": 12288,
+  "vaquita": {
+    "points": 3736,
+    "triangles": 7440,
     "views": {
       "side": {
-        "visible": 10507,
+        "visible": 7549,
         "maxChroma": 0,
         "error": 0
       },
       "top": {
-        "visible": 11679,
+        "visible": 8200,
         "maxChroma": 0,
         "error": 0
       },
       "perspective": {
-        "visible": 10206,
+        "visible": 7575,
         "maxChroma": 0,
         "error": 0
       },
       "surface": {
-        "visible": 126901,
+        "visible": 96992,
         "maxChroma": 0,
         "error": 0
       },
       "side-surface": {
-        "visible": 171389,
+        "visible": 135027,
         "maxChroma": 0,
         "error": 0
       },
       "motion-a": {
-        "visible": 10276,
+        "visible": 7617,
         "maxChroma": 0,
         "error": 0
       },
       "motion-b": {
-        "visible": 10111,
+        "visible": 7506,
         "maxChroma": 0,
         "error": 0
       }
     },
     "motion": {
       "kind": "cetacean",
-      "period": 15.2,
-      "restIntact": true,
-      "moved": true
-    }
-  },
-  "clownfish-darwin-pair": {
-    "points": 6736,
-    "triangles": 13392,
-    "views": {
-      "side": {
-        "visible": 7633,
-        "maxChroma": 0,
-        "error": 0
-      },
-      "top": {
-        "visible": 6973,
-        "maxChroma": 0,
-        "error": 0
-      },
-      "perspective": {
-        "visible": 7283,
-        "maxChroma": 0,
-        "error": 0
-      },
-      "surface": {
-        "visible": 88165,
-        "maxChroma": 0,
-        "error": 0
-      },
-      "side-surface": {
-        "visible": 75688,
-        "maxChroma": 0,
-        "error": 0
-      },
-      "motion-a": {
-        "visible": 6264,
-        "maxChroma": 0,
-        "error": 0
-      },
-      "motion-b": {
-        "visible": 7596,
-        "maxChroma": 0,
-        "error": 0
-      }
-    },
-    "motion": {
-      "kind": "pair",
-      "period": 14.4,
+      "period": 10.8,
       "restIntact": true,
       "moved": true
     }

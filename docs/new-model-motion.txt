@@ -1,3 +1,5 @@
+CURRENT UPDATE: revision 20 — see docs/refinement-r20.txt and agents.md.
+
 MOVIMENTOS DA NOVA COLEÇÃO — 23 NOVEMBRO 2026
 
 ATUALIZAÇÃO DE 24/11: docs/fish-school-motion.txt substitui os contratos de

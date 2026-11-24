@@ -4,17 +4,26 @@
     "kind": "fish",
     "period": 12.4,
     "points": 6548,
-    "minEdgeRatio": 0.9061203284657174,
-    "maxEdgeRatio": 1.0938550106324296,
-    "maxCoordinateTravel": 0.9111049175262451
+    "minEdgeRatio": 0.7959588841646706,
+    "maxEdgeRatio": 1.2039329776495722,
+    "maxCoordinateTravel": 1.4065996706485748
   },
   {
     "id": "clownfish-darwin-pair",
     "kind": "pair",
-    "period": 36,
+    "period": 14.4,
     "points": 6736,
-    "minEdgeRatio": 0.8610038346965816,
-    "maxEdgeRatio": 1.1384155223180379,
-    "maxCoordinateTravel": 3.5880613327026367
+    "minEdgeRatio": 0.7545861712629297,
+    "maxEdgeRatio": 1.2475227028923273,
+    "maxCoordinateTravel": 6.816800355911255
+  },
+  {
+    "id": "vaquita",
+    "kind": "cetacean",
+    "period": 10.8,
+    "points": 3736,
+    "minEdgeRatio": 0.8119959359240657,
+    "maxEdgeRatio": 1.1883789289295317,
+    "maxCoordinateTravel": 1.439109742641449
   }
 ]

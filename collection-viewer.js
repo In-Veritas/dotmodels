@@ -38,6 +38,7 @@
     layout(location=6) in vec3 componentColor;
     layout(location=7) in float componentOrder;
     uniform float componentProgress;
+    uniform vec2 componentBounds;
     layout(location=5) in float layerVisible;
     uniform mat4 view, projection;
     uniform float size, dpr, pointPass, fixedPointSize;
@@ -72,7 +73,8 @@
       // A brief white crest reveals the same neutral surface tones.
       float crest = smoothFade(0., ${CREST_IN}, age) * (1. - smoothFade(${CREST_HOLD}, ${CREST_END}, age));
       ink = mix(ink, vec3(.96), crest*.48);
-      float mapped = smoothFade(componentOrder,componentOrder+.24,componentProgress*1.24);
+      float screenOrder=(gl_Position.x/gl_Position.w-componentBounds.x)/max(.001,componentBounds.y-componentBounds.x);
+      float mapped=componentProgress<=0.?0.:componentProgress>=1.?1.:smoothFade(screenOrder-.02,screenOrder+.02,componentProgress*1.06-.03);
       ink *= mix(vec3(1.),componentColor,mapped);
     }`;
   // Point-sprite coordinates only exist for POINTS. Keep them out of the
@@ -129,7 +131,7 @@
     shaders.forEach((s) => gl.attachShader(program, s)); gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
     shaders.forEach((s) => gl.deleteShader(s));
-    const uniforms = Object.fromEntries(["view", "projection", "camera", "size", "dpr", "pointPass", "fixedPointSize", "opacity", "kind", "showBack", "revealTime", "revealDuration", "componentProgress"].map((name) => [name, gl.getUniformLocation(program, name)]));
+    const uniforms = Object.fromEntries(["view", "projection", "camera", "size", "dpr", "pointPass", "fixedPointSize", "opacity", "kind", "showBack", "revealTime", "revealDuration", "componentProgress", "componentBounds"].map((name) => [name, gl.getUniformLocation(program, name)]));
     return { program, uniforms };
   }
   let surfaceProgram, pointProgram, lettering;
@@ -498,6 +500,7 @@
     gl.uniform1f(uniforms.showBack,state.xray ? 1 : 0);
     gl.uniform1f(uniforms.revealTime,state.reveal.elapsed); gl.uniform1f(uniforms.revealDuration,state.reveal.duration);
     gl.uniform1f(uniforms.componentProgress,presentation.model?presentation.progress(state.reveal.componentElapsed):0);
+    gl.uniform2fv(uniforms.componentBounds,presentation.scanBounds);
     return uniforms;
   }
   function draw() {
@@ -514,6 +517,7 @@
     const area = modelArea(rect), scenePixels = Math.round(area.height*dpr), sceneWidth = Math.round(area.width*dpr);
     gl.viewport(Math.round(area.x*dpr),height-Math.round(area.y*dpr)-scenePixels,sceneWidth,scenePixels); gl.clearColor(0,0,0,1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const cam = cameras(sceneWidth/scenePixels); lastMatrix = multiply(cam.projection, cam.view);
+    presentation.prepare(api.swim?api.swim.positions:state.model.positions,lastMatrix,area);
     gl.bindVertexArray(geometry.vao);
     const uniforms = useProgram(surfaceProgram,cam,dpr,0);
     gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND);

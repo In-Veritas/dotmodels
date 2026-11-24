@@ -1,0 +1,61 @@
+DOTMODELS — REFINEMENT REFERENCES AND DECISIONS
+24 November 2026
+
+VAQUITA
+https://www.fao.org/4/t0725e/t0725e28.pdf
+Marine Mammals of the World, p.190 / PDF page 5, figure 379 examined visually.
+https://www.fisheries.noaa.gov/species/vaquita
+A conspicuous dorsal is characteristic; it should not become a low harbour-
+porpoise triangle. The previous model tip was y=1.84 at x=.49, while the local
+back at x=.50 was y=.669. Comparing to the shoulder maximum .94 would understate
+its exposed height. Reduced only the exposed part by .88, leaving buried root
+and all non-dorsal geometry exact. This is an artistic proportional adjustment,
+not a calibrated measurement of the FAO drawing. Seven browser views and the
+new lateral surface silhouette are checked. Preservation JSON in previews/refinement.
+
+NORTHERN PIKE
+Schriefer & Hale, primary conference abstract reporting 250 Hz video/EMG:
+https://sicb.org/abstracts/are-strikes-and-startles-similar-kinematics-and-emgs-of-s-start-escape-and-feeding-in-northern-pike/
+The study distinguishes caudal bending/propulsive prey capture from escape
+starts. Read the authors' account; do not claim their raw films were watched.
+The animation keeps the requested steady cruise, increases posterior lateral
+flexion during the short stroke, and holds a .34 rad gape through propulsion
+before closing smoothly. The .46 display lunge remains compact; its recovery
+uses a travelling reference frame, never physical backward swimming.
+The artistic timing is deliberately readable rather than calibrated to 250 Hz.
+
+CLOWNFISH
+Marcoux & Korsmeyer 2019, J. Exp. Biol. 222, jeb191791, Movie S1:
+https://movie.biologists.com/video/10.1242/jeb.191791/video-1
+Author/lab context:
+https://www.mbl.ku.dk/jfsteffensen/swimming.htm
+Viewed actual Amphiprion ocellaris frames in the 21–35 s section, plus 25–27.2 s
+at 0.2 s spacing. Tail/body bends and active pectorals accompany the reversal;
+the fish is not a rigid object yawing around its center. Our decorative pair's
+orbit is an artistic composition, not a claim of measured social behavior.
+Restored the prior complete circle, increased body/caudal/pectoral effort, and
+coupled phase to physical distance. Two independent rhythms and bursts remain.
+
+MOLECULAR PRESENTATION
+Reference: this repository's approved tools/linkedin-protein/presentation.js
+and exported video. Keep the components/palette and short typed leaders;
+use a slower 7.2 s left-to-right scan after the geometry wave. Screen bounds
+follow the current molecule, keeping the duration legible on the smaller Home
+layout. Labels follow actual animated vertices and remain close instead of
+being pinned to distant window edges. Up to two labels appear at once.
+This changes presentation only; molecular motion and experimental coordinates
+are untouched. Existing LinkedIn video files are not overwritten.
+
+Validação final da revisão 20 em 24/11/2026: check_fish_groups e
+check_new_model_motion (pike, casal e vaquita) aprovados. Os 41 hashes do
+cruzeiro original do lúcio e 202 poses da insulina permanecem iguais; 110 poses
+fora do gesto correspondem ao cruise. Sete vistas da vaquita e detalhes dos
+olhos passaram no Chromium. Zen 1.24.3b passou nas treze entradas do inspetor.
+As suítes focadas do site --fish-only, --presentation-only e --layout-only
+passaram: ambas as renderizações, cores reais no GPU, tags próximas/animação,
+cruzeiro e mandíbula, órbita/água, zoom atrás do nav, nomes, partículas,
+intro/móvel/landscape e reduced motion. Catálogo e Zen do site também passaram.
+Capturas inspecionadas. Relatórios focados arquivados em previews/refinement;
+capturas completas na pasta previews/r14 do site. Check-site/check-theme e a
+regressão Chromium completa são históricos, não reexecutados nesta revisão.
+Helpers compartilhados idênticos; somente a malha da vaquita foi alterada.

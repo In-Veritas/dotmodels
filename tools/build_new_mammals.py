@@ -198,7 +198,13 @@ class Cetacean:
 
     def dorsal(self,u,v):
         lead,trail,y,thick=self.fin_profile(u);ca,sa=foil_section(v)
-        return (lead+(trail-lead)*(1-ca)*.5,y,thick*foil(ca,sa))
+        x=lead+(trail-lead)*(1-ca)*.5
+        if not self.orca:
+            # Keep the embedded root; reduce only the exposed fin by 12%.
+            # Compare against the local back, not the shoulder's highest point.
+            back=self.profile((x-self.x0)/(self.x1-self.x0))[1]
+            if y>back:y=back+(y-back)*.88
+        return (x,y,thick*foil(ca,sa))
 
     def fluke(self,side):
         pivot=3.45 if self.orca else 3.15;span=1.82 if self.orca else 1.35

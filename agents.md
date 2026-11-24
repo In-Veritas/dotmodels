@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 24 de novembro de 2026. **Revisão 19: treze modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina e quatro proteínas adicionais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
+Atualizado em 24 de novembro de 2026. **Revisão 20: treze modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina e quatro proteínas adicionais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
 
 
 ## Projeto e objetivo
@@ -568,3 +568,60 @@ Capturas de peixe, pares, proteínas e mobile inspecionadas. Relatórios focados
 arquivados em previews/presentation/; capturas completas no site previews/r12/.
 Malhas, protein-motion.js e swim-motion.js não mudaram. Helpers compartilhados
 conferidos byte a byte antes da instalação local, sem deploy público.
+
+
+## Refinamento de natação, dorsal e apresentação — revisão 20
+
+Pedidos posteriores substituem o trajeto sem giro da revisão 19: o usuário
+quer o casal novamente em círculos, com mais propulsão corporal. Também pediu
+ataque menos robótico do lúcio, abertura maior, cor lenta e tags próximas como
+no vídeo, dorsal da vaquita conferida, zoom por trás do texto e nomes próximos.
+
+- Vaquita: tools/build_new_mammals.py reduz em 12% somente a dorsal ACIMA do
+  dorso local; não usar a altura máxima do ombro como base dessa comparação.
+  Referência visual FAO Marine Mammals of the World p.190, além da NOAA.
+  3736 pontos/7440 faces. Todos os vértices/normais/cores/tamanhos de partes
+  não dorsais são exatamente iguais ao checkpoint ac6347b. Raiz preservada.
+- Lúcio: mesmo cruzeiro aprovado fora do gesto de 5,05–6,43 s. Ciclo 12,4 s,
+  avanço .46, onda lateral no tronco posterior/cauda, pequeno desvio do corpo,
+  gape .34 rad (antes .09), retorno amortecido. Mandíbula e dentes inferiores
+  giram juntos; malha de repouso não muda. Não adicionar volta orbital ao lúcio.
+- Casal: órbita inclinada completa de 14,4 s, raio 2,2, trocas a cada meia-volta.
+  Cabeça tangente à velocidade real. Corpo flexiona desde atrás do opérculo,
+  curvatura de direção e batidas mais fortes; 14/18 ciclos por órbita, ritmos
+  próprios proporcionais à distância e reforçados nos bursts. Integração por
+  Simpson e interpolação Hermite mantêm fase/frequência coerentes sem degraus.
+  Água suspensa permanece no mundo enquanto o par passa por ela; nenhum giro
+  artificial dos grãos junto com os peixes. Outras partículas são preservadas.
+- Proteínas: .45 s de espera depois da onda, varredura horizontal de 7,2 s,
+  linha discreta como no vídeo. A varredura usa a largura PROJETADA da molécula,
+  não a janela inteira: modelos pequenos não recebem toda a cor de uma vez.
+  shader componentBounds + helper prepare() compartilham a projeção efetiva.
+  Tags começam em 7,9 s, continuam em pares, com escrita/apagamento; caixas
+  ficam perto de seus vértices, com desvio de colisões e limites móveis.
+  Modelos/rigs moleculares aprovados, cores de animais e mídia do vídeo intactos.
+- Site correspondente: revisão 14 (base 0adcd07), com orca no grupo central
+  das baleias e fit amplo; vaquita +16%, imperadores +25%, lúcio +28% no quadro
+  inferior. Esses fatores mudam a câmera, não pontos/tamanho global/brilho.
+  Viewport WebGL é a tela TODA; projeção desloca a área de enquadramento inferior.
+  Zoom pode passar por trás da marca/nav transparentes, sem retângulo de corte.
+  Nome dos compactos acompanha o contorno inferior renderizado, centralizado,
+  com limites de tela. Água, profundidade, tags e nome usam a mesma câmera.
+
+Referências e limites em docs/refinement-r20.txt. O vídeo de referência real
+foi examinado por quadros, não usado como textura. As trajetórias são artísticas,
+não simulação hidrodinâmica. O vídeo LinkedIn aprovado não foi reexportado.
+
+Validação final da revisão 20 em 24/11/2026: check_fish_groups e
+check_new_model_motion (pike, casal e vaquita) aprovados. Os 41 hashes do
+cruzeiro original do lúcio e 202 poses da insulina permanecem iguais; 110 poses
+fora do gesto correspondem ao cruise. Sete vistas da vaquita e detalhes dos
+olhos passaram no Chromium. Zen 1.24.3b passou nas treze entradas do inspetor.
+As suítes focadas do site --fish-only, --presentation-only e --layout-only
+passaram: ambas as renderizações, cores reais no GPU, tags próximas/animação,
+cruzeiro e mandíbula, órbita/água, zoom atrás do nav, nomes, partículas,
+intro/móvel/landscape e reduced motion. Catálogo e Zen do site também passaram.
+Capturas inspecionadas. Relatórios focados arquivados em previews/refinement;
+capturas completas na pasta previews/r14 do site. Check-site/check-theme e a
+regressão Chromium completa são históricos, não reexecutados nesta revisão.
+Helpers compartilhados idênticos; somente a malha da vaquita foi alterada.

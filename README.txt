@@ -169,3 +169,9 @@ Proteins gain component colors after the initial reveal, in a broad diagonal
 4.4-second pass. Labels follow animated points, type and erase in pairs like
 the LinkedIn video. Pause/replay/reduced motion apply to the whole presentation.
 Animal palettes and all geometry remain unchanged.
+
+Revision 20: vaquita exposed dorsal reduced 12%; pike keeps steady cruise with
+more lateral propulsion and a clearer feeding gape; Darwin pair circles again
+with stronger body strokes. Protein components acquire color over 7.2 seconds,
+with short nearby callouts. See docs/refinement-r20.txt. The personal site adds
+unclipped zoom behind its transparent masthead and names close to the models.

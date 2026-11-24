@@ -1,3 +1,5 @@
+CURRENT UPDATE: revision 20 — see docs/refinement-r20.txt and agents.md.
+
 DOTMODELS — NEW MAMMAL STUDIES
 24 November 2026
 Current assets: orca revision 4 (new adult-female reconstruction), vaquita

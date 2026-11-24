@@ -68,7 +68,7 @@ window.DotmodelsDrift = class {
         const current=transport.rig.flowAt(transport.motionTime),born=transport.rig.flowAt(transport.motionTime-age);
         if(current&&born){
           const delta=current.cameraCenter.map((v,k)=>v-born.cameraCenter[k]);
-          x=-4.8-delta[0];y-=delta[1];z-=delta[2];
+          x=(current.orbital?variation*3.2:-4.8)-delta[0];y-=delta[1];z-=delta[2];
         }
       }
       points.push({id,x,y,z,radius:s.radius,alpha:s.alpha*fade});

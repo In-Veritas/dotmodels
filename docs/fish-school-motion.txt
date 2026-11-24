@@ -1,3 +1,5 @@
+CURRENT UPDATE: revision 20 — see docs/refinement-r20.txt and agents.md.
+
 Emperor group and continuous fish motion — 24 November 2026
 
 This revision adds emperor-family (three juveniles and one larger adult),

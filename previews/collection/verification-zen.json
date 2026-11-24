@@ -15,8 +15,8 @@
       "pointCount": 3305
     },
     "vaquita": {
-      "visiblePixels": 6063,
-      "pointCount": 3752
+      "visiblePixels": 6023,
+      "pointCount": 3736
     },
     "orca": {
       "visiblePixels": 9194,
@@ -31,7 +31,7 @@
       "pointCount": 6548
     },
     "clownfish-darwin-pair": {
-      "visiblePixels": 5763,
+      "visiblePixels": 4465,
       "pointCount": 6736
     },
     "insulin": {
@@ -68,33 +68,33 @@
       "appError": null
     },
     {
-      "visible": 8393,
+      "visible": 8423,
       "minX": 367,
-      "maxX": 676,
+      "maxX": 680,
       "minY": 103,
-      "maxY": 177,
+      "maxY": 178,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
       "appError": null
     },
     {
-      "visible": 8345,
-      "minX": 360,
-      "maxX": 659,
-      "minY": 103,
-      "maxY": 186,
+      "visible": 8165,
+      "minX": 357,
+      "maxX": 644,
+      "minY": 99,
+      "maxY": 199,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
       "appError": null
     },
     {
-      "visible": 8392,
-      "minX": 349,
-      "maxX": 656,
-      "minY": 104,
-      "maxY": 180,
+      "visible": 8107,
+      "minX": 346,
+      "maxX": 640,
+      "minY": 99,
+      "maxY": 189,
       "titlePixels": 1415,
       "colored": 0,
       "error": 0,
@@ -139,7 +139,7 @@
   },
   "originalPages": {
     "whales.html": 3857,
-    "swim.html": 3688,
+    "swim.html": 3697,
     "render.html": 599
   },
   "passed": true,

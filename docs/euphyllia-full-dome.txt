@@ -1,0 +1,39 @@
+EUPHYLLIA FULL DOME — ASSET R6 / REVISION 28
+
+Selected study: 05 Full dome. Main asset: euphyllia-glabrescens.
+Four main forks, twenty adult heads plus one smaller lateral head, 654
+tentacles. 137,218 indexed surface points and 271,548 triangles. Adult
+skeleton geometry remains identical to study 05 up to framing translation.
+
+Adult tentacles are 27.19% longer on average by sampled centerline arc length.
+Nominal builder length: 2.80 -> 3.65; longitudinal stations: 24 -> 32. The
+flow uses flexScale 1.27 and flutterScale 1.24; sampled maximum travel rises
+from 2.8871 to 4.1223 units (+42.78%). Existing 24-second articulated rig,
+fixed roots, independent phase/lag and constant segment lengths are retained.
+
+The bud attaches to branch 2 at .60 rather than crossing from branch 0.
+Its crown is offset outward toward the front/left with a slight outward tilt.
+The conservative capsule test encloses each pair of skeletal rings and checks
+all small-crown vertices against the other skeletal parts at 49 phases.
+Minimum soft-tissue clearance: .2373 units; shaft clearance after the joined
+root region: .5265. This is geometric checking of an artistic motion rig.
+
+Terminal color changes from lime (.56,1,.15) to turquoise (.18,.92,.87).
+Violet/gold shafts and the existing local pigment reveal remain. Points are
+not enlarged; depth occlusion still uses the same indexed mesh.
+Initial camera: yaw -.34, pitch .38, matching the original Full dome preview.
+The eight comparison assets and previews remain intact as references.
+
+Rebuild:
+  python3 tools/build_corals.py euphyllia-glabrescens
+Checks:
+  node tests/check_euphyllia_full_dome.cjs
+  node tests/check_corals.cjs
+  node tests/check_euphyllia_full_dome_browser.cjs
+  node tests/check_collection_zen.cjs --models=euphyllia-glabrescens,corallium-rubrum
+The full-dome test measures original-shape preservation, longer tentacles,
+turquoise tips, bud clearance, stronger movement, framing and loop closure.
+The coral suite checks 97 phases for both corals, fixed skeletons, attached
+roots, normals, segment lengths and surface distortion. Chromium checks both
+renderers, camera, gradual colors, six current poses, mobile, tags and replay.
+Browser and numerical reports: previews/euphyllia-full-dome/.

@@ -120,11 +120,11 @@ class CoralMesh:
         bounds=[[min(p[k] for p in self.positions) for k in range(3)],[max(p[k] for p in self.positions) for k in range(3)]]
         edge_lengths=sorted(math.dist(self.positions[a],self.positions[b]) for a,b in self.edges)
         max_extent=max(b-a for a,b in zip(*bounds))
-        meta=dict(self.spec,id=self.key,level='spaced-2',levelLabel='02 · Medium',revision=3 if self.key=='corallium-rubrum' else 5,static=True,
+        meta=dict(self.spec,id=self.key,level='spaced-2',levelLabel='02 · Medium',revision=self.spec.get('revision',3 if self.key=='corallium-rubrum' else 5),static=True,
             pointCount=len(self.positions),triangleCount=len(self.triangles),edgeCount=len(self.edges),
             parts=self.parts,landmarks=self.landmarks,bounds=bounds,eyes=[],
             units=dict(viewer='normalized',metersPerUnit=self.spec['referenceLengthM']/max_extent),
-            motion=dict(kind='coral',type='coral',period=24.,flowDirection=[1,0,.32],rig='hierarchical-inextensible-spines',reference='Independent, rooted soft tissues in a coherent variable current; kinematic approximation, not CFD or measured trajectories.'),
+            motion=dict(kind='coral',type='coral',period=24.,flowDirection=[1,0,.32],rig='hierarchical-inextensible-spines',reference='Independent, rooted soft tissues in a coherent variable current; kinematic approximation, not CFD or measured trajectories.',**self.spec.get('motion',{})),
             colorPresentation=dict(kind='colony-growth',duration=8.5,source='colorOrder',note='Illustrative appearance transition, not pigment growth or a bioluminescent signal.'),
             topology=dict(type='indexed-triangle-mesh',pointsAreVertices=True,occlusionUsesSameVertices=True,note='Closed anatomical components intersect at their tissue attachments.'),
             spacing=dict(method='arc-length tube surfaces',target=.095,medianEdge=edge_lengths[len(edge_lengths)//2]))
@@ -137,6 +137,11 @@ class CoralMesh:
 
 
 def build_torch():
+    from build_euphyllia_studies import build_selected_full_dome
+    return build_selected_full_dome()
+
+
+def build_torch_legacy():
     spec=dict(name='Dragon Soul torch coral',scientificName='Euphyllia glabrescens',referenceLengthM=.36,
         referenceLabel='Illustrative two-cluster Dragon Soul colony with a lateral bud',
         description='A seven-head cluster and a five-head cluster sit close to a short, robust branching base, with a smaller developing head on the side. Corallites vary in height, cup depth and thickness. Long tubular tentacles carry the Dragon Soul commercial violet-gold-lime appearance; the trade morph is not a separate species.',

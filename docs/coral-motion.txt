@@ -259,3 +259,10 @@ branch. Totals: 51,632 points / 101,792 triangles, 7+5 adults, one bud and
 326 tentacles. The approved articulated motion and red coral are unchanged.
 Numeric checks pass all 97 phases per coral. See verification.json and
 short-skeleton-verification.json in previews/corals/.
+
+Revision 28 / Euphyllia r6: selected Full dome
+Four main branches, twenty adult heads and one lateral bud, 654 tentacles,
+137,218 vertices / 271,548 triangles. Longer tentacles, stronger articulated
+flow and turquoise tips; bud reattached outward to the nearby fork. Initial
+camera matches the study 05 image. See euphyllia-full-dome.txt for geometry,
+clearance checks and reproduction. Previous r5 measurements above are historical.

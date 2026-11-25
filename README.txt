@@ -1,4 +1,4 @@
-DOTMODELS — REVISION 27
+DOTMODELS — REVISION 28
 ======================
 Open index.html in Zen Browser: all seventeen models share one inspector.
 collection.html opens the same library. Both work directly from disk.
@@ -22,7 +22,9 @@ Open euphyllia-study.html for eight live Dragon Soul form studies.
 a single branch/head with 64, 96 and 128 longer, more detailed tentacles.
 Select Skeleton to compare the branches, or inspect color and motion from
 three views. Drag/zoom and a 24-second phase slider are available.
-These studies are separate choices; the current Home model stays unchanged.
+The selected Full dome (05) now supplies the Home model, with longer tentacles,
+stronger flow, turquoise tips and an outward lateral bud. The eight original
+comparison assets remain available as references.
 ZeroTier: http://10.147.19.205:8080/euphyllia-study.html
 Reproduction, measurements and checks: docs/euphyllia-studies.txt.
 

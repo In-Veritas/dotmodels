@@ -1,0 +1,20 @@
+{
+  "points": 137218,
+  "heads": 21,
+  "tentacles": 654,
+  "lengthRatio": 1.2719118094806094,
+  "shaftClearance": 0.5265005238783222,
+  "budClearance": 0.23726553982394616,
+  "worst": {
+    "time": 11.5,
+    "tissue": "tentacle_20_7",
+    "skeleton": "corallite_6"
+  },
+  "maxTravel": 4.122337423322823,
+  "oldTravel": 2.8871348308858247,
+  "travelRatio": 1.427829895307666,
+  "maxRadius": 5.324828801427139,
+  "framingRadius": 6.24035580112648,
+  "poses": 49,
+  "passed": true
+}

@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 25 de novembro de 2026. **Revisão 27: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
+Atualizado em 25 de novembro de 2026. **Revisão 28: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
 
 
 ## Projeto e objetivo
@@ -951,3 +951,38 @@ dois renderers, incluindo fade/hover/pike mobile; Zen passou os 17 modelos
 nos dois. Previews em euphyllia-studies/ e animal-tags-r27/; site em r22/.
 O teste local das tags é tests/check_animal_tags.cjs. Docs do site explicam
 a instalação local. Assets, cores e fontes do site preservados.
+
+
+## Full dome escolhido — revisão 28 / site 23
+
+O usuário escolheu a variação 05, com tentáculos maiores, mais corrente,
+pontas turquesa e o mesmo ângulo da miniatura. Ela passa a ser a Euphyllia
+principal, asset r6: 137.218 pontos, 271.548 triângulos, quatro bifurcações
+principais, vinte cabeças adultas e um broto lateral, 654 tentáculos.
+
+Os ramos adultos do Full dome são preservados, exceto pela translação global
+de enquadramento. Tentáculos adultos: comprimento médio na superfície +27,19%,
+32 estações em vez de 24; nominal 3,65 em vez de 2,80. flexScale 1,27 e
+flutterScale 1,24 mantêm fases independentes e ampliam o deslocamento máximo
+em 42,78% sobre a variação 05 original. Pontas RGB .18/.92/.87 (turquesa),
+com haste violeta/ouro. Sem aumentar sprites nem preencher o espaço entre pontos.
+
+O broto antes partia da bifurcação oposta e atravessava a base. Agora sai da
+bifurcação 2, pelo lado externo frontal/esquerdo; cabeça e tentáculos menores
+foram mantidos. A verificação por cápsulas conservadoras dos anéis ósseos
+encontra folga de 0,237 unidades para tecidos do broto nas 49 fases amostradas
+e 0,526 para a haste depois da junção. Raízes e esqueleto ficam fixos no rig.
+
+Câmera inicial permanece yaw −0,34 / pitch 0,38, exatamente a usada na foto
+previews/euphyllia-studies/05.png; viewReference registra isso no asset.
+Os oito estudos e suas miniaturas originais permanecem iguais como referências.
+Builder: tools/build_corals.py euphyllia-glabrescens chama
+build_selected_full_dome() em tools/build_euphyllia_studies.py. A função
+build_torch_legacy preserva a construção r5 apenas como histórico.
+
+Tags sequenciais, onda, pigmentação local, tema e os outros dezesseis modelos
+continuam iguais. Site recebeu o mesmo asset e coral-motion.js com os
+parâmetros opcionais dos estudos; os defaults do coral vermelho não mudam.
+Imagem do Blog atualizada para a nova geometria e câmera. Capas/vídeo LinkedIn
+arquivados não foram reexportados. Relatórios e capturas em
+previews/euphyllia-full-dome/ e site previews/r23/. Ver docs/euphyllia-full-dome.txt.

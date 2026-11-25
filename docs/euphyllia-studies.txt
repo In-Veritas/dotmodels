@@ -44,3 +44,9 @@ inextensible centerlines, bounded surface distortion, closed motion loops and
 camera bounds. Chromium and native Zen 1.24.3b passed real GPU rendering,
 motion, neutral skeleton mode and mobile layout. Existing Euphyllia/Corallium
 passed 97 phases each. Contact sheet and reports: previews/euphyllia-studies/.
+
+SELECTED FULL DOME (REVISION 28)
+Study 05 now supplies the main Euphyllia, with the user's requested longer
+tentacles, stronger current, turquoise tips and corrected lateral branch.
+The eight original assets above are kept for comparison. See
+docs/euphyllia-full-dome.txt and index.html?species=euphyllia-glabrescens.

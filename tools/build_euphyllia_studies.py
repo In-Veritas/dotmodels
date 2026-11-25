@@ -53,14 +53,14 @@ def build(config):
                 if attempts>30:raise RuntimeError('Head packing did not converge')
             heads.append((center_head,radius,k,j,False,end))
     for b in range(c['buds']):
-        parent=b%len(branches);attachment=bezier(branches[parent],.56)
+        parent=c.get('budParent',b%len(branches));attachment=bezier(branches[parent],c.get('budAttachment',.56))
         side=-1 if b%2==0 else 1
-        center=add(attachment,(side*(c['spread']+.72),.10,.55+side*.15))
+        center=add(attachment,c.get('budOffset',(side*(c['spread']+.72),.10,.55+side*.15)))
         heads.append((center,c['radius']*.46,parent,b,True,attachment))
 
     tentacle_count=0;head_specs=[];first_disc=None
     for h,(center,radius,branch,j,bud,root) in enumerate(heads):
-        axis=unit((.08*math.sin(h*2.1),1,.08*math.cos(h*1.3))) if not bud else unit((-.15,1,.10))
+        axis=unit((.08*math.sin(h*2.1),1,.08*math.cos(h*1.3))) if not bud else unit(c.get('budAxis',(-.15,1,.10)))
         u,v=frame(axis);scale=radius/.53
         depth=(.15 if bud else .17)*max(.85,min(1.8,scale));cup_depth=.40*max(.6,scale)
         stalk_base=split if single else root
@@ -95,7 +95,7 @@ def build(config):
                 violet=mix((.24,.075,.36),(.43,.18,.43),smooth(s))
                 flank=.70+.22*math.tanh(side/.045)
                 shaft=mix(violet,(.99,.67+.055*math.sin(t*.9+h),.14),smooth((s-.10)/.66)*flank)
-                return mix(shaft,(.56,1.,.15),smooth((s-.83)/.12))
+                return mix(shaft,c.get('tipColor',(.56,1.,.15)),smooth((s-.83)/.12))
             rings=max(12,round(c['rings']*.45)) if bud else c['rings']
             tentacle=mesh.surface(f'tentacle_{h}_{t}',lambda s,controls=controls:bezier(controls,s),profile,rings,c['sides'],color,lambda s,p,a=arrival:a+.55*s,
                 category='tentacle',root=list(start),axis=list(axis),length=length,phase=h*.91+t*1.827,tipStart=.83,**part_meta)
@@ -117,6 +117,28 @@ def build(config):
     mesh.spec.update(colony=dict(headCount=len(heads),adultHeadCount=sum(c['heads']),budCount=c['buds'],mainBranchCount=len(c['heads']),tentacleCount=tentacle_count,headsPerAdultCluster=c['heads'],tradeMorph='Dragon Soul'),
                      studyMeasurements=dict(branchAnglesFromVertical=branch_angles,heads=head_specs))
     return mesh.finish()
+
+
+def build_selected_full_dome():
+    """Promote study 05 with longer turquoise tips and an outward lateral bud.
+
+    Keep the eight comparison assets reproducible and unchanged. The parent
+    of the small head is now the adjacent left fork, not the opposite fork.
+    """
+    c={**CONFIGS[4], 'length':3.65, 'rings':32, 'flex':1.27, 'flutter':1.24,
+       'tipColor':(.18,.92,.87), 'budParent':2, 'budAttachment':.60,
+       'budOffset':(-1.85,-.25,2.45), 'budAxis':(-.30,.89,.34)}
+    mesh=build(c);mesh.key='euphyllia-glabrescens'
+    mesh.spec.update(name='Dragon Soul torch coral',revision=6,
+        referenceLabel='Full dome Dragon Soul colony with an outward lateral bud',
+        description='Four close upright forks support twenty adult heads and a smaller lateral bud. Long violet-gold tentacles trail independently in the current and end in rounded turquoise tips.',
+        features=['Full dome with four upright forks and twenty adult heads','Attached lateral developing head outside the main skeleton','Long independently flowing tentacles','Violet-gold shafts and rounded turquoise tips'],
+        referenceNotes='Authored variation of the selected Full dome study, not a measured colony or a hydrodynamic simulation.',
+        viewReference=dict(yaw=-.34,pitch=.38,source='previews/euphyllia-studies/05.png'),
+        motion=dict(flexScale=c['flex'],flutterScale=c['flutter'],framingPadding=1.25),
+        derivation=dict(study='euphyllia-study-05',nominalLengthBefore=2.8,nominalLengthAfter=3.65,tentacleLengthScale=3.65/2.8))
+    mesh.spec['colony']['palette']=['violet','gold-amber','turquoise']
+    return mesh
 
 
 def export(mesh,config):

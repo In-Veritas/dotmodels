@@ -1,0 +1,45 @@
+{
+  "viewer": true,
+  "passed": true,
+  "model": {
+    "camera": [
+      -0.34,
+      0.38
+    ],
+    "heads": 21,
+    "points": 137218,
+    "revision": 6
+  },
+  "color": [
+    {
+      "colored": 0,
+      "turquoise": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "colored": 70,
+      "turquoise": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "colored": 4545,
+      "turquoise": 0,
+      "error": 0,
+      "appError": null
+    },
+    {
+      "colored": 12787,
+      "turquoise": 3156,
+      "error": 0,
+      "appError": null
+    }
+  ],
+  "poses": 6,
+  "sequentialTags": true,
+  "mobile": true,
+  "replay": true,
+  "reducedMotion": true,
+  "errors": []
+}

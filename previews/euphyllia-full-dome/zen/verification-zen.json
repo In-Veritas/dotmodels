@@ -1,0 +1,21 @@
+{
+  "browser": "zen",
+  "version": "1.24.3b",
+  "models": {
+    "euphyllia-glabrescens": {
+      "visiblePixels": 13077,
+      "pointCount": 137218
+    },
+    "corallium-rubrum": {
+      "visiblePixels": 16449,
+      "pointCount": 30258
+    }
+  },
+  "originalPages": {
+    "whales.html": 5385,
+    "swim.html": 5146,
+    "render.html": 845
+  },
+  "passed": true,
+  "errors": []
+}

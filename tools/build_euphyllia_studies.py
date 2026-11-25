@@ -138,6 +138,25 @@ def build(config):
     return mesh.finish()
 
 
+def annotate_selected_full_dome(mesh):
+    """Four real surface anchors; keep the approved colony geometry untouched."""
+    parts={part['name']:part for part in mesh.parts}
+    old={mark['partName']:mark for mark in mesh.landmarks}
+    tentacle=old['tentacle_0_16'];tip=old['tentacle_0_10']
+    mesh.landmarks=[]
+    mesh.mark('Flowing tentacles',parts[tentacle['partName']],tentacle['position'])
+    skeleton=parts['skeletal_base'];spine=skeleton['spine']
+    station=(len(spine)//3//2)*3
+    mesh.mark('Stony skeleton',skeleton,add(spine[station:station+3],(.12,.04,.45)))
+    mesh.mark('Turquoise tips',parts[tip['partName']],tip['position'])
+    # The attached lateral bud exposes its oral surface from the approved view.
+    # Anchor to the mouth's upper cap, not the surrounding oral disc.
+    mouth=parts['mouth_20']
+    mesh.mark('Polyp mouth',mouth,mouth['spine'][-3:])
+    mesh.spec['landmarkRevision']=1
+    return mesh
+
+
 def build_selected_full_dome():
     """The selected dome, with clustered crowns and a compact attached bud."""
     c={**CONFIGS[4], 'length':3.65, 'rings':32, 'flex':1.27, 'flutter':1.24,
@@ -160,7 +179,7 @@ def build_selected_full_dome():
         motion=dict(flexScale=c['flex'],flutterScale=c['flutter'],framingPadding=1.25),
         derivation=dict(study='euphyllia-study-05',nominalLengthBefore=2.8,nominalLengthAfter=3.65,tentacleLengthScale=3.65/2.8))
     mesh.spec['colony']['palette']=['violet','gold-amber','turquoise']
-    return mesh
+    return annotate_selected_full_dome(mesh)
 
 
 def export(mesh,config):

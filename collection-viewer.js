@@ -167,7 +167,7 @@
     if (cache.has(key)) return Promise.resolve(cache.get(key));
     if (pending.has(key)) return pending.get(key);
     const promise = new Promise((resolve, reject) => {
-      const script = document.createElement("script"); script.src = assetBase(id,level)+(id==='euphyllia-glabrescens'?".js?v=7":".js?v=8");
+      const script = document.createElement("script"); script.src = assetBase(id,level)+(id==='euphyllia-glabrescens'?".js?v=7-tags1":".js?v=8");
       script.onload = () => {
         try {
           const source = window.DOTMODELS[key];
@@ -575,8 +575,7 @@
     }else if(anatomy){
       $('annotations').hidden=!state.landmarks;
       if(state.landmarks)anatomy.update(api.swim?api.swim.positions:state.model.positions,lastMatrix,area,state.reveal,matchMedia('(prefers-reduced-motion: reduce)').matches,coral.model?{colorAt:vertex=>{
-        const color=Array.from(coral.colors.subarray(vertex*3,vertex*3+3)),peak=Math.max(...color,.001),mix=coral.mixAt(vertex,state.reveal.componentElapsed);
-        return color.map(v=>Math.round(255*(1-mix+mix*v*Math.max(1,.72/peak))));
+        return coral.annotationColorAt(vertex,state.reveal.componentElapsed);
       }}:{});
       else anatomy.dismiss();
     }else placeAnnotations(area.width, area.height);

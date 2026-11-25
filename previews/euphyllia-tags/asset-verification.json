@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "baseline": "942b53d",
+  "geometryRevision": 7,
+  "landmarkRevision": 1,
+  "unchangedArrays": [
+    "positions",
+    "normals",
+    "colors",
+    "sizes",
+    "triangles",
+    "lines",
+    "colorOrder"
+  ],
+  "points": 135562,
+  "landmarks": [
+    {
+      "name": "Flowing tentacles",
+      "partName": "tentacle_0_16",
+      "vertex": 4722,
+      "position": [
+        -0.3115407510273838,
+        -0.14020391363706164,
+        1.2293559658910143
+      ]
+    },
+    {
+      "name": "Stony skeleton",
+      "partName": "skeletal_base",
+      "vertex": 117,
+      "position": [
+        -0.32008685023328065,
+        -3.7972396433287408,
+        0.427699773838199
+      ]
+    },
+    {
+      "name": "Turquoise tips",
+      "partName": "tentacle_0_10",
+      "vertex": 3647,
+      "position": [
+        0.2608308518760537,
+        1.8279180521584837,
+        0.1034204258202541
+      ]
+    },
+    {
+      "name": "Polyp mouth",
+      "partName": "mouth_20",
+      "vertex": 134357,
+      "position": [
+        -3.0080093955838776,
+        -2.616431245384873,
+        0.8462781825201473
+      ]
+    }
+  ],
+  "sourceSha256": "95c0f023ce510b0ef9e32b564b8df9fc2d661bd4fc073e2ccbf81e9775ca4029"
+}

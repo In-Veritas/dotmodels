@@ -1,0 +1,33 @@
+Euphyllia anatomy labels — site revision 25 / Dotmodels revision 30
+
+The approved clustered Full dome r7 remains unchanged: 135,562 surface
+vertices, 21 heads, pale turquoise tips, the same rig and -.34/.38 camera.
+Only anatomical metadata changes (landmarkRevision 1):
+
+1. Flowing tentacles — tentacle_0_16, a real mid-shaft surface vertex.
+2. Stony skeleton — skeletal_base, a front-facing surface vertex.
+3. Turquoise tips — tentacle_0_10, its terminal surface cap.
+4. Polyp mouth — mouth_20, the exposed mouth on the attached lateral bud.
+
+The old oral-disc label is replaced by an actual mouth anchor. Labels
+follow the deformed surface; the mouth and skeleton stay attached and rigid.
+The existing sequential overlay begins 0.8 s after the 6 s reveal, types
+at 75 ms/character, holds for 2.6 s, then erases and fades before the next
+label. Text, leader and anchor dot share the target's color, following its
+local pigment bloom. Euphyllia labels get a lightness floor for legible violet
+oral tissue, without changing any surface colors. Hover repeats the tour; leaving erases it smoothly.
+
+The seven mesh arrays, all parts, material colors, point sizes, animation
+and camera are identical to approved r7. The builder applies the same four
+landmarks in annotate_selected_full_dome(); original form studies stay intact.
+Blog imagery is unchanged because its renderer does not draw labels; the
+manifest source hash tracks the new metadata-bearing asset.
+
+Focused browser check: node tests/check-models.cjs --euphyllia-tags-only
+Add --viewer to check the Dotmodels inspector. Site screenshots/reports:
+previews/r25/. Source inspector: previews/euphyllia-tags/.
+The check covers real anchors, color synchronization, entry/erasure/gaps,
+tracking across four motion phases, and desktop/mobile text placement.
+
+Local stage: /tmp/in-veritas-revision25; baseline 5d244fc.
+Backup: /tmp/in-veritas-before-r25. Existing ZeroTier service serves the site.

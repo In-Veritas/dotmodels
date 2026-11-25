@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 25 de novembro de 2026. **Revisão 29: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
+Atualizado em 25 de novembro de 2026. **Revisão 30: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
 
 
 ## Projeto e objetivo
@@ -1015,3 +1015,27 @@ Chromium nos dois renderers; Zen no site e no inspetor; catálogo de 17.
 Relatórios em previews/euphyllia-clusters-r7/ e site previews/r24/. Blog
 usa a nova geometria. Fonte, tamanhos dos pontos, tags e demais modelos
 permanecem iguais. Site: stage revision24, base e547987 e backup before-r24.
+
+
+## Euphyllia aprovada e quatro tags precisas — revisão 30 / site 25
+
+O usuário aprovou a geometria r7 da revisão 29. Preservar esta forma, cores,
+câmera e corrente. A atualização altera somente os quatro marcos (landmarkRevision 1):
+Flowing tentacles, Stony skeleton, Turquoise tips e Polyp mouth, nessa ordem.
+A boca aponta para mouth_20 no broto lateral visível, em vez do disco oral.
+O esqueleto aponta para sua superfície frontal; haste, texto e ponto herdam
+as cores locais e acompanham o vértice deformado. A sequência existente
+continua depois da onda, uma tag por vez, escrevendo e apagando suavemente.
+
+Builder: annotate_selected_full_dome() em tools/build_euphyllia_studies.py.
+Todos os sete arrays e os metadados das partes permanecem iguais à r7 aprovada.
+Cache do asset 7-tags1. Teste tests/check_euphyllia_tags.cjs; relatórios e
+capturas em previews/euphyllia-tags/. Detalhes em docs/euphyllia-anatomy.txt.
+O site usa o mesmo JS e mantém a pool, os outros modelos e a imagem do Blog.
+
+Apenas os marcadores da Euphyllia recebem um piso suave de luminosidade
+para a boca violeta continuar legível. Pigmentação e brilho do modelo não mudam.
+
+Verificação: Chromium nos dois renderers (desktop/mobile, quatro marcos,
+entrada/cor/apagamento, quatro fases da corrente e replay). Zen 1.24.3b
+passou os 17 modelos, navegação, partículas, hover/apagamento e mobile.

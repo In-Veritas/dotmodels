@@ -21,4 +21,17 @@ window.DotmodelsCoralReveal = class {
     const t=Math.max(0,Math.min(1,(this.progress(time)*1.26-this.order[vertex])/.26));
     return t*t*t*(t*(t*6-15)+10);
   }
+  annotationColorAt(vertex,time){
+    const source=Array.from(this.colors.subarray(vertex*3,vertex*3+3));
+    const scale=Math.max(1,.72/Math.max(...source,.001)),tint=source.map(v=>v*scale);
+    // The dark violet oral tissue needs a lighter label on the black canvas.
+    // Lift only the annotation; retain the approved surface pigment and glow.
+    if(this.model?.id==='euphyllia-glabrescens'){
+      const brightness=tint[0]*.2126+tint[1]*.7152+tint[2]*.0722;
+      const lift=Math.max(0,(.64-brightness)/Math.max(.001,1-brightness));
+      for(let i=0;i<3;i++)tint[i]+=(1-tint[i])*lift;
+    }
+    const mix=this.mixAt(vertex,time);
+    return tint.map(v=>Math.round(255*(1-mix+mix*v)));
+  }
 };

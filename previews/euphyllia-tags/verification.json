@@ -1,0 +1,260 @@
+{
+  "viewer": true,
+  "passed": true,
+  "model": {
+    "points": 135562,
+    "heads": 21,
+    "camera": [
+      -0.34,
+      0.38
+    ],
+    "revision": 7,
+    "landmarkRevision": 1,
+    "marks": [
+      {
+        "name": "Flowing tentacles",
+        "partName": "tentacle_0_16",
+        "vertex": 4722,
+        "position": [
+          -0.31154075264930725,
+          -0.14020390808582306,
+          1.2293559312820435
+        ],
+        "revealAt": 2.6430707502365114,
+        "category": "tentacle",
+        "ownsVertex": true
+      },
+      {
+        "name": "Stony skeleton",
+        "partName": "skeletal_base",
+        "vertex": 117,
+        "position": [
+          -0.32008683681488037,
+          -3.7972395420074463,
+          0.4276997745037079
+        ],
+        "revealAt": 2.660840086936951,
+        "category": "skeleton",
+        "ownsVertex": true
+      },
+      {
+        "name": "Turquoise tips",
+        "partName": "tentacle_0_10",
+        "vertex": 3647,
+        "position": [
+          0.2608308494091034,
+          1.8279180526733398,
+          0.1034204289317131
+        ],
+        "revealAt": 2.5956174063682558,
+        "category": "tentacle",
+        "ownsVertex": true
+      },
+      {
+        "name": "Polyp mouth",
+        "partName": "mouth_20",
+        "vertex": 134357,
+        "position": [
+          -3.008009433746338,
+          -2.61643123626709,
+          0.846278190612793
+        ],
+        "revealAt": 1.207231439948082,
+        "category": "mouth",
+        "ownsVertex": true
+      }
+    ]
+  },
+  "tags": [
+    {
+      "index": 0,
+      "name": "Flowing tentacles",
+      "part": "tentacle_0_16",
+      "vertex": 4722,
+      "text": "Flowing tentacles",
+      "opacity": 1,
+      "color": "rgb(252,249,246)",
+      "expected": [
+        252,
+        249,
+        246
+      ],
+      "dotColor": "rgb(252, 249, 246)",
+      "leaderColor": "rgb(252, 249, 246)",
+      "labelColor": "rgb(252, 249, 246)",
+      "anchor": [
+        487.202,
+        184.108
+      ],
+      "projected": [
+        487.2016296386719,
+        184.10780334472656
+      ],
+      "inBounds": true,
+      "overlap": false
+    },
+    {
+      "index": 1,
+      "name": "Stony skeleton",
+      "part": "skeletal_base",
+      "vertex": 117,
+      "text": "Stony skeleton",
+      "opacity": 1,
+      "color": "rgb(184,170,143)",
+      "expected": [
+        184,
+        170,
+        143
+      ],
+      "dotColor": "rgb(184, 170, 143)",
+      "leaderColor": "rgb(184, 170, 143)",
+      "labelColor": "rgb(184, 170, 143)",
+      "anchor": [
+        471.928,
+        252.042
+      ],
+      "projected": [
+        471.9284973144531,
+        252.0420379638672
+      ],
+      "inBounds": true,
+      "overlap": false
+    },
+    {
+      "index": 2,
+      "name": "Turquoise tips",
+      "part": "tentacle_0_10",
+      "vertex": 3647,
+      "text": "Turquoise tips",
+      "opacity": 1,
+      "color": "rgb(87,247,240)",
+      "expected": [
+        87,
+        247,
+        240
+      ],
+      "dotColor": "rgb(87, 247, 240)",
+      "leaderColor": "rgb(87, 247, 240)",
+      "labelColor": "rgb(87, 247, 240)",
+      "anchor": [
+        457.113,
+        130.355
+      ],
+      "projected": [
+        457.1126403808594,
+        130.35536193847656
+      ],
+      "inBounds": true,
+      "overlap": false
+    },
+    {
+      "index": 3,
+      "name": "Polyp mouth",
+      "part": "mouth_20",
+      "vertex": 134357,
+      "text": "Polyp mouth",
+      "opacity": 1,
+      "color": "rgb(188,150,219)",
+      "expected": [
+        188,
+        150,
+        219
+      ],
+      "dotColor": "rgb(188, 150, 219)",
+      "leaderColor": "rgb(188, 150, 219)",
+      "labelColor": "rgb(188, 150, 219)",
+      "anchor": [
+        413.536,
+        243.816
+      ],
+      "projected": [
+        413.535888671875,
+        243.81649780273438
+      ],
+      "inBounds": true,
+      "overlap": false
+    }
+  ],
+  "motion": [
+    [
+      [
+        478.472,
+        185.906
+      ],
+      [
+        475.048,
+        182.551
+      ],
+      [
+        485.054,
+        182.629
+      ],
+      [
+        485.39,
+        184.049
+      ]
+    ],
+    [
+      [
+        471.928,
+        252.042
+      ],
+      [
+        471.928,
+        252.042
+      ],
+      [
+        471.928,
+        252.042
+      ],
+      [
+        471.928,
+        252.042
+      ]
+    ],
+    [
+      [
+        479.08,
+        129.584
+      ],
+      [
+        467.864,
+        126.622
+      ],
+      [
+        510.703,
+        140.9
+      ],
+      [
+        510.897,
+        139.01
+      ]
+    ],
+    [
+      [
+        413.536,
+        243.816
+      ],
+      [
+        413.536,
+        243.816
+      ],
+      [
+        413.536,
+        243.816
+      ],
+      [
+        413.536,
+        243.816
+      ]
+    ]
+  ],
+  "color": [
+    "rgb(255,255,255)",
+    "rgb(255,255,255)",
+    "rgb(204,157,107)"
+  ],
+  "mobile": true,
+  "replay": true,
+  "errors": []
+}

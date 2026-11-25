@@ -1,0 +1,56 @@
+{
+  "browser": "zen",
+  "version": "1.24.3b",
+  "models": {
+    "euphyllia-study-01": {
+      "visible": 18795,
+      "color": 16281,
+      "error": 0,
+      "appError": null
+    },
+    "euphyllia-study-02": {
+      "visible": 19695,
+      "color": 16915,
+      "error": 0,
+      "appError": null
+    },
+    "euphyllia-study-03": {
+      "visible": 18376,
+      "color": 15845,
+      "error": 0,
+      "appError": null
+    },
+    "euphyllia-study-04": {
+      "visible": 16411,
+      "color": 13569,
+      "error": 0,
+      "appError": null
+    },
+    "euphyllia-study-05": {
+      "visible": 19473,
+      "color": 17153,
+      "error": 0,
+      "appError": null
+    },
+    "euphyllia-study-06": {
+      "visible": 17094,
+      "color": 14333,
+      "error": 0,
+      "appError": null
+    },
+    "euphyllia-study-07": {
+      "visible": 19300,
+      "color": 16800,
+      "error": 0,
+      "appError": null
+    },
+    "euphyllia-study-08": {
+      "visible": 24859,
+      "color": 22467,
+      "error": 0,
+      "appError": null
+    }
+  },
+  "errors": [],
+  "passed": true
+}

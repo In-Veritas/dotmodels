@@ -1,0 +1,172 @@
+{
+  "models": [
+    {
+      "id": "euphyllia-study-01",
+      "points": 70284,
+      "heads": 16,
+      "tentacles": 432,
+      "mainBranches": 3,
+      "angles": [
+        31.733402236899217,
+        30.81189353146786,
+        36.39719026534939
+      ],
+      "minEdge": 0.9096052630817663,
+      "maxEdge": 1.0941139591225044,
+      "maxRadius": 3.8957044023853404,
+      "framingRadius": 4.619330975677027,
+      "maxTravel": 2.5626484698787664,
+      "rootError": 0,
+      "segmentError": 7.216449660063518e-16,
+      "phases": 33,
+      "msPerPoseWithChecks": 51.91062972727273
+    },
+    {
+      "id": "euphyllia-study-02",
+      "points": 91784,
+      "heads": 22,
+      "tentacles": 584,
+      "mainBranches": 5,
+      "angles": [
+        31.94394941684472,
+        30.299249099038516,
+        35.989126559577684,
+        33.849010549082735,
+        30.843664519916132
+      ],
+      "minEdge": 0.9074667359389332,
+      "maxEdge": 1.0967324939098706,
+      "maxRadius": 4.172261822919687,
+      "framingRadius": 5.027659230529847,
+      "maxTravel": 2.630373637709847,
+      "rootError": 0,
+      "segmentError": 7.91033905045424e-16,
+      "phases": 33,
+      "msPerPoseWithChecks": 60.65829739393939
+    },
+    {
+      "id": "euphyllia-study-03",
+      "points": 81106,
+      "heads": 13,
+      "tentacles": 498,
+      "mainBranches": 2,
+      "angles": [
+        48.932847244656124,
+        47.51175549878379
+      ],
+      "minEdge": 0.9176036579670529,
+      "maxEdge": 1.079999890347458,
+      "maxRadius": 5.091194217007252,
+      "framingRadius": 5.471861543386206,
+      "maxTravel": 3.0026579846630805,
+      "rootError": 0,
+      "segmentError": 1.429412144204889e-15,
+      "phases": 33,
+      "msPerPoseWithChecks": 52.36322806060605
+    },
+    {
+      "id": "euphyllia-study-04",
+      "points": 81610,
+      "heads": 20,
+      "tentacles": 492,
+      "mainBranches": 6,
+      "angles": [
+        20.53068747692551,
+        19.511879579814455,
+        23.394067170370587,
+        22.559337141324306,
+        20.982788446980116,
+        22.861019190356497
+      ],
+      "minEdge": 0.8975944466884664,
+      "maxEdge": 1.0947840108140383,
+      "maxRadius": 4.700461258274679,
+      "framingRadius": 5.459290840753353,
+      "maxTravel": 2.9747913730063087,
+      "rootError": 0,
+      "segmentError": 1.1310397063368782e-15,
+      "phases": 33,
+      "msPerPoseWithChecks": 51.83060369696969
+    },
+    {
+      "id": "euphyllia-study-05",
+      "points": 106090,
+      "heads": 21,
+      "tentacles": 654,
+      "mainBranches": 4,
+      "angles": [
+        32.74572180455339,
+        31.39123237483489,
+        36.97136317663858,
+        33.93004529880347
+      ],
+      "minEdge": 0.9047080320432593,
+      "maxEdge": 1.0875760049944618,
+      "maxRadius": 4.669746609982774,
+      "framingRadius": 5.438611446669333,
+      "maxTravel": 2.8871348308858247,
+      "rootError": 0,
+      "segmentError": 1.4016565685892601e-15,
+      "phases": 33,
+      "msPerPoseWithChecks": 65.04932642424242
+    },
+    {
+      "id": "euphyllia-study-06",
+      "points": 23588,
+      "heads": 1,
+      "tentacles": 64,
+      "mainBranches": 1,
+      "angles": [
+        2.8668117574401
+      ],
+      "minEdge": 0.9355635455372264,
+      "maxEdge": 1.037139658718923,
+      "maxRadius": 3.8582743978273752,
+      "framingRadius": 4.426911774413058,
+      "maxTravel": 3.6418223921343693,
+      "rootError": 0,
+      "segmentError": 7.771561172376096e-16,
+      "phases": 33,
+      "msPerPoseWithChecks": 15.563723545454526
+    },
+    {
+      "id": "euphyllia-study-07",
+      "points": 44132,
+      "heads": 1,
+      "tentacles": 96,
+      "mainBranches": 1,
+      "angles": [
+        2.8668117574401
+      ],
+      "minEdge": 0.9373667321233716,
+      "maxEdge": 1.0348630865402466,
+      "maxRadius": 4.546984038043616,
+      "framingRadius": 4.713296309841688,
+      "maxTravel": 4.629137068619317,
+      "rootError": 0,
+      "segmentError": 8.187894806610529e-16,
+      "phases": 33,
+      "msPerPoseWithChecks": 26.97772475757577
+    },
+    {
+      "id": "euphyllia-study-08",
+      "points": 70820,
+      "heads": 1,
+      "tentacles": 128,
+      "mainBranches": 1,
+      "angles": [
+        2.8668117574401
+      ],
+      "minEdge": 0.9479709868394778,
+      "maxEdge": 1.0273621409855038,
+      "maxRadius": 5.208512765722074,
+      "framingRadius": 5.304524531917398,
+      "maxTravel": 5.676762651799632,
+      "rootError": 0,
+      "segmentError": 1.3461454173580023e-15,
+      "phases": 33,
+      "msPerPoseWithChecks": 42.751894878787866
+    }
+  ],
+  "passed": true
+}

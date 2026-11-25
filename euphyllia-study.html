@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000"><title>Euphyllia form studies · dotmodels</title>
+  <link rel="stylesheet" href="euphyllia-study.css">
+  <link rel="stylesheet" href="protein-presentation.css">
+  <script src="models/studies/euphyllia/catalog.js" defer></script>
+  <script src="scene-lettering.js" defer></script>
+  <script src="protein-presentation.js" defer></script>
+  <script src="coral-motion.js" defer></script>
+  <script src="coral-reveal.js" defer></script>
+  <script src="scene-drift.js" defer></script>
+  <script src="collection-viewer.js" defer></script>
+  <script src="euphyllia-study.js" defer></script>
+</head>
+<body>
+  <header><a href="index.html">dotmodels</a><a href="#all-studies">Compare all eight</a><a href="index.html?species=euphyllia-glabrescens">Current model</a></header>
+  <main>
+    <div class="intro"><p class="eyebrow">FORM & FLOW STUDIES</p><h1>Euphyllia <span>/ Dragon Soul</span></h1><p>Five colony forms. Three single-branch studies with longer, more detailed tentacles.</p></div>
+    <section class="workbench" aria-label="Interactive comparison">
+      <div class="viewer">
+        <div class="selected-heading"><h2 id="study-name">Close forks</h2><p id="study-stats"></p></div>
+        <div class="viewport" id="viewport"><canvas id="scene" tabindex="0" aria-label="Interactive Euphyllia point model"></canvas><div id="annotations" hidden></div><div id="loading" role="status">Preparing the colony…</div><div id="error" role="alert" hidden></div></div>
+        <p id="study-description" class="description"></p>
+        <div class="controls" aria-label="Study controls">
+          <button id="study-reveal">Replay reveal</button><button id="study-complete">Show all</button><button id="study-pause" aria-pressed="false">Pause</button>
+          <button id="study-skeleton" aria-pressed="false">Skeleton</button><button id="study-color" aria-pressed="true">Color</button>
+          <span class="control-divider"></span><button data-camera="perspective" aria-pressed="true">¾ view</button><button data-camera="side" aria-pressed="false">Front</button><button data-camera="top" aria-pressed="false">Top</button>
+        </div>
+        <div class="timeline"><label for="study-phase">Current cycle</label><input id="study-phase" type="range" min="0" max="24" step=".02" value="0"><output id="study-time">0.0 s</output></div>
+        <p class="gesture-hint">Drag to explore · scroll to zoom · Shift + drag to pan</p>
+      </div>
+      <nav id="study-list" aria-label="Choose a variation"></nav>
+    </section>
+    <section id="all-studies" class="overview"><div class="overview-heading"><h2>All eight forms</h2><p>Choose a thumbnail to inspect its movement. Use Skeleton to compare the branch angles.</p></div><div id="contact-grid"></div></section>
+    <footer>Procedural form studies · real indexed surface points · illustrative water motion</footer>
+  </main>
+</body>
+</html>

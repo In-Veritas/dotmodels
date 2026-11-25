@@ -1,0 +1,62 @@
+{
+  "models": [
+    {
+      "id": "euphyllia-study-01",
+      "error": 0,
+      "appError": null,
+      "visible": 16661,
+      "color": 16937
+    },
+    {
+      "id": "euphyllia-study-02",
+      "error": 0,
+      "appError": null,
+      "visible": 17526,
+      "color": 17731
+    },
+    {
+      "id": "euphyllia-study-03",
+      "error": 0,
+      "appError": null,
+      "visible": 16233,
+      "color": 16604
+    },
+    {
+      "id": "euphyllia-study-04",
+      "error": 0,
+      "appError": null,
+      "visible": 14059,
+      "color": 14195
+    },
+    {
+      "id": "euphyllia-study-05",
+      "error": 0,
+      "appError": null,
+      "visible": 17529,
+      "color": 18000
+    },
+    {
+      "id": "euphyllia-study-06",
+      "error": 0,
+      "appError": null,
+      "visible": 14510,
+      "color": 14880
+    },
+    {
+      "id": "euphyllia-study-07",
+      "error": 0,
+      "appError": null,
+      "visible": 16919,
+      "color": 17411
+    },
+    {
+      "id": "euphyllia-study-08",
+      "error": 0,
+      "appError": null,
+      "visible": 22701,
+      "color": 23476
+    }
+  ],
+  "passed": true,
+  "errors": []
+}

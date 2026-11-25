@@ -53,7 +53,7 @@
           "max": 1.8931086905493018
         }
       },
-      "rigAndChecksMs": 87.06441889690723
+      "rigAndChecksMs": 191.3979519587629
     },
     {
       "id": "corallium-rubrum",
@@ -101,7 +101,7 @@
           "max": 0.05589712796669572
         }
       },
-      "rigAndChecksMs": 63.07437422680412
+      "rigAndChecksMs": 55.1799220515464
     }
   ]
 }

@@ -1,0 +1,46 @@
+EUPHYLLIA / DRAGON SOUL — EIGHT FORM STUDIES, 25 NOVEMBER 2026
+
+Open euphyllia-study.html directly in Zen, or over the existing ZeroTier server:
+http://10.147.19.205:8080/euphyllia-study.html
+Linked from both main inspectors. One live WebGL scene, eight selectable forms,
+an overview with actual canvas renders, neutral Skeleton mode, color toggle,
+orbit/zoom, three views, reveal replay and a 24-second motion slider.
+
+Code   Form                     Main branches  Heads  Tentacles   Vertices
+01     Close forks                   3           16      432        70284
+02     Five-branch colony            5           22      584        91784
+03     Larger crowns                 2           13      498        81106
+04     Upright thicket               6           20      492        81610
+05     Full dome                     4           21      654       106090
+06     Single / flowing crown        1            1       64        23588
+07     Single / long veil            1            1       96        44132
+08     Single / living plume         1            1      128        70820
+
+Heads include small lateral buds in colony forms. Main branches exclude the
+short individual corallite stalks. 04 is the narrowest branching study, about
+20–23 degrees from vertical. 03 keeps two larger forks and broadens the crowns.
+06–08 use nominal tentacle lengths 3.9 / 4.75 / 5.6 model units, 44 / 56 / 68
+longitudinal stations and 8 sides. Tissue roots stay attached to the skeleton;
+individual tentacles respond with different phase, flexibility and distal lag.
+All eight use the existing violet/gold/lime Dragon Soul palette and local bloom.
+They are authored visual variations, not measured colony morphology or CFD.
+
+Builder: tools/build_euphyllia_studies.py imports the existing CoralMesh helpers.
+Assets and hashes: models/studies/euphyllia/catalog.{json,js} and eight JS assets.
+Every displayed point is a vertex of the same indexed surface used for occlusion.
+coral-motion.js adds opt-in flexScale/flutterScale/framingPadding, plus speciesId
+support. Defaults preserve the existing two corals. No current main asset was
+regenerated and none of these experiments is in the personal site's random pool.
+
+Reproduce:
+  python3 tools/build_euphyllia_studies.py
+  node tests/check_euphyllia_studies.cjs
+  node tests/check_euphyllia_studies.cjs --browser
+  node tests/check_euphyllia_studies.cjs --zen
+  node tests/check_corals.cjs
+
+Verification: all eight passed 33 phases, fixed skeletons, attached roots,
+inextensible centerlines, bounded surface distortion, closed motion loops and
+camera bounds. Chromium and native Zen 1.24.3b passed real GPU rendering,
+motion, neutral skeleton mode and mobile layout. Existing Euphyllia/Corallium
+passed 97 phases each. Contact sheet and reports: previews/euphyllia-studies/.

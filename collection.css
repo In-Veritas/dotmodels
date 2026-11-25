@@ -29,6 +29,15 @@
 }
 
 #molecular-controls{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+.new-collection .annotation{display:block;width:0;padding:0;font:13px/1.4 PlexMono,monospace;color:var(--annotation-color,#eee);pointer-events:none}
+.new-collection .annotation[hidden]{display:none}
+.new-collection .annotation:before{background:var(--annotation-color,#ffffff70);transform:scaleY(var(--stem-scale,1));transform-origin:bottom;opacity:.65}
+.new-collection .annotation:after{content:'';position:absolute;left:-2px;bottom:-2px;width:4px;height:4px;border-radius:50%;background:currentColor}
+.new-collection .annotation-label{display:inline-grid;position:absolute;top:0;left:0;white-space:nowrap;background:transparent}
+.new-collection .annotation-label:before{content:attr(data-full-text);visibility:hidden;grid-area:1/1}
+.new-collection .annotation-label .typed-text{grid-area:1/1;position:relative;width:max-content}
+.new-collection .annotation-label.typing .typed-text:after{content:'';display:inline-block;width:.45em;height:.9em;background:currentColor;vertical-align:-.06em;margin-left:.12em}
+.study-entry{font:13px/1.7 PlexMono,monospace;margin:24px 0 0;color:#ddd}.study-entry a{text-decoration:underline;text-underline-offset:4px}
 #molecular-controls[hidden]{display:none}
 #molecular-controls .eyebrow{margin-bottom:14px}
 @media(max-width:900px){#molecular-controls{grid-column:1/-1}}

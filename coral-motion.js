@@ -33,7 +33,8 @@
       this.count=this.parameters.length;this.quaternions=new Float64Array(this.count*4);
       for(let i=0;i<this.count;i++)this.quaternions[i*4+3]=1;
       this.seed=part.motionSeed??part.phase??0;this.delay=.06+.42*hash(this.seed+.73);
-      this.flexibility=.78+.42*hash(this.seed+3.47);
+      this.flexibility=(.78+.42*hash(this.seed+3.47))*(model.motion?.flexScale??1);
+      this.flutterScale=model.motion?.flutterScale??1;
       this.category=part.category;this.axis=part.axis||[0,1,0];
       const end=this.rest.length-3;
       this.direction=normalize([this.rest[end]-this.rest[0],this.rest[end+1]-this.rest[1],this.rest[end+2]-this.rest[2]]);
@@ -89,7 +90,7 @@
         // Distal response lags the base. Every arm has its own compliance,
         // phase and small flutter in addition to the coherent bulk current.
         const delayed=phase-(torch?.22:.12)*s;
-        const flutter=(torch?.13:pinnule?.22:.17)*s*s*(Math.sin((pinnule?13:9)*delayed+this.seed-1.9*s)
+        const flutter=this.flutterScale*(torch?.13:pinnule?.22:.17)*s*s*(Math.sin((pinnule?13:9)*delayed+this.seed-1.9*s)
           +.42*Math.sin((pinnule?19:14)*delayed+this.seed*.73-2.7*s));
         const curl=body?0:(torch?.10:.26)*rootWeight*Math.sin(4*delayed+this.seed+.6)
           +(torch?0:.11)*rootWeight*Math.sin(7*delayed+this.seed*.53);
@@ -128,10 +129,10 @@
     constructor(model){
       this.model=model;this.positions=new Float32Array(model.positions);this.normals=new Float32Array(model.normals);
       this.parts=model.parts;this.motion=model.motion||{};this.config={kind:'coral',period:PERIOD};this.time=NaN;
-      this.torch=model.id==='euphyllia-glabrescens';this.spines=[];this.spinesByName=new Map();
+      this.torch=model.id==='euphyllia-glabrescens'||model.speciesId==='euphyllia-glabrescens';this.spines=[];this.spinesByName=new Map();
       let maxRadius=0;
       for(let k=0;k<model.positions.length;k+=3)maxRadius=Math.max(maxRadius,Math.hypot(model.positions[k],model.positions[k+1],model.positions[k+2]));
-      this.framingRadius=maxRadius+(this.torch?.55:.22);
+      this.framingRadius=maxRadius+(model.motion?.framingPadding??(this.torch?.55:.22));
       for(const part of this.parts){
         if(part.category==='skeleton'||this.torch&&part.category!=='tentacle')continue;
         const spine=new Spine(part,model,this.torch);

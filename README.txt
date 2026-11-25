@@ -1,9 +1,11 @@
-DOTMODELS — REVISION 25
+DOTMODELS — REVISION 27
 ======================
 Open index.html in Zen Browser: all seventeen models share one inspector.
 collection.html opens the same library. Both work directly from disk.
 A six-second wave reveals each model while it moves, with temporary edges
-and up to four anatomical or molecular labels. Scientific and common names
+and up to four anatomical or molecular labels. Animals finish rendering first,
+then show one anatomical label at a time: typing, a reading pause, erasure and
+a slow fade. Hover repeats the sequence; dragging hides it. Scientific and common names
 appear after the wave. Swimming animals are white/gray on black. After the reveal, proteins gradually gain
 component colors, followed by paired animated labels. Corals gain their own
 pigments by a slower local bloom along branches and tentacles.
@@ -13,6 +15,16 @@ cycle selects a phase and shows the full model. Show all completes the wave.
 Pike keeps steady cruise with a brief forward feeding burst every 15.5 seconds; the first attack starts after 8.2 seconds. The Darwin clownfish pair exchanges
 places with short independent bursts. Anatomical labels can be hidden.
 collection-render.html?species=<id> shows any model without the inspector.
+
+EUPHYLLIA COMPARISON
+Open euphyllia-study.html for eight live Dragon Soul form studies.
+01–05 compare branching angles, colony density and larger heads; 06–08 have
+a single branch/head with 64, 96 and 128 longer, more detailed tentacles.
+Select Skeleton to compare the branches, or inspect color and motion from
+three views. Drag/zoom and a 24-second phase slider are available.
+These studies are separate choices; the current Home model stays unchanged.
+ZeroTier: http://10.147.19.205:8080/euphyllia-study.html
+Reproduction, measurements and checks: docs/euphyllia-studies.txt.
 
 whales.html preserves the static viewer for the original three whales.
 render.html and cover.html preserve their standalone scene and cover exports.

@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 25 de novembro de 2026. **Revisão 26: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
+Atualizado em 25 de novembro de 2026. **Revisão 27: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
 
 
 ## Projeto e objetivo
@@ -912,3 +912,42 @@ cores. Tags do site entram/escrevem/apagam mais devagar; proteínas e corais
 usam a cor da parte apontada. Helpers de tags do inspetor ficam preservados.
 Blog Torch atualizado; capas/vídeo LinkedIn arquivados permanecem intactos.
 Consultar Agents.MD e docs/site-r21.txt em /home/veritas/in-veritas.
+
+
+## Estudos de Euphyllia e tags sequenciais — revisão 27 / site 22
+
+25/11/2026. euphyllia-study.html oferece cinco colônias alternativas e três
+estudos de ramo/cabeça únicos. 01–05: 3/5/2/6/4 ramos principais e
+16/22/13/20/21 cabeças; 06–08: 64/96/128 tentáculos longos com maior
+definição e resposta individual à corrente. Escolhas, medidas e reprodução
+em docs/euphyllia-studies.txt; catálogo em models/studies/euphyllia/.
+
+O modo Skeleton oculta tentáculos/discos/bocas e deixa o esqueleto neutro
+para comparar ângulos. Há três vistas, slider de 24 s, replay e galeria de
+miniaturas renderizadas das malhas reais. Carrega por file://, sem servidor
+ou dependências novas. Link em index.html e collection.html. ZeroTier:
+http://10.147.19.205:8080/euphyllia-study.html
+
+A Euphyllia r5 atual continua no catálogo principal e no site. As oito
+variantes são opções para avaliação, sem substituir o modelo nem entrar na
+pool de 17. Não regenerar os assets atuais para testar estas variações.
+coral-motion.js adiciona flexScale/flutterScale/framingPadding opt-in e
+especiesId para classificar os estudos; os defaults dos corais atuais são
+iguais. Builder separado tools/build_euphyllia_studies.py.
+
+Novo anatomy-overlay.js, idêntico ao helper do site 22: animais e corais
+terminam a onda inteira antes das tags. A sequência automática mostra uma
+única tag por vez, escreve, segura 2,6 s, apaga e desvanece; pausa de 0,5 s
+entre tags. Depois dos quatro marcos, encerra. Hover repete a sequência;
+sair apaga suavemente, drag oculta. Hastes acompanham o vértice real; texto
+fica dentro da tela e evita marca/nav no site. Corais mantêm cores locais.
+Reativar o checkbox dos marcos reinicia o tour. Proteínas preservam os pares
+de tags do seu próprio helper. Visualizadores históricos não mudam.
+
+Verificação: oito estudos em 33 fases (raízes, esqueleto, distorção, loop e
+framing); corais atuais em 97 fases. Chromium e Zen 1.24.3b passaram os oito
+estudos e mobile. Chromium passou as sequências dos 12 animais/corais nos
+dois renderers, incluindo fade/hover/pike mobile; Zen passou os 17 modelos
+nos dois. Previews em euphyllia-studies/ e animal-tags-r27/; site em r22/.
+O teste local das tags é tests/check_animal_tags.cjs. Docs do site explicam
+a instalação local. Assets, cores e fontes do site preservados.

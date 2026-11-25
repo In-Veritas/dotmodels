@@ -5,19 +5,21 @@
   const canvas = $("scene");
   const hasControls = Boolean($("replay"));
   const composition = window.DOTMODELS_COMPOSITION;
-  const swimStudy = Boolean(window.DotmodelsNewMotion);
+  const study = window.DOTMODELS_STUDY;
+  const swimStudy = Boolean(window.DotmodelsNewMotion || study);
   const whales = ["blue","right","humpback"];
-  const species = [...whales,"vaquita","orca","emperor-family","pike","clownfish-darwin-pair","insulin","human-myoglobin","whale-myoglobin","rvfv-nucleoprotein","hantaan-gn","whale-shark","euphyllia-glabrescens","corallium-rubrum","pumping-xenia"];
+  const species = study?study.models.map(m=>m.id):[...whales,"vaquita","orca","emperor-family","pike","clownfish-darwin-pair","insulin","human-myoglobin","whale-myoglobin","rvfv-nucleoprotein","hantaan-gn","whale-shark","euphyllia-glabrescens","corallium-rubrum","pumping-xenia"];
   const molecularModel = model => model?.id==='insulin' || model?.motion?.kind==='protein';
   const REVEAL_DELAY = .18, REVEAL_TAIL = 1.0, POINT_FADE = .50;
   const CREST_IN = .20, CREST_HOLD = .28, CREST_END = .80;
   const TYPE_INTERVAL = .055;
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: true, preserveDrawingBuffer: true });
   const state = { model: null, level: "spaced-2", pendingId: "blue", yaw: -.34, pitch: .38, zoom: 1, pan: [0, 0, 0], view: "perspective", size: 2.2, opacity: .90, network: false, faces: false, landmarks: true, xray: false, frames: 0,
-    reveal: { elapsed: 0, duration: 6, running: false, paused: false, letteringElapsed:0, letteringDuration:0, componentElapsed:0 },
+    reveal: { elapsed: 0, duration: 6, running: false, paused: false, letteringElapsed:0, letteringDuration:0, componentElapsed:0, settledElapsed:0 },
     molecular: { sidechain:true, water:true, ion:true, cofactor:true, ligand:true },
     swim: { fluctuations:true, enabled: swimStudy, playing: !matchMedia("(prefers-reduced-motion: reduce)").matches, elapsed: 0, speed: 1 } };
   state.landmarks = hasControls;
+  if(study)Object.assign(state.molecular,{tentacle:true,polyp:true,mouth:true});
   if (composition) { state.size = composition.pointSize; state.opacity = 1; state.landmarks = false; }
   const api = window.dotmodels = { state, select, setView, render, replay, finishReveal, error: null, swim: null, setSwimPlaying, setSwimPhase, setMotionVariant, setMolecularLayer, setMolecularFluctuations };
   const fail = (message) => { api.error = message; $("loading").hidden = true; $("error").hidden = false; $("error").textContent = message; };
@@ -151,6 +153,7 @@
   const drift=api.drift=new window.DotmodelsDrift(gl);
   const presentation=api.presentation=new window.DotmodelsProteinPresentation(canvas);
   const coral=api.coral=new window.DotmodelsCoralReveal();
+  const anatomy=api.anatomy=window.DotmodelsAnatomy&&hasControls?new window.DotmodelsAnatomy(canvas,$('annotations'),render):null;
   let geometry = null, requestSerial = 0, queued = false, lastMatrix = null, lastTick = null, lastSwimTick = null;
   const cache = new Map(), pending = new Map();
   function decode(str, Type) {
@@ -158,7 +161,7 @@
     for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
     return new Type(bytes.buffer);
   }
-  function assetBase(id, level) { return whales.includes(id)?`models/variants/${level}/${id}`:`models/experiments/${id}/${id}`; }
+  function assetBase(id, level) { return study?study.models.find(m=>m.id===id).asset:whales.includes(id)?`models/variants/${level}/${id}`:`models/experiments/${id}/${id}`; }
   function load(id, level) {
     const key = `${id}:${level}`;
     if (cache.has(key)) return Promise.resolve(cache.get(key));
@@ -437,13 +440,14 @@
     requestAnimationFrame((time) => {
       queued = false;
       const reveal = state.reveal;
-      const revealing=(reveal.running || reveal.letteringElapsed<reveal.letteringDuration || (presentation.model||coral.model)&&state.swim.playing) && !reveal.paused && !document.hidden;
+      const revealing=(reveal.running || reveal.letteringElapsed<reveal.letteringDuration || state.swim.playing) && !reveal.paused && !document.hidden;
       if (revealing) {
         const delta=lastTick===null?0:Math.max(0,(time-lastTick)/1000),remaining=Math.max(0,reveal.duration-reveal.elapsed);
         if(reveal.running)reveal.elapsed=Math.min(reveal.duration,reveal.elapsed+delta);
         if(reveal.elapsed>=reveal.duration){
           reveal.letteringElapsed=Math.min(reveal.letteringDuration,reveal.letteringElapsed+Math.max(0,delta-remaining));
           if((presentation.model||coral.model)&&state.swim.playing)reveal.componentElapsed+=Math.max(0,delta-remaining);
+          if(state.swim.playing)reveal.settledElapsed+=Math.max(0,delta-remaining);
         }
         lastTick = time;
         if (reveal.elapsed >= reveal.duration) reveal.running = false;
@@ -453,7 +457,7 @@
         lastSwimTick = time;
       } else lastSwimTick = null;
       draw(); updateRevealControls(); updateSwimControls();
-      if (!document.hidden && (revealing || (swimStudy && state.swim.enabled && state.swim.playing))) render();
+      if (!document.hidden && (revealing || anatomy?.needsFrame || (swimStudy && state.swim.enabled && state.swim.playing))) render();
     });
   }
   function replay() {
@@ -482,7 +486,8 @@
     }));
     gl.bindBuffer(gl.ARRAY_BUFFER,geometry.births); gl.bufferData(gl.ARRAY_BUFFER,births,gl.DYNAMIC_DRAW);
     state.model.landmarks.forEach(mark => { mark.revealAt = REVEAL_DELAY + births[mark.vertex]*(state.reveal.duration-REVEAL_TAIL); });
-    state.reveal.componentElapsed=0;
+    state.reveal.componentElapsed=0;state.reveal.settledElapsed=0;
+    anatomy?.reset(state.model,!matchMedia('(prefers-reduced-motion: reduce)').matches);
     state.reveal.elapsed = 0; state.reveal.running = true; state.reveal.paused = false; lastTick = null;
     state.reveal.letteringElapsed=0;
     state.reveal.letteringDuration=.15+(state.model.scientificName.length+(state.model.subtitle||state.model.name).length)*TYPE_INTERVAL+.20;
@@ -567,6 +572,13 @@
     if(presentation.model){
       $('annotations').hidden=true;
       presentation.draw(api.swim?api.swim.positions:state.model.positions,lastMatrix,area,state.reveal.componentElapsed,{enabled:!hasControls||state.landmarks,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,visibility:geometry.visible});
+    }else if(anatomy){
+      $('annotations').hidden=!state.landmarks;
+      if(state.landmarks)anatomy.update(api.swim?api.swim.positions:state.model.positions,lastMatrix,area,state.reveal,matchMedia('(prefers-reduced-motion: reduce)').matches,coral.model?{colorAt:vertex=>{
+        const color=Array.from(coral.colors.subarray(vertex*3,vertex*3+3)),peak=Math.max(...color,.001),mix=coral.mixAt(vertex,state.reveal.componentElapsed);
+        return color.map(v=>Math.round(255*(1-mix+mix*v*Math.max(1,.72/peak))));
+      }}:{});
+      else anatomy.dismiss();
     }else placeAnnotations(area.width, area.height);
   }
   function placeAnnotations(width, height) {
@@ -713,6 +725,10 @@
     for (const id of ["size","opacity"]) $(id).addEventListener("input",()=> { state[id]=Number($(id).value); $(id+"-value").value=id==="size"?state[id].toFixed(2):Math.round(state[id]*100)+"%"; render(); });
     for (const id of ["network","faces","landmarks","xray"]) $(id).addEventListener("change",()=> {
       state[id]=$(id).checked;
+      if(id==='landmarks'&&state.landmarks&&anatomy&&!presentation.model){
+        anatomy.reset(state.model,!matchMedia('(prefers-reduced-motion: reduce)').matches);
+        state.reveal.settledElapsed=0;
+      }
       if (state[id] && id === "faces") { state.xray=false; $("xray").checked=false; }
       if (state[id] && id === "xray") { state.faces=false; $("faces").checked=false; }
       render();
@@ -730,6 +746,6 @@
   window.addEventListener("resize",render);
   const initial = new URLSearchParams(location.search);
   if(["emperor-juvenile","emperor-adult"].includes(initial.get("species")))initial.set("species","emperor-family");
-  const initialSpecies = species.includes(initial.get("species")) ? initial.get("species") : "blue";
+  const initialSpecies = species.includes(initial.get("species")) ? initial.get("species") : species[0];
   api.ready=document.fonts.load('24px PlexMono').then(()=>select(initialSpecies)).then(()=>{if(initial.has('motion'))setMotionVariant(initial.get('motion'));});
 })();

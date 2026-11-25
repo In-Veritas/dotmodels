@@ -116,6 +116,8 @@ const pixelProbe = `(() => {
       const b=await evaluate('Array.from(dotmodels.swim.positions)');assert.notDeepEqual(a,b);
       await screenshot('zen-'+id+'-down.png');
       assert.equal(await evaluate('dotmodels.state.landmarks'),true);
+      await evaluate('(dotmodels.state.reveal.settledElapsed=2.5,dotmodels.render(),true)');await settle();
+      if(await evaluate('Boolean(dotmodels.anatomy&&!dotmodels.presentation.model)'))assert.equal(await evaluate('dotmodels.anatomy.visible.length'),1);
       assert.ok(await evaluate('(dotmodels.presentation?.model ? dotmodels.presentation.frame.labels.length : document.querySelectorAll("#annotations .annotation:not([hidden])").length)')>0,'Anatomical or molecular tags appear');
       if(id==='emperor-family'){
         assert.deepEqual(await evaluate('dotmodels.state.model.landmarks.map(m=>m.name).sort()'),['Adult','Adult stripes','Juvenile','Juvenile white circles']);

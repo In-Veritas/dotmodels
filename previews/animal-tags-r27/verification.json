@@ -1,0 +1,141 @@
+{
+  "models": {
+    "blue": {
+      "tags": [
+        "Rostrum",
+        "Blowholes",
+        "Thorax",
+        "Caudal peduncle"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    },
+    "right": {
+      "tags": [
+        "Rostrum",
+        "Blowholes",
+        "Thorax",
+        "Caudal peduncle"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    },
+    "humpback": {
+      "tags": [
+        "Rostrum",
+        "Blowholes",
+        "Thorax",
+        "Caudal peduncle"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    },
+    "vaquita": {
+      "tags": [
+        "Eye and dark facial patch",
+        "Pectoral flipper",
+        "Dorsal fin",
+        "Caudal peduncle"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    },
+    "orca": {
+      "tags": [
+        "Eye",
+        "Pectoral flipper",
+        "Dorsal fin",
+        "Caudal peduncle"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    },
+    "emperor-family": {
+      "tags": [
+        "Juvenile",
+        "Adult",
+        "Juvenile white circles",
+        "Adult stripes"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    },
+    "pike": {
+      "tags": [
+        "Eye",
+        "Upper jaw",
+        "Operculum",
+        "Caudal fin"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    },
+    "clownfish-darwin-pair": {
+      "tags": [
+        "Spinous dorsal fin",
+        "Pectoral fin",
+        "White body bar",
+        "Rounded caudal fin"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    },
+    "whale-shark": {
+      "tags": [
+        "First dorsal fin",
+        "Terminal filtering mouth",
+        "Five gill slits",
+        "Heterocercal tail"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    },
+    "euphyllia-glabrescens": {
+      "tags": [
+        "Rounded fluorescent tips",
+        "Flexible tentacles",
+        "Developing lateral polyp",
+        "Compact stony skeleton"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    },
+    "corallium-rubrum": {
+      "tags": [
+        "Rigid red axis",
+        "Retractile white polyps",
+        "Eight pinnate tentacles",
+        "Central polyp mouth"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    },
+    "pumping-xenia": {
+      "tags": [
+        "Central oral disc",
+        "Feather-like pinnules",
+        "Eight pulsing tentacles",
+        "Attached soft colony"
+      ],
+      "noLabelsDuringWave": true,
+      "oneAtATime": true,
+      "fadeOut": true
+    }
+  },
+  "passed": true,
+  "hoverErases": true,
+  "mobile": true,
+  "reducedMotion": true,
+  "errors": []
+}

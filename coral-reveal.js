@@ -6,7 +6,7 @@ window.DotmodelsCoralReveal = class {
   static duration=8.6;
   constructor(){this.model=null;}
   reset(model){
-    this.model=model?.motion?.kind==='coral'?model:null;
+    this.model=['coral','xenia'].includes(model?.motion?.kind)?model:null;
     this.colors=this.model?new Float32Array(model.colors):new Float32Array(model.pointCount*3).fill(1);
     this.order=new Float32Array(model.pointCount);
     if(!this.model)return;

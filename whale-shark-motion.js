@@ -11,8 +11,8 @@
    this.positions=new Float32Array(model.positions);this.normals=new Float32Array(model.normals);
    this.feeding=this.motion.feeding||null;this.closedDeltas=new Float32Array(model.positions.length);
    if(this.feeding)for(let i=0,d=this.feeding.closedDeltas;i<d.length;i+=4){const k=d[i]*3;this.closedDeltas[k]=d[i+1];this.closedDeltas[k+1]=d[i+2];this.closedDeltas[k+2]=d[i+3];}
-   this.parts=model.parts;this.vertexPart=new Int16Array(model.positions.length/3);
-   this.parts.forEach((p,j)=>this.vertexPart.fill(j,p.start,p.start+p.count));
+   this.parts=model.parts;this.vertexPart=new Int16Array(model.positions.length/3);this.finSpan=new Float32Array(model.positions.length/3);
+   this.parts.forEach((p,j)=>{this.vertexPart.fill(j,p.start,p.start+p.count);if(p.spanParameters)this.finSpan.set(p.spanParameters,p.start);});
    this.start=this.motion.bendStart??-1.45;this.tail=this.motion.tailPivot||[3.48,0,0];
    this.samples=192;this.curveX=new Float64Array(193);this.curveZ=new Float64Array(193);this.angle=new Float64Array(193);
    this.lastTime=NaN;this.variants=[{id:'cruise',label:'Cruising and filter feeding'}];this.variant='cruise';
@@ -38,8 +38,8 @@
     const k=i*3,part=this.parts[this.vertexPart[i]];let x=src[k]+this.closedDeltas[k]*closed,y=src[k+1]+this.closedDeltas[k+1]*closed,z=src[k+2]+this.closedDeltas[k+2]*closed;
     const paired=part.name.startsWith('pectoral_')||part.name.startsWith('pelvic_');
     if(paired){
-     const pectoral=part.name.startsWith('pectoral'),root=part.pivot,side=z<0?-1:1,span=pectoral?1.70:.70;
-     const w=smooth((Math.abs(z)-Math.abs(root[2]))/span),lag=pectoral?0:.55;
+     const pectoral=part.name.startsWith('pectoral'),root=part.pivot,side=z<0?-1:1;
+     const w=smooth((this.finSpan[i]-.14)/.86),lag=pectoral?0:.55;
      // The bases stay seated in the body; distal membrane and trailing span
      // follow the water with a small phase delay, not a rigid hinged flap.
      const trim=.055*Math.sin(phase+.4-lag)+.030*Math.sin(stroke-.45-.55*w-lag)
@@ -49,15 +49,23 @@
      const c=Math.cos(a),s=Math.sin(a),dy=y-root[1],dz=z-root[2];y=root[1]+dy*c-dz*s;z=root[2]+dy*s+dz*c;
      y+=w*w*(pectoral?1:.4)*(.008+.012*water.load)*Math.sin(stroke-1.35*w+side*.18-lag);
     }
-    // Median fins follow a single local frame; they do not shear from tip to
-    // insertion. The complete tail follows the peduncle's terminal tangent.
-    const tail=part.name.startsWith('caudal'),median=['dorsal','second_dorsal','anal'].includes(part.name);
-    const at=tail?this.tail[0]:median?part.pivot[0]:x;
+    // Every embedded root uses exactly the surrounding body's bending map.
+    // Distal median fins blend into the approved local rigid frame; only the
+    // narrow basal transition conforms to the changing dorsal/ventral skin.
+    const median=['dorsal','second_dorsal','anal'].includes(part.name),sourceX=x,sourceZ=z,at=x;
     if(at>this.start){
      const sample=clamp((at-this.start)/ds,0,N),j=Math.min(N-1,Math.floor(sample)),f=sample-j;
      const angle=this.angle[j]+(this.angle[j+1]-this.angle[j])*f,c=Math.cos(angle),s=Math.sin(angle);
      const cx=this.curveX[j]+(this.curveX[j+1]-this.curveX[j])*f,cz=this.curveZ[j]+(this.curveZ[j+1]-this.curveZ[j])*f;
-     const dx=(tail||median)?x-at:Math.max(0,x-this.tail[0]);x=cx+dx*c-z*s;z=cz+dx*s+z*c;
+     const dx=Math.max(0,x-this.tail[0]);x=cx+dx*c-z*s;z=cz+dx*s+z*c;
+    }
+    if(median){
+     const weight=smooth((this.finSpan[i]-.14)/.40),pivot=part.pivot[0];
+     const sample=clamp((pivot-this.start)/ds,0,N),j=Math.min(N-1,Math.floor(sample)),f=sample-j;
+     const angle=this.angle[j]+(this.angle[j+1]-this.angle[j])*f,c=Math.cos(angle),s=Math.sin(angle);
+     const cx=this.curveX[j]+(this.curveX[j+1]-this.curveX[j])*f,cz=this.curveZ[j]+(this.curveZ[j+1]-this.curveZ[j])*f;
+     const dx=sourceX-pivot,rigidX=cx+dx*c-sourceZ*s,rigidZ=cz+dx*s+sourceZ*c;
+     x+=(rigidX-x)*weight;z+=(rigidZ-z)*weight;
     }
     const xx=x*cy-z*sy,zz=x*sy+z*cy;
     const yy=y*cr-zz*sr;

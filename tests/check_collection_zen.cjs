@@ -76,7 +76,7 @@ const pixelProbe = `(() => {
       jobs.set(id, { resolve, reject, timer }); ws.send(JSON.stringify({ id, method, params }));
     });
     const session = await send('session.new', { capabilities: { alwaysMatch: {} } });
-    console.log(`Testing ${session.capabilities.browserName} ${session.capabilities.browserVersion}, native WebGL, file://`);
+    console.log(`Testing ${session.capabilities.browserName} ${session.capabilities.browserVersion}, native WebGL, ${argument('url') || 'file://'} public entry`);
     await send('session.subscribe', { events: ['log.entryAdded'] });
     ({ context } = await send('browsingContext.create', { type: 'tab' }));
     await send('browsingContext.setViewport', { context, viewport: { width: 1600, height: 1000 }, devicePixelRatio: 1 });
@@ -97,10 +97,10 @@ const pixelProbe = `(() => {
       assert.ok(stats.visible > 100, `Blank model despite no WebGL error: ${JSON.stringify(stats)}`);
       return stats.visible;
     };
-    await send('browsingContext.navigate', { context, url: pathToFileURL(path.join(root, 'index.html')).href, wait: 'complete' });
+    await send('browsingContext.navigate', { context, url: argument('url') || pathToFileURL(path.join(root, 'index.html')).href, wait: 'complete' });
     for (let i=0;i<50;i++) { if(await evaluate('Boolean(window.dotmodels?.state.model && window.dotmodels.state.frames)'))break; await sleep(100); }
     const results={browser:session.capabilities.browserName,version:session.capabilities.browserVersion,models:{}};
-    for (const id of (argument('models')?.split(',') || ['blue','right','humpback','vaquita','orca','emperor-family','pike','clownfish-darwin-pair','insulin','human-myoglobin','whale-myoglobin','rvfv-nucleoprotein','hantaan-gn','whale-shark','euphyllia-glabrescens','corallium-rubrum'])) {
+    for (const id of (argument('models')?.split(',') || ['blue','right','humpback','vaquita','orca','emperor-family','pike','clownfish-darwin-pair','insulin','human-myoglobin','whale-myoglobin','rvfv-nucleoprotein','hantaan-gn','whale-shark','euphyllia-glabrescens','corallium-rubrum','pumping-xenia'])) {
       await evaluate(`(async()=>{await dotmodels.select(${JSON.stringify(id)});dotmodels.setView('perspective');return true;})()`);
       assert.ok(await evaluate('dotmodels.state.reveal.elapsed<6 && dotmodels.state.swim.playing'));
       assert.ok(await evaluate('dotmodels.state.model.landmarks.length<=4'));
@@ -128,12 +128,12 @@ const pixelProbe = `(() => {
         await evaluate(`(()=>{const input=document.getElementById('motion-variant');input.value='sequence';input.dispatchEvent(new Event('change'));dotmodels.setSwimPlaying(false);return true;})()`);
         assert.equal(await evaluate('dotmodels.swim.variant'),'sequence');
         const phases=[];
-        for(const phase of [.23,.42,.445,.475,.85]){
+        for(const phase of [.23,.515,.555,.60,.85]){
           await evaluate('(dotmodels.setSwimPhase('+phase+'),true)');await settle();await visible();
           const probe=await evaluate(pixelProbe);assert.ok(probe.minX>1&&probe.minY>1,'Darting remains inside the fixed camera');
           phases.push(probe);
         }
-        await evaluate('(dotmodels.setSwimPhase(.445),true)');await settle();await screenshot('zen-pike-darting.png');
+        await evaluate('(dotmodels.setSwimPhase(.555),true)');await settle();await screenshot('zen-pike-darting.png');
         assert.ok(await evaluate('document.getElementById("open-render").href.includes("motion=sequence")'));
         await evaluate('(dotmodels.setMotionVariant("cruise"),true)');
         results.darting=phases;

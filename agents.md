@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 25 de novembro de 2026. **Revisão 24: dezesseis modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e dois corais. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. As três malhas originais 02 · Médio continuam preservadas.
+Atualizado em 25 de novembro de 2026. **Revisão 25: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
 
 
 ## Projeto e objetivo
@@ -14,7 +14,7 @@ Atualizado em 25 de novembro de 2026. **Revisão 24: dezesseis modelos no visual
 ## Decisões aprovadas pelo usuário
 
 1. **Cada ponto é um vértice da superfície.** Os triângulos, as arestas, as normais e a ocultação usam os mesmos vértices do nível selecionado. Não usar partículas decorativas sobre uma superfície mais densa escondida.
-2. Manter somente **02 · Médio (`spaced-2`)** para as três espécies. As versões 02.5 e 03 foram retiradas em 19/10 a pedido do usuário, junto com suas prévias. A coleção original densa também não deve ser restaurada. Os 12 arquivos JS/JSON/PLY/GLB do nível 02 foram preservados byte a byte.
+2. Manter somente **02 · Médio (`spaced-2`)** para as três espécies. As versões 02.5 e 03 foram retiradas em 19/10 a pedido do usuário, junto com suas prévias. A coleção original densa também não deve ser restaurada. Os 12 arquivos JS/JSON/PLY/GLB foram preservados nessa remoção; na revisão 25, o usuário autorizou refinar apenas a azul, conforme registro ao final.
 3. Evitar mudanças abruptas de densidade que criem divisões claras entre cabeça e tronco ou pontos amontoados nas pontas.
 4. Priorizar anatomia observada em fotografias e referências: contornos naturais, pontas arredondadas, diferenças entre as espécies e nadadeiras com espessura e curvatura.
 5. **Nas três baleias originais, cada olho é apenas um ponto**, um pouco maior e ligeiramente mais brilhante. Não voltar aos anéis de pálpebra, grupos de pontos ou olhos esculpidos. No visualizador atual: tamanho 1.65 vezes o comum, cor local multiplicada por 1.22 com limite 0.90; metadados `lid: []` e `style: 'single-point'`.
@@ -31,7 +31,7 @@ Atualizado em 25 de novembro de 2026. **Revisão 24: dezesseis modelos no visual
 
 | Pasta | Passo-alvo na geometria normalizada |
 | --- | --- |
-| `spaced-2` | 0.1250 |
+| `spaced-2` | 0.1000 azul; 0.1250 franca/jubarte |
 
 O catálogo original de baleias tem três malhas, uma por espécie; a biblioteca principal inclui também os experimentos listados na revisão 18. Os passos são distâncias na geometria, não pixels; projeção, curvatura e zoom alteram a distância aparente na tela. Os exports usam comprimentos de referência de 27 m para a azul, 16 m para a franca e 15 m para a jubarte. São interpretações artísticas de referências, não digitalizações ou medidas certificadas de indivíduos.
 
@@ -790,3 +790,88 @@ foram repetidas; interface, navegação, proteínas e demais modelos intactos.
 
 Bases: dotmodels b79a994 / site d40907f. Stage /tmp/in-veritas-revision18,
 backup /tmp/in-veritas-before-r18. Instalação local; sem publicação externa.
+
+
+## Coleção ampliada e anatomia — revisão 25 / site 19
+
+25/11/2026. Dezessete entradas, com Xenia umbellata: 25 coroas em cinco
+ramos, 41.910 pontos e oito tentáculos pinnados por pólipo. Ciclo de 36 s,
+fases individuais, reabertura lenta e corrente secundária suave. Rosa/lilás
+clareado em 9%. Pesquisa e vídeo observado: docs/xenia-motion.txt.
+
+Euphyllia Dragon Soul: grupos próximos de 7 + 5 adultos, mais um broto
+lateral, 326 tentáculos e 52.124 pontos. Esqueleto basal 1,65× e bifurcação
+1,70× mais espessos; bases variam em raio e altura. Corallium foi restaurado
+exatamente à versão 24 menor: 18 ramos, 29 pólipos e 30.258 pontos. Não
+restaurar a expansão rejeitada de 36 ramos. Mantidos quatro marcos e
+pigmentação gradual local, distinta do efeito das proteínas.
+
+Azul: refinamento explicitamente autorizado da malha 02 · Médio, com as
+mesmas funções anatômicas e passo 0,100 em vez de 0,125. Agora são 3.546
+vértices, sem aumentar sprites ou olhos. Home scale 1,16; ciclo de 5,3 s
+com cauda e peitorais mais expressivas e cabeça estável. Os oito arquivos
+de geometria e as 121 poses comparadas da franca/jubarte ficaram idênticos.
+Esta autorização substitui a antiga preservação byte a byte apenas para a
+azul. 241 poses, topologia e exports verificados; docs/blue-refinement.txt.
+
+Tubarão-baleia: câmera quase lateral (yaw −0,52; pitch 0,16), área do modelo
+7,5% da altura da tela mais acima no site. Correção das nadadeiras soltas:
+raízes curvas entram no corpo, acompanham sua deformação e só as regiões
+distais flexionam independentemente. 7.702 pontos; corpo, cavidade, manchas
+e alimentação preservados. Teste contra os triângulos reais verifica todas
+as nove inserções no repouso e em 121 fases. Não são ligações desenhadas
+sobre um espaço vazio. Docs/whale-shark.txt explica as referências e limites.
+
+Lúcio: ciclo de 15,5 s, primeiro avanço em 8,25 s, após onda e nome.
+Cruzeiro contínuo e captura aprovados preservados. Vaquita: contraste maior
+em cinzas, sem alterar geometria, olhos ou tamanhos dos pontos.
+
+Proteínas: nomes principais sem IDs. meta.subtitle contém UniProt e PDB
+(e variante K45R/C110A quando aplicável). Os dois renderers usam
+subtitle || name e a mesma duração de digitação. Subtítulo clicável aponta
+à estrutura PDB usada, sem terceira linha duplicada. Geometria molecular
+intacta; builders reproduzem os novos metadados. Galeria também usa subtítulos.
+
+Home e Next usam createPool com Fisher–Yates, uma aparição por modelo em
+cada rodada, sem repetição na virada. Voltar Home ou clicar Home ativo
+reinicia onda/movimento/nomes com outro modelo, sem repetir a introdução
+Gabriel Vérité/In:Veritas. Etc explícito e query species continuam válidos.
+O mar permanece o mesmo ao navegar entre as páginas internas.
+
+DotmodelsDrift(gl, {fullViewport:true}) cria no site um volume de água com
+16 trilhas escalonadas, profundidades, tamanhos e velocidades variadas por
+toda a tela, inclusive com proteínas. Usa hoverTime e aparece durante a
+onda; respeita pausa e reduced motion. Partículas distantes são ocultadas
+pelo mesmo depth buffer do modelo. O inspetor conserva cinco trilhas pelo
+modo padrão. Não restringir a água da Home a animais ou ao espaço do render.
+
+Capas: exports/linkedin-collection/index.html no repositório dotmodels.
+São 17 individuais e quatro composições, cada uma em 1584 × 396 e 3168 × 792,
+renderizadas diretamente das malhas animadas, com espaço para a foto do
+perfil. Sem texto embutido. Manifesto e 24 snapshots preservam as fontes e
+hashes usados; teste offline verifica os 42 PNGs. Reprodução por
+node tools/export_linkedin_collection.cjs no dotmodels. Exports e post/vídeo
+de proteína anteriores permanecem separados e preservados.
+
+Chromium --home-r19-only passou duas rodadas reais de Next, Home, reload,
+Etc, câmeras, cores, pulsação, subtítulos, água na tela inteira, mobile e
+reduced motion nos dois renderers. Pool: 100 seeds × seis rodadas. Links
+reais e teclado também verificados. Catálogo confere 17 assets e hashes.
+Após os últimos assets, --shark-attachments-only passou as duas páginas,
+com boca fechada/aberta/recuperação e vistas de superfície lateral/superior.
+Relatórios do site: previews/r19 e previews/verification-catalog.json.
+Relatórios numéricos: previews/{blue-refinement,corals,xenia,whale-shark}
+no dotmodels. As suítes históricas check-site/check-theme não foram repetidas.
+
+ZeroTier: http://10.147.19.205:8081/ para o site; porta 8080 para Dotmodels
+e galeria de capas. Também funciona em 172.22.140.16 nas mesmas portas.
+Serviço transitório dotmodels-zerotier.service, sem exposição WAN. Reinício
+e limitações em docs/zerotier-serving.txt. Abertura file:// preservada.
+
+Validação final: Zen 1.24.3b passou as 17 entradas do site por file:// e
+as 17 do inspetor pelo endereço ZeroTier, além dos visualizadores antigos
+por file://. Sem erros JS/WebGL; natação, cores, controles, hover/apagamento,
+partículas, mar e mobile conferidos. Azul ampliada cabe em 390 px nas duas
+fases extremas. Galeria final passou 42 PNGs e 24 hashes de snapshots.
+Capturas do ciclo do tubarão e folha de contato inspecionadas visualmente.
+Previews finais arquivadas em dotmodels/previews/home-r25/.

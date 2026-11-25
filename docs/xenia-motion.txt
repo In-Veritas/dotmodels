@@ -1,0 +1,134 @@
+PULSING XENIA — ANATOMY, OBSERVATION AND MOTION
+25 November 2026 — revision 3 palette; revision 2 geometry and motion
+
+Identity: Xenia umbellata / Pulsing xenia / model ID pumping-xenia.
+The user selected this species for the authored illustration. The species
+name describes the intended subject, informed by the Nadir study and the
+observed video; it is not a taxonomic diagnosis or identification of an
+unknown specimen. No scan or microscopic reconstruction is claimed.
+The user requested light pink/purple: the colony uses rose/lilac tissue with
+pale pinnules. This is an illustrative palette, not claimed fluorescence.
+
+PRIMARY RESEARCH CONSULTED
+Nadir et al. (2025), Diffuse pacemaker mechanism with distinctive organization
+drives pulsation in the octocoral Xenia umbellata. PNAS 122:e2500611122.
+https://doi.org/10.1073/pnas.2500611122
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12646211/
+Read the abstract, descriptions of synchronous tentacle movement within a
+polyp, and comparisons with asynchronous intermediate regeneration stages.
+The healthy model therefore coordinates all eight tentacles of a given
+polyp. It does not use the independent twitching of amputated/regenerating
+tentacles as its normal movement.
+
+Kremien et al. (2013), Benefit of pulsation in soft corals. PNAS 110:8978–8983.
+https://doi.org/10.1073/pnas.1301826110
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3670383/
+Read results describing extended stems, open-to-packed tentacle crowns and
+lack of phase synchronization between neighbouring polyps. Their measured
+mean cycle of 1.6 s concerns Heteroxenia fuscescens, a related xeniid; it is
+not used as an asserted Xenia species-specific frequency. The work supports
+flow and photosynthetic exchange as functions of pulsation. The animation
+is not presented as prey capture or as simple passive current-driven motion.
+
+VISUAL MATERIAL ACTUALLY EXAMINED
+Fernando Herranz Martin, Coral de polipos pulsantes (Xenia umbellata), public
+EducaMadrid educational video, published 29 January 2007:
+https://mediateca.educa.madrid.org/video/p3hxjdqh17a5xh43
+https://mediateca.educa.madrid.org/streaming.php?id=p3hxjdqh17a5xh43
+Downloaded the actual 42.188 s, 640x480, 30 fps video to /tmp and examined
+two 12-frame contact sheets sampled at 3 fps: 10–14 s and 23–27 s. These show
+real colonies with multiple upright pedicels, feathery open crowns and packed
+crowns occurring together, and secondary movement of the surrounding tissue.
+The material is blue-lit and relatively wide; it was not used to infer an
+exact pink pigmentation, measure individual trajectories or count microscopic
+pinnule rows. Reference media are not embedded in the model or redistributed.
+
+The 2025 PNAS Movie S1 was located but its download returned a preparation
+page; the publisher URL returned 403 and the Europe PMC supplemental download
+timed out. The Smithsonian video Umbrella Coral (Xenia sp.), YouTube ID
+ZmPqS1VtaSQ, was located but video data returned 403. Neither was viewed.
+
+GEOMETRY AND COLOR
+tools/build_xenia.py imports the existing CoralMesh surface builder without
+editing it. It exports standard local JS/JSON with positions, normals,
+triangles, lines, colors, sizes and colorOrder. Points are exactly the indexed
+surface vertices used for depth occlusion. No hidden dense surface, glowing
+particles, textures or enlarged dots are added.
+
+Twenty-five polyps arise from five connected soft stalks and an attached basal
+coenenchyme. Each has a slender extended pedicel, oral disc, eight tentacles,
+and five pairs of bilateral pinnules on each tentacle. Pinnule detail is
+deliberately reduced for a legible and lightweight dot model, not a taxonomic
+reconstruction of all microscopic rows. Curved centerlines have tapered tube
+surfaces; neighbouring components overlap at their real tissue attachments.
+
+41,910 points / 74,796 triangles / 2,256 closed oriented components.
+The 2,000 small pinnules account for most components; each is a real surface.
+The expanded colony occupies staggered depth and height layers, rather than
+a flat regular grid. Its broader coenenchyme supports the five branch bases.
+Ordinary point sizes are all 1.0. Four annotations: attached soft colony,
+central oral disc, eight pulsing tentacles and feather-like pinnules.
+Color order starts in basal tissue, moves up stalks and pedicels, then enters
+oral crowns and pinnules. It uses the existing coral pigment reveal, without
+the molecular scan effect; the transition is illustrative, not actual growth.
+
+MOTION AND INTEGRATION
+xenia-motion.js is self-contained and exports window.DotmodelsXeniaMotion.
+The asset has motion.kind='xenia'. The rig exposes model, motion, parts,
+positions, normals, update(time), config.kind='xenia', config.period=36 and
+framingRadius. It also exposes pulseAt(time, polypId), currentAt(time, point),
+spines and spinesByName for QA. It does not move a camera or emit particles.
+
+Each polyp completes 11, 12 or 13 cycles per 36 s (about .306–.361 Hz), with
+irregular independent initial phases and small periodic tempo variations. These are
+display timings selected for readability, not fitted measurements. Quintic
+curves close the crown over 36% of its cycle, pause briefly closed, reopen
+over 44% and dwell open. This extends both active movements compared with
+revision 1; the closing rate is bounded below 2.05 closure units/second.
+These subsecond dwells are not the daily long rest intervals studied
+in Heteroxenia. The colony is not globally synchronized.
+
+The eight arms of each polyp curl together, with a small lag along each arm.
+Pinnules inherit their tentacle's attachment frame and fold subtly toward its
+distal direction. The slower, slightly reduced ambient current produces
+much smaller coherent bending in stalks, pedicels and membranes; tiny distal
+flutter is reduced as well. The basal component and stalk roots remain fixed.
+Each segment's length is preserved; a child takes its root from the deformed
+parent instead of following an unrelated sinusoid. Source arrays are never
+modified. Normals are rebuilt from the same deformed triangles each frame.
+
+VALIDATION
+Run: node tests/check_xenia.cjs
+The numeric check covers 289 poses through the 36 s loop, immutable source
+positions/normals, finite unit normals, fixed basal tissue, connected roots,
+segment lengths, surface distortion, four annotations, standard sizes,
+colorOrder, determinism, independent phases and smooth loop velocities. It
+also checks the requested .28–.38 Hz pulse range, reduced closure speed and
+acceleration, 25 polyps, five branches and the 45,000-point budget.
+
+Results: edge ratios .9050–1.1069; smallest triangle area .00009020;
+maximum attachment error 3.21e-7 units; segment-length error 9.72e-16;
+maximum radius 3.9932 within framingRadius 4.6767. Crown radius averages
+about .70 open and .19 closed, demonstrating a real contraction of every
+polyp. The finite-difference loop velocity mismatch is .00942 units/s over
+.002 s samples, under the .16 tolerance. Maximum pulse rate is 1.9146/s and
+maximum pulse acceleration 6.0428/s². Report: previews/xenia/verification.json.
+A 100-update Node benchmark in a normal JS context averaged 8.82 ms/update
+on the local machine; this is CPU rig time, not a browser frame-rate guarantee.
+
+For a clear cover pose use t=19.55 s (phase .5430556), with twelve crowns mostly
+open, viewed from a slightly elevated three-quarter angle. To inspect polyp 0
+compare t=0, 1.5 and 2.4 s. The asset agent did not run a browser; the parent
+task owns integrated rendering and visual QA. No simulation of fluid flow,
+neural circuits, photosynthesis or measured pumping efficiency is claimed.
+
+PALETTE REFINEMENT — REVISION 3
+At the user's request the pink/lilac palette is slightly lighter. Each colour
+is mixed toward white just enough to raise its weighted RGB brightness by 9%,
+without clipping a channel. This preserves hue while making saturation a
+little softer; it adds no glow and changes no point sizes or lighting shader.
+The mean weighted RGB value rises from .71419 to .77847. This is an asset
+colour measure, not a calibrated measurement of physical coral luminance.
+Position, normal, size, triangle, line and colorOrder arrays were verified
+identical by SHA-256 before/after regeneration; parts, landmarks and motion
+metadata also match exactly. The 25 crowns, 36 s rig and cover pose are unchanged.

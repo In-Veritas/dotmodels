@@ -1,0 +1,89 @@
+{
+  "model": "blue",
+  "revision": 7,
+  "pointCount": 3546,
+  "triangleCount": 7068,
+  "edgeCount": 10602,
+  "period": 5.3,
+  "spacing": {
+    "method": "surface-arc-length-with-tangent-relaxation",
+    "target": 0.1,
+    "medianEdge": 0.10250102612706251,
+    "percentBodyLength": 0.9987288942967942
+  },
+  "sourceHashes": {
+    "positions": "18f39532656977fecc0fb8c8a688f813dab2f5194526678a39fb2aabb81db8e9",
+    "normals": "5d32a2936f3feafe9e6253242fe7c11f5a873165b728a5cfa66174073a7aad3a",
+    "colors": "59077e62ffb49dfea913742e1bf8bf274e681748551455a04cbdc57528f74293",
+    "sizes": "a361e4496ff2c1fff5955abd1cb09d59448728ed4dca464698224df248592e64",
+    "triangles": "2b1240d731430adea2ab25b5ae549a8b6bd82f0b8930dfd55689427239258e62",
+    "lines": "7c0bcbf66b3b269e52daea1fab6fdc83c5cfe678c0b00d4e70a02af96fc987b4"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "start": 0,
+      "count": 2690,
+      "axialIntervals": 111
+    },
+    {
+      "name": "pectoral_-1",
+      "start": 2690,
+      "count": 135,
+      "axialIntervals": 19
+    },
+    {
+      "name": "fluke_-1",
+      "start": 2825,
+      "count": 276,
+      "axialIntervals": 19
+    },
+    {
+      "name": "pectoral_1",
+      "start": 3101,
+      "count": 135,
+      "axialIntervals": 19
+    },
+    {
+      "name": "fluke_1",
+      "start": 3236,
+      "count": 276,
+      "axialIntervals": 19
+    },
+    {
+      "name": "dorsal",
+      "start": 3512,
+      "count": 34,
+      "axialIntervals": 5
+    }
+  ],
+  "minDoubleArea": 0.001006469098192252,
+  "totalVolume": 6.5443502523359705,
+  "frames": 241,
+  "minEdgeRatio": 0.8448102774936697,
+  "maxEdgeRatio": 1.1548130070119846,
+  "headTravel": 0.07522499390288967,
+  "tailExcursion": 1.4314742684364319,
+  "pectoralTipExcursion": 0.1683613359928131,
+  "maxRadius": 5.406514386036179,
+  "maxNormalError": 4.3698792806523556e-8,
+  "velocityMismatch": 0.001430511474609375,
+  "preservedAssets": {
+    "right.js": "21888bf2bd170d78012f23051378455ba9534e9a59e4395502592d845f978074",
+    "right.json": "53126b1e32225e85df7663a008f80df93465c47787a4772f4fc0c077ba08b09f",
+    "right.ply": "5bef9040ee89ef70af38183c1037ca2e18cd9342e79afd72f9344ca99316dfe6",
+    "right.glb": "d0a0f538685786cde23c2e3eb317bcfe6cf455222fe65c54d6221f9467af2ece",
+    "humpback.js": "cad51cf70ab76acf91b6dd540bc79ecbc6eafe553d47a87f4c8b1d0f4ee74f20",
+    "humpback.json": "b7691ed32bc24966aa08433dc25dd62b9a3cec02112f809d99dec0a58813ef55",
+    "humpback.ply": "829afdc65b1cf2281e0abc29c43d44f0d882f07f08fcae2262075342faefad92",
+    "humpback.glb": "1de971c2b8ecb393d2c54eac813ad0741a80ed5c9f79ac2e718413921a5977bf"
+  },
+  "preservedOtherWhalePoses": {
+    "framesPerSpecies": 121,
+    "hashes": {
+      "right": "651f49194bc0701b61a915282d90d87b1d50e5486283691b3f92719125906622",
+      "humpback": "45fd1dcf5384e138bc728d613537157a202fbce3b69b66b14bb94d30bff07aef"
+    }
+  },
+  "browser": "Not run by this test"
+}

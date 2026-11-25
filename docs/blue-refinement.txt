@@ -1,0 +1,91 @@
+BALEIA-AZUL — DEFINIÇÃO E NADO, ASSET REVISÃO 7
+25 de novembro de 2026
+
+O usuário pediu que a azul parecesse maior e tivesse mais definição e
+movimento, sem aumentar o tamanho dos pontos. Esta revisão autoriza mudar
+somente a malha da azul entre as três baleias originais. O tamanho aparente
+no site é ajustado separadamente pelo integrador; este asset conserva a
+forma e as proporções aprovadas, com comprimento de exportação de 27 m.
+
+GEOMETRIA
+
+tools/forms.py e tools/sampling.py não foram alterados. O mesmo BlueWhale
+é reamostrado por comprimento de arco, com relaxamento tangencial e
+restrições de contorno. O passo-alvo passa de 0,125 para 0,100 somente na
+azul. Não se acrescentam partículas sobre uma malha oculta mais densa.
+As pregas, boca, rostro, pequena dorsal e contornos das nadadeiras são
+resolvidos por mais vértices reais da mesma superfície anatômica.
+
+  Vértices: 2.292 → 3.546
+  Faces:    4.560 → 7.068
+  Arestas:  6.840 → 10.602
+  Passo mediano: 0,102501 unidade, 0,9987% do comprimento total
+
+Continua existindo apenas 02 · Médio (spaced-2). Corpo: 2.690 vértices;
+cada peitoral: 135; cada lobo caudal: 276; dorsal: 34. Todos os vértices
+participam dos triângulos de ocultação e das arestas. JS, PLY e GLB contêm
+a mesma topologia. Cada olho continua sendo um único vértice, tamanho
+1,65 e realce local existente; todos os demais tamanhos continuam 1,0.
+Funções de cor e quatro marcos anatômicos permanecem iguais.
+
+Regeneração isolada, preservando os arquivos e entradas das outras baleias:
+  python3 tools/build_variants.py --species blue
+
+NADO
+
+Mantido o rig de cruzeiro aprovado e seu ciclo de 5,3 segundos. A cabeça
+fica à frente do início da flexão e recebe apenas um trim pequeno do
+conjunto. A flexão aumenta no pedúnculo; os lobos caudais compartilham
+um movimento rígido de feathering. As peitorais seguem como superfícies
+de controle, com um ajuste mais visível e suave, sem remadas propulsivas.
+
+Parâmetros somente da azul, antes → depois:
+  bend:    0,620 → 0,700
+  feather: 0,460 → 0,500
+  lag:     0,460 → 0,500
+  trim:    0,028 → 0,022
+  flipper: 0,035 → 0,075 rad
+
+O algoritmo de integração por tangentes unitárias e a função harmônica
+das peitorais permanecem os mesmos. O trim menor compensa o movimento
+posterior mais expressivo e estabiliza a região anterior. Não há onda
+lateral de peixe, alteração temporal descontínua nem novos keyframes.
+
+Base científica já documentada em docs/swimming.txt:
+Gough et al. (2019), Scaling of swimming performance in baleen whales.
+https://doi.org/10.1242/jeb.204172
+Gough et al. (2021), Scaling of oscillatory kinematics and Froude efficiency
+in baleen whales. https://pmc.ncbi.nlm.nih.gov/articles/PMC8317509/
+
+A frequência do ciclo permanece próxima à média reportada para a azul
+no estudo de 2019. Amplitudes e defasagens são escolhas artísticas, não
+medidas obtidas de um indivíduo. Nesta revisão foram relidos os registros
+das fontes já consultadas no projeto; não foi examinado vídeo novo e não
+se alega uma simulação hidrodinâmica ou reconstrução de motion capture.
+
+VALIDAÇÃO
+
+  node tests/check_blue_refinement.cjs
+  python3 tests/check_anatomy.py
+
+241 poses da azul: posições finitas, normais unitárias (erro máximo
+4,37e-8), fontes imutáveis, ciclo fechado e velocidade contínua na emenda.
+Malha fechada, orientada, sem faces degeneradas nem vértices decorativos
+fora dos triângulos. Arestas deformadas entre 0,8448 e 1,1548 do repouso.
+Excursão caudal: 1,4315 unidade; com o rig anterior sobre este mesmo mesh,
+1,2206. Ponta peitoral: excursão vertical 0,1684 unidade. Movimento máximo
+na região da cabeça x < -3: 0,0753 unidade. Raio máximo de todas as poses:
+5,4066 unidades. Normais são reconstruídas dos triângulos deformados.
+
+Os oito arquivos JS/JSON/PLY/GLB da franca e da jubarte estão idênticos
+byte a byte ao estado anterior; as entradas correspondentes do catálogo
+continuam iguais. Os arrays de posições e normais dessas duas espécies
+são idênticos ao rig anterior em 121 poses completas por espécie.
+
+Relatório: previews/blue-refinement/verification.json. O teste de anatomia
+também passou nas três baleias. Nenhum navegador foi executado por este
+agente; inspeção visual e ajuste de escala ficam com o integrador.
+
+Poses úteis para QA: fase 0,22 (1,166 s) em 3/4; comparar fases 0,25 e
+0,75 (1,325 s e 3,975 s) pela lateral. O período continua 5,3 s, portanto
+não é necessário mudar relógios, duração da onda nem a API do renderer.

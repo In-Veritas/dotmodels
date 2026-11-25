@@ -1,0 +1,141 @@
+{
+  "renderers": {
+    "inspector": {
+      "points": 7702,
+      "yaw": -0.52,
+      "pitch": 0.16,
+      "roots": 9,
+      "views": [
+        {
+          "view": "perspective",
+          "time": 0,
+          "faces": false,
+          "visible": 6458,
+          "error": 0,
+          "appError": null,
+          "gape": 0,
+          "screenshot": "inspector-perspective-0.png"
+        },
+        {
+          "view": "perspective",
+          "time": 3.6,
+          "faces": false,
+          "visible": 6556,
+          "error": 0,
+          "appError": null,
+          "gape": 1.0000000000000013,
+          "screenshot": "inspector-perspective-3.6.png"
+        },
+        {
+          "view": "perspective",
+          "time": 8.4,
+          "faces": false,
+          "visible": 6473,
+          "error": 0,
+          "appError": null,
+          "gape": 0.05792000000000053,
+          "screenshot": "inspector-perspective-8.4.png"
+        },
+        {
+          "view": "perspective",
+          "time": 3.6,
+          "faces": true,
+          "visible": 50513,
+          "error": 0,
+          "appError": null,
+          "gape": 1.0000000000000013,
+          "screenshot": "inspector-perspective-3.6-surface.png"
+        },
+        {
+          "view": "top",
+          "time": 3.6,
+          "faces": true,
+          "visible": 72304,
+          "error": 0,
+          "appError": null,
+          "gape": 1.0000000000000013,
+          "screenshot": "inspector-top-3.6-surface.png"
+        },
+        {
+          "view": "side",
+          "time": 3.6,
+          "faces": true,
+          "visible": 54472,
+          "error": 0,
+          "appError": null,
+          "gape": 1.0000000000000013,
+          "screenshot": "inspector-side-3.6-surface.png"
+        }
+      ]
+    },
+    "site": {
+      "points": 7702,
+      "yaw": -0.52,
+      "pitch": 0.16,
+      "roots": 9,
+      "views": [
+        {
+          "view": "perspective",
+          "time": 0,
+          "faces": false,
+          "visible": 31410,
+          "error": 0,
+          "appError": null,
+          "gape": 0,
+          "screenshot": "site-perspective-0.png"
+        },
+        {
+          "view": "perspective",
+          "time": 3.6,
+          "faces": false,
+          "visible": 31638,
+          "error": 0,
+          "appError": null,
+          "gape": 1.0000000000000013,
+          "screenshot": "site-perspective-3.6.png"
+        },
+        {
+          "view": "perspective",
+          "time": 8.4,
+          "faces": false,
+          "visible": 31610,
+          "error": 0,
+          "appError": null,
+          "gape": 0.05792000000000053,
+          "screenshot": "site-perspective-8.4.png"
+        },
+        {
+          "view": "perspective",
+          "time": 3.6,
+          "faces": true,
+          "visible": 519190,
+          "error": 0,
+          "appError": null,
+          "gape": 1.0000000000000013,
+          "screenshot": "site-perspective-3.6-surface.png"
+        },
+        {
+          "view": "top",
+          "time": 3.6,
+          "faces": true,
+          "visible": 687215,
+          "error": 0,
+          "appError": null,
+          "gape": 1.0000000000000013,
+          "screenshot": "site-top-3.6-surface.png"
+        },
+        {
+          "view": "side",
+          "time": 3.6,
+          "faces": true,
+          "visible": 531137,
+          "error": 0,
+          "appError": null,
+          "gape": 1.0000000000000013,
+          "screenshot": "site-side-3.6-surface.png"
+        }
+      ]
+    }
+  },
+  "passed": true
+}

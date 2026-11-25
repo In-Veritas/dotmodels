@@ -1,6 +1,6 @@
-DOTMODELS — REVISION 24
+DOTMODELS — REVISION 25
 ======================
-Open index.html in Zen Browser: all sixteen models share one inspector.
+Open index.html in Zen Browser: all seventeen models share one inspector.
 collection.html opens the same library. Both work directly from disk.
 A six-second wave reveals each model while it moves, with temporary edges
 and up to four anatomical or molecular labels. Scientific and common names
@@ -10,33 +10,33 @@ pigments by a slower local bloom along branches and tentacles.
 
 Replay wave repeats the entrance. Pause motion stops the pose; Inspect the
 cycle selects a phase and shows the full model. Show all completes the wave.
-Pike keeps steady cruise with a brief forward feeding burst every 12.4 seconds. The Darwin clownfish pair exchanges
+Pike keeps steady cruise with a brief forward feeding burst every 15.5 seconds; the first attack starts after 8.2 seconds. The Darwin clownfish pair exchanges
 places with short independent bursts. Anatomical labels can be hidden.
 collection-render.html?species=<id> shows any model without the inspector.
 
 whales.html preserves the static viewer for the original three whales.
 render.html and cover.html preserve their standalone scene and cover exports.
-The original 02 · Medium geometries remain unchanged.
+The 02 · Medium level remains. Blue was refined at the user’s request in revision 25; the right/humpback geometries are unchanged.
 
 SWIMMING STUDY
 Open swim.html for the experimental cruising animations of all three whales.
 Pause or play, scrub the stroke and adjust playback speed. The main viewer
-links to it as Swimming study. It preserves the original meshes and still
+links to it as Swimming study. It uses the current retained meshes and still
 supports orbit, zoom, faces, edges and PNG capture. PLY/GLB remain rest poses.
 See docs/swimming.txt for movement choices, primary sources and limitations.
 The user approved swimming for In:Veritas. This separate study now has
 more active pectorals for the southern right whale and humpback (revision 15).
 
 NEW MODELS AND MOTION
-Open index.html (or collection.html) for sixteen point studies in one viewer: vaquita, orca,
+Open index.html (or collection.html) for seventeen point studies in one viewer: vaquita, orca,
 blue/right/humpback whales, an emperor group (three juveniles + one adult), northern pike,
 a Darwin clownfish pair, insulin and four additional proteins, a whale shark,
-Euphyllia glabrescens and Corallium rubrum.
+Euphyllia glabrescens, Corallium rubrum and pulsing Xenia umbellata
 Each has motion, phase/speed controls, orbit, faces/edges, PNG and JSON export.
 collection-render.html shows the same scene without the inspector; use
 ?species=blue, right, humpback, vaquita, orca, emperor-family, pike,
 clownfish-darwin-pair, insulin, human-myoglobin, whale-myoglobin,
-rvfv-nucleoprotein, hantaan-gn, whale-shark, euphyllia-glabrescens or corallium-rubrum. Both pages work offline in Zen, directly from disk.
+rvfv-nucleoprotein, hantaan-gn, whale-shark, euphyllia-glabrescens, corallium-rubrum or pumping-xenia. Both pages work offline in Zen, directly from disk.
 Insulin uses PDB 1MSO chains A+B, side chains, three disulfide links, zinc
 and 29 nearby crystal waters. It rotates with subtle molecular fluctuations;
 these are illustrative motions rather than a calculated MD trajectory.
@@ -55,7 +55,12 @@ Insulin has controls for molecular fluctuations, side chains, crystal waters,
 and zinc/coordination. Layer selection affects points, faces and occlusion.
 Source selections and limits: docs/insulin-detail.txt.
 
-LINKEDIN COVER
+LINKEDIN COLLECTION COVERS
+Open exports/linkedin-collection/index.html for the complete gallery: one cover
+per current model and four multi-model compositions, each in 1584 x 396 and
+3168 x 792. These are direct geometry renders with room for the profile photo.
+
+ORIGINAL WHALE COVER EDITOR
 Open cover.html to preview the panoramic composition, select a species,
 replay the wave or save a finished PNG. The export is always 1584 x 396 px,
 even on a small screen or a high-DPI display. Saving during the wave finishes
@@ -77,12 +82,13 @@ https://www.linkedin.com/help/linkedin/answer/a568217
 Checked 13 November 2026. LinkedIn can crop the cover differently across screens.
 
 RETAINED COLLECTION
-Only 02 · Medium (spaced-2), with target spacing 0.1250 in normalized units:
-  Blue whale            Balaenoptera musculus      2,292 vertices
+Only 02 · Medium (spaced-2), with target spacing 0.1000 for blue and
+0.1250 for right/humpback in normalized units:
+  Blue whale            Balaenoptera musculus      3,546 vertices
   Southern right whale  Eubalaena australis        3,996 vertices
   Humpback whale        Megaptera novaeangliae     3,305 vertices
-Versions 02.5 and 03 were removed. The approved revision 6 anatomy and point
-distribution remain unchanged. The generator only produces the retained level.
+Versions 02.5 and 03 were removed. The approved anatomical functions remain; blue has finer sampling and
+more expressive swimming in revision 25. See docs/blue-refinement.txt. The generator only produces the retained level.
 
 Every point is a surface vertex. Faces, edges, normals and occlusion use
 those same vertices. Each eye is a single point, 65% larger and slightly
@@ -205,3 +211,17 @@ Whale-shark fins and body respond more clearly during mouth opening. Dragon
 Soul torch coral has five heads and longer tentacles; red coral has eighteen
 branches. Colour reveals and independent currents remain. See docs/ and the
 latest refinement previews for sources, measurements and verification.
+
+REVISION 25
+Seventeen models, including Xenia umbellata with 25 slowly pulsing crowns.
+Dragon Soul torch coral has a stronger skeleton, clusters of seven and five
+adults, varied corallites and a lateral bud. Red coral retains the smaller
+18-branch/29-polyp form. Protein UniProt/PDB IDs are typed in subtitles.
+The site draws random models without repetition and has full-screen water.
+See docs/home-collection-r25.txt and docs/xenia-motion.txt.
+
+ZEROTIER ACCESS
+Dotmodels: http://10.147.19.205:8080/
+In:Veritas: http://10.147.19.205:8081/
+The second network uses 172.22.140.16 on the same ports.
+See docs/zerotier-serving.txt for the background service and restart command.

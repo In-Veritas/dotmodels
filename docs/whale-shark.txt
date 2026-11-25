@@ -1,5 +1,5 @@
 WHALE SHARK — ANATOMY AND DISPLAY MOTION
-25 November 2026 — asset revision 2; motion revision 3
+25 November 2026 — asset revision 3; motion revision 4 (attached fin bases)
 
 Species: Rhincodon typus. Illustrative large animal, 10 m reference length.
 Generated with tools/build_whale_shark.py; independent authored geometry,
@@ -77,7 +77,8 @@ A 12-second closed display cycle has four slow lateral strokes (0.333 Hz),
 chosen for readability near the low end of the studied behavior. It is not a
 claim that all whale sharks use this frequency. Strongest flexion is posterior;
 centerline integration preserves longitudinal arc length. Caudal lobes share
-the peduncle tangent, median fins stay rigid in local frames, paired fins trim
+the peduncle tangent; median distal fins retain local frames while their roots
+follow the surrounding body curve. Paired fins trim
 subtly. Slow amplitude/roll variation adds life without large turns. Rest assets
 stay immutable and deformed normals are rebuilt from the same surface faces.
 flowAt provides continuous forward camera travel for sparse water particles.
@@ -165,3 +166,77 @@ Integrated Chromium checks passed those five feeding phases from both views
 in both renderers, plus the site's mobile view. Native Zen 1.24.3b passed all
 16 models in the site and inspector. Current captures and reports are in
 previews/refinement-r24/ here and the site's previews/r18/refinement/.
+
+ATTACHED FIN BASES — ASSET REVISION 3 / MOTION REVISION 4
+The user observed floating fins. A geometric audit found that all four
+pectoral/pelvic pivot points were outside the actual closed body triangles in
+the preceding rest asset. Median-fin pivots were inside, but their flat root
+sections did not follow the tapering back/belly; their single rigid local
+transform also differed from the body curve along the length of the insertion.
+The earlier statement that the paired bases stayed embedded expressed the
+intention, and was not backed by a body-intersection test. This revision fixes
+the geometry and adds that missing test.
+
+The museum Keri Wilk photograph and FAO lateral diagram cited above were
+downloaded and inspected again for the fin insertions. They show broad
+continuous attachments behind the gill region, under the trunk and along the
+median back/belly, with the caudal lobes entering the narrow stock. No new
+video or measured insertion dimensions were used. These images guide an
+authored anatomical correction, not a specimen reconstruction.
+
+Pectoral and pelvic root sections now curve into the local flank cross-section
+with a positive overlap margin. The paired-fin correction fades out through
+the proximal 34% of the span. Dorsal/second-dorsal/anal roots follow the actual
+back/belly contour and become narrower inside the skin; that correction fades
+out over 30% of span. The anterior insertion of each caudal lobe enters the
+stock, while its posterior web and distal outline keep the prior shape.
+These are real vertices of the existing closed appendage surfaces. There is
+no visual connector, extra line, hidden proxy surface or change of dot size.
+
+The source functions of the distal fin silhouettes remain unchanged; local
+resampling can shift individual point locations. The asset grows from 7,512
+to 7,702 vertices and from 14,984 to 15,364 triangles (median edge .0992).
+All 4,788 body vertices, body normals, colours, point sizes and the complete
+feeding morph metadata were compared against the pre-fix asset and are exactly
+preserved. This includes the approved mouth/cavity, spots and gill structure.
+Global framingRadius remains 6.217415; the new camera is owned by the renderer.
+
+parts[].spanParameters records the sampled normalized fin span. The first
+14% uses the same body-bending transform as the surrounding skin and has no
+independent trim. Flexibility increases smoothly distally. Median fins blend
+to their previous rigid distal frame over the following 40% of span. The tail
+root uses the common body map, and the portion past the peduncle still follows
+its terminal tangent. The 12 s cycle, four lateral strokes, jaw envelope,
+feeding/water phase relationships, world travel and body pitch/roll are intact.
+
+New geometric checks run in rest plus all 121 sampled feeding/swimming poses.
+They ray-test root vertices against the real deformed body triangles, measure
+point-to-triangle clearance, classify fin vertices against the body volume and
+verify that crossing fin edges actually intersect body triangles. The XY grid
+only accelerates those triangle queries; it is not a replacement body shape.
+The attachment labels and closed-component topology alone do not satisfy this
+test. Results across the complete cycle:
+
+Part              Buried root vertices  Minimum clearance  Minimum crossings
+pectoral_-1                  25               .07303               59
+pectoral_1                   25               .07269               59
+pelvic_-1                    13               .03971               31
+pelvic_1                     13               .04020               31
+dorsal                       39               .08891               68
+second_dorsal                23               .06686               39
+anal                         17               .04055               30
+caudal_upper                  6               .01079               18
+caudal_lower                  3               .02272               14
+
+Thus each appendage has a genuine surface overlap throughout the sampled
+cycle, including full mouth opening and water response. The components remain
+closed overlapping meshes, not a boolean-unioned watertight manufacturing
+model. These checks establish sampled geometric attachment, not measured tissue
+mechanics or a proof over all continuous time.
+
+Existing checks also pass: immutable source arrays, finite unit normals,
+edge ratios .87983-1.12014 outside the oral morph, oral ratios .17638-1.27358,
+minimum triangle area .000169, smooth cycle seam and open cavity ray tests.
+Maximum animated radius is 5.729342. The verification.json report includes
+per-fin attachment results. This agent ran no browser; final integrated
+visual QA is performed by the main task in the current shared renderers.

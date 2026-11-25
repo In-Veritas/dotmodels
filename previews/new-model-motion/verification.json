@@ -1,20 +1,20 @@
 [
   {
-    "id": "emperor-juvenile",
+    "id": "pike",
     "kind": "fish",
-    "period": 2.3,
-    "points": 2450,
-    "minEdgeRatio": 0.8840237448467461,
-    "maxEdgeRatio": 1.1312864509351421,
-    "maxCoordinateTravel": 0.5688709020614624
+    "period": 15.5,
+    "points": 6548,
+    "minEdgeRatio": 0.7953058076701246,
+    "maxEdgeRatio": 1.2695337888291889,
+    "maxCoordinateTravel": 1.3350646197795868
   },
   {
-    "id": "emperor-family",
-    "kind": "school",
-    "period": 32,
-    "points": 13367,
-    "minEdgeRatio": 0.8421933688211415,
-    "maxEdgeRatio": 1.1932461513776456,
-    "maxCoordinateTravel": 7.398995399475098
+    "id": "vaquita",
+    "kind": "cetacean",
+    "period": 10.8,
+    "points": 3736,
+    "minEdgeRatio": 0.8119959359240657,
+    "maxEdgeRatio": 1.1883789289295317,
+    "maxCoordinateTravel": 1.439109742641449
   }
 ]

@@ -7,6 +7,7 @@ Python standard library only; preserves the approved revision 6 surfaces.
 """
 from __future__ import annotations
 import base64
+import argparse
 import json
 import math
 from pathlib import Path
@@ -43,7 +44,9 @@ def gaussian(u, theta, center_u, center_theta, longitudinal, angular):
 class VertexMesh:
     def __init__(self, key, level):
         self.key, self.level = key, level
-        self.step = LEVELS[level]['step']
+        # Blue revision 7 resolves the same approved surfaces more finely.
+        # It remains the single 02 level; the other whales keep their sampling.
+        self.step = .10 if key == 'blue' else LEVELS[level]['step']
         self.spec = SPECIES[key]
         self.positions = []; self.colors = []; self.triangles = []; self.parts = []
         self.eyes = []
@@ -349,7 +352,7 @@ def export(mesh):
     meta['description'],meta['features']=descriptions[mesh.key]
     meta['features']=meta['features']+['Cada olho é um único ponto maior e discretamente mais claro']
     meta.update(id=mesh.key,level=mesh.level,levelLabel=LEVELS[mesh.level]['label'],static=True,
-        revision=6,pointCount=len(p),triangleCount=len(mesh.triangles),edgeCount=len(mesh.edges),eyes=mesh.eyes,
+        revision=7 if mesh.key=='blue' else 6,pointCount=len(p),triangleCount=len(mesh.triangles),edgeCount=len(mesh.edges),eyes=mesh.eyes,
         parts=mesh.parts,bounds=bounds,units=dict(viewer='normalized',exports='meters',metersPerUnit=scale),
         topology=dict(type='indexed-triangle-mesh',pointsAreVertices=True,occlusionUsesSameVertices=True,
             note='Closed anatomical components; appendage roots intersect the body rather than being boolean-unioned.'),
@@ -380,7 +383,7 @@ def export(mesh):
         acc=dict(bufferView=i,componentType=5125 if i==3 else 5126,count=len(mesh.triangles)*3 if i==3 else len(p),type='SCALAR' if i==3 else 'VEC3')
         if i==0:acc.update(min=[v*scale for v in bounds[0]],max=[v*scale for v in bounds[1]])
         accessors.append(acc)
-    doc=dict(asset=dict(version='2.0',generator='dotmodels vertex meshes / revision 6'),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(mesh=0,name=mesh.spec['scientificName'])],
+    doc=dict(asset=dict(version='2.0',generator=f'dotmodels vertex meshes / revision {meta["revision"]}'),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(mesh=0,name=mesh.spec['scientificName'])],
         meshes=[dict(primitives=[dict(attributes=dict(POSITION=0,NORMAL=1,COLOR_0=2),indices=3,mode=4)])],buffers=[dict(byteLength=offset)],bufferViews=views,accessors=accessors,
         extras=dict(units='meters',level=mesh.level,pointsAreVertices=True,static=True,
             eyes=[dict(side=e['side'],center=e['center'],lid=e['lid']) for e in mesh.eyes]))
@@ -393,8 +396,15 @@ def export(mesh):
 
 
 if __name__=='__main__':
-    catalog=[]
-    for key in SPECIES:
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--species',choices=tuple(SPECIES),help='Rebuild only this species; preserve other catalog entries and files.')
+    args=parser.parse_args()
+    catalog_path=ROOT/'models'/'variants'/'catalog.json'
+    catalog=json.loads(catalog_path.read_text()) if args.species and catalog_path.exists() else []
+    for key in (args.species,) if args.species else SPECIES:
         for level in LEVELS:
-            catalog.append(VertexMesh(key,level).build().export())
-    (ROOT/'models'/'variants'/'catalog.json').write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+'\n')
+            meta=VertexMesh(key,level).build().export()
+            previous=next((i for i,item in enumerate(catalog) if item['id']==key and item['level']==level),None)
+            if previous is None:catalog.append(meta)
+            else:catalog[previous]=meta
+    catalog_path.write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+'\n')

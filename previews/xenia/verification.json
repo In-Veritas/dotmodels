@@ -1,0 +1,149 @@
+{
+  "points": 41910,
+  "triangles": 74796,
+  "parts": 2256,
+  "polyps": 25,
+  "tentaclesPerPolyp": 8,
+  "pinnulePairsPerTentacle": 5,
+  "period": 36,
+  "poses": 289,
+  "minEdgeRatio": 0.9050141074717115,
+  "maxEdgeRatio": 1.1069257282265041,
+  "minTriangleArea": 0.00009019670889307005,
+  "maxRadius": 3.993195491250721,
+  "framingRadius": 4.676674981797412,
+  "maxTravel": 1.1608000652742643,
+  "maxAttachmentError": 3.2065917622436875e-7,
+  "maxLengthError": 9.71445146547012e-16,
+  "velocityMismatch": 0.009417533874511719,
+  "maxPulseRate": 1.914553097585483,
+  "maxPulseAcceleration": 6.04276316313701,
+  "crowns": [
+    {
+      "id": 0,
+      "openRadius": 0.7053619560123924,
+      "closedRadius": 0.19161322885322069
+    },
+    {
+      "id": 1,
+      "openRadius": 0.7060600396843741,
+      "closedRadius": 0.19224237607956776
+    },
+    {
+      "id": 2,
+      "openRadius": 0.6970837306705155,
+      "closedRadius": 0.18748091982005669
+    },
+    {
+      "id": 3,
+      "openRadius": 0.708420611348875,
+      "closedRadius": 0.19114824571757516
+    },
+    {
+      "id": 4,
+      "openRadius": 0.7022501277092037,
+      "closedRadius": 0.19173764054975564
+    },
+    {
+      "id": 5,
+      "openRadius": 0.6991999161280154,
+      "closedRadius": 0.18889715436633847
+    },
+    {
+      "id": 6,
+      "openRadius": 0.7096659708479678,
+      "closedRadius": 0.19077924558822645
+    },
+    {
+      "id": 7,
+      "openRadius": 0.6990506839707937,
+      "closedRadius": 0.18882585847500147
+    },
+    {
+      "id": 8,
+      "openRadius": 0.7027353701384847,
+      "closedRadius": 0.18856411243548993
+    },
+    {
+      "id": 9,
+      "openRadius": 0.7083840682399004,
+      "closedRadius": 0.19005626023230543
+    },
+    {
+      "id": 10,
+      "openRadius": 0.6971085653273359,
+      "closedRadius": 0.18952953566920056
+    },
+    {
+      "id": 11,
+      "openRadius": 0.7064023197369003,
+      "closedRadius": 0.19014194078189983
+    },
+    {
+      "id": 12,
+      "openRadius": 0.7051392312712349,
+      "closedRadius": 0.19089332034885279
+    },
+    {
+      "id": 13,
+      "openRadius": 0.697518600203287,
+      "closedRadius": 0.18880250289380898
+    },
+    {
+      "id": 14,
+      "openRadius": 0.7090336615374573,
+      "closedRadius": 0.19170889306057076
+    },
+    {
+      "id": 15,
+      "openRadius": 0.701266707680242,
+      "closedRadius": 0.1902070963923563
+    },
+    {
+      "id": 16,
+      "openRadius": 0.6999658858728015,
+      "closedRadius": 0.189349350222084
+    },
+    {
+      "id": 17,
+      "openRadius": 0.7093389589381719,
+      "closedRadius": 0.19053894723111317
+    },
+    {
+      "id": 18,
+      "openRadius": 0.6982029071138599,
+      "closedRadius": 0.19084078159300508
+    },
+    {
+      "id": 19,
+      "openRadius": 0.7037558021617836,
+      "closedRadius": 0.1914664800792869
+    },
+    {
+      "id": 20,
+      "openRadius": 0.7076484141582278,
+      "closedRadius": 0.1914003336603997
+    },
+    {
+      "id": 21,
+      "openRadius": 0.6970267853566424,
+      "closedRadius": 0.18918465713962623
+    },
+    {
+      "id": 22,
+      "openRadius": 0.7073751820992241,
+      "closedRadius": 0.1912036434062772
+    },
+    {
+      "id": 23,
+      "openRadius": 0.7042558968563374,
+      "closedRadius": 0.1893992709758752
+    },
+    {
+      "id": 24,
+      "openRadius": 0.6980797478080577,
+      "closedRadius": 0.19010974633754366
+    }
+  ],
+  "passed": true
+}

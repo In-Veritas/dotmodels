@@ -1,0 +1,393 @@
+{
+  "browser": "zen",
+  "version": "1.24.3b",
+  "species": {
+    "blue": {
+      "white": 19307,
+      "colored": 0,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Blue_whale",
+        "expected": "https://en.wikipedia.org/wiki/Blue_whale",
+        "hidden": false,
+        "reference": "",
+        "common": "Blue whale",
+        "label": "",
+        "next": {
+          "x": 771.88330078125,
+          "y": 706.2666625976562,
+          "right": 819.88330078125,
+          "bottom": 754.2666625976562
+        }
+      }
+    },
+    "right": {
+      "white": 20520,
+      "colored": 0,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Southern_right_whale",
+        "expected": "https://en.wikipedia.org/wiki/Southern_right_whale",
+        "hidden": false,
+        "reference": "",
+        "common": "Southern right whale",
+        "label": "",
+        "next": {
+          "x": 791.9166870117188,
+          "y": 717.1666870117188,
+          "right": 839.9166870117188,
+          "bottom": 765.1666870117188
+        }
+      }
+    },
+    "humpback": {
+      "white": 17974,
+      "colored": 0,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Humpback_whale",
+        "expected": "https://en.wikipedia.org/wiki/Humpback_whale",
+        "hidden": false,
+        "reference": "",
+        "common": "Humpback whale",
+        "label": "",
+        "next": {
+          "x": 810.1666870117188,
+          "y": 828.0833129882812,
+          "right": 858.1666870117188,
+          "bottom": 876.0833129882812
+        }
+      }
+    },
+    "vaquita": {
+      "white": 13851,
+      "colored": 0,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Vaquita",
+        "expected": "https://en.wikipedia.org/wiki/Vaquita",
+        "hidden": false,
+        "reference": "",
+        "common": "Vaquita",
+        "label": "",
+        "next": {
+          "x": 795.4166870117188,
+          "y": 792.7000122070312,
+          "right": 843.4166870117188,
+          "bottom": 840.7000122070312
+        }
+      }
+    },
+    "orca": {
+      "white": 20348,
+      "colored": 0,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Orca",
+        "expected": "https://en.wikipedia.org/wiki/Orca",
+        "hidden": false,
+        "reference": "",
+        "common": "Orca",
+        "label": "",
+        "next": {
+          "x": 752.4500122070312,
+          "y": 831.0166625976562,
+          "right": 800.4500122070312,
+          "bottom": 879.0166625976562
+        }
+      }
+    },
+    "emperor-family": {
+      "white": 28844,
+      "colored": 0,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Emperor_angelfish",
+        "expected": "https://en.wikipedia.org/wiki/Emperor_angelfish",
+        "hidden": false,
+        "reference": "",
+        "common": "Emperor angelfish group",
+        "label": "",
+        "next": {
+          "x": 842.5499877929688,
+          "y": 840.316650390625,
+          "right": 890.5499877929688,
+          "bottom": 888.316650390625
+        }
+      }
+    },
+    "pike": {
+      "white": 20068,
+      "colored": 0,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Northern_pike",
+        "expected": "https://en.wikipedia.org/wiki/Northern_pike",
+        "hidden": false,
+        "reference": "",
+        "common": "Northern pike",
+        "label": "",
+        "next": {
+          "x": 755.13330078125,
+          "y": 760.2166748046875,
+          "right": 803.13330078125,
+          "bottom": 808.2166748046875
+        }
+      }
+    },
+    "clownfish-darwin-pair": {
+      "white": 19019,
+      "colored": 0,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Ocellaris_clownfish",
+        "expected": "https://en.wikipedia.org/wiki/Ocellaris_clownfish",
+        "hidden": false,
+        "reference": "",
+        "common": "Darwin clownfish pair",
+        "label": "",
+        "next": {
+          "x": 825.75,
+          "y": 812.9833374023438,
+          "right": 873.75,
+          "bottom": 860.9833374023438
+        }
+      }
+    },
+    "insulin": {
+      "white": 26909,
+      "colored": 42623,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://www.rcsb.org/structure/1MSO",
+        "expected": "https://www.rcsb.org/structure/1MSO",
+        "hidden": false,
+        "reference": "",
+        "common": "UniProt P01308 · PDB 1MSO",
+        "label": "PDB 1MSO",
+        "next": {
+          "x": 836.7666625976562,
+          "y": 844.6500244140625,
+          "right": 884.7666625976562,
+          "bottom": 892.6500244140625
+        }
+      }
+    },
+    "human-myoglobin": {
+      "white": 20801,
+      "colored": 54238,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://www.rcsb.org/structure/3RGK",
+        "expected": "https://www.rcsb.org/structure/3RGK",
+        "hidden": false,
+        "reference": "",
+        "common": "K45R/C110A · UniProt P02144 · PDB 3RGK",
+        "label": "PDB 3RGK",
+        "next": {
+          "x": 870.0166625976562,
+          "y": 846.36669921875,
+          "right": 918.0166625976562,
+          "bottom": 894.36669921875
+        }
+      }
+    },
+    "whale-myoglobin": {
+      "white": 19661,
+      "colored": 49834,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://www.rcsb.org/structure/1A6M",
+        "expected": "https://www.rcsb.org/structure/1A6M",
+        "hidden": false,
+        "reference": "",
+        "common": "UniProt P02185 · PDB 1A6M",
+        "label": "PDB 1A6M",
+        "next": {
+          "x": 919.9666748046875,
+          "y": 844.683349609375,
+          "right": 967.9666748046875,
+          "bottom": 892.683349609375
+        }
+      }
+    },
+    "rvfv-nucleoprotein": {
+      "white": 14811,
+      "colored": 66051,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://www.rcsb.org/structure/3LYF",
+        "expected": "https://www.rcsb.org/structure/3LYF",
+        "hidden": false,
+        "reference": "",
+        "common": "UniProt D3K5I7 · PDB 3LYF",
+        "label": "PDB 3LYF",
+        "next": {
+          "x": 855.2333374023438,
+          "y": 837.2166748046875,
+          "right": 903.2333374023438,
+          "bottom": 885.2166748046875
+        }
+      }
+    },
+    "hantaan-gn": {
+      "white": 20281,
+      "colored": 53209,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://www.rcsb.org/structure/5OPG",
+        "expected": "https://www.rcsb.org/structure/5OPG",
+        "hidden": false,
+        "reference": "",
+        "common": "UniProt A0A077D153 · PDB 5OPG",
+        "label": "PDB 5OPG",
+        "next": {
+          "x": 823.933349609375,
+          "y": 804.75,
+          "right": 871.933349609375,
+          "bottom": 852.75
+        }
+      }
+    },
+    "whale-shark": {
+      "white": 25796,
+      "colored": 0,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Whale_shark",
+        "expected": "https://en.wikipedia.org/wiki/Whale_shark",
+        "hidden": false,
+        "reference": "",
+        "common": "Whale shark",
+        "label": "",
+        "next": {
+          "x": 703.9666748046875,
+          "y": 691.5166625976562,
+          "right": 751.9666748046875,
+          "bottom": 739.5166625976562
+        }
+      }
+    },
+    "euphyllia-glabrescens": {
+      "white": 57828,
+      "colored": 102614,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Euphyllia_glabrescens",
+        "expected": "https://en.wikipedia.org/wiki/Euphyllia_glabrescens",
+        "hidden": false,
+        "reference": "",
+        "common": "Dragon Soul torch coral",
+        "label": "",
+        "next": {
+          "x": 835.0333251953125,
+          "y": 840.4833374023438,
+          "right": 883.0333251953125,
+          "bottom": 888.4833374023438
+        }
+      }
+    },
+    "pumping-xenia": {
+      "white": 77765,
+      "colored": 80196,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Xenia_(coral)",
+        "expected": "https://en.wikipedia.org/wiki/Xenia_(coral)",
+        "hidden": false,
+        "reference": "",
+        "common": "Pulsing xenia",
+        "label": "",
+        "next": {
+          "x": 809.5166625976562,
+          "y": 835.2999877929688,
+          "right": 857.5166625976562,
+          "bottom": 883.2999877929688
+        }
+      }
+    },
+    "corallium-rubrum": {
+      "white": 58054,
+      "colored": 78885,
+      "error": 0,
+      "appError": null,
+      "reference": {
+        "href": "https://en.wikipedia.org/wiki/Corallium_rubrum",
+        "expected": "https://en.wikipedia.org/wiki/Corallium_rubrum",
+        "hidden": false,
+        "reference": "",
+        "common": "Mediterranean red coral",
+        "label": "",
+        "next": {
+          "x": 802.9500122070312,
+          "y": 858.2833251953125,
+          "right": 850.9500122070312,
+          "bottom": 906.2833251953125
+        }
+      }
+    }
+  },
+  "geistPairing": true,
+  "nextWhale": true,
+  "drift": {
+    "count": 15,
+    "error": 0
+  },
+  "anatomyHover": true,
+  "anatomyErase": true,
+  "ocean": {
+    "visible": 115978,
+    "colored": 0,
+    "error": 0,
+    "state": {
+      "active": true,
+      "paused": false,
+      "time": 5.577360000000007,
+      "reveal": 5.5,
+      "reveals": 1,
+      "frames": 322,
+      "pointCount": 83750,
+      "seed": 0.8089028846590534,
+      "error": null
+    }
+  },
+  "mobileBrandPosition": true,
+  "mobile": {
+    "white": 10075,
+    "colored": 20734,
+    "error": 0,
+    "appError": null
+  },
+  "blueMobile": [
+    {
+      "left": 12.21302709405268,
+      "right": 363.2435716093396,
+      "top": 376.6576075653855,
+      "bottom": 469.56703752586037
+    },
+    {
+      "left": 12.185333789007279,
+      "right": 360.90414820642536,
+      "top": 389.4593554947092,
+      "bottom": 465.42733453008475
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

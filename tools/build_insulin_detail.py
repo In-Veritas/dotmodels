@@ -160,7 +160,7 @@ def build_insulin():
     assert 2.18<coordination[1]['distanceAngstrom']<2.22
     assert all((a.residue in ('HOH','ZN')) for a in all_atoms if a.record=='HETATM')
 
-    meta=dict(name='Insulin',scientificName='Insulin · chains A + B',referenceLengthM=None,
+    meta=dict(name='Insulin',subtitle='UniProt P01308 · PDB 1MSO',scientificName='Insulin · chains A + B',referenceLengthM=None,
         referenceLabel=f'PDB 1MSO · 51 residues · Zn²⁺ + {len(waters)} crystal waters',
         description='One human insulin molecule with amino-acid side chains, three disulfide bridges, one deposited zinc ion and nearby crystallographic water oxygens.',
         features=['One insulin molecule: chain A (21 residues) + chain B (30 residues)',
@@ -173,7 +173,7 @@ def build_insulin():
                 collectiveAmplitudesAngstrom=[.09,.045,.018],freeWaterAmplitudeAngstrom=.11,
                 coordinationWaterIndependentJitter=False)),monochrome=True,
         layerCategories=['backbone','sidechain','disulfide','water','ion','coordination'],
-        molecule=dict(pdb='1MSO',source='https://www.rcsb.org/structure/1MSO',chains=['A','B'],residueCount=51,
+        molecule=dict(pdb='1MSO',uniprot='P01308',source='https://www.rcsb.org/structure/1MSO',chains=['A','B'],residueCount=51,
             representation='C-alpha trace + measured heavy-atom side chains, disulfides, Zn and selected water oxygen meshes',
             method='X-ray diffraction',resolutionAngstrom=1.0,sourceSHA256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
             sourceManifest='source/insulin-detail-selection.json',conformerRule='One highest mean-occupancy conformer per residue; alphabetical tie break',

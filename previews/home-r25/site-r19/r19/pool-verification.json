@@ -1,0 +1,7 @@
+{
+  "models": 17,
+  "seeds": 100,
+  "cyclesPerSeed": 6,
+  "uniqueOrders": 100,
+  "passed": true
+}

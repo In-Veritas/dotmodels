@@ -3,36 +3,56 @@
   "models": [
     {
       "id": "euphyllia-glabrescens",
-      "points": 22832,
-      "triangles": 45040,
-      "polyps": 5,
+      "points": 52124,
+      "triangles": 102776,
+      "polyps": 13,
       "anatomy": {
-        "heads": 5,
-        "tentacles": 140,
-        "branches": 6,
-        "minTentacleLength": 1.8562698456531963,
-        "meanTentacleLength": 2.284942235122778,
-        "maxTentacleLength": 2.7063099893860003
+        "heads": 13,
+        "tentacles": 326,
+        "branches": 16,
+        "minTentacleLength": 0.6718200129810131,
+        "meanTentacleLength": 2.217640236643232,
+        "maxTentacleLength": 2.766849195600642,
+        "adultHeads": 12,
+        "buds": 1,
+        "clusterCount": 2,
+        "meanAdultTentacleLength": 2.2798063329542586,
+        "meanBudTentacleLength": 0.8322243759974832,
+        "basalFirstRingRadius": 0.4270555547049906,
+        "clusterSpacing": 3.4617914437470088,
+        "headRadiusRange": [
+          0.44,
+          0.62
+        ],
+        "cupDepthRange": [
+          0.31,
+          0.59
+        ],
+        "stalkBaseRadiusRange": [
+          0.235,
+          0.33
+        ],
+        "approximateOralDiscSeparation": 1.1564374595185205
       },
       "period": 24,
       "phases": 97,
-      "minEdgeRatio": 0.9328393410385579,
-      "maxEdgeRatio": 1.0693016040048808,
-      "maxTravel": 2.277083121456379,
-      "maxRadius": 4.0796459201219335,
-      "framingRadius": 4.448354047337513,
-      "maxRelativeCenterlineLengthError": 1.6542323066914832e-14,
+      "minEdgeRatio": 0.8993192494859863,
+      "maxEdgeRatio": 1.102424241262646,
+      "maxTravel": 2.3712281985493977,
+      "maxRadius": 5.126072337204199,
+      "framingRadius": 5.527537962257233,
+      "maxRelativeCenterlineLengthError": 3.1530333899354446e-14,
       "maxAttachmentError": 0,
-      "maxRingRadiusError": 1.6078623216175814e-7,
-      "seamVelocityError": 0.002384185791015625,
+      "maxRingRadiusError": 2.4908680103241654e-7,
+      "seamVelocityError": 0.00476837158203125,
       "independentTipMotion": {
         "tentacle": {
-          "count": 140,
-          "min": 0.8590101570747515,
-          "max": 1.8370832933879915
+          "count": 326,
+          "min": 0.3784285629309938,
+          "max": 1.8931086905493018
         }
       },
-      "rigAndChecksMs": 41.809330938144335
+      "rigAndChecksMs": 79.29084551546391
     },
     {
       "id": "corallium-rubrum",
@@ -80,7 +100,7 @@
           "max": 0.05589712796669572
         }
       },
-      "rigAndChecksMs": 48.79541934020618
+      "rigAndChecksMs": 57.184328443298966
     }
   ]
 }

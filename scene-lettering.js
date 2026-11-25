@@ -55,7 +55,7 @@ window.DotmodelsLettering = class {
     const scientific = typed(model.scientificName, delay);
     // The common name follows the finished Latin name, like a second line
     // entered in a terminal. Both use the exact same clock as the mesh wave.
-    const common = typed(model.name, delay + model.scientificName.length * interval + .20);
+    const common = typed(model.subtitle||model.name, delay + model.scientificName.length * interval + .20);
     const margin = layout?.x ?? (width < 600 ? 20 : 34);
     let scientificSize = layout?.scientificSize ?? Math.max(20, Math.min(32, width * .037));
     let commonSize = layout?.commonSize ?? Math.max(11, Math.min(13, width * .019));

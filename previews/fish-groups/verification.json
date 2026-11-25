@@ -77,18 +77,18 @@
   },
   "pike": {
     "defaultVariant": "sequence",
-    "period": 12.4,
+    "period": 15.5,
     "framingRadius": null,
     "forwardSpeedRange": [
       0.15046874999999998,
-      1.703932284920376
+      1.7039322849203768
     ],
     "maxLocalShift": 0.46000000000000035,
     "maximumBoundaryVelocity": 12.800991535186768,
     "cycleCloses": true,
-    "matchedCruiseFrames": 110,
-    "maxCruiseError": 2.384185791015625e-7,
-    "maxJawAngle": 0.3649999999999996,
+    "matchedCruiseFrames": 141,
+    "maxCruiseError": 2.384185799897409e-7,
+    "maxJawAngle": 0.365,
     "jawTravel": 0.883010983467102,
     "approvedCruisePoseHashes": 41
   },

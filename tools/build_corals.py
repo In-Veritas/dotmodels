@@ -84,12 +84,12 @@ class CoralMesh:
             spine=[v for p in spine for v in p],stationParameters=station_params,**meta))
         return self.parts[-1]
 
-    def ellipsoid(self,name,center,axes,radii,color,order,**meta):
+    def ellipsoid(self,name,center,axes,radii,color,order,rings=7,sides=14,**meta):
         # Closed oblate/radial oral disk; one mesh, not a floating decoration.
         u,v,n=axes;r1,r2,r3=radii
         path=lambda s:add(center,mul(n,(2*s-1)*r3))
         # surface() has a circular local frame; scale radial directions after.
-        part=self.surface(name,path,lambda s:r1*math.sqrt(max(0,1-(2*s-1)**2)),7,14,color,order,**meta)
+        part=self.surface(name,path,lambda s:r1*math.sqrt(max(0,1-(2*s-1)**2)),rings,sides,color,order,**meta)
         for i in range(part['start'],part['start']+part['count']):
             d=sub(self.positions[i],center);ax=dot(d,u);ay=dot(d,v);az=dot(d,n)
             self.positions[i]=add(center,add(add(mul(u,ax),mul(v,ay*r2/r1)),mul(n,az)))
@@ -120,7 +120,7 @@ class CoralMesh:
         bounds=[[min(p[k] for p in self.positions) for k in range(3)],[max(p[k] for p in self.positions) for k in range(3)]]
         edge_lengths=sorted(math.dist(self.positions[a],self.positions[b]) for a,b in self.edges)
         max_extent=max(b-a for a,b in zip(*bounds))
-        meta=dict(self.spec,id=self.key,level='spaced-2',levelLabel='02 · Medium',revision=3,static=True,
+        meta=dict(self.spec,id=self.key,level='spaced-2',levelLabel='02 · Medium',revision=3 if self.key=='corallium-rubrum' else 4,static=True,
             pointCount=len(self.positions),triangleCount=len(self.triangles),edgeCount=len(self.edges),
             parts=self.parts,landmarks=self.landmarks,bounds=bounds,eyes=[],
             units=dict(viewer='normalized',metersPerUnit=self.spec['referenceLengthM']/max_extent),
@@ -137,34 +137,60 @@ class CoralMesh:
 
 
 def build_torch():
-    spec=dict(name='Torch coral',scientificName='Euphyllia glabrescens',referenceLengthM=.24,
-        referenceLabel='Illustrative five-head Dragon Soul colour morph',
-        description='Five fleshy polyps cover separate branching corallites. Long unbranched tubular tentacles end in rounded acrospheres. The Dragon Soul trade morph is interpreted with violet bases, gold-amber shafts and lime-green fluorescent tips under blue-rich illumination. The trade name is not a separate species, and fluorescence is not self-generated light.',
-        colony=dict(headCount=5,tentaclesPerHead=28,tradeMorph='Dragon Soul',palette=['violet','gold-amber','lime-green']),
+    spec=dict(name='Dragon Soul torch coral',scientificName='Euphyllia glabrescens',referenceLengthM=.36,
+        referenceLabel='Illustrative two-cluster Dragon Soul colony with a lateral bud',
+        description='A seven-head cluster and a five-head cluster grow close together from a robust, irregular branching base, with a smaller developing head on the side. Corallites vary in height, cup depth and thickness. Long tubular tentacles carry the Dragon Soul commercial violet-gold-lime appearance; the trade morph is not a separate species.',
+        colony=dict(headCount=13,adultHeadCount=12,budCount=1,clusterCount=2,headsPerAdultCluster=[7,5],clusterCenters=[[-1.70,-.12,.14],[1.70,.32,-.34]],tentaclesPerAdultHead=26,tentaclesPerBud=14,tradeMorph='Dragon Soul',palette=['violet','gold-amber','lime-green']),
         features=['Phaceloid hard skeleton with separate corallites','Fleshy oral discs and central mouths','Long unbranched tubular tentacles','Rounded fluorescent tentacle tips'],
         references=['https://museum.wa.gov.au/online-collections/names/Euphyllia-glabrescens/','https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/euphyllia-glabrescens/','https://researchers.westernsydney.edu.au/en/studentTheses/investigation-of-the-effect-of-gfp-type-proteins-on-photoinduced/','https://bbcorals.com/products/dragon-soul-torch','https://pacificeastaquaculture.com/products/dragon-soul-torch'],
         referenceNotes='Authored Dragon Soul trade-morph interpretation informed by inspected aquaculture photographs; commercial lighting and colour vary. Tentacle bending is an artistic flow response, not measured dynamics.')
     m=CoralMesh('euphyllia-glabrescens',spec);rng=random.Random(6919)
-    heads=[((-1.12,-.35,.25),.64),((.82,-.18,-.43),.63),((.16,.06,.99),.56),
-        ((-.73,.10,-.83),.58),((1.25,-.40,.74),.55)]
-    base=(0,-2.55,0)
-    base_part=m.surface('skeletal_base',lambda s:bezier([base,(.10,-2.15,.04),(.10,-1.35,.15)],s),lambda s:.18+.12*math.sin(math.pi*s),15,12,lambda s,p:(.26,.24,.21),lambda s,p:.04+.13*s,category='skeleton',polypId=-1)
-    for h,(c,r) in enumerate(heads):
-        axis=unit((c[0]*.08,1,c[2]*.10));u,v=frame(axis)
-        stalk=m.surface(f'corallite_{h}',lambda s,c=c:bezier([(.05,-1.80,.10),(c[0]*.75,-1.45,c[2]*.75),sub(c,mul(axis,.15))],s),lambda s,r=r:.17+(r*.79-.17)*smooth(s),16,15,lambda s,p:(.27,.25,.21),lambda s,p,h=h:.10+h*.035+.10*s,category='skeleton',polypId=h)
-        disc=m.ellipsoid(f'oral_disc_{h}',c,(u,v,axis),(r,r*.92,.19),lambda s,p:(.25,.09,.36),lambda s,p,h=h:.22+h*.045,category='polyp',polypId=h,root=list(sub(c,mul(axis,.19))),axis=list(axis),length=.40,phase=h*.91)
-        mouth=m.ellipsoid(f'mouth_{h}',add(c,mul(axis,.18)),(u,v,axis),(.14,.045,.024),lambda s,p:(.12,.045,.18),lambda s,p,h=h:.20+h*.045,category='mouth',polypId=h,root=list(c),axis=list(axis),length=.38,phase=h*.91)
-        for j in range(28):
-            ring=0 if j<10 else 1;index=j if ring==0 else j-10;n=10 if ring==0 else 18
+    clusters=[(-1.70,-.12,.14),(1.70,.32,-.34)]
+    patterns=[
+        [((-.91,-.22,.46),.59),((-.12,.12,1.04),.46),((.86,-.12,.60),.53),
+         ((.96,.26,-.39),.47),((.06,-.04,-1.08),.58),((-.93,.30,-.55),.49),((-.03,.70,.03),.44)],
+        [((-.80,-.20,.16),.62),((.57,-.04,-.36),.48),((.10,.14,.72),.56),
+         ((-.50,.26,-.65),.47),((.88,-.25,.53),.52)]]
+    heads=[(add(center,offset),r,k,local,False) for k,center in enumerate(clusters) for local,(offset,r) in enumerate(patterns[k])]
+    heads.append(((-3.10,-1.25,.62),.255,0,7,True))
+    base=(0,-3.35,0);split=(0,-2.48,.05)
+    base_part=m.surface('skeletal_base',lambda s:bezier([base,(.08,-2.90,.02),split],s),lambda s:(.25+.09*math.sin(math.pi*s))*1.65,16,12,lambda s,p:(.26,.24,.21),lambda s,p:.04+.10*s,category='skeleton',polypId=-1)
+    for k,center in enumerate(clusters):
+        root=add(center,(0,-.88,0))
+        m.surface(f'cluster_branch_{k}',lambda s,root=root,center=center:bezier([split,(center[0]*.66,-2.15,center[2]*.60),root],s),lambda s:(.25-.055*s)*1.70,22,12,lambda s,p:(.27,.25,.21),lambda s,p,k=k:.10+k*.035+.10*s,category='skeleton',polypId=-1,clusterId=k)
+    for h,(c,r,cluster,local,bud) in enumerate(heads):
+        axis=unit((-.22,.98,.12) if bud else ((c[0]-clusters[cluster][0])*.09,1,c[2]*.07));u,v=frame(axis)
+        stalk_root=(-1.48,-1.66,.20) if bud else add(clusters[cluster],(0,-.88,0))
+        arrival=.34 if bud else .23+cluster*.10+local*.022
+        tissue_scale=.50 if bud else 1.;disc_depth=.19*tissue_scale
+        # Different ages/heights give different stout stalks and cup depths.
+        # The mouth stays inside its own cup; dimensions are artistic, not a
+        # claimed growth series. No per-frame scaling is introduced.
+        basal_radius=.15 if bud else [.31,.245,.28,.255,.33,.27,.235,.32,.25,.29,.24,.275][h]
+        cup_depth=.19 if bud else [.53,.34,.46,.39,.59,.42,.31,.57,.36,.49,.33,.44][h]
+        rim_radius=r*(.88+.025*math.sin(h*1.7))
+        tip_base=sub(c,mul(axis,.15*tissue_scale))
+        stalk_controls=[stalk_root,add(mix(stalk_root,c,.57),(.07*math.sin(h*1.4),.035,.06*math.cos(h*1.1))),tip_base]
+        collar_start=max(.25,min(.77,1-cup_depth/max(.1,math.dist(stalk_root,tip_base))))
+        part_meta=dict(polypId=h,clusterId=cluster,developmentalStage='bud' if bud else 'adult',headCenter=list(c),headRadius=r,cupDepth=cup_depth,basalRadius=basal_radius)
+        def stalk_radius(s,base=basal_radius,rim=rim_radius,start=collar_start):
+            shaft=base*(1-.10*s)
+            return lerp(shaft,rim,smooth((s-start)/(1-start)))
+        stalk=m.surface(f'corallite_{h}',lambda s,controls=stalk_controls:bezier(controls,s),stalk_radius,14,12,lambda s,p:(.27,.25,.21),lambda s,p,a=arrival:a-.12+.09*s,category='skeleton',**part_meta)
+        disc=m.ellipsoid(f'oral_disc_{h}',c,(u,v,axis),(r,r*.92,disc_depth),lambda s,p:(.25,.09,.36),lambda s,p,a=arrival:a-.02,category='polyp',root=list(sub(c,mul(axis,disc_depth))),axis=list(axis),length=.40*tissue_scale,phase=h*.91,**part_meta)
+        mouth=m.ellipsoid(f'mouth_{h}',add(c,mul(axis,.18*tissue_scale)),(u,v,axis),(.14*tissue_scale,.045*tissue_scale,.024*tissue_scale),lambda s,p:(.12,.045,.18),lambda s,p,a=arrival:a-.04,category='mouth',root=list(c),axis=list(axis),length=.38*tissue_scale,phase=h*.91,**part_meta)
+        inner,outer=(5,9) if bud else (10,16)
+        for j in range(inner+outer):
+            ring=0 if j<inner else 1;index=j if ring==0 else j-inner;n=inner if ring==0 else outer
             theta=TAU*(index+.13*h)/n+rng.uniform(-.075,.075)
             radial=add(mul(u,math.cos(theta)),mul(v,math.sin(theta)))
-            root=add(c,add(mul(radial,r*(.38 if ring==0 else .80)),mul(axis,.14)))
-            length=(1.90 if ring==0 else 2.20)+rng.random()*(.60 if ring==0 else .70)
-            spread=(.43 if ring==0 else .80)+rng.random()*.30
-            drift=(.27,0,.10)
+            root=add(c,add(mul(radial,r*(.38 if ring==0 else .80)),mul(axis,.14*tissue_scale)))
+            length=((1.90 if ring==0 else 2.20)+rng.random()*(.60 if ring==0 else .70))*(.36 if bud else 1.)
+            spread=((.43 if ring==0 else .80)+rng.random()*.30)*(.39 if bud else 1.)
+            drift=mul((.27,0,.10),.36 if bud else 1.)
             tip=add(root,add(add(mul(axis,length*(.94 if ring==0 else .82)),mul(radial,spread)),drift))
-            controls=[root,add(root,mul(axis,length*.36)),add(tip,add(mul(axis,-.40),mul(radial,-.18))),tip]
-            thickness=.060+rng.random()*.017
+            controls=[root,add(root,mul(axis,length*.36)),add(tip,add(mul(axis,-.40*(.36 if bud else 1.)),mul(radial,-.18*(.39 if bud else 1.)))),tip]
+            thickness=(.060+rng.random()*.017)*(.53 if bud else 1.)
             def radius(s,r=thickness):
                 shaft=r*(1-.19*s)
                 bulb=r*.36*math.exp(-((s-.90)/.065)**2)
@@ -179,11 +205,11 @@ def build_torch():
                 gold=(.99,.67+.055*math.sin(j*.9+h),.14)
                 shaft=mix(violet,gold,smooth((s-.10)/.66)*flank)
                 return mix(shaft,(.56,1.,.15),smooth((s-.83)/.12))
-            tentacle=m.surface(f'tentacle_{h}_{j}',lambda s,controls=controls:bezier(controls,s),radius,24,6,color,lambda s,p,h=h:.24+h*.045+.55*s,category='tentacle',polypId=h,root=list(root),axis=list(axis),length=length,phase=h*.91+j*1.827,tipStart=.83)
+            tentacle=m.surface(f'tentacle_{h}_{j}',lambda s,controls=controls:bezier(controls,s),radius,12 if bud else 24,6,color,lambda s,p,a=arrival:a+.55*s,category='tentacle',root=list(root),axis=list(axis),length=length,phase=h*.91+j*1.827,tipStart=.83,**part_meta)
             if h==0 and j==15:m.mark('Rounded fluorescent tips',tentacle,tip)
             if h==1 and j==7:m.mark('Flexible tentacles',tentacle,bezier(controls,.55))
-        if h==0:m.mark('Oral disc and mouth',mouth,add(c,mul(axis,.17)))
-    m.mark('Separate stony corallites',base_part,(0,-2.1,0))
+        if bud:m.mark('Developing lateral polyp',disc,add(c,mul(axis,disc_depth)))
+    m.mark('Branching stony skeleton',base_part,(0,-2.8,0))
     return m.finish()
 
 

@@ -20,19 +20,19 @@ SIDECHAINS={**SIDECHAINS,'TRP':'CA-CB CB-CG CG-CD1 CD1-NE1 NE1-CE2 CE2-CD2 CD2-C
 
 ROOT=Path(__file__).resolve().parents[1]
 SPECS={
-    'human-myoglobin':dict(pdb='3RGK',name='Human myoglobin · K45R/C110A',scientificName='Homo sapiens · myoglobin',
+    'human-myoglobin':dict(pdb='3RGK',uniprot='P02144',name='Human myoglobin · K45R/C110A',scientificName='Homo sapiens · myoglobin',
         organism='Homo sapiens',resolution=1.65,mutations=['K45R','C110A'],
         note='Experimental recombinant human variant; not wild-type. PDB numbering excludes the initiator methionine.',
         doi='10.1016/S0022-2836(05)80181-0'),
-    'whale-myoglobin':dict(pdb='1A6M',name='Sperm whale myoglobin',scientificName='Physeter macrocephalus · myoglobin',
+    'whale-myoglobin':dict(pdb='1A6M',uniprot='P02185',name='Sperm whale myoglobin',scientificName='Physeter macrocephalus · myoglobin',
         organism='Physeter macrocephalus',resolution=1.00,mutations=[],
         note='Oxygenated sperm whale myoglobin; historical PDB organism synonym Physeter catodon.',
         doi='10.1016/S0006-3495(99)77056-6'),
-    'rvfv-nucleoprotein':dict(pdb='3LYF',name='Rift Valley fever virus · nucleoprotein',scientificName='Rift Valley fever virus · N',
+    'rvfv-nucleoprotein':dict(pdb='3LYF',uniprot='D3K5I7',name='Rift Valley fever virus · nucleoprotein',scientificName='Rift Valley fever virus · N',
         organism='Rift Valley fever virus',resolution=1.93,mutations=[],
         note='One RNA-free chain A extracted from the deposited crystal; not a complete nucleocapsid or the author-assigned dimer.',
         doi='10.1073/pnas.1001760107'),
-    'hantaan-gn':dict(pdb='5OPG',name='Hantaan virus · Gn ectodomain',scientificName='Hantaan virus · Gn',
+    'hantaan-gn':dict(pdb='5OPG',uniprot='A0A077D153',name='Hantaan virus · Gn ectodomain',scientificName='Hantaan virus · Gn',
         organism='Orthohantavirus hantanense',resolution=2.15,mutations=[],
         note='The deposited soluble Gn ectodomain, one chain A, not full-length Gn or a complete viral envelope spike. NAG is only a deposited glycan remnant.',
         doi='10.1128/JVI.00378-17'),
@@ -156,14 +156,15 @@ def build(key):
             gaps.append(dict(after=segment[-1].number,before=ca.number,distanceAngstrom=math.dist(ca.xyz,segment[-1].xyz)));segments.append(segment);segment=[]
         segment.append(ca)
     if segment:segments.append(segment)
-    meta=dict(name=spec['name'],scientificName=spec['scientificName'],referenceLengthM=None,molecular=True,monochrome=True,
+    subtitle=("/".join(spec['mutations'])+" · " if spec['mutations'] else "")+f"UniProt {spec['uniprot']} · PDB {spec['pdb']}"
+    meta=dict(name=spec['name'],subtitle=subtitle,scientificName=spec['scientificName'],referenceLengthM=None,molecular=True,monochrome=True,
         referenceLabel=f"PDB {spec['pdb']} · chain A · {len(cas)} observed residues",
         description=spec['note'],features=[f"Experimental X-ray coordinates, {spec['resolution']:.2f} Å",'C-alpha trace and selected side-chain detail',
             'Deposited cofactors, ligands and ordered water oxygens only','Illustrative motion, not a computed molecular-dynamics trajectory'],
         units=dict(viewer='normalized',source='angstrom',angstromPerUnit=1/scale),
         motion=dict(kind='protein',center=[0,0,0],period=28,collectiveAmplitudesAngstrom=[.075,.032,.012],waterAmplitudeAngstrom=.055),
         layerCategories=['backbone','sidechain','disulfide','cofactor','ligand','water','ion','coordination'],
-        molecule=dict(pdb=spec['pdb'],source='https://www.rcsb.org/structure/'+spec['pdb'],chains=['A'],organism=spec['organism'],
+        molecule=dict(pdb=spec['pdb'],uniprot=spec['uniprot'],source='https://www.rcsb.org/structure/'+spec['pdb'],chains=['A'],organism=spec['organism'],
             residueCount=len(cas),proteinHeavyAtomCount=len(protein),sourceSHA256=hashlib.sha256(source.read_bytes()).hexdigest(),
             sourceManifest='source/selection.json',method='X-ray diffraction',resolutionAngstrom=spec['resolution'],
             depositedVariant=spec['mutations'],isDomain=key=='hantaan-gn',contextNote=spec['note'],uniformTransform=uniform,

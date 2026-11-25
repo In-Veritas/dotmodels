@@ -1,0 +1,832 @@
+{
+  "definitions": [
+    {
+      "id": "blue",
+      "name": "Blue whale",
+      "subtitle": "Balaenoptera musculus",
+      "yaw": -0.3,
+      "pitch": 0.22,
+      "time": 1.166,
+      "group": "animal",
+      "asset": "models/variants/spaced-2/blue.js"
+    },
+    {
+      "id": "right",
+      "name": "Southern right whale",
+      "subtitle": "Eubalaena australis",
+      "yaw": -0.27,
+      "pitch": 0.17,
+      "time": 1.1,
+      "group": "animal",
+      "asset": "models/variants/spaced-2/right.js"
+    },
+    {
+      "id": "humpback",
+      "name": "Humpback whale",
+      "subtitle": "Megaptera novaeangliae",
+      "yaw": -0.34,
+      "pitch": 0.34,
+      "time": 0.7,
+      "group": "animal",
+      "asset": "models/variants/spaced-2/humpback.js"
+    },
+    {
+      "id": "vaquita",
+      "name": "Vaquita",
+      "subtitle": "Phocoena sinus",
+      "yaw": -0.33,
+      "pitch": 0.16,
+      "time": 1.2,
+      "group": "animal",
+      "asset": "models/experiments/vaquita/vaquita.js"
+    },
+    {
+      "id": "orca",
+      "name": "Orca",
+      "subtitle": "Orcinus orca",
+      "yaw": -0.38,
+      "pitch": 0.16,
+      "time": 1,
+      "group": "animal",
+      "asset": "models/experiments/orca/orca.js"
+    },
+    {
+      "id": "emperor-family",
+      "name": "Emperor angelfish group",
+      "subtitle": "Pomacanthus imperator",
+      "yaw": -0.8,
+      "pitch": 0.13,
+      "time": 29,
+      "group": "animal",
+      "asset": "models/experiments/emperor-family/emperor-family.js"
+    },
+    {
+      "id": "pike",
+      "name": "Northern pike",
+      "subtitle": "Esox lucius",
+      "yaw": -0.24,
+      "pitch": 0.15,
+      "time": 3,
+      "group": "animal",
+      "asset": "models/experiments/pike/pike.js"
+    },
+    {
+      "id": "clownfish-darwin-pair",
+      "name": "Darwin clownfish pair",
+      "subtitle": "Amphiprion ocellaris",
+      "yaw": -0.28,
+      "pitch": 0.16,
+      "time": 1.2,
+      "group": "animal",
+      "asset": "models/experiments/clownfish-darwin-pair/clownfish-darwin-pair.js"
+    },
+    {
+      "id": "insulin",
+      "name": "Insulin",
+      "subtitle": "Human insulin · chains A + B · PDB 1MSO · UniProt P01308",
+      "yaw": -0.34,
+      "pitch": 0.26,
+      "time": 2.3,
+      "group": "protein",
+      "asset": "models/experiments/insulin/insulin.js"
+    },
+    {
+      "id": "human-myoglobin",
+      "name": "Human myoglobin",
+      "subtitle": "Homo sapiens · K45R/C110A · PDB 3RGK · UniProt P02144",
+      "yaw": -0.32,
+      "pitch": 0.24,
+      "time": 2.8,
+      "group": "protein",
+      "asset": "models/experiments/human-myoglobin/human-myoglobin.js"
+    },
+    {
+      "id": "whale-myoglobin",
+      "name": "Sperm whale myoglobin",
+      "subtitle": "Physeter macrocephalus · PDB 1A6M · UniProt P02185",
+      "yaw": -0.32,
+      "pitch": 0.24,
+      "time": 2.8,
+      "group": "protein",
+      "asset": "models/experiments/whale-myoglobin/whale-myoglobin.js"
+    },
+    {
+      "id": "rvfv-nucleoprotein",
+      "name": "Rift Valley fever virus N",
+      "subtitle": "Chain A · PDB 3LYF · UniProt D3K5I7",
+      "yaw": -0.25,
+      "pitch": 0.18,
+      "time": 3.6,
+      "group": "protein",
+      "asset": "models/experiments/rvfv-nucleoprotein/rvfv-nucleoprotein.js"
+    },
+    {
+      "id": "hantaan-gn",
+      "name": "Hantaan virus Gn",
+      "subtitle": "Soluble ectodomain · chain A · PDB 5OPG · UniProt A0A077D153",
+      "yaw": -0.32,
+      "pitch": 0.18,
+      "time": 2.5,
+      "group": "protein",
+      "asset": "models/experiments/hantaan-gn/hantaan-gn.js"
+    },
+    {
+      "id": "whale-shark",
+      "name": "Whale shark",
+      "subtitle": "Rhincodon typus",
+      "yaw": -0.52,
+      "pitch": 0.16,
+      "time": 4.5,
+      "group": "animal",
+      "asset": "models/experiments/whale-shark/whale-shark.js"
+    },
+    {
+      "id": "euphyllia-glabrescens",
+      "name": "Dragon Soul torch coral",
+      "subtitle": "Euphyllia glabrescens",
+      "yaw": -0.38,
+      "pitch": 0.18,
+      "time": 3,
+      "group": "coral",
+      "asset": "models/experiments/euphyllia-glabrescens/euphyllia-glabrescens.js"
+    },
+    {
+      "id": "corallium-rubrum",
+      "name": "Mediterranean red coral",
+      "subtitle": "Corallium rubrum",
+      "yaw": -0.28,
+      "pitch": 0.14,
+      "time": 4,
+      "group": "coral",
+      "asset": "models/experiments/corallium-rubrum/corallium-rubrum.js"
+    },
+    {
+      "id": "pumping-xenia",
+      "name": "Pumping xenia",
+      "subtitle": "Xenia umbellata",
+      "yaw": -0.38,
+      "pitch": 0.26,
+      "time": 19.55,
+      "group": "coral",
+      "asset": "models/experiments/pumping-xenia/pumping-xenia.js"
+    }
+  ],
+  "covers": [
+    {
+      "id": "single-blue",
+      "name": "Blue whale",
+      "subtitle": "Balaenoptera musculus",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "blue",
+          "rect": [
+            310,
+            28,
+            1260,
+            340
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-right",
+      "name": "Southern right whale",
+      "subtitle": "Eubalaena australis",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "right",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-humpback",
+      "name": "Humpback whale",
+      "subtitle": "Megaptera novaeangliae",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "humpback",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-vaquita",
+      "name": "Vaquita",
+      "subtitle": "Phocoena sinus",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "vaquita",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-orca",
+      "name": "Orca",
+      "subtitle": "Orcinus orca",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "orca",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-emperor-family",
+      "name": "Emperor angelfish group",
+      "subtitle": "Pomacanthus imperator",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "emperor-family",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-pike",
+      "name": "Northern pike",
+      "subtitle": "Esox lucius",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "pike",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-clownfish-darwin-pair",
+      "name": "Darwin clownfish pair",
+      "subtitle": "Amphiprion ocellaris",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "clownfish-darwin-pair",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-insulin",
+      "name": "Insulin",
+      "subtitle": "Human insulin · chains A + B · PDB 1MSO · UniProt P01308",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "insulin",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-human-myoglobin",
+      "name": "Human myoglobin",
+      "subtitle": "Homo sapiens · K45R/C110A · PDB 3RGK · UniProt P02144",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "human-myoglobin",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-whale-myoglobin",
+      "name": "Sperm whale myoglobin",
+      "subtitle": "Physeter macrocephalus · PDB 1A6M · UniProt P02185",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "whale-myoglobin",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-rvfv-nucleoprotein",
+      "name": "Rift Valley fever virus N",
+      "subtitle": "Chain A · PDB 3LYF · UniProt D3K5I7",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "rvfv-nucleoprotein",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-hantaan-gn",
+      "name": "Hantaan virus Gn",
+      "subtitle": "Soluble ectodomain · chain A · PDB 5OPG · UniProt A0A077D153",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "hantaan-gn",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-whale-shark",
+      "name": "Whale shark",
+      "subtitle": "Rhincodon typus",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "whale-shark",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-euphyllia-glabrescens",
+      "name": "Dragon Soul torch coral",
+      "subtitle": "Euphyllia glabrescens",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "euphyllia-glabrescens",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-corallium-rubrum",
+      "name": "Mediterranean red coral",
+      "subtitle": "Corallium rubrum",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "corallium-rubrum",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-pumping-xenia",
+      "name": "Pumping xenia",
+      "subtitle": "Xenia umbellata",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "pumping-xenia",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composition-whales",
+      "name": "Three whales",
+      "subtitle": "Blue whale · Southern right whale · Humpback whale",
+      "kind": "composition",
+      "background": "navy",
+      "items": [
+        {
+          "id": "blue",
+          "rect": [
+            325,
+            29,
+            740,
+            135
+          ],
+          "yaw": -0.25,
+          "pitch": 0.14,
+          "time": 1.166
+        },
+        {
+          "id": "right",
+          "rect": [
+            790,
+            132,
+            745,
+            135
+          ],
+          "yaw": -0.25,
+          "pitch": 0.13,
+          "time": 1.1
+        },
+        {
+          "id": "humpback",
+          "rect": [
+            385,
+            242,
+            740,
+            130
+          ],
+          "yaw": -0.3,
+          "pitch": 0.24,
+          "time": 0.7
+        }
+      ]
+    },
+    {
+      "id": "composition-reef",
+      "name": "Reef life",
+      "subtitle": "Emperor angelfish · Darwin clownfish · Dragon Soul torch coral · Red coral",
+      "kind": "composition",
+      "background": "black",
+      "items": [
+        {
+          "id": "emperor-family",
+          "rect": [
+            360,
+            32,
+            365,
+            330
+          ]
+        },
+        {
+          "id": "clownfish-darwin-pair",
+          "rect": [
+            735,
+            62,
+            290,
+            270
+          ],
+          "time": 1.2
+        },
+        {
+          "id": "euphyllia-glabrescens",
+          "rect": [
+            1045,
+            75,
+            220,
+            278
+          ],
+          "time": 3
+        },
+        {
+          "id": "corallium-rubrum",
+          "rect": [
+            1285,
+            42,
+            245,
+            310
+          ],
+          "time": 4
+        }
+      ]
+    },
+    {
+      "id": "composition-proteins",
+      "name": "Five proteins",
+      "subtitle": "Insulin · Human and whale myoglobin · RVFV N · Hantaan Gn",
+      "kind": "composition",
+      "background": "black",
+      "items": [
+        {
+          "id": "insulin",
+          "rect": [
+            330,
+            75,
+            240,
+            245
+          ]
+        },
+        {
+          "id": "human-myoglobin",
+          "rect": [
+            575,
+            48,
+            225,
+            300
+          ]
+        },
+        {
+          "id": "whale-myoglobin",
+          "rect": [
+            815,
+            48,
+            225,
+            300
+          ]
+        },
+        {
+          "id": "rvfv-nucleoprotein",
+          "rect": [
+            1050,
+            70,
+            240,
+            260
+          ]
+        },
+        {
+          "id": "hantaan-gn",
+          "rect": [
+            1300,
+            80,
+            240,
+            240
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composition-life",
+      "name": "Across scales",
+      "subtitle": "Blue whale · Whale shark · Insulin · Emperor angelfish · Pumping xenia",
+      "kind": "composition",
+      "background": "navy",
+      "items": [
+        {
+          "id": "blue",
+          "rect": [
+            340,
+            35,
+            580,
+            137
+          ],
+          "pitch": 0.17
+        },
+        {
+          "id": "whale-shark",
+          "rect": [
+            965,
+            24,
+            570,
+            165
+          ],
+          "yaw": -0.52,
+          "pitch": 0.16
+        },
+        {
+          "id": "insulin",
+          "rect": [
+            410,
+            205,
+            230,
+            165
+          ]
+        },
+        {
+          "id": "emperor-family",
+          "rect": [
+            745,
+            203,
+            350,
+            168
+          ]
+        },
+        {
+          "id": "pumping-xenia",
+          "rect": [
+            1195,
+            200,
+            290,
+            175
+          ]
+        }
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "models/variants/spaced-2/blue.js",
+      "snapshot": "source/models/blue.js",
+      "sha256": "06bd6b477f2310cb4109bc528d31d27a1915705fc5fa9ecbde5cc34ba34e3512",
+      "bytes": 417670
+    },
+    {
+      "file": "models/variants/spaced-2/right.js",
+      "snapshot": "source/models/right.js",
+      "sha256": "21888bf2bd170d78012f23051378455ba9534e9a59e4395502592d845f978074",
+      "bytes": 470461
+    },
+    {
+      "file": "models/variants/spaced-2/humpback.js",
+      "snapshot": "source/models/humpback.js",
+      "sha256": "cad51cf70ab76acf91b6dd540bc79ecbc6eafe553d47a87f4c8b1d0f4ee74f20",
+      "bytes": 389450
+    },
+    {
+      "file": "models/experiments/vaquita/vaquita.js",
+      "snapshot": "source/models/vaquita.js",
+      "sha256": "a6fba255d6d54c8694ed909be598b4f5b924aaf4c604ade0ed5a86adb7bcd206",
+      "bytes": 440602
+    },
+    {
+      "file": "models/experiments/orca/orca.js",
+      "snapshot": "source/models/orca.js",
+      "sha256": "778b8a42da20223ce0eac3a985f2ec2e930d2d48f3754a5aead6e224293c9230",
+      "bytes": 737519
+    },
+    {
+      "file": "models/experiments/emperor-family/emperor-family.js",
+      "snapshot": "source/models/emperor-family.js",
+      "sha256": "bf3f1aa94d4e8b7781a274410838b7004e58a5547d27e7a0811d55b5b33c6e52",
+      "bytes": 1638615
+    },
+    {
+      "file": "models/experiments/pike/pike.js",
+      "snapshot": "source/models/pike.js",
+      "sha256": "8d43a0f617693ff9fd62babca4bd1e4df546b86ff638039b4bd611de53966111",
+      "bytes": 766626
+    },
+    {
+      "file": "models/experiments/clownfish-darwin-pair/clownfish-darwin-pair.js",
+      "snapshot": "source/models/clownfish-darwin-pair.js",
+      "sha256": "29b1b539ca25a5ed15e48f082e630721c9d98bc934c73e78ae0bffa58867cbc1",
+      "bytes": 827960
+    },
+    {
+      "file": "models/experiments/insulin/insulin.js",
+      "snapshot": "source/models/insulin.js",
+      "sha256": "429657680911d1cfa743882498009e7bfa0fcd33fc1c266406feabf02faab401",
+      "bytes": 2116429
+    },
+    {
+      "file": "models/experiments/human-myoglobin/human-myoglobin.js",
+      "snapshot": "source/models/human-myoglobin.js",
+      "sha256": "e98b10bf4a8d9869c62089fa1638fcb8e1f8d472e92d83d8873b2c3dbf670cdb",
+      "bytes": 2229660
+    },
+    {
+      "file": "models/experiments/whale-myoglobin/whale-myoglobin.js",
+      "snapshot": "source/models/whale-myoglobin.js",
+      "sha256": "4f389c2400b4c1dccd8d7ffed2fa3715cddef6cddf3f19aff1b45b2e52ec62da",
+      "bytes": 2129509
+    },
+    {
+      "file": "models/experiments/rvfv-nucleoprotein/rvfv-nucleoprotein.js",
+      "snapshot": "source/models/rvfv-nucleoprotein.js",
+      "sha256": "27dff85e3ba73633128cf961cdf4e48b726a5d74a04c0975ba459712c48571cc",
+      "bytes": 2368057
+    },
+    {
+      "file": "models/experiments/hantaan-gn/hantaan-gn.js",
+      "snapshot": "source/models/hantaan-gn.js",
+      "sha256": "49504403fdaa3e2ed8404773485e8bc0bd812b201969c5c24721b143daa068fe",
+      "bytes": 2933115
+    },
+    {
+      "file": "models/experiments/whale-shark/whale-shark.js",
+      "snapshot": "source/models/whale-shark.js",
+      "sha256": "8bcef8f8072954a4766377991216834f102028e3933c469d37c3cc1f0043b9a3",
+      "bytes": 1064102
+    },
+    {
+      "file": "models/experiments/euphyllia-glabrescens/euphyllia-glabrescens.js",
+      "snapshot": "source/models/euphyllia-glabrescens.js",
+      "sha256": "9855b27c0c27a3dd6d902cc3896fb5ea3bcc13796378baafcccad5359a0b21bb",
+      "bytes": 7156355
+    },
+    {
+      "file": "models/experiments/corallium-rubrum/corallium-rubrum.js",
+      "snapshot": "source/models/corallium-rubrum.js",
+      "sha256": "e51d23ccb216bbd5e550b814ddf21284dc8bd7ba21c49c63f76cbb0d1c4bae91",
+      "bytes": 4708416
+    },
+    {
+      "file": "models/experiments/pumping-xenia/pumping-xenia.js",
+      "snapshot": "source/models/pumping-xenia.js",
+      "sha256": "a261121be9580afa77a070a3475876498c7d5d2573ef6f75944d33a3067a5b12",
+      "bytes": 6607429
+    },
+    {
+      "file": "swim-motion.js",
+      "snapshot": "source/motion/swim-motion.js",
+      "sha256": "4e5f423139cdcbd8bf854df2c72dcb32ef1c66dd2eee569bc970fdbd98424444",
+      "bytes": 4832
+    },
+    {
+      "file": "new-model-motion.js",
+      "snapshot": "source/motion/new-model-motion.js",
+      "sha256": "3e73a7918dc0d6b095054a0a10e6bf5d0c9c8973b04e1eb59fa1197cdf6dc3bf",
+      "bytes": 36264
+    },
+    {
+      "file": "protein-motion.js",
+      "snapshot": "source/motion/protein-motion.js",
+      "sha256": "31355dafc467acf9b6b5aabec4802cda1b102217d153b5c3bd98be5b71a61da0",
+      "bytes": 4515
+    },
+    {
+      "file": "whale-shark-motion.js",
+      "snapshot": "source/motion/whale-shark-motion.js",
+      "sha256": "95e72dc27c2d23a92ad49a140f1cd020147b76c8131d21cda42b4c48f46fbdf9",
+      "bytes": 7434
+    },
+    {
+      "file": "coral-motion.js",
+      "snapshot": "source/motion/coral-motion.js",
+      "sha256": "1b3f4844fd3a152f23e4a0516e77cdb3e4d4a18d1427ff4f4525a9d70858832c",
+      "bytes": 9570
+    },
+    {
+      "file": "xenia-motion.js",
+      "snapshot": "source/motion/xenia-motion.js",
+      "sha256": "b8ab2cb40cf4d68cc0746cb1dab4cce6f23c06d956dd860e757a6f81e72db458",
+      "bytes": 9761
+    },
+    {
+      "file": "tools/linkedin-collection/renderer.js",
+      "snapshot": "source/renderer.js",
+      "sha256": "1e92779fbdba462710b120db778133804d95fac03e59c5c659ce82efecb82386",
+      "bytes": 10615
+    }
+  ]
+}

@@ -39,7 +39,10 @@
       this.variant=model.id==='pike'?'sequence':'cruise';
       this.variants=model.id==='pike'?[{id:'sequence',label:'Steady cruise + feeding burst'},{id:'cruise',label:'Steady cruise'}]:[{id:'cruise',label:'Default motion'}];
       this.cruisePeriod=this.config.period;
-      if(model.id==='pike')this.config.period=12.4;
+      // One extra complete cruise stroke lets the six-second reveal finish
+      // before feeding. The capture itself keeps its approved timing/shape.
+      this.feedingDelay=3.1;this.sequencePeriod=15.5;
+      if(model.id==='pike')this.config.period=this.sequencePeriod;
       this.framingRadius=null;
       this.positions=new Float32Array(model.positions);
       this.normals=new Float32Array(model.normals || model.positions.length);
@@ -154,7 +157,7 @@
       if(id==='darting')id='sequence';
       if(!this.variants.some(item=>item.id===id))return false;
       if(this.variant===id)return false;
-      this.variant=id;this.config.period=id==='sequence'?12.4:this.cruisePeriod;
+      this.variant=id;this.config.period=id==='sequence'?this.sequencePeriod:this.cruisePeriod;
       this.framingRadius=null;
       if(this.model.id==='pike')this.framingExtra=id==='sequence'?.46:0;
       this.lastTime=NaN;
@@ -309,8 +312,8 @@
       }
     }
 
-    dartFrame(phase,absoluteTime=phase/TAU*12.4) {
-      const t=((phase/TAU)%1+1)%1*12.4,u=(t-5.15)/.72,v=(t-6.5)/3.2;
+    dartFrame(phase,absoluteTime=phase/TAU*this.sequencePeriod) {
+      const t=((phase/TAU)%1+1)%1*this.sequencePeriod-this.feedingDelay,u=(t-5.15)/.72,v=(t-6.5)/3.2;
       const progress=smooth(u),returnProgress=smooth(v);
       const x=-.46*progress+.46*returnProgress;
       const displaySpeed=-.46/.72*smoothRate(u)+.46/3.2*smoothRate(v);
@@ -357,7 +360,7 @@
     flowAt(time) {
       if(!Number.isFinite(time))time=0;
       if(this.model.id==='pike') {
-        const phase=((time/12.4)%1+1)%1*TAU;
+        const phase=((time/this.sequencePeriod)%1+1)%1*TAU;
         const frame=this.variant==='sequence'?this.dartFrame(phase,time):{x:0,z:0,displaySpeed:0,lateralSpeed:0,jawAngle:0,stage:'cruise'};
         const center=[frame.x,0,frame.z],displayVelocity=[frame.displaySpeed,0,frame.lateralSpeed],cameraVelocity=[-.42,0,0];
         const cameraCenter=cameraVelocity.map(v=>v*time),worldCenter=center.map((v,k)=>v+cameraCenter[k]);

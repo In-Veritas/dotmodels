@@ -16,7 +16,30 @@ for(const id of ids){
  const lengths=tentacles.map(p=>{let length=0;for(let j=3;j<p.spine.length;j+=3)length+=Math.hypot(p.spine[j]-p.spine[j-3],p.spine[j+1]-p.spine[j-2],p.spine[j+2]-p.spine[j-1]);return length;});
  const anatomy={heads:polyps.size,tentacles:tentacles.length,branches:branches.length,minTentacleLength:Math.min(...lengths),meanTentacleLength:lengths.reduce((a,b)=>a+b,0)/lengths.length,maxTentacleLength:Math.max(...lengths)};
  if(id==='euphyllia-glabrescens'){
-  assert.equal(polyps.size,5);assert.equal(tentacles.length,140);assert.equal(m.colony.tradeMorph,'Dragon Soul');assert.ok(anatomy.meanTentacleLength>2.20,'Longer Dragon Soul tentacles (previous mean 1.81)');
+  const adultHeads=m.parts.filter(p=>p.category==='polyp'&&p.developmentalStage==='adult'),buds=m.parts.filter(p=>p.category==='polyp'&&p.developmentalStage==='bud');
+  const adultLengths=lengths.filter((_,i)=>tentacles[i].developmentalStage==='adult'),budLengths=lengths.filter((_,i)=>tentacles[i].developmentalStage==='bud');
+  anatomy.adultHeads=adultHeads.length;anatomy.buds=buds.length;anatomy.clusterCount=new Set(adultHeads.map(p=>p.clusterId)).size;
+  anatomy.meanAdultTentacleLength=adultLengths.reduce((a,b)=>a+b,0)/adultLengths.length;anatomy.meanBudTentacleLength=budLengths.reduce((a,b)=>a+b,0)/budLengths.length;
+  assert.equal(polyps.size,13);assert.equal(adultHeads.length,12);assert.equal(buds.length,1);assert.equal(tentacles.length,326);assert.equal(m.colony.tradeMorph,'Dragon Soul');
+  assert.equal(m.name,'Dragon Soul torch coral');assert.equal(m.scientificName,'Euphyllia glabrescens');
+  const ringRadius=p=>Math.hypot(...[0,1,2].map(k=>m.positions[(p.start+1)*3+k]-p.spine[3+k]));
+  anatomy.basalFirstRingRadius=ringRadius(branches.find(p=>p.name==='skeletal_base'));
+  assert.ok(anatomy.basalFirstRingRadius>.42,'Substantial supporting base');
+  for(const p of branches.filter(p=>p.name.startsWith('cluster_branch_')))assert.ok(ringRadius(p)>.42,'Robust bifurcation');
+  for(const p of branches.filter(p=>p.name.startsWith('corallite_')))assert.ok(ringRadius(p)>(p.developmentalStage==='bud'?.145:.23),'Stout secondary stalks with controlled variation');
+  assert.equal(anatomy.clusterCount,2);assert.deepEqual([0,1].map(cluster=>adultHeads.filter(p=>p.clusterId===cluster).length),[7,5],'Seven-head and five-head adult clusters');
+  anatomy.clusterSpacing=Math.hypot(...m.colony.clusterCenters[0].map((v,i)=>v-m.colony.clusterCenters[1][i]));assert.ok(anatomy.clusterSpacing<3.5,'Closer cluster centers');
+  const widths=adultHeads.map(p=>p.headRadius),depths=adultHeads.map(p=>p.cupDepth),bases=adultHeads.map(p=>p.basalRadius);
+  anatomy.headRadiusRange=[Math.min(...widths),Math.max(...widths)];anatomy.cupDepthRange=[Math.min(...depths),Math.max(...depths)];anatomy.stalkBaseRadiusRange=[Math.min(...bases),Math.max(...bases)];
+  assert.ok(Math.max(...widths)/Math.min(...widths)>1.35&&Math.max(...depths)/Math.min(...depths)>1.7&&Math.max(...bases)/Math.min(...bases)>1.35,'Distinct mature corallite size, depth and thickness');
+  let clearance=Infinity;
+  for(let a=0;a<adultHeads.length;a++)for(let b=a+1;b<adultHeads.length;b++){
+   const u=adultHeads[a],v=adultHeads[b],r=u.headRadius+v.headRadius,d=u.headCenter.map((x,i)=>x-v.headCenter[i]);
+   clearance=Math.min(clearance,Math.hypot(d[0]/r,d[1]/.38,d[2]/(r*.92)));
+  }
+  anatomy.approximateOralDiscSeparation=clearance;assert.ok(clearance>1.05,'Staggered oral discs stay separated in an oblate-envelope check');
+  assert.ok(anatomy.meanAdultTentacleLength>2.20,'Long adult Dragon Soul tentacles');assert.ok(anatomy.meanBudTentacleLength<anatomy.meanAdultTentacleLength*.45,'Small lateral bud');
+  assert.ok(buds[0].root[0]<Math.min(...adultHeads.map(p=>p.root[0]))&&buds[0].root[1]<Math.min(...adultHeads.map(p=>p.root[1])),'Bud on the lower outer flank');
   for(const p of tentacles){
    const root=p.start*3,tip=(p.start+p.count-1)*3;
    assert.ok(m.colors[root+2]>m.colors[root]&&m.colors[root]>m.colors[root+1]*2,'Violet proximal tissue');
@@ -25,7 +48,7 @@ for(const id of ids){
    assert.ok(m.colors[mid]>m.colors[mid+2]*1.5&&m.colors[mid+1]>m.colors[mid+2],'Gold-amber shaft');
    assert.ok(m.colorOrder[p.start+p.count-1]>m.colorOrder[p.start]+.5,'Local base-to-tip colour reveal');
   }
- }else{assert.equal(branches.length,18);assert.equal(polyps.size,29);}
+ }else{assert.equal(branches.length,18);assert.equal(polyps.size,29);assert.equal(m.pointCount,30258);}
  if(id==='corallium-rubrum')for(const n of polyps)assert.equal(m.parts.filter(p=>p.category==='tentacle'&&p.polypId===n).length,8,'Octocoral crown');
  let min=Infinity,max=0,travel=0,radius=0,first,centerlineError=0,attachmentError=0,ringRadiusError=0;
  const ownTravel=new Map(rig.spines.map(s=>[s.part.name,0]));

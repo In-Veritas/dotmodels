@@ -97,33 +97,34 @@ for(let index=0;index<2;index++){
 results.pair={period:14.4,minimumSeparatingGap:pairClearance,maxRadius,pitchRangeRadians:[minPitch,maxPitch],maxHeadingAngleRadians:maxHeadingAngle,strokeCycles:pair.rig.members.map(m=>m.strokeCycles),maxAnalyticFlowError:maxFlowError,exchangeAndBurstsRetained:true};
 
 const pike=load('pike'),p=pike.rig,cruise=load('pike').rig;cruise.setVariant('cruise');
-assert.equal(p.variant,'sequence');assert.equal(p.config.period,12.4);assert.equal(p.framingRadius,null);assert.equal(p.framingRadius,cruise.framingRadius);
+assert.equal(p.variant,'sequence');assert.equal(p.config.period,15.5);assert.equal(p.framingRadius,null);assert.equal(p.framingRadius,cruise.framingRadius);
 const cruiseFixture=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/pike-approved-cruise.json')));
 for(const pose of cruiseFixture.poses){cruise.update(pose.time);assert.equal(hash(cruise.positions),pose.positions,'Approved steady cruise positions preserved');assert.equal(hash(cruise.normals),pose.normals,'Approved steady cruise normals preserved');}
 let minSpeed=Infinity,maxSpeed=0,maximumBoundaryVelocity=0,maxLocalShift=0,matchedCruiseFrames=0,maxCruiseError=0,maxJawAngle=0;
-for(let i=0;i<1240;i++){
-  const t=i/100,frame=p.dartFrame(t/12.4*TAU,t),flow=p.flowAt(t),next=p.flowAt(t+.0001);
+for(let i=0;i<1550;i++){
+  const t=i/100,frame=p.dartFrame(t/15.5*TAU,t),flow=p.flowAt(t),next=p.flowAt(t+.0001);
   minSpeed=Math.min(minSpeed,flow.speed);maxSpeed=Math.max(maxSpeed,flow.speed);maxLocalShift=Math.max(maxLocalShift,Math.abs(frame.x));maxJawAngle=Math.max(maxJawAngle,frame.jawAngle);
   assert.ok(dot(flow.velocity,flow.forward)>0,'No physical backward translation');
   assert.ok(next.worldCenter[0]<flow.worldCenter[0],'Physical travel remains forward during camera recenter');
   assert.ok(Math.abs(frame.yaw)<.04&&Math.abs(frame.z)<.12);assert.ok(frame.x<=1e-12&&frame.x>=-.46000001);
-  if(i%10===0 && !(t>5.05 && t<6.43)){
+  if(i%10===0 && !(t>8.15 && t<9.53)){
     p.update(t);cruise.update(t);matchedCruiseFrames++;
     for(let k=0;k<p.positions.length;k++)maxCruiseError=Math.max(maxCruiseError,Math.abs(p.positions[k]-(cruise.positions[k]+(k%3===0?frame.x:0))));
     if(frame.x===0)assert.ok(equalSource(p.positions,cruise.positions),'Exact baseline outside the feeding/recenter interval');
   }
 }
-for(const t of [0,5.05,5.15,5.20,5.38,5.64,5.87,6.05,6.06,6.43,6.5,9.7,12.4]){
+for(const t of [0,8.15,8.25,8.30,8.48,8.74,8.97,9.15,9.16,9.53,9.6,12.8,15.5]){
   const h=.0001;p.update(t-h);const before=new Float32Array(p.positions);p.update(t+h);
   let velocity=0;for(let i=0;i<p.positions.length;i++)velocity=Math.max(velocity,Math.abs(p.positions[i]-before[i])/(2*h));
   maximumBoundaryVelocity=Math.max(maximumBoundaryVelocity,velocity);
   assert.ok(velocity<20,`No reset at t=${t}: ${velocity}`);
 }
+for(const time of [0,3,5.2,6,7.5,8.1]){const frame=p.dartFrame(time/15.5*TAU,time);assert.equal(frame.jawAngle,0);assert.equal(frame.boost,0,'Reveal finishes before the feeding burst');}
 assert.ok(minSpeed>.1 && maxSpeed>1.5);assert.ok(maxCruiseError<1e-6);assert.ok(maxJawAngle>=.33);
-p.update(0);initial=new Float32Array(p.positions);p.update(12.4);
+p.update(0);initial=new Float32Array(p.positions);p.update(15.5);
 assert.ok(p.positions.every((v,i)=>Math.abs(v-initial[i])<1e-5));
 const closedMouth=load('pike');closedMouth.rig.motion={...closedMouth.rig.motion,jawParts:[]};
-p.update(5.5);closedMouth.rig.update(5.5);let jawTravel=0,otherTravel=0;
+p.update(8.6);closedMouth.rig.update(8.6);let jawTravel=0,otherTravel=0;
 const jawParts=new Set(p.motion.jawParts);
 for(let i=0;i<p.count;i++)for(let k=0;k<3;k++){
   const delta=Math.abs(p.positions[i*3+k]-closedMouth.rig.positions[i*3+k]);
@@ -143,7 +144,7 @@ const left=nearest('body',[-2.6,-.08,-.50]),right=nearest('body',[-2.6,-.08,.50]
 const distance=(pose,a,b)=>Math.hypot(...[0,1,2].map(k=>pose[a*3+k]-pose[b*3+k]));
 let maxGapeRatio=0,maxCheekRatio=0,lateCheekRatio=0,headLift=0;
 for(const time of [5.35,5.49,5.60,5.72,5.95,6.15]){
- p.update(time);closed.update(time);
+ p.update(time+3.1);closed.update(time+3.1);
  maxGapeRatio=Math.max(maxGapeRatio,distance(p.positions,upper,lower)/distance(closed.positions,upper,lower));
  const ratio=distance(p.positions,left,right)/distance(closed.positions,left,right);
  maxCheekRatio=Math.max(maxCheekRatio,ratio);if(time===6.15)lateCheekRatio=ratio;
@@ -151,10 +152,10 @@ for(const time of [5.35,5.49,5.60,5.72,5.95,6.15]){
 }
 assert.ok(maxGapeRatio>3&&headLift>.12,'Upper skull and lower jaw separate together');
 assert.ok(maxCheekRatio>1.12,'Suspensorial cheeks actually expand across the head');
-assert.ok(lateCheekRatio>1.005&&p.dartFrame(6.15/12.4*TAU).jawAngle===0,'Gill chamber relaxes after jaw closure');
+assert.ok(lateCheekRatio>1.005&&p.dartFrame(9.25/15.5*TAU).jawAngle===0,'Gill chamber relaxes after jaw closure');
 results.feeding={maxGapeRatio,maxCheekRatio,lateCheekRatio,headLift};
 
-results.pike={defaultVariant:p.variant,period:12.4,framingRadius:p.framingRadius,forwardSpeedRange:[minSpeed,maxSpeed],maxLocalShift,maximumBoundaryVelocity,cycleCloses:true,matchedCruiseFrames,maxCruiseError,maxJawAngle,jawTravel,approvedCruisePoseHashes:cruiseFixture.poses.length};
+results.pike={defaultVariant:p.variant,period:15.5,framingRadius:p.framingRadius,forwardSpeedRange:[minSpeed,maxSpeed],maxLocalShift,maximumBoundaryVelocity,cycleCloses:true,matchedCruiseFrames,maxCruiseError,maxJawAngle,jawTravel,approvedCruisePoseHashes:cruiseFixture.poses.length};
 
 {
   const fixture=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/insulin-approved-motion.json'))),a=load('insulin');

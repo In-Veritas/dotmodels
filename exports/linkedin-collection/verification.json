@@ -1,0 +1,430 @@
+{
+  "passed": true,
+  "partial": false,
+  "individuals": 17,
+  "compositions": 4,
+  "pngs": 42,
+  "sourceSnapshotsVerified": 24,
+  "files": [
+    {
+      "file": "single-blue-1584x396.png",
+      "size": 84259,
+      "bounds": [
+        353,
+        76,
+        1525,
+        320
+      ]
+    },
+    {
+      "file": "single-blue-3168x792.png",
+      "size": 235900,
+      "bounds": [
+        705,
+        151,
+        3050,
+        641
+      ]
+    },
+    {
+      "file": "single-right-1584x396.png",
+      "size": 89809,
+      "bounds": [
+        383,
+        52,
+        1490,
+        343
+      ]
+    },
+    {
+      "file": "single-right-3168x792.png",
+      "size": 248966,
+      "bounds": [
+        766,
+        104,
+        2980,
+        686
+      ]
+    },
+    {
+      "file": "single-humpback-1584x396.png",
+      "size": 74541,
+      "bounds": [
+        552,
+        48,
+        1316,
+        348
+      ]
+    },
+    {
+      "file": "single-humpback-3168x792.png",
+      "size": 212168,
+      "bounds": [
+        1104,
+        95,
+        2632,
+        697
+      ]
+    },
+    {
+      "file": "single-vaquita-1584x396.png",
+      "size": 83384,
+      "bounds": [
+        528,
+        48,
+        1338,
+        348
+      ]
+    },
+    {
+      "file": "single-vaquita-3168x792.png",
+      "size": 232348,
+      "bounds": [
+        1056,
+        95,
+        2676,
+        697
+      ]
+    },
+    {
+      "file": "single-orca-1584x396.png",
+      "size": 111628,
+      "bounds": [
+        607,
+        48,
+        1263,
+        348
+      ]
+    },
+    {
+      "file": "single-orca-3168x792.png",
+      "size": 319433,
+      "bounds": [
+        1214,
+        97,
+        2527,
+        697
+      ]
+    },
+    {
+      "file": "single-emperor-family-1584x396.png",
+      "size": 100238,
+      "bounds": [
+        859,
+        37,
+        1140,
+        359
+      ]
+    },
+    {
+      "file": "single-emperor-family-3168x792.png",
+      "size": 340742,
+      "bounds": [
+        1718,
+        73,
+        2280,
+        719
+      ]
+    },
+    {
+      "file": "single-pike-1584x396.png",
+      "size": 120746,
+      "bounds": [
+        380,
+        79,
+        1490,
+        317
+      ]
+    },
+    {
+      "file": "single-pike-3168x792.png",
+      "size": 337954,
+      "bounds": [
+        760,
+        158,
+        2980,
+        634
+      ]
+    },
+    {
+      "file": "single-clownfish-darwin-pair-1584x396.png",
+      "size": 95017,
+      "bounds": [
+        775,
+        37,
+        1225,
+        359
+      ]
+    },
+    {
+      "file": "single-clownfish-darwin-pair-3168x792.png",
+      "size": 281143,
+      "bounds": [
+        1549,
+        73,
+        2451,
+        719
+      ]
+    },
+    {
+      "file": "single-insulin-1584x396.png",
+      "size": 100619,
+      "bounds": [
+        832,
+        37,
+        1168,
+        359
+      ]
+    },
+    {
+      "file": "single-insulin-3168x792.png",
+      "size": 329742,
+      "bounds": [
+        1664,
+        74,
+        2335,
+        718
+      ]
+    },
+    {
+      "file": "single-human-myoglobin-1584x396.png",
+      "size": 86521,
+      "bounds": [
+        886,
+        37,
+        1114,
+        359
+      ]
+    },
+    {
+      "file": "single-human-myoglobin-3168x792.png",
+      "size": 280427,
+      "bounds": [
+        1771,
+        74,
+        2228,
+        717
+      ]
+    },
+    {
+      "file": "single-whale-myoglobin-1584x396.png",
+      "size": 89360,
+      "bounds": [
+        883,
+        37,
+        1117,
+        359
+      ]
+    },
+    {
+      "file": "single-whale-myoglobin-3168x792.png",
+      "size": 288082,
+      "bounds": [
+        1766,
+        74,
+        2234,
+        717
+      ]
+    },
+    {
+      "file": "single-rvfv-nucleoprotein-1584x396.png",
+      "size": 118079,
+      "bounds": [
+        791,
+        37,
+        1208,
+        358
+      ]
+    },
+    {
+      "file": "single-rvfv-nucleoprotein-3168x792.png",
+      "size": 369061,
+      "bounds": [
+        1583,
+        74,
+        2417,
+        716
+      ]
+    },
+    {
+      "file": "single-hantaan-gn-1584x396.png",
+      "size": 131673,
+      "bounds": [
+        750,
+        38,
+        1249,
+        358
+      ]
+    },
+    {
+      "file": "single-hantaan-gn-3168x792.png",
+      "size": 401864,
+      "bounds": [
+        1501,
+        75,
+        2498,
+        717
+      ]
+    },
+    {
+      "file": "single-whale-shark-1584x396.png",
+      "size": 130121,
+      "bounds": [
+        550,
+        48,
+        1318,
+        348
+      ]
+    },
+    {
+      "file": "single-whale-shark-3168x792.png",
+      "size": 368266,
+      "bounds": [
+        1100,
+        95,
+        2637,
+        697
+      ]
+    },
+    {
+      "file": "single-euphyllia-glabrescens-1584x396.png",
+      "size": 127191,
+      "bounds": [
+        811,
+        38,
+        1188,
+        359
+      ]
+    },
+    {
+      "file": "single-euphyllia-glabrescens-3168x792.png",
+      "size": 391494,
+      "bounds": [
+        1623,
+        77,
+        2376,
+        718
+      ]
+    },
+    {
+      "file": "single-corallium-rubrum-1584x396.png",
+      "size": 106744,
+      "bounds": [
+        836,
+        37,
+        1164,
+        359
+      ]
+    },
+    {
+      "file": "single-corallium-rubrum-3168x792.png",
+      "size": 358292,
+      "bounds": [
+        1672,
+        74,
+        2328,
+        718
+      ]
+    },
+    {
+      "file": "single-pumping-xenia-1584x396.png",
+      "size": 144271,
+      "bounds": [
+        805,
+        38,
+        1195,
+        359
+      ]
+    },
+    {
+      "file": "single-pumping-xenia-3168x792.png",
+      "size": 486636,
+      "bounds": [
+        1610,
+        76,
+        2391,
+        718
+      ]
+    },
+    {
+      "file": "composition-whales-1584x396.png",
+      "size": 131325,
+      "bounds": [
+        351,
+        33,
+        1410,
+        369
+      ]
+    },
+    {
+      "file": "composition-whales-3168x792.png",
+      "size": 396405,
+      "bounds": [
+        702,
+        65,
+        2819,
+        737
+      ]
+    },
+    {
+      "file": "composition-reef-1584x396.png",
+      "size": 212431,
+      "bounds": [
+        408,
+        42,
+        1522,
+        352
+      ]
+    },
+    {
+      "file": "composition-reef-3168x792.png",
+      "size": 730090,
+      "bounds": [
+        815,
+        85,
+        3045,
+        703
+      ]
+    },
+    {
+      "file": "composition-proteins-1584x396.png",
+      "size": 260981,
+      "bounds": [
+        338,
+        58,
+        1532,
+        338
+      ]
+    },
+    {
+      "file": "composition-proteins-3168x792.png",
+      "size": 852149,
+      "bounds": [
+        675,
+        116,
+        3064,
+        676
+      ]
+    },
+    {
+      "file": "composition-life-1584x396.png",
+      "size": 209672,
+      "bounds": [
+        359,
+        29,
+        1448,
+        370
+      ]
+    },
+    {
+      "file": "composition-life-3168x792.png",
+      "size": 690766,
+      "bounds": [
+        718,
+        57,
+        2896,
+        740
+      ]
+    }
+  ]
+}

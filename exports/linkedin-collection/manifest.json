@@ -1,0 +1,2158 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-25T09:16:37.051Z",
+  "dimensions": {
+    "upload": [
+      1584,
+      396
+    ],
+    "master": [
+      3168,
+      792
+    ]
+  },
+  "format": "PNG",
+  "officialSpecification": "https://www.linkedin.com/help/linkedin/answer/a568217",
+  "profileSafeRegion": {
+    "x": 0,
+    "y": 160,
+    "width": 300,
+    "height": 236,
+    "kind": "Conservative design choice; actual LinkedIn overlap/crop varies."
+  },
+  "renderer": {
+    "kind": "WebGL 2 indexed geometry and points",
+    "projection": "Uniform orthographic camera fit per specimen",
+    "occlusion": "Same indexed triangle vertices as the visible dots; separate depth program",
+    "text": false,
+    "generatedImages": false,
+    "depthControl": {
+      "occluded": 14894,
+      "withoutDepth": 16373,
+      "different": true
+    }
+  },
+  "sourceSnapshots": [
+    {
+      "file": "models/variants/spaced-2/blue.js",
+      "snapshot": "source/models/blue.js",
+      "sha256": "06bd6b477f2310cb4109bc528d31d27a1915705fc5fa9ecbde5cc34ba34e3512",
+      "bytes": 417670
+    },
+    {
+      "file": "models/variants/spaced-2/right.js",
+      "snapshot": "source/models/right.js",
+      "sha256": "21888bf2bd170d78012f23051378455ba9534e9a59e4395502592d845f978074",
+      "bytes": 470461
+    },
+    {
+      "file": "models/variants/spaced-2/humpback.js",
+      "snapshot": "source/models/humpback.js",
+      "sha256": "cad51cf70ab76acf91b6dd540bc79ecbc6eafe553d47a87f4c8b1d0f4ee74f20",
+      "bytes": 389450
+    },
+    {
+      "file": "models/experiments/vaquita/vaquita.js",
+      "snapshot": "source/models/vaquita.js",
+      "sha256": "a6fba255d6d54c8694ed909be598b4f5b924aaf4c604ade0ed5a86adb7bcd206",
+      "bytes": 440602
+    },
+    {
+      "file": "models/experiments/orca/orca.js",
+      "snapshot": "source/models/orca.js",
+      "sha256": "778b8a42da20223ce0eac3a985f2ec2e930d2d48f3754a5aead6e224293c9230",
+      "bytes": 737519
+    },
+    {
+      "file": "models/experiments/emperor-family/emperor-family.js",
+      "snapshot": "source/models/emperor-family.js",
+      "sha256": "bf3f1aa94d4e8b7781a274410838b7004e58a5547d27e7a0811d55b5b33c6e52",
+      "bytes": 1638615
+    },
+    {
+      "file": "models/experiments/pike/pike.js",
+      "snapshot": "source/models/pike.js",
+      "sha256": "8d43a0f617693ff9fd62babca4bd1e4df546b86ff638039b4bd611de53966111",
+      "bytes": 766626
+    },
+    {
+      "file": "models/experiments/clownfish-darwin-pair/clownfish-darwin-pair.js",
+      "snapshot": "source/models/clownfish-darwin-pair.js",
+      "sha256": "29b1b539ca25a5ed15e48f082e630721c9d98bc934c73e78ae0bffa58867cbc1",
+      "bytes": 827960
+    },
+    {
+      "file": "models/experiments/insulin/insulin.js",
+      "snapshot": "source/models/insulin.js",
+      "sha256": "429657680911d1cfa743882498009e7bfa0fcd33fc1c266406feabf02faab401",
+      "bytes": 2116429
+    },
+    {
+      "file": "models/experiments/human-myoglobin/human-myoglobin.js",
+      "snapshot": "source/models/human-myoglobin.js",
+      "sha256": "e98b10bf4a8d9869c62089fa1638fcb8e1f8d472e92d83d8873b2c3dbf670cdb",
+      "bytes": 2229660
+    },
+    {
+      "file": "models/experiments/whale-myoglobin/whale-myoglobin.js",
+      "snapshot": "source/models/whale-myoglobin.js",
+      "sha256": "4f389c2400b4c1dccd8d7ffed2fa3715cddef6cddf3f19aff1b45b2e52ec62da",
+      "bytes": 2129509
+    },
+    {
+      "file": "models/experiments/rvfv-nucleoprotein/rvfv-nucleoprotein.js",
+      "snapshot": "source/models/rvfv-nucleoprotein.js",
+      "sha256": "27dff85e3ba73633128cf961cdf4e48b726a5d74a04c0975ba459712c48571cc",
+      "bytes": 2368057
+    },
+    {
+      "file": "models/experiments/hantaan-gn/hantaan-gn.js",
+      "snapshot": "source/models/hantaan-gn.js",
+      "sha256": "49504403fdaa3e2ed8404773485e8bc0bd812b201969c5c24721b143daa068fe",
+      "bytes": 2933115
+    },
+    {
+      "file": "models/experiments/whale-shark/whale-shark.js",
+      "snapshot": "source/models/whale-shark.js",
+      "sha256": "8bcef8f8072954a4766377991216834f102028e3933c469d37c3cc1f0043b9a3",
+      "bytes": 1064102
+    },
+    {
+      "file": "models/experiments/euphyllia-glabrescens/euphyllia-glabrescens.js",
+      "snapshot": "source/models/euphyllia-glabrescens.js",
+      "sha256": "9855b27c0c27a3dd6d902cc3896fb5ea3bcc13796378baafcccad5359a0b21bb",
+      "bytes": 7156355
+    },
+    {
+      "file": "models/experiments/corallium-rubrum/corallium-rubrum.js",
+      "snapshot": "source/models/corallium-rubrum.js",
+      "sha256": "e51d23ccb216bbd5e550b814ddf21284dc8bd7ba21c49c63f76cbb0d1c4bae91",
+      "bytes": 4708416
+    },
+    {
+      "file": "models/experiments/pumping-xenia/pumping-xenia.js",
+      "snapshot": "source/models/pumping-xenia.js",
+      "sha256": "a261121be9580afa77a070a3475876498c7d5d2573ef6f75944d33a3067a5b12",
+      "bytes": 6607429
+    },
+    {
+      "file": "swim-motion.js",
+      "snapshot": "source/motion/swim-motion.js",
+      "sha256": "4e5f423139cdcbd8bf854df2c72dcb32ef1c66dd2eee569bc970fdbd98424444",
+      "bytes": 4832
+    },
+    {
+      "file": "new-model-motion.js",
+      "snapshot": "source/motion/new-model-motion.js",
+      "sha256": "3e73a7918dc0d6b095054a0a10e6bf5d0c9c8973b04e1eb59fa1197cdf6dc3bf",
+      "bytes": 36264
+    },
+    {
+      "file": "protein-motion.js",
+      "snapshot": "source/motion/protein-motion.js",
+      "sha256": "31355dafc467acf9b6b5aabec4802cda1b102217d153b5c3bd98be5b71a61da0",
+      "bytes": 4515
+    },
+    {
+      "file": "whale-shark-motion.js",
+      "snapshot": "source/motion/whale-shark-motion.js",
+      "sha256": "95e72dc27c2d23a92ad49a140f1cd020147b76c8131d21cda42b4c48f46fbdf9",
+      "bytes": 7434
+    },
+    {
+      "file": "coral-motion.js",
+      "snapshot": "source/motion/coral-motion.js",
+      "sha256": "1b3f4844fd3a152f23e4a0516e77cdb3e4d4a18d1427ff4f4525a9d70858832c",
+      "bytes": 9570
+    },
+    {
+      "file": "xenia-motion.js",
+      "snapshot": "source/motion/xenia-motion.js",
+      "sha256": "b8ab2cb40cf4d68cc0746cb1dab4cce6f23c06d956dd860e757a6f81e72db458",
+      "bytes": 9761
+    },
+    {
+      "file": "tools/linkedin-collection/renderer.js",
+      "snapshot": "source/renderer.js",
+      "sha256": "1e92779fbdba462710b120db778133804d95fac03e59c5c659ce82efecb82386",
+      "bytes": 10615
+    }
+  ],
+  "covers": [
+    {
+      "id": "single-blue",
+      "name": "Blue whale",
+      "subtitle": "Balaenoptera musculus",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "blue",
+          "rect": [
+            310,
+            28,
+            1260,
+            340
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "blue",
+          "points": 3546,
+          "triangles": 7068,
+          "time": 1.166,
+          "yaw": -0.3,
+          "pitch": 0.22,
+          "pointDiameter": 3.1,
+          "bounds": [
+            354.0999999999999,
+            77.0860605928758,
+            1525.9,
+            318.9139394071242
+          ],
+          "mode": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "single-blue-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 84259,
+          "sha256": "2320f870edad25d21a806e9981c617fbf79e405fdcf61282d279190ae8ddefbd",
+          "pixels": {
+            "visible": 10008,
+            "colored": 8809,
+            "leftSafe": 0,
+            "bounds": [
+              353,
+              76,
+              1524,
+              319
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-blue-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 235900,
+          "sha256": "15aaf142e0272455290d16014af7a4d9981e0ef7db9af3d1e093f68ebd97f233",
+          "pixels": {
+            "visible": 36775,
+            "colored": 33322,
+            "leftSafe": 0,
+            "bounds": [
+              705,
+              151,
+              3049,
+              640
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-right",
+      "name": "Southern right whale",
+      "subtitle": "Eubalaena australis",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "right",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "right",
+          "points": 3996,
+          "triangles": 7972,
+          "time": 1.1,
+          "yaw": -0.27,
+          "pitch": 0.17,
+          "pointDiameter": 3.1,
+          "bounds": [
+            381.65,
+            53.73321597523227,
+            1488.35,
+            342.26678402476773
+          ],
+          "mode": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "single-right-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 89809,
+          "sha256": "e602b27d30ddb6976b1b2d27d1277687ba664a99c6a8eaa5b6db7e3d5acbfc41",
+          "pixels": {
+            "visible": 10624,
+            "colored": 9170,
+            "leftSafe": 0,
+            "bounds": [
+              383,
+              52,
+              1489,
+              342
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-right-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 248966,
+          "sha256": "29c2b624c154eeaf26adc50b258447d8eb30a635c9a4f0766ec8fb30eb0c008f",
+          "pixels": {
+            "visible": 38853,
+            "colored": 34393,
+            "leftSafe": 0,
+            "bounds": [
+              766,
+              105,
+              2978,
+              685
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-humpback",
+      "name": "Humpback whale",
+      "subtitle": "Megaptera novaeangliae",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "humpback",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "humpback",
+          "points": 3305,
+          "triangles": 6590,
+          "time": 0.7,
+          "yaw": -0.34,
+          "pitch": 0.34,
+          "pointDiameter": 3.1,
+          "bounds": [
+            553.615410706273,
+            49.19999999999999,
+            1316.384589293727,
+            346.8
+          ],
+          "mode": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "single-humpback-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 74541,
+          "sha256": "ad6fc405c682bad9f85ed130dfc268e06016a09ab38849625eaafd13d85bf943",
+          "pixels": {
+            "visible": 8643,
+            "colored": 7665,
+            "leftSafe": 0,
+            "bounds": [
+              552,
+              48,
+              1315,
+              347
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-humpback-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 212168,
+          "sha256": "001c22e11c4c3810eee77558413f666388a95138a1eb076886df9f6f594a9432",
+          "pixels": {
+            "visible": 31870,
+            "colored": 28771,
+            "leftSafe": 0,
+            "bounds": [
+              1104,
+              96,
+              2631,
+              695
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-vaquita",
+      "name": "Vaquita",
+      "subtitle": "Phocoena sinus",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "vaquita",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "vaquita",
+          "points": 3736,
+          "triangles": 7440,
+          "time": 1.2,
+          "yaw": -0.33,
+          "pitch": 0.16,
+          "pointDiameter": 3.1,
+          "bounds": [
+            528.4232259419134,
+            49.19999999999999,
+            1341.5767740580866,
+            346.8
+          ],
+          "mode": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "single-vaquita-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 83384,
+          "sha256": "a4d7a732b803c68b584847907918444d7fc17d6f7f6a20ce607c44986b8a233c",
+          "pixels": {
+            "visible": 9646,
+            "colored": 8348,
+            "leftSafe": 0,
+            "bounds": [
+              528,
+              48,
+              1337,
+              347
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-vaquita-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 232348,
+          "sha256": "080b91a798929dccaf5c80e64757f008ea039679ef06912a011066146aa1dc0a",
+          "pixels": {
+            "visible": 35856,
+            "colored": 31310,
+            "leftSafe": 0,
+            "bounds": [
+              1056,
+              96,
+              2675,
+              695
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-orca",
+      "name": "Orca",
+      "subtitle": "Orcinus orca",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "orca",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "orca",
+          "points": 6260,
+          "triangles": 12496,
+          "time": 1,
+          "yaw": -0.38,
+          "pitch": 0.16,
+          "pointDiameter": 3.1,
+          "bounds": [
+            607.9350781835586,
+            49.19999999999999,
+            1262.0649218164413,
+            346.8
+          ],
+          "mode": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "single-orca-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 111628,
+          "sha256": "18335c289766e8b059cbbb4da24815247bc76f2e74bb6768e76f22c888a4a529",
+          "pixels": {
+            "visible": 15373,
+            "colored": 13084,
+            "leftSafe": 0,
+            "bounds": [
+              607,
+              48,
+              1262,
+              347
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-orca-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 319433,
+          "sha256": "7c095b491723ba77018b17c0429c7ac72ab5c6bbd1d8e77a9f2bf706a84e4e08",
+          "pixels": {
+            "visible": 57049,
+            "colored": 49377,
+            "leftSafe": 0,
+            "bounds": [
+              1214,
+              97,
+              2526,
+              695
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-emperor-family",
+      "name": "Emperor angelfish group",
+      "subtitle": "Pomacanthus imperator",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "emperor-family",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "emperor-family",
+          "points": 13367,
+          "triangles": 26542,
+          "time": 29,
+          "yaw": -0.8,
+          "pitch": 0.13,
+          "pointDiameter": 3.1,
+          "bounds": [
+            860.6655304594578,
+            38.03999999999999,
+            1139.3344695405422,
+            357.96000000000004
+          ],
+          "mode": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "single-emperor-family-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 100238,
+          "sha256": "3ec92524bca7bb2bbb94d1835b0e2b2ffcfa3e72fdb1116373a1a5aef9e5f85b",
+          "pixels": {
+            "visible": 22684,
+            "colored": 15867,
+            "leftSafe": 0,
+            "bounds": [
+              859,
+              37,
+              1139,
+              358
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-emperor-family-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 340742,
+          "sha256": "d9050e00137a723899804e2f14a3ac3b5dbc69c9d58ba6fb96c475018c41bbd3",
+          "pixels": {
+            "visible": 88066,
+            "colored": 60224,
+            "leftSafe": 0,
+            "bounds": [
+              1719,
+              73,
+              2279,
+              717
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-pike",
+      "name": "Northern pike",
+      "subtitle": "Esox lucius",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "pike",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "pike",
+          "points": 6548,
+          "triangles": 12868,
+          "time": 3,
+          "yaw": -0.24,
+          "pitch": 0.15,
+          "pointDiameter": 3.1,
+          "bounds": [
+            381.65,
+            80.46699522508784,
+            1488.35,
+            315.5330047749122
+          ],
+          "mode": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "single-pike-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 120746,
+          "sha256": "d6e825219d508a457fb01e10b02daf602350ee6043fd2e268a14ae07d0d68993",
+          "pixels": {
+            "visible": 15440,
+            "colored": 13188,
+            "leftSafe": 0,
+            "bounds": [
+              380,
+              79,
+              1489,
+              316
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-pike-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 337954,
+          "sha256": "04885321c402da5813ee40dc85f8ef309e1bc8f5b80111b4d7225a7621f80e77",
+          "pixels": {
+            "visible": 59017,
+            "colored": 50248,
+            "leftSafe": 0,
+            "bounds": [
+              760,
+              158,
+              2978,
+              633
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-clownfish-darwin-pair",
+      "name": "Darwin clownfish pair",
+      "subtitle": "Amphiprion ocellaris",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "clownfish-darwin-pair",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "clownfish-darwin-pair",
+          "points": 6736,
+          "triangles": 13392,
+          "time": 1.2,
+          "yaw": -0.28,
+          "pitch": 0.16,
+          "pointDiameter": 3.1,
+          "bounds": [
+            776.056207928333,
+            38.039999999999964,
+            1223.9437920716668,
+            357.96000000000004
+          ],
+          "mode": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "single-clownfish-darwin-pair-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 95017,
+          "sha256": "dfdc95033ca7fb2168e9aa1c0163f1be9a0fdc3f6437da77b0c8a3576d7bed0c",
+          "pixels": {
+            "visible": 13369,
+            "colored": 5729,
+            "leftSafe": 0,
+            "bounds": [
+              775,
+              37,
+              1224,
+              358
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-clownfish-darwin-pair-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 281143,
+          "sha256": "de86ef887bec1ff85dc3e489c29c85d77c953509c400498c681b02b41aee2b9f",
+          "pixels": {
+            "visible": 48044,
+            "colored": 20324,
+            "leftSafe": 0,
+            "bounds": [
+              1550,
+              73,
+              2449,
+              718
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-insulin",
+      "name": "Insulin",
+      "subtitle": "Human insulin · chains A + B · PDB 1MSO · UniProt P01308",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "insulin",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "insulin",
+          "points": 18337,
+          "triangles": 35248,
+          "time": 2.3,
+          "yaw": -0.34,
+          "pitch": 0.26,
+          "pointDiameter": 2,
+          "bounds": [
+            832.8099636990368,
+            38.03999999999999,
+            1167.1900363009631,
+            357.96000000000004
+          ],
+          "mode": 1
+        }
+      ],
+      "files": [
+        {
+          "file": "single-insulin-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 100619,
+          "sha256": "2fe0ab9c6ec3886bb194ebb89191fcdb314f851e2b6b1f9deb4bca60cc758ed8",
+          "pixels": {
+            "visible": 14894,
+            "colored": 14559,
+            "leftSafe": 0,
+            "bounds": [
+              832,
+              37,
+              1167,
+              358
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-insulin-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 329742,
+          "sha256": "0deb9447da15b191df7bd87aa202472f7a967e14164e18bd453f6c1cd28faffc",
+          "pixels": {
+            "visible": 58853,
+            "colored": 57398,
+            "leftSafe": 0,
+            "bounds": [
+              1664,
+              74,
+              2334,
+              716
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-human-myoglobin",
+      "name": "Human myoglobin",
+      "subtitle": "Homo sapiens · K45R/C110A · PDB 3RGK · UniProt P02144",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "human-myoglobin",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "human-myoglobin",
+          "points": 19394,
+          "triangles": 36864,
+          "time": 2.8,
+          "yaw": -0.32,
+          "pitch": 0.24,
+          "pointDiameter": 2,
+          "bounds": [
+            886.4000631523047,
+            38.03999999999999,
+            1113.5999368476953,
+            357.96000000000004
+          ],
+          "mode": 1
+        }
+      ],
+      "files": [
+        {
+          "file": "single-human-myoglobin-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 86521,
+          "sha256": "8f410e7b8fb6034bbebe34a9c9478895cabb3ffa88dad5d018105f3783ea4705",
+          "pixels": {
+            "visible": 12759,
+            "colored": 12621,
+            "leftSafe": 0,
+            "bounds": [
+              886,
+              37,
+              1113,
+              358
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-human-myoglobin-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 280427,
+          "sha256": "775982a39a6271b26c9e2f5ec9ed4ec2e64dbecad343356b772a9e9567f2e7d8",
+          "pixels": {
+            "visible": 50418,
+            "colored": 49892,
+            "leftSafe": 0,
+            "bounds": [
+              1771,
+              75,
+              2227,
+              716
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-whale-myoglobin",
+      "name": "Sperm whale myoglobin",
+      "subtitle": "Physeter macrocephalus · PDB 1A6M · UniProt P02185",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "whale-myoglobin",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "whale-myoglobin",
+          "points": 18528,
+          "triangles": 35260,
+          "time": 2.8,
+          "yaw": -0.32,
+          "pitch": 0.24,
+          "pointDiameter": 2,
+          "bounds": [
+            883.8322993425405,
+            38.039999999999964,
+            1116.1677006574596,
+            357.96000000000004
+          ],
+          "mode": 1
+        }
+      ],
+      "files": [
+        {
+          "file": "single-whale-myoglobin-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 89360,
+          "sha256": "c2c6d21abd949cb5bdf7355d3858323011d40209466dbb1ac7c16f3ebb5eadbd",
+          "pixels": {
+            "visible": 12782,
+            "colored": 12622,
+            "leftSafe": 0,
+            "bounds": [
+              883,
+              37,
+              1116,
+              357
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-whale-myoglobin-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 288082,
+          "sha256": "3a18ec2191ee0bf9054c5298b393866af64b5770cb013c636cc4b029e717be68",
+          "pixels": {
+            "visible": 50514,
+            "colored": 49978,
+            "leftSafe": 0,
+            "bounds": [
+              1766,
+              74,
+              2233,
+              716
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-rvfv-nucleoprotein",
+      "name": "Rift Valley fever virus N",
+      "subtitle": "Chain A · PDB 3LYF · UniProt D3K5I7",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "rvfv-nucleoprotein",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "rvfv-nucleoprotein",
+          "points": 20450,
+          "triangles": 39464,
+          "time": 3.6,
+          "yaw": -0.25,
+          "pitch": 0.18,
+          "pointDiameter": 2,
+          "bounds": [
+            792.4223774859237,
+            38.03999999999999,
+            1207.5776225140764,
+            357.96000000000004
+          ],
+          "mode": 1
+        }
+      ],
+      "files": [
+        {
+          "file": "single-rvfv-nucleoprotein-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 118079,
+          "sha256": "6eeb15a509cc3fdb7fad78c470e3c89c0ebac04144729760ac6addfe743fbd1f",
+          "pixels": {
+            "visible": 16563,
+            "colored": 16370,
+            "leftSafe": 0,
+            "bounds": [
+              792,
+              37,
+              1207,
+              357
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-rvfv-nucleoprotein-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 369061,
+          "sha256": "db8e82edf2c040d04366209060b88a58df228c58217969af97b2e9c6f6069b61",
+          "pixels": {
+            "visible": 66108,
+            "colored": 65374,
+            "leftSafe": 0,
+            "bounds": [
+              1583,
+              75,
+              2416,
+              715
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-hantaan-gn",
+      "name": "Hantaan virus Gn",
+      "subtitle": "Soluble ectodomain · chain A · PDB 5OPG · UniProt A0A077D153",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "hantaan-gn",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "hantaan-gn",
+          "points": 25575,
+          "triangles": 48584,
+          "time": 2.5,
+          "yaw": -0.32,
+          "pitch": 0.18,
+          "pointDiameter": 2,
+          "bounds": [
+            751.2939226239905,
+            38.03999999999999,
+            1248.7060773760095,
+            357.96000000000004
+          ],
+          "mode": 1
+        }
+      ],
+      "files": [
+        {
+          "file": "single-hantaan-gn-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 131673,
+          "sha256": "d09b691e3c66becfd5e9926b9a0a19601cdcf7b8fe28f3385567f900d83a77b3",
+          "pixels": {
+            "visible": 17556,
+            "colored": 17233,
+            "leftSafe": 0,
+            "bounds": [
+              751,
+              38,
+              1248,
+              357
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-hantaan-gn-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 401864,
+          "sha256": "dfb0bb741a6c636d16b16eee9cf0704562f9bb5db70af0c2b0bb6bac2d91af81",
+          "pixels": {
+            "visible": 68589,
+            "colored": 67379,
+            "leftSafe": 0,
+            "bounds": [
+              1501,
+              75,
+              2497,
+              715
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-whale-shark",
+      "name": "Whale shark",
+      "subtitle": "Rhincodon typus",
+      "kind": "individual",
+      "background": "navy",
+      "items": [
+        {
+          "id": "whale-shark",
+          "rect": [
+            340,
+            38,
+            1190,
+            320
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "whale-shark",
+          "points": 7702,
+          "triangles": 15364,
+          "time": 4.5,
+          "yaw": -0.52,
+          "pitch": 0.16,
+          "pointDiameter": 3.1,
+          "bounds": [
+            551.4735570664393,
+            49.19999999999996,
+            1318.5264429335607,
+            346.80000000000007
+          ],
+          "mode": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "single-whale-shark-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 130121,
+          "sha256": "47a7bae69457f079d18fe60bfe53763d86e11923d39c276d9bc4ce0739cff8ce",
+          "pixels": {
+            "visible": 18250,
+            "colored": 15836,
+            "leftSafe": 0,
+            "bounds": [
+              550,
+              48,
+              1317,
+              347
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-whale-shark-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 368266,
+          "sha256": "2aa5dc5401101b7cdb09e1854e6120525a982ba26a052558a844f5d29dd0a947",
+          "pixels": {
+            "visible": 66642,
+            "colored": 58781,
+            "leftSafe": 0,
+            "bounds": [
+              1100,
+              96,
+              2635,
+              695
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-euphyllia-glabrescens",
+      "name": "Dragon Soul torch coral",
+      "subtitle": "Euphyllia glabrescens",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "euphyllia-glabrescens",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "euphyllia-glabrescens",
+          "points": 52124,
+          "triangles": 102776,
+          "time": 3,
+          "yaw": -0.38,
+          "pitch": 0.18,
+          "pointDiameter": 2.1,
+          "bounds": [
+            812.516060297193,
+            38.03999999999999,
+            1187.483939702807,
+            357.96000000000004
+          ],
+          "mode": 2
+        }
+      ],
+      "files": [
+        {
+          "file": "single-euphyllia-glabrescens-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 127191,
+          "sha256": "139a4787f1612f5cbca2081ef44942a863ecdbeb9b6e3076fc18c81928589b59",
+          "pixels": {
+            "visible": 15544,
+            "colored": 14112,
+            "leftSafe": 0,
+            "bounds": [
+              812,
+              39,
+              1187,
+              358
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-euphyllia-glabrescens-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 391494,
+          "sha256": "b3c1d2f8c66b2bd008c5181940537d1c2b9025c3d68300e38558cbf2d1c57a35",
+          "pixels": {
+            "visible": 61177,
+            "colored": 55905,
+            "leftSafe": 0,
+            "bounds": [
+              1623,
+              77,
+              2375,
+              717
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-corallium-rubrum",
+      "name": "Mediterranean red coral",
+      "subtitle": "Corallium rubrum",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "corallium-rubrum",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "corallium-rubrum",
+          "points": 30258,
+          "triangles": 53716,
+          "time": 4,
+          "yaw": -0.28,
+          "pitch": 0.14,
+          "pointDiameter": 2.1,
+          "bounds": [
+            837.0426608710422,
+            38.03999999999999,
+            1162.9573391289578,
+            357.96000000000004
+          ],
+          "mode": 2
+        }
+      ],
+      "files": [
+        {
+          "file": "single-corallium-rubrum-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 106744,
+          "sha256": "888867dfda6c04c5d56b35f58434de447e4feb073ba2db874e5f347534b6948a",
+          "pixels": {
+            "visible": 17768,
+            "colored": 7580,
+            "leftSafe": 0,
+            "bounds": [
+              836,
+              37,
+              1163,
+              358
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-corallium-rubrum-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 358292,
+          "sha256": "605c33b247509df219d492d0225daf6f6b6232adf527756f9d942863295401c1",
+          "pixels": {
+            "visible": 70813,
+            "colored": 30220,
+            "leftSafe": 0,
+            "bounds": [
+              1672,
+              74,
+              2327,
+              717
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-pumping-xenia",
+      "name": "Pumping xenia",
+      "subtitle": "Xenia umbellata",
+      "kind": "individual",
+      "background": "black",
+      "items": [
+        {
+          "id": "pumping-xenia",
+          "rect": [
+            570,
+            26,
+            860,
+            344
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "pumping-xenia",
+          "points": 41910,
+          "triangles": 74796,
+          "time": 19.55,
+          "yaw": -0.38,
+          "pitch": 0.26,
+          "pointDiameter": 2.1,
+          "bounds": [
+            805.6635108177188,
+            38.03999999999999,
+            1194.3364891822812,
+            357.96000000000004
+          ],
+          "mode": 2
+        }
+      ],
+      "files": [
+        {
+          "file": "single-pumping-xenia-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 144271,
+          "sha256": "2884a115ff1d129ecaf5f742aa22ac310a8d650ff68b24a55145f68744234cde",
+          "pixels": {
+            "visible": 24618,
+            "colored": 20132,
+            "leftSafe": 0,
+            "bounds": [
+              805,
+              38,
+              1194,
+              358
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "single-pumping-xenia-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 486636,
+          "sha256": "5abd2aac06e80db5f6a6bfc73b15599bb7319fe40e33e63a31f1c9954eaa0780",
+          "pixels": {
+            "visible": 97528,
+            "colored": 81185,
+            "leftSafe": 0,
+            "bounds": [
+              1610,
+              77,
+              2390,
+              717
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "composition-whales",
+      "name": "Three whales",
+      "subtitle": "Blue whale · Southern right whale · Humpback whale",
+      "kind": "composition",
+      "background": "navy",
+      "items": [
+        {
+          "id": "blue",
+          "rect": [
+            325,
+            29,
+            740,
+            135
+          ],
+          "yaw": -0.25,
+          "pitch": 0.14,
+          "time": 1.166
+        },
+        {
+          "id": "right",
+          "rect": [
+            790,
+            132,
+            745,
+            135
+          ],
+          "yaw": -0.25,
+          "pitch": 0.13,
+          "time": 1.1
+        },
+        {
+          "id": "humpback",
+          "rect": [
+            385,
+            242,
+            740,
+            130
+          ],
+          "yaw": -0.3,
+          "pitch": 0.24,
+          "time": 0.7
+        }
+      ],
+      "models": [
+        {
+          "id": "blue",
+          "points": 3546,
+          "triangles": 7068,
+          "time": 1.166,
+          "yaw": -0.25,
+          "pitch": 0.14,
+          "pointDiameter": 2.45,
+          "bounds": [
+            351.674402672841,
+            33.72499999999999,
+            1038.325597327159,
+            159.275
+          ],
+          "mode": 0
+        },
+        {
+          "id": "right",
+          "points": 3996,
+          "triangles": 7972,
+          "time": 1.1,
+          "yaw": -0.25,
+          "pitch": 0.13,
+          "pointDiameter": 2.45,
+          "bounds": [
+            916.5590046323036,
+            136.725,
+            1408.4409953676964,
+            262.275
+          ],
+          "mode": 0
+        },
+        {
+          "id": "humpback",
+          "points": 3305,
+          "triangles": 6590,
+          "time": 0.7,
+          "yaw": -0.3,
+          "pitch": 0.24,
+          "pointDiameter": 2.45,
+          "bounds": [
+            579.9208100412682,
+            246.55,
+            930.0791899587318,
+            367.45
+          ],
+          "mode": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "composition-whales-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 131325,
+          "sha256": "3bc92a8ca1945109568ca3d784b408e79360feb1ba723c2af1640154135485a6",
+          "pixels": {
+            "visible": 17148,
+            "colored": 15218,
+            "leftSafe": 0,
+            "bounds": [
+              351,
+              33,
+              1408,
+              367
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "composition-whales-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 396405,
+          "sha256": "404d6af07cfb09d7ac74148a78d6fb1284af70bc2fe3804f8d2377d12fd08070",
+          "pixels": {
+            "visible": 66421,
+            "colored": 59512,
+            "leftSafe": 0,
+            "bounds": [
+              703,
+              65,
+              2818,
+              736
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "composition-reef",
+      "name": "Reef life",
+      "subtitle": "Emperor angelfish · Darwin clownfish · Dragon Soul torch coral · Red coral",
+      "kind": "composition",
+      "background": "black",
+      "items": [
+        {
+          "id": "emperor-family",
+          "rect": [
+            360,
+            32,
+            365,
+            330
+          ]
+        },
+        {
+          "id": "clownfish-darwin-pair",
+          "rect": [
+            735,
+            62,
+            290,
+            270
+          ],
+          "time": 1.2
+        },
+        {
+          "id": "euphyllia-glabrescens",
+          "rect": [
+            1045,
+            75,
+            220,
+            278
+          ],
+          "time": 3
+        },
+        {
+          "id": "corallium-rubrum",
+          "rect": [
+            1285,
+            42,
+            245,
+            310
+          ],
+          "time": 4
+        }
+      ],
+      "models": [
+        {
+          "id": "emperor-family",
+          "points": 13367,
+          "triangles": 26542,
+          "time": 29,
+          "yaw": -0.8,
+          "pitch": 0.13,
+          "pointDiameter": 2.45,
+          "bounds": [
+            408.8361193361078,
+            43.54999999999998,
+            676.1638806638922,
+            350.45000000000005
+          ],
+          "mode": 0
+        },
+        {
+          "id": "clownfish-darwin-pair",
+          "points": 6736,
+          "triangles": 13392,
+          "time": 1.2,
+          "yaw": -0.28,
+          "pitch": 0.16,
+          "pointDiameter": 2.45,
+          "bounds": [
+            745.15,
+            100.67848199562087,
+            1014.85,
+            293.32151800437913
+          ],
+          "mode": 0
+        },
+        {
+          "id": "euphyllia-glabrescens",
+          "points": 52124,
+          "triangles": 102776,
+          "time": 3,
+          "yaw": -0.38,
+          "pitch": 0.18,
+          "pointDiameter": 1.9,
+          "bounds": [
+            1052.7,
+            126.71834789721457,
+            1257.3,
+            301.2816521027854
+          ],
+          "mode": 2
+        },
+        {
+          "id": "corallium-rubrum",
+          "points": 30258,
+          "triangles": 53716,
+          "time": 4,
+          "yaw": -0.28,
+          "pitch": 0.14,
+          "pointDiameter": 1.9,
+          "bounds": [
+            1293.575,
+            85.17046782054588,
+            1521.425,
+            308.82953217945413
+          ],
+          "mode": 2
+        }
+      ],
+      "files": [
+        {
+          "file": "composition-reef-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 212431,
+          "sha256": "5bd279446e701566c969a658958f3458e22fdb5e868c13adac6c2309e1b64353",
+          "pixels": {
+            "visible": 47116,
+            "colored": 15090,
+            "leftSafe": 0,
+            "bounds": [
+              408,
+              43,
+              1521,
+              350
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "composition-reef-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 730090,
+          "sha256": "680dcfa10b1ad911378eadec4f32c1743629b141e17cb5fb4c4f13a8db149d93",
+          "pixels": {
+            "visible": 185652,
+            "colored": 60086,
+            "leftSafe": 0,
+            "bounds": [
+              816,
+              85,
+              3044,
+              702
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "composition-proteins",
+      "name": "Five proteins",
+      "subtitle": "Insulin · Human and whale myoglobin · RVFV N · Hantaan Gn",
+      "kind": "composition",
+      "background": "black",
+      "items": [
+        {
+          "id": "insulin",
+          "rect": [
+            330,
+            75,
+            240,
+            245
+          ]
+        },
+        {
+          "id": "human-myoglobin",
+          "rect": [
+            575,
+            48,
+            225,
+            300
+          ]
+        },
+        {
+          "id": "whale-myoglobin",
+          "rect": [
+            815,
+            48,
+            225,
+            300
+          ]
+        },
+        {
+          "id": "rvfv-nucleoprotein",
+          "rect": [
+            1050,
+            70,
+            240,
+            260
+          ]
+        },
+        {
+          "id": "hantaan-gn",
+          "rect": [
+            1300,
+            80,
+            240,
+            240
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "insulin",
+          "points": 18337,
+          "triangles": 35248,
+          "time": 2.3,
+          "yaw": -0.34,
+          "pitch": 0.26,
+          "pointDiameter": 1.7,
+          "bounds": [
+            338.4,
+            90.72607737302611,
+            561.6,
+            304.2739226269739
+          ],
+          "mode": 1
+        },
+        {
+          "id": "human-myoglobin",
+          "points": 19394,
+          "triangles": 36864,
+          "time": 2.8,
+          "yaw": -0.32,
+          "pitch": 0.24,
+          "pointDiameter": 1.7,
+          "bounds": [
+            588.4302876328238,
+            58.5,
+            786.5697123671762,
+            337.5
+          ],
+          "mode": 1
+        },
+        {
+          "id": "whale-myoglobin",
+          "points": 18528,
+          "triangles": 35260,
+          "time": 2.8,
+          "yaw": -0.32,
+          "pitch": 0.24,
+          "pointDiameter": 1.7,
+          "bounds": [
+            826.1909587289598,
+            58.5,
+            1028.8090412710403,
+            337.5
+          ],
+          "mode": 1
+        },
+        {
+          "id": "rvfv-nucleoprotein",
+          "points": 20450,
+          "triangles": 39464,
+          "time": 3.6,
+          "yaw": -0.25,
+          "pitch": 0.18,
+          "pointDiameter": 1.7,
+          "bounds": [
+            1058.4,
+            114.00067221220128,
+            1281.6,
+            285.99932778779873
+          ],
+          "mode": 1
+        },
+        {
+          "id": "hantaan-gn",
+          "points": 25575,
+          "triangles": 48584,
+          "time": 2.5,
+          "yaw": -0.32,
+          "pitch": 0.18,
+          "pointDiameter": 1.7,
+          "bounds": [
+            1308.4,
+            128.22235713600628,
+            1531.6,
+            271.7776428639937
+          ],
+          "mode": 1
+        }
+      ],
+      "files": [
+        {
+          "file": "composition-proteins-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 260981,
+          "sha256": "88fd433de09371846396771ff03e3ff2db2a36874e2d98135746b9f2448a286e",
+          "pixels": {
+            "visible": 46942,
+            "colored": 46346,
+            "leftSafe": 0,
+            "bounds": [
+              338,
+              58,
+              1531,
+              337
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "composition-proteins-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 852149,
+          "sha256": "b6bedd43640ece5fdf8b13a2a1950cdadfc0b1289eb78ec5a8343ea70a5c888e",
+          "pixels": {
+            "visible": 185832,
+            "colored": 183862,
+            "leftSafe": 0,
+            "bounds": [
+              675,
+              116,
+              3063,
+              675
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "composition-life",
+      "name": "Across scales",
+      "subtitle": "Blue whale · Whale shark · Insulin · Emperor angelfish · Pumping xenia",
+      "kind": "composition",
+      "background": "navy",
+      "items": [
+        {
+          "id": "blue",
+          "rect": [
+            340,
+            35,
+            580,
+            137
+          ],
+          "pitch": 0.17
+        },
+        {
+          "id": "whale-shark",
+          "rect": [
+            965,
+            24,
+            570,
+            165
+          ],
+          "yaw": -0.52,
+          "pitch": 0.16
+        },
+        {
+          "id": "insulin",
+          "rect": [
+            410,
+            205,
+            230,
+            165
+          ]
+        },
+        {
+          "id": "emperor-family",
+          "rect": [
+            745,
+            203,
+            350,
+            168
+          ]
+        },
+        {
+          "id": "pumping-xenia",
+          "rect": [
+            1195,
+            200,
+            290,
+            175
+          ]
+        }
+      ],
+      "models": [
+        {
+          "id": "blue",
+          "points": 3546,
+          "triangles": 7068,
+          "time": 1.166,
+          "yaw": -0.3,
+          "pitch": 0.17,
+          "pointDiameter": 2.45,
+          "bounds": [
+            360.3,
+            51.1671417138293,
+            899.7,
+            155.8328582861707
+          ],
+          "mode": 0
+        },
+        {
+          "id": "whale-shark",
+          "points": 7702,
+          "triangles": 15364,
+          "time": 4.5,
+          "yaw": -0.52,
+          "pitch": 0.16,
+          "pointDiameter": 2.45,
+          "bounds": [
+            1052.2441778623827,
+            29.77499999999999,
+            1447.7558221376173,
+            183.22500000000002
+          ],
+          "mode": 0
+        },
+        {
+          "id": "insulin",
+          "points": 18337,
+          "triangles": 35248,
+          "time": 2.3,
+          "yaw": -0.34,
+          "pitch": 0.26,
+          "pointDiameter": 1.7,
+          "bounds": [
+            444.807104681224,
+            210.77499999999998,
+            605.192895318776,
+            364.225
+          ],
+          "mode": 1
+        },
+        {
+          "id": "emperor-family",
+          "points": 13367,
+          "triangles": 26542,
+          "time": 29,
+          "yaw": -0.8,
+          "pitch": 0.13,
+          "pointDiameter": 2.45,
+          "bounds": [
+            851.9529334802003,
+            208.88,
+            988.0470665197997,
+            365.12
+          ],
+          "mode": 0
+        },
+        {
+          "id": "pumping-xenia",
+          "points": 41910,
+          "triangles": 74796,
+          "time": 19.55,
+          "yaw": -0.38,
+          "pitch": 0.26,
+          "pointDiameter": 1.9,
+          "bounds": [
+            1241.1369604450606,
+            206.125,
+            1438.8630395549394,
+            368.875
+          ],
+          "mode": 2
+        }
+      ],
+      "files": [
+        {
+          "file": "composition-life-1584x396.png",
+          "width": 1584,
+          "height": 396,
+          "bytes": 209672,
+          "sha256": "54ef80c2ad0a9405f27b9f532865ba5fe415005257ebd537175b1c2ab7c6072a",
+          "pixels": {
+            "visible": 40085,
+            "colored": 36131,
+            "leftSafe": 0,
+            "bounds": [
+              359,
+              29,
+              1447,
+              369
+            ],
+            "webglError": 0
+          }
+        },
+        {
+          "file": "composition-life-3168x792.png",
+          "width": 3168,
+          "height": 792,
+          "bytes": 690766,
+          "sha256": "ae5a61f0ecae09fae9ebfaa8ae5b0e7af74290d406bf407938a15cec9a7d3bf0",
+          "pixels": {
+            "visible": 158621,
+            "colored": 143754,
+            "leftSafe": 0,
+            "bounds": [
+              718,
+              57,
+              2895,
+              738
+            ],
+            "webglError": 0
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "contactSheet": {
+    "file": "contact-sheet.png",
+    "sha256": "a76606a19917ba074a85db5ea9d8f4f6c8745f9e873c1d06fa30ce76c232b066",
+    "width": 1616,
+    "height": 1486,
+    "columns": 3,
+    "rows": 7,
+    "covers": [
+      "single-blue",
+      "single-right",
+      "single-humpback",
+      "single-vaquita",
+      "single-orca",
+      "single-emperor-family",
+      "single-pike",
+      "single-clownfish-darwin-pair",
+      "single-insulin",
+      "single-human-myoglobin",
+      "single-whale-myoglobin",
+      "single-rvfv-nucleoprotein",
+      "single-hantaan-gn",
+      "single-whale-shark",
+      "single-euphyllia-glabrescens",
+      "single-corallium-rubrum",
+      "single-pumping-xenia",
+      "composition-whales",
+      "composition-reef",
+      "composition-proteins",
+      "composition-life"
+    ]
+  },
+  "galleryValidation": {
+    "filters": true,
+    "profileOverlay": true,
+    "mobileWidth": 390,
+    "noHorizontalOverflow": true,
+    "downloadLinks": 42
+  }
+}

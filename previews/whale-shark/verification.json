@@ -1,15 +1,15 @@
 {
-  "points": 7512,
-  "triangles": 14984,
+  "points": 7702,
+  "triangles": 15364,
   "period": 12,
   "minEdgeRatio": 0.879834131689837,
   "maxEdgeRatio": 1.120139616255573,
   "oralMinEdgeRatio": 0.17638139522324922,
   "oralMaxEdgeRatio": 1.273580747244349,
   "minTriangleArea": 0.0001691827597741844,
-  "maxRadius": 5.729464563170592,
-  "framingRadius": 6.2175364457729625,
-  "maxTravel": 1.2305688126889238,
+  "maxRadius": 5.729342498189413,
+  "framingRadius": 6.217415307389567,
+  "maxTravel": 1.230541946546636,
   "oralPoints": 649,
   "mouth": [
     {
@@ -160,8 +160,8 @@
       "rollDegrees": 0.30477709084551535,
       "heave": -0.01721654618158855,
       "pectoralTipDeflection": [
-        -0.00753499654170553,
-        0.004692130733351174
+        -0.007497730130338942,
+        0.005697789161610678
       ]
     },
     {
@@ -172,8 +172,8 @@
       "rollDegrees": 0.8256920130872238,
       "heave": -0.0041001441510866545,
       "pectoralTipDeflection": [
-        -0.1119745808082474,
-        -0.12326027358634006
+        -0.12166759740346711,
+        -0.13394310392299558
       ]
     },
     {
@@ -184,8 +184,8 @@
       "rollDegrees": 0.8693312521395536,
       "heave": 0.013851494605328002,
       "pectoralTipDeflection": [
-        -0.0923203240376127,
-        -0.12826522237428983
+        -0.09926001122896566,
+        -0.13792677955799326
       ]
     },
     {
@@ -196,8 +196,8 @@
       "rollDegrees": 1.0700344614939459,
       "heave": 0.0374185543740498,
       "pectoralTipDeflection": [
-        -0.16754339322062395,
-        -0.19854558204603356
+        -0.18087347210393656,
+        -0.2148464294793877
       ]
     },
     {
@@ -208,8 +208,8 @@
       "rollDegrees": 0.4853157675779046,
       "heave": 0.047692254443194054,
       "pectoralTipDeflection": [
-        -0.12661431682284074,
-        -0.1629833444930363
+        -0.13804249285976533,
+        -0.17683444086942068
       ]
     },
     {
@@ -220,8 +220,8 @@
       "rollDegrees": -0.786401026292146,
       "heave": 0.04122070843544039,
       "pectoralTipDeflection": [
-        -0.011248708161239351,
-        -0.02046744625892105
+        -0.010557271073566188,
+        -0.020745185452059833
       ]
     },
     {
@@ -232,8 +232,8 @@
       "rollDegrees": -0.8489674832870475,
       "heave": 0.0013366833702715426,
       "pectoralTipDeflection": [
-        -0.020196286165051536,
-        -0.001536915385876747
+        -0.022873145339748602,
+        -0.0022741135919445155
       ]
     },
     {
@@ -244,8 +244,8 @@
       "rollDegrees": -1.0206402342711065,
       "heave": -0.014927636048729778,
       "pectoralTipDeflection": [
-        0.10847566556128907,
-        0.14441277183126056
+        0.11833605669198433,
+        0.1574479975799261
       ]
     },
     {
@@ -256,11 +256,68 @@
       "rollDegrees": -0.33255232110686656,
       "heave": -0.023756812739605823,
       "pectoralTipDeflection": [
-        -0.006872785702280448,
-        0.022385822239922026
+        -0.007968742098987014,
+        0.023910702172896925
       ]
     }
   ],
-  "seamVelocityMismatch": 0.008322298526763916,
+  "seamVelocityMismatch": 0.00832974910736084,
+  "attachmentPhases": 121,
+  "attachments": [
+    {
+      "part": "pectoral_-1",
+      "embeddedRootVertices": 25,
+      "minimumRootClearance": 0.07303434050537302,
+      "minimumIntersectingEdges": 59
+    },
+    {
+      "part": "pelvic_-1",
+      "embeddedRootVertices": 13,
+      "minimumRootClearance": 0.03971461809468267,
+      "minimumIntersectingEdges": 31
+    },
+    {
+      "part": "pectoral_1",
+      "embeddedRootVertices": 25,
+      "minimumRootClearance": 0.07268933306357561,
+      "minimumIntersectingEdges": 59
+    },
+    {
+      "part": "pelvic_1",
+      "embeddedRootVertices": 13,
+      "minimumRootClearance": 0.04019793673926832,
+      "minimumIntersectingEdges": 31
+    },
+    {
+      "part": "dorsal",
+      "embeddedRootVertices": 39,
+      "minimumRootClearance": 0.08891225037963058,
+      "minimumIntersectingEdges": 68
+    },
+    {
+      "part": "second_dorsal",
+      "embeddedRootVertices": 23,
+      "minimumRootClearance": 0.06685664800689183,
+      "minimumIntersectingEdges": 39
+    },
+    {
+      "part": "anal",
+      "embeddedRootVertices": 17,
+      "minimumRootClearance": 0.040551635646050216,
+      "minimumIntersectingEdges": 30
+    },
+    {
+      "part": "caudal_upper",
+      "embeddedRootVertices": 6,
+      "minimumRootClearance": 0.01078975152590549,
+      "minimumIntersectingEdges": 18
+    },
+    {
+      "part": "caudal_lower",
+      "embeddedRootVertices": 3,
+      "minimumRootClearance": 0.02271584818170692,
+      "minimumIntersectingEdges": 14
+    }
+  ],
   "passed": true
 }

@@ -2,13 +2,22 @@
  * so suspended particles pass toward +X, with real perspective and occlusion. */
 "use strict";
 window.DotmodelsDrift = class {
-  constructor(gl) {
-    this.gl=gl;
+  constructor(gl,options={}) {
+    this.gl=gl;this.fullViewport=Boolean(options.fullViewport);
     this.slots=[
       {delay:1.4,period:25,life:10,y:-1.8,z:2.2,radius:.032,alpha:.34},
       {delay:8.7,period:32,life:12,y:1.3,z:-2.8,radius:.026,alpha:.24},
-      {delay:17.9,period:37,life:11,y:-.2,z:.8,radius:.028,alpha:.28}
+      {delay:17.9,period:37,life:11,y:-.2,z:.8,radius:.028,alpha:.28},
+      {delay:4.6,period:29,life:10.5,y:.55,z:1.55,radius:.022,alpha:.22},
+      {delay:12.2,period:34,life:11,y:-1.0,z:-1.4,radius:.024,alpha:.23}
     ];
+    // Home has a camera-relative volume spanning the entire viewport. This
+    // remains separate from the original sparse, world-space viewer tracks.
+    this.ambientSlots=Array.from({length:16},(_,id)=>{
+      const depth=.56+((id*7)%16)/15*.88,life=16+depth*10;
+      return {id,depth,life,period:life+8+(id%4)*2,delay:id*.86-12,
+        y:-.94+(id+.5)/16*1.88,size:.85+((id*11)%16)/15*2.8};
+    });
     this.frame=[];
     const sources=[`#version 300 es
       layout(location=0) in vec3 position;
@@ -20,7 +29,7 @@ window.DotmodelsDrift = class {
       void main(){
         vec4 p=view*vec4(position,1.);
         gl_Position=projection*p;
-        gl_PointSize=clamp(pixelScale*radius/max(2.,-p.z),.8,3.2)*dpr;
+        gl_PointSize=clamp(pixelScale*radius/max(2.,-p.z),.8,${this.fullViewport?'4.2':'3.2'})*dpr;
         alpha=opacity;
       }`, `#version 300 es
       precision highp float;
@@ -45,7 +54,7 @@ window.DotmodelsDrift = class {
     this.uniforms=Object.fromEntries(['view','projection','pixelScale','dpr','themePoint'].map(n=>[n,gl.getUniformLocation(this.program,n)]));
     this.vao=gl.createVertexArray();gl.bindVertexArray(this.vao);
     this.buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
-    this.data=new Float32Array(this.slots.length*5);
+    this.data=new Float32Array((this.fullViewport?this.ambientSlots.length:this.slots.length)*5);
     gl.bufferData(gl.ARRAY_BUFFER,this.data.byteLength,gl.DYNAMIC_DRAW);
     for(const [index,size,offset] of [[0,3,0],[1,1,12],[2,1,16]]){
       gl.enableVertexAttribArray(index);gl.vertexAttribPointer(index,size,gl.FLOAT,false,20,offset);
@@ -53,6 +62,7 @@ window.DotmodelsDrift = class {
   }
   sample(time,transport=null) {
     if(time<=0)return [];
+    if(this.fullViewport&&this.camera)return this.sampleAmbient(time,this.camera);
     const points=[],smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
     for(const [id,s] of this.slots.entries()){
       const elapsed=time-s.delay;
@@ -75,7 +85,35 @@ window.DotmodelsDrift = class {
     }
     return points;
   }
+  sampleAmbient(time,camera){
+    const points=[],p=camera.projection,v=camera.view;
+    const distance=Math.max(3,Math.hypot(v[12],v[13],v[14]));
+    const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+    for(const s of this.ambientSlots){
+      const elapsed=time-s.delay;if(elapsed<0)continue;
+      const cycle=Math.floor(elapsed/s.period),age=elapsed-cycle*s.period;
+      if(age>=s.life)continue;
+      const variation=Math.sin((cycle+1)*(s.id+3)*2.17);
+      const nx=-1.18+2.36*age/s.life;
+      const ny=s.y+variation*.055+.025*Math.sin(age*.31+s.id);
+      const depth=distance*s.depth*(1+.025*Math.sin(age*.13+s.id));
+      const z=-depth,w=p[11]*z+p[15];
+      // Unproject the full-frame track into the same view volume as the model.
+      // Its depth therefore participates in real mesh occlusion.
+      const cx=(nx*w-p[8]*z-p[12])/p[0],cy=(ny*w-p[9]*z-p[13])/p[5];
+      const dx=cx-v[12],dy=cy-v[13],dz=z-v[14];
+      const x=v[0]*dx+v[1]*dy+v[2]*dz,y=v[4]*dx+v[5]*dy+v[6]*dz;
+      const worldZ=v[8]*dx+v[9]*dy+v[10]*dz;
+      const fade=smooth(age/1.5)*smooth((s.life-age)/2);
+      const pixelSize=s.size*(1+.04*Math.sin(age*.2+s.id));
+      const radius=pixelSize*depth/Math.max(1,this.pixelScale);
+      points.push({id:s.id,x,y,z:worldZ,radius,alpha:(.22+.18*(1.44-s.depth)/.88)*fade,
+        screen:[nx,ny],depth,pixelSize});
+    }
+    return points;
+  }
   draw(camera,dpr,viewportHeight,time,transport=null) {
+    this.camera=camera;this.pixelScale=viewportHeight*camera.projection[5]*.5;
     this.frame=this.sample(time,transport);
     if(!this.frame.length)return;
     const gl=this.gl,u=this.uniforms;

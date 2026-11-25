@@ -1,0 +1,34 @@
+LOCAL SITES OVER ZEROTIER — 25 NOVEMBER 2026
+
+The user explicitly requested access from other machines on ZeroTier.
+The following addresses were read from the local interfaces:
+  ztrfyggf73: 10.147.19.205
+  ztre43cbvr: 172.22.140.16
+
+Dotmodels:  http://10.147.19.205:8080/
+In:Veritas: http://10.147.19.205:8081/
+The same ports work on 172.22.140.16 for machines on that ZeroTier network.
+LinkedIn gallery: /exports/linkedin-collection/ on the Dotmodels port.
+
+tools/serve_zerotier.py serves the two fixed project folders with threaded
+static HTTP servers bound only to the specified addresses. It does not bind
+to the Wi-Fi address or to all interfaces. Hidden paths, directory listings,
+non-web file types and symlinks outside each project are rejected. HTML and
+assets use Cache-Control: no-cache so browser refresh checks the latest files.
+
+Runtime service: dotmodels-zerotier.service, a transient user systemd unit.
+It runs in the background independently of the terminal and restarts on failure.
+It is not a permanent boot-start configuration; after reboot it must be started
+again. The machine must be online and the remote client on the matching network.
+No public-domain publishing, router forwarding or firewall change was performed.
+
+Start (after confirming the addresses with ip -br -4 addr):
+systemd-run --user --unit=dotmodels-zerotier --description='Dotmodels and In Veritas on ZeroTier' --collect --property=Restart=on-failure /usr/bin/python3 /home/veritas/dotmodels/tools/serve_zerotier.py --bind 10.147.19.205 --bind 172.22.140.16
+
+Status: systemctl --user status dotmodels-zerotier.service
+Logs:   journalctl --user -u dotmodels-zerotier.service
+Stop:   systemctl --user stop dotmodels-zerotier.service
+
+The source files remain in /home/veritas/dotmodels and /home/veritas/in-veritas.
+File:// operation and standalone assets remain available. Editing/replacing
+these files updates the served pages without restarting the server.

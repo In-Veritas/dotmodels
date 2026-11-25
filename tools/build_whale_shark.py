@@ -143,13 +143,46 @@ class WhaleShark:
         c=mix(c,grey(.16),groove*gg*.85)
         return c
 
+    def section(self,x):
+        u=max(.025,min(1.,(x-self.x0)/(self.x1-self.x0)))
+        width,top,bottom=self.profile(u)
+        return width,top,bottom,1-smooth(.13,.32,u)
+
+    def seated_side(self,p,side,pelvic):
+        """A real buried root cross-section following the flank, not a bridge."""
+        x,y,_=p;width,top,bottom,head=self.section(x)
+        middle=(top+bottom)*.5;y=max(bottom+.065,min(top-.065,y+(.11 if pelvic else .10)))
+        if y>=middle:ca=((y-middle)/max(.001,top-middle))**(1/(1-.40*head))
+        else:ca=-((middle-y)/max(.001,middle-bottom))**(1/(1-.12*head))
+        flank=width*math.sqrt(max(0,1-ca*ca))
+        return x,y,side*max(.045,flank-(.105 if pelvic else .135))
+
     def fin(self,profile):
         def surface(u,v):
             lead,trail,y,thick=profile(u);ca,sa=foil_section(v)
             if u>.96:
                 a,b,_,_=profile(.96);half=(b-a)*.5*math.sqrt(max(0,1-((u-.96)/.04)**2))
                 center=(lead+trail)*.5;lead,trail=center-half,center+half
-            return lead+(trail-lead)*(1-ca)/2,y,thick*foil(ca,sa)
+            x=lead+(trail-lead)*(1-ca)/2;z=thick*foil(ca,sa)
+            if profile is self.first or profile is self.second or profile is self.anal:
+                weight=1-smooth(0,.30,u)
+                if weight:
+                    width,top,bottom,head=self.section(x);middle=(top+bottom)*.5
+                    seated_z=max(-width*.56,min(width*.56,z))
+                    cos_angle=math.sqrt(max(0,1-(seated_z/max(.001,width))**2))
+                    if profile is self.anal:seated_y=middle-(middle-bottom)*cos_angle**(1-.12*head)+.065
+                    else:seated_y=middle+(top-middle)*cos_angle**(1-.40*head)-.095
+                    y=y+(seated_y-y)*weight;z=z+(seated_z-z)*weight
+            else:
+                # Only the anterior tail insertion enters the stock; the aft
+                # web and both approved lobe outlines stay unchanged.
+                weight=(1-smooth(0,.20,u))*(1-smooth(3.52,3.90,x))
+                if weight:
+                    width,top,bottom,_=self.section(min(x,3.52));middle=(top+bottom)*.5
+                    seated_y=max(middle-(middle-bottom)*.42,min(middle+(top-middle)*.42,y))
+                    seated_z=max(-width*.45,min(width*.45,z))
+                    y=y+(seated_y-y)*weight;z=z+(seated_z-z)*weight
+            return x,y,z
         return surface
 
     def paired(self,side,pelvic=False):
@@ -163,7 +196,11 @@ class WhaleShark:
             controls=[root,(-2.28,-.47,side*1.45),(-1.68,-.61,side*2.06),(-.77,-.64,side*2.57)]
             widths=[(0,1.10),(.14,1.34),(.32,1.23),(.53,.94),(.75,.58),(.91,.25),(.97,.10),(1,0)]
             thick=.095
-        return paddle(controls,widths,thick,side),root
+        original=paddle(controls,widths,thick,side)
+        def attached(u,v):
+            p=original(u,v);weight=1-smooth(0,.34,u)
+            return mix(p,self.seated_side(p,side,pelvic),weight) if weight else p
+        return attached,self.seated_side(root,side,pelvic)
 
     def fin_color(self,u,v,p,paired=False):
         x,y,z=p;spotted=self.spots(x,z if paired else y,.30)
@@ -182,7 +219,7 @@ class WhaleShark:
                 'https://doi.org/10.1016/j.zool.2009.12.001',
                 'https://www.georgiaaquarium.org/animal/whale-shark/'],
             referenceNotes='Florida Museum photograph by Keri Wilk and FAO lateral drawing examined visually. Large-animal interpretation, not a measured individual or a hydrodynamic simulation.')
-        mesh=Mesh('whale-shark',spec,.098);mesh.revision=2
+        mesh=Mesh('whale-shark',spec,.098);mesh.revision=3
         eye_u=.055;eye_angle=1.58
         anchors=[(self.exterior_u(eye_u),(s*eye_angle/TAU)%1) for s in (-1,1)]
         anchors.extend((self.exterior_u((g-self.x0)/(self.x1-self.x0)),(s*a/TAU)%1) for g in self.gills for s in (-1,1) for a in (1.0,1.25,1.5,1.75,2.0))
@@ -205,15 +242,29 @@ class WhaleShark:
             if math.hypot(*delta)>1e-8:morph.extend([i,*delta])
             if key in oral_vertices:interior.append(i)
         lips=[min(range(len(mesh.positions)),key=lambda i:math.dist(mesh.positions[i],self.oral(1,v,1))) for v in (0,.25,.5,.75)]
+        def append_fin(name,surface,paired=False):
+            parameters={}
+            def color(u,v,p):
+                parameters[tuple(round(q,8) for q in p)]=u
+                return self.fin_color(u,v,p,paired)
+            mesh.sweep(name,surface,color)
+            part=mesh.parts[-1];span=[];roots=[]
+            for i in range(part['start'],part['start']+part['count']):
+                p=mesh.positions[i];u=parameters[tuple(round(q,8) for q in p)];span.append(u)
+                if u<=.035 and (not name.startswith('caudal') or p[0]<=3.55):roots.append(i)
+            part['spanParameters']=span
+            part['attachment']=dict(kind='embedded-anatomical-root',rootVertices=roots,
+                flexStartsAt=.14,commonBodyTransform=True,
+                note='Actual surface vertices overlap the closed body; no connecting lines or hidden proxy.')
         for side in (-1,1):
             mesh.mark_eye(self.body(self.exterior_u(eye_u),(side*eye_angle/TAU)%1),side)
             eye=mesh.eyes[-1];eye['size']=1.25;mesh.colors[eye['center']]=grey(.52)
             for pelvic in (False,True):
                 surface,root=self.paired(side,pelvic)
-                mesh.sweep(('pelvic_' if pelvic else 'pectoral_')+str(side),surface,lambda u,v,p:self.fin_color(u,v,p,True))
+                append_fin(('pelvic_' if pelvic else 'pectoral_')+str(side),surface,True)
                 mesh.parts[-1]['pivot']=list(root)
         for name,profile in [('dorsal',self.first),('second_dorsal',self.second),('anal',self.anal),('caudal_upper',self.upper),('caudal_lower',self.lower)]:
-            mesh.sweep(name,self.fin(profile),self.fin_color)
+            append_fin(name,self.fin(profile))
             mesh.parts[-1]['pivot']=[3.48,0,0] if name.startswith('caudal') else [(profile(0)[0]+profile(0)[1])/2,profile(0)[2],0]
         mesh.landmarks=[dict(name='Terminal filtering mouth',vertex=lips[2],position=mesh.positions[lips[2]]),
             dict(name='Five gill slits',position=self.body(self.exterior_u((self.gills[2]-self.x0)/(self.x1-self.x0)),1.4/TAU)),

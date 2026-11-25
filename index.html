@@ -8,28 +8,29 @@
   <link rel="stylesheet" href="style.css?v=16">
   <link rel="stylesheet" href="collection.css?v=4">
   <script src="content.en.js?v=16" defer></script>
-  <script src="scene-lettering.js?v=17" defer></script>
+  <script src="scene-lettering.js?v=18" defer></script>
   <script src="swim-motion.js?v=15" defer></script>
   <script src="protein-motion.js?v=1" defer></script>
   <script src="protein-presentation.js?v=2" defer></script>
-  <script src="new-model-motion.js?v=9" defer></script>
+  <script src="new-model-motion.js?v=10" defer></script>
   <script src="whale-shark-motion.js?v=3" defer></script>
   <script src="coral-motion.js?v=2" defer></script>
-  <script src="coral-reveal.js?v=1" defer></script>
-  <script src="scene-drift.js?v=2" defer></script>
-  <script src="collection-viewer.js?v=11" defer></script>
+  <script src="xenia-motion.js?v=1" defer></script>
+  <script src="coral-reveal.js?v=2" defer></script>
+  <script src="scene-drift.js?v=3" defer></script>
+  <script src="collection-viewer.js?v=12" defer></script>
   <link rel="stylesheet" href="protein-presentation.css?v=1">
 </head>
 <body class="new-collection">
   <header class="masthead">
-    <a class="brand" href="index.html"><span class="brand-dots" aria-hidden="true">⠿</span> dotmodels<span class="edition">/ 016</span></a>
+    <a class="brand" href="index.html"><span class="brand-dots" aria-hidden="true">⠿</span> dotmodels<span class="edition">/ 017</span></a>
     <span class="mast-caption">ANIMALS & MOLECULES</span>
     <a class="reference-link" href="swim.html">Whale studies <span aria-hidden="true">↗</span></a>
   </header>
   <main>
     <aside class="collection" aria-label="Species collection">
       <p class="eyebrow">MODEL LIBRARY</p>
-      <h1>Sixteen point studies.</h1>
+      <h1>Seventeen point studies.</h1>
       <p class="intro">Whales, a whale shark, reef fish, living corals and protein structures.</p>
       <nav class="species-list" aria-label="Choose a model">
         <button data-species="blue" class="species active" aria-pressed="true"><span><strong>Blue whale</strong><em>Balaenoptera musculus</em></span></button>
@@ -40,20 +41,21 @@
         <button data-species="emperor-family" class="species" aria-pressed="false"><span><strong>Emperor angelfish · group</strong><em>Pomacanthus imperator</em></span></button>
         <button data-species="pike" class="species" aria-pressed="false"><span><strong>Northern pike</strong><em>Esox lucius</em></span></button>
         <button data-species="clownfish-darwin-pair" class="species" aria-pressed="false"><span><strong>Darwin clownfish · pair</strong><em>Amphiprion ocellaris</em></span></button>
-        <button data-species="insulin" class="species" aria-pressed="false"><span><strong>Insulin</strong><em>Chains A + B</em></span></button>
-        <button data-species="human-myoglobin" class="species" aria-pressed="false"><span><strong>Human myoglobin</strong><em>Myoglobin · Homo sapiens</em></span></button>
-        <button data-species="whale-myoglobin" class="species" aria-pressed="false"><span><strong>Sperm whale myoglobin</strong><em>Myoglobin · Physeter macrocephalus</em></span></button>
-        <button data-species="rvfv-nucleoprotein" class="species" aria-pressed="false"><span><strong>Rift Valley fever virus N</strong><em>Nucleoprotein · monomer</em></span></button>
-        <button data-species="hantaan-gn" class="species" aria-pressed="false"><span><strong>Hantaan virus Gn</strong><em>Gn · ectodomain</em></span></button>
+        <button data-species="insulin" class="species" aria-pressed="false"><span><strong>Insulin</strong><em>UniProt P01308 · PDB 1MSO</em></span></button>
+        <button data-species="human-myoglobin" class="species" aria-pressed="false"><span><strong>Human myoglobin</strong><em>K45R/C110A · UniProt P02144 · PDB 3RGK</em></span></button>
+        <button data-species="whale-myoglobin" class="species" aria-pressed="false"><span><strong>Sperm whale myoglobin</strong><em>UniProt P02185 · PDB 1A6M</em></span></button>
+        <button data-species="rvfv-nucleoprotein" class="species" aria-pressed="false"><span><strong>Rift Valley fever virus N</strong><em>UniProt D3K5I7 · PDB 3LYF</em></span></button>
+        <button data-species="hantaan-gn" class="species" aria-pressed="false"><span><strong>Hantaan virus Gn</strong><em>UniProt A0A077D153 · PDB 5OPG</em></span></button>
         <button data-species="whale-shark" class="species" aria-pressed="false"><span><strong>Whale shark</strong><em>Rhincodon typus</em></span></button>
-        <button data-species="euphyllia-glabrescens" class="species" aria-pressed="false"><span><strong>Torch coral</strong><em>Euphyllia glabrescens</em></span></button>
+        <button data-species="euphyllia-glabrescens" class="species" aria-pressed="false"><span><strong>Dragon Soul torch coral</strong><em>Euphyllia glabrescens</em></span></button>
         <button data-species="corallium-rubrum" class="species" aria-pressed="false"><span><strong>Mediterranean red coral</strong><em>Corallium rubrum</em></span></button>
+        <button data-species="pumping-xenia" class="species" aria-pressed="false"><span><strong>Pulsing Xenia</strong><em>Xenia umbellata</em></span></button>
       </nav>
       <section class="anatomy"><p class="eyebrow">CHARACTERISTICS</p><p id="description"></p><ul id="features"></ul></section>
       <p class="collection-note">Detailed studies · monochrome<br>Ready for visual review.</p>
     </aside>
     <section class="workspace" aria-label="Model inspection">
-      <div class="model-heading"><div><p class="eyebrow" id="specimen-label">SPECIMEN 01 / 16</p></div><span class="status"><span></span> <b id="reveal-label">REVEALING</b></span></div>
+      <div class="model-heading"><div><p class="eyebrow" id="specimen-label">SPECIMEN 01 / 17</p></div><span class="status"><span></span> <b id="reveal-label">REVEALING</b></span></div>
       <div class="viewport" id="viewport">
         <canvas id="scene" tabindex="0" aria-label="3D point model. Drag to rotate and scroll to zoom. Arrow keys rotate; plus and minus control zoom."></canvas>
         <div id="annotations" aria-hidden="true"></div>

@@ -1,0 +1,147 @@
+DOTMODELS REVISION 25 / IN:VERITAS REVISION 19
+
+The seventeen-entry collection adds pulsing Xenia umbellata. The same model assets
+and motion helpers are copied into the independent In:Veritas site; local
+file:// operation, Geist fonts, blue/mono themes,
+six-second wave and four-label maximum remain in place.
+
+LARGER CORAL COLONIES
+Euphyllia Dragon Soul: two asymmetrical clusters of seven and five mature heads, joined
+through a branching skeleton, plus a smaller developing lateral head. There
+are 326 tentacles, 52,124 surface vertices and 102,776 indexed triangles. The
+new head has fourteen shorter tentacles; each mature head has twenty-six.
+After visual feedback, the basal skeleton was thickened 1.65x and the main
+bifurcation 1.70x, with stronger secondary branches; soft tissues and their
+existing tissue style and pigment were retained. The clusters were brought
+closer (center distance 3.461 instead of 4.180). Adult skeletal bases vary
+in radius from .235 to .33, disc radii from .44 to .62 and corallite depths
+from .31 to .59, giving the colony controlled biological variation. The name explicitly
+identifies the aquarium color form as Dragon Soul torch coral.
+Corallium rubrum returns to the smaller revision 24 colony at the user's
+request: eighteen branches, twenty-nine polyps and 30,258 surface vertices.
+Its geometry and pigment are restored exactly; independent current and local
+color bloom remain. Site display scale is 1.30 for Euphyllia and 1.16 for
+Corallium, within the compact layout beneath the menu.
+See coral-motion.txt for anatomy, research, attachments and numerical checks.
+
+PULSING XENIA
+Xenia umbellata has twenty-five crowns on five soft branches, 41,910 surface
+vertices and eight pinnate tentacles per polyp. Its dedicated articulated
+rig has independent phases and secondary current motion. A 36-second loop
+contains 11, 12 or 13 pulses per polyp, with slower contraction and reopening.
+Site display scale is 1.40, up from the initial Xenia draft at 1.20. The final
+pink/lilac palette is nine percent lighter, preserving hue and all geometry. Pink/lilac
+pigment spreads locally through the same indexed point surface after reveal.
+See xenia-motion.txt for the observed references, source limitations, geometry
+and movement checks. It is an informed animation rather than measured flow
+or a physiological simulation.
+
+FEEDING, VIEW AND CONTRAST
+Whale shark's initial perspective is yaw -0.52 rad and pitch 0.16 rad. The
+mostly side-on view has a small turn toward the camera to expose the feeding cavity without changing the mouth
+geometry or the approved water-response rig. Other camera presets remain.
+The site moves its framing area upward by 7.5% of viewport height so the
+body sits closer to the center behind the masthead.
+
+Pike's repeating sequence is now 15.5 s. The former feeding envelopes are
+delayed by one complete 3.1 s cruise stroke: propulsion increases from 8.15 s,
+forward motion starts at 8.25 s and the jaw opens from 8.30 s. The six-second
+wave and the following name typing finish before the attack. This preserves
+the approved feeding expansion, lateral movement, recovery and steady cruise;
+there is no idle freeze during the extra stroke.
+
+Vaquita's dorsal gray is darker, underside lighter, and eye/lip/fin markings
+have more contrast. The actual eyes, point sizes, positions, normals, triangles
+and lines are byte-identical to the previous version. Only neutral RGB changes.
+
+HOME RANDOM SELECTION
+assets/js/model-catalog.js exports createPool(random = Math.random). A Fisher-
+Yates shuffle supplies the next unseen model until all seventeen have appeared.
+The next round is reshuffled and cannot begin with the last displayed model.
+The first model is an independent uniform draw; it is then marked as used.
+Home return, an explicit click on the already-active Home tab, and the Next
+arrow all draw from this pool and restart wave/motion/names/colors. The Gabriel
+Vérité / In:Veritas introduction is not replayed. Direct ?species= links and
+explicit Etc selection remain supported and count as seen in the current round.
+Page reload starts a fresh random choice and a fresh pool.
+
+The transition disables Next until loading finishes, preventing multiple rapid
+clicks from consuming models invisibly. Navigation among internal sections
+still preserves the same ocean. Returning Home pauses that ocean as before.
+
+WATER PARTICLES
+Home now uses a separate full-viewport mode in scene-drift.js. Sixteen staggered
+tracks produce a sparse camera-relative volume at different depths, diameters
+(about .85–3.65 CSS pixels), speeds and opacity. Track coordinates are unprojected
+into the same view/projection as the model, so its depth buffer occludes distant
+motes. The field spans above and below the menu, independently of compact model
+framing, and is shown for every model including proteins and corals. It runs
+from the shared hover clock, including during reveal; pause and reduced-motion
+preferences still apply. It is an illustrative water volume, not measured fluid
+flow. The original inspector retains five sparse world-space tracks through the
+default helper mode; the new full-frame setting is specific to the personal site.
+
+LINKEDIN COVERS
+exports/linkedin-collection/index.html is the offline gallery. Each current
+model has an individual composition, with additional whale, reef/fish, protein
+and mixed-life compositions. Every design has a 1584 x 396 upload PNG and a
+directly rendered 3168 x 792 master. The lower-left area is kept clear for the
+profile photograph; actual crop/overlap depends on LinkedIn's display.
+The exporter uses the indexed 3D models, actual deformed normals and depth
+occlusion, not generated bitmap substitutes. No text is baked into the covers. Protein gallery subtitles include PDB and UniProt accessions.
+The manifest records the original assets, archived inputs, hashes and cameras.
+Existing LinkedIn exports and the protein-video/post files are preserved.
+
+REPRODUCTION
+python3 tools/build_corals.py
+python3 tools/build_new_mammals.py vaquita
+python3 tools/build_xenia.py
+node tests/check_corals.cjs
+node tests/check_fish_groups.cjs
+node tests/check_xenia.cjs
+node tools/export_linkedin_collection.cjs
+python3 tests/check_linkedin_collection.py
+In the site directory:
+node tests/check-home-pool.cjs
+node tests/check-catalog.cjs
+node tests/check-models.cjs --home-r19-only
+node tests/check-zen.cjs
+The numerical pool check covers 100 seeds and six rounds per seed. Browser
+checks exercise real clicks, Home routing, fresh loads, source colors, camera,
+feeding times, water, responsive framing and reduced motion.
+
+SPECIMEN NAMES
+The Xenia illustration is labelled Xenia umbellata, the species used in the
+consulted study and observed video; it remains an authored interpretation.
+Dragon Soul is a commercial aquarium color form, not a formal taxonomic
+variety name. Protein main names are clean; their subtitles contain UniProt and the deposited
+PDB accession:
+1MSO, 3RGK, 1A6M, 3LYF or 5OPG. The site links the typed protein subtitle to that exact RCSB structure instead of repeating the code on a
+third line. The accessions also appear in the inspector and chooser subtitles.
+Protein geometry/color/size/topology payloads are unchanged; builders retain
+the metadata change when the assets are regenerated. The optional subtitle field
+is shared by both canvas lettering implementations and their typing duration.
+
+BLUE WHALE AND ATTACHED SHARK FINS
+Blue uses the same approved anatomical surfaces, sampled at .100 instead of
+.125: 3,546 indexed vertices, unchanged sprite sizes and single-point eyes.
+Home scale is 1.16; the 5.3 s stroke has more tail/pectoral motion and a
+stable head. Right/humpback source files and sampled poses are unchanged.
+See blue-refinement.txt for 241-pose checks and reproducible exports.
+
+Shark fin bases now curve into the real body and share its bending map.
+Distal fins retain fluid movement. The asset has 7,702 vertices; the 4,788
+body vertices, cavity, spots and feeding metadata are exactly preserved.
+All nine fin attachments intersect actual body triangles in rest plus 121
+sampled poses. The two renderers were visually checked in closed/open/
+recovering mouth poses and surface views; whale-shark.txt records the
+geometry, photographs consulted and test limitations.
+
+FINAL INTEGRATION CHECKS
+Zen 1.24.3b passed all seventeen final models in both renderers: inspector
+over the ZeroTier HTTP entry, site through file://. It also checked the old
+static/swimming whale pages through file://. No JS/WebGL errors; animation,
+component colors, controls, labels, water, ocean and responsive layouts passed.
+Chromium verified the final shark's visible geometry in both renderers at
+three feeding times and multiple point/surface views. The cover verifier
+passed all 42 final PNGs and 24 archived source hashes. See previews/home-r25.

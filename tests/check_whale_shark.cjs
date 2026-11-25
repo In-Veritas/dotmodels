@@ -9,8 +9,88 @@ for(let i=0;i<m.lines.length;i+=2){const a=m.lines[i]*3,b=m.lines[i+1]*3;edges.p
 let min=Infinity,max=0,oralMin=Infinity,oralMax=0,radius=0,movement=0,first,minArea=Infinity;
 const feeding=m.motion.feeding;assert.ok(feeding&&feeding.interiorVertices.length>200,'Sampled oral cavity is present');
 const morphVertices=new Set();for(let i=0;i<feeding.closedDeltas.length;i+=4)morphVertices.add(feeding.closedDeltas[i]);
+const bodyPart=m.parts.find(p=>p.name==='body'),bodyFaces=[];
+for(let j=0;j<m.triangles.length;j+=3)if(m.triangles[j]>=bodyPart.start&&m.triangles[j]<bodyPart.start+bodyPart.count)bodyFaces.push(j);
+const finChecks=m.parts.filter(p=>p!==bodyPart).map(part=>{
+ assert.equal(part.spanParameters.length,part.count);assert.ok(part.attachment.rootVertices.length>=3);
+ return{part,edges:edges.filter(([a,b])=>a/3>=part.start&&a/3<part.start+part.count),minimumRootClearance:Infinity,minimumCrossingEdges:Infinity,restRoots:part.attachment.rootVertices.length};
+});
+
+// Query the actual closed, moving body triangles, independently of the authored
+// surface formulas or attachment labels. A small XY grid accelerates +Z rays
+// and local point-to-triangle distances without replacing the body's mesh.
+function bodyQuery(p){
+ const cell=.25,grid=new Map(),key=(x,y)=>x+':'+y;
+ for(const face of bodyFaces){
+  const a=m.triangles[face]*3,b=m.triangles[face+1]*3,c=m.triangles[face+2]*3;
+  const x0=Math.floor(Math.min(p[a],p[b],p[c])/cell),x1=Math.floor(Math.max(p[a],p[b],p[c])/cell);
+  const y0=Math.floor(Math.min(p[a+1],p[b+1],p[c+1])/cell),y1=Math.floor(Math.max(p[a+1],p[b+1],p[c+1])/cell);
+  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const k=key(x,y);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(face);}
+ }
+ const nearby=(x0,y0,x1,y1)=>{
+  const faces=new Set();for(let x=Math.floor(x0/cell);x<=Math.floor(x1/cell);x++)for(let y=Math.floor(y0/cell);y<=Math.floor(y1/cell);y++)for(const f of grid.get(key(x,y))||[])faces.add(f);return faces;
+ };
+ const inside=i=>{
+  const x=p[i],y=p[i+1],z=p[i+2],hits=[];
+  for(const face of grid.get(key(Math.floor(x/cell),Math.floor(y/cell)))||[]){
+   const a=m.triangles[face]*3,b=m.triangles[face+1]*3,c=m.triangles[face+2]*3;
+   const ux=p[b]-p[a],uy=p[b+1]-p[a+1],vx=p[c]-p[a],vy=p[c+1]-p[a+1],det=ux*vy-uy*vx;
+   if(Math.abs(det)<1e-12)continue;const dx=x-p[a],dy=y-p[a+1],u=(dx*vy-dy*vx)/det,v=(ux*dy-uy*dx)/det;
+   if(u< -1e-9||v< -1e-9||u+v>1+1e-9)continue;
+   const hit=p[a+2]+u*(p[b+2]-p[a+2])+v*(p[c+2]-p[a+2]);if(hit>z+1e-9)hits.push(hit);
+  }
+  hits.sort((a,b)=>a-b);let count=0,last=-Infinity;for(const h of hits)if(h-last>1e-7){count++;last=h;}return count%2===1;
+ };
+ const distance2=(i,face)=>{
+  const a=m.triangles[face]*3,b=m.triangles[face+1]*3,c=m.triangles[face+2]*3;
+  const ab=[0,1,2].map(k=>p[b+k]-p[a+k]),ac=[0,1,2].map(k=>p[c+k]-p[a+k]),ap=[0,1,2].map(k=>p[i+k]-p[a+k]);
+  const dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2],squared=v=>dot(v,v),residual=(origin,u,t)=>origin.map((v,k)=>v-u[k]*t);
+  const d1=dot(ab,ap),d2=dot(ac,ap);if(d1<=0&&d2<=0)return squared(ap);
+  const bp=[0,1,2].map(k=>p[i+k]-p[b+k]),d3=dot(ab,bp),d4=dot(ac,bp);if(d3>=0&&d4<=d3)return squared(bp);
+  const vc=d1*d4-d3*d2;if(vc<=0&&d1>=0&&d3<=0)return squared(residual(ap,ab,d1/(d1-d3)));
+  const cp=[0,1,2].map(k=>p[i+k]-p[c+k]),d5=dot(ab,cp),d6=dot(ac,cp);if(d6>=0&&d5<=d6)return squared(cp);
+  const vb=d5*d2-d1*d6;if(vb<=0&&d2>=0&&d6<=0)return squared(residual(ap,ac,d2/(d2-d6)));
+  const va=d3*d6-d5*d4;if(va<=0&&d4-d3>=0&&d5-d6>=0)return squared(residual(bp,ac.map((v,k)=>v-ab[k]),(d4-d3)/(d4-d3+d5-d6)));
+  const inv=1/(va+vb+vc),v=vb*inv,w=vc*inv;return squared(ap.map((x,k)=>x-v*ab[k]-w*ac[k]));
+ };
+ const clearance=i=>{
+  let distance=Infinity;for(const f of nearby(p[i]-.4,p[i+1]-.4,p[i]+.4,p[i+1]+.4))distance=Math.min(distance,distance2(i,f));return Math.sqrt(distance);
+ };
+ const crosses=(a,b)=>{
+  const dx=p[b]-p[a],dy=p[b+1]-p[a+1],dz=p[b+2]-p[a+2];
+  for(const face of nearby(Math.min(p[a],p[b]),Math.min(p[a+1],p[b+1]),Math.max(p[a],p[b]),Math.max(p[a+1],p[b+1]))){
+   const i=m.triangles[face]*3,j=m.triangles[face+1]*3,k=m.triangles[face+2]*3;
+   const ux=p[j]-p[i],uy=p[j+1]-p[i+1],uz=p[j+2]-p[i+2],vx=p[k]-p[i],vy=p[k+1]-p[i+1],vz=p[k+2]-p[i+2];
+   const hx=dy*vz-dz*vy,hy=dz*vx-dx*vz,hz=dx*vy-dy*vx,det=ux*hx+uy*hy+uz*hz;if(Math.abs(det)<1e-12)continue;
+   const sx=p[a]-p[i],sy=p[a+1]-p[i+1],sz=p[a+2]-p[i+2],u=(sx*hx+sy*hy+sz*hz)/det;if(u< -1e-8||u>1+1e-8)continue;
+   const qx=sy*uz-sz*uy,qy=sz*ux-sx*uz,qz=sx*uy-sy*ux,v=(dx*qx+dy*qy+dz*qz)/det;if(v< -1e-8||u+v>1+1e-8)continue;
+   const t=(vx*qx+vy*qy+vz*qz)/det;if(t>=-1e-8&&t<=1+1e-8)return true;
+  }return false;
+ };
+ return{inside,clearance,crosses};
+}
+function checkAttachments(p,time){
+ const q=bodyQuery(p);
+ for(const check of finChecks){
+  const part=check.part,inside=new Uint8Array(part.count);
+  for(let i=part.start;i<part.start+part.count;i++)inside[i-part.start]=q.inside(i*3)?1:0;
+  for(const i of part.attachment.rootVertices){
+   assert.ok(inside[i-part.start],part.name+' root '+i+' outside body at '+time);
+   const depth=q.clearance(i*3);check.minimumRootClearance=Math.min(check.minimumRootClearance,depth);
+   assert.ok(depth>.004,part.name+' root nearly separated at '+time+': '+depth);
+  }
+  let crossingEdges=0;
+  for(const[a,b]of check.edges)if(inside[a/3-part.start]!==inside[b/3-part.start]){
+   assert.ok(q.crosses(a,b),part.name+' surface edge must cross a real body triangle');crossingEdges++;
+  }
+  assert.ok(crossingEdges>=4,part.name+' must have a broad true surface intersection at '+time);
+  check.minimumCrossingEdges=Math.min(check.minimumCrossingEdges,crossingEdges);
+ }
+}
+checkAttachments(source,'rest');
 for(let f=0;f<=120;f++){
  rig.update(f/120*rig.config.period);if(!f)first=rig.positions.slice();
+ checkAttachments(rig.positions,f/120*rig.config.period);
  for(let i=0;i<rig.positions.length;i+=3){assert.ok(rig.positions.subarray(i,i+3).every(Number.isFinite));assert.ok(Math.abs(Math.hypot(...rig.normals.subarray(i,i+3))-1)<1e-5);radius=Math.max(radius,Math.hypot(...rig.positions.subarray(i,i+3)));movement=Math.max(movement,Math.hypot(rig.positions[i]-first[i],rig.positions[i+1]-first[i+1],rig.positions[i+2]-first[i+2]));}
  for(const [a,b,length]of edges)if(length>1e-8){const ratio=Math.hypot(rig.positions[a]-rig.positions[b],rig.positions[a+1]-rig.positions[b+1],rig.positions[a+2]-rig.positions[b+2])/length;if(morphVertices.has(a/3)||morphVertices.has(b/3)){oralMin=Math.min(oralMin,ratio);oralMax=Math.max(oralMax,ratio);}else{min=Math.min(min,ratio);max=Math.max(max,ratio);}}
  for(let i=0;i<m.triangles.length;i+=3){const p=rig.positions,a=m.triangles[i]*3,b=m.triangles[i+1]*3,c=m.triangles[i+2]*3,ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[c]-p[a],vy=p[c+1]-p[a+1],vz=p[c+2]-p[a+2];minArea=Math.min(minArea,Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/2);}
@@ -45,7 +125,8 @@ assert.ok(water.find(w=>w.time===3.6).pectoralTipDeflection.every(y=>y<-.10),'Bo
 const epsilon=.004;rig.update(-epsilon);const before=rig.positions.slice();rig.update(0);const seam=rig.positions.slice();rig.update(epsilon);let seamVelocityMismatch=0;
 for(let i=0;i<before.length;i++)seamVelocityMismatch=Math.max(seamVelocityMismatch,Math.abs((rig.positions[i]-seam[i])-(seam[i]-before[i]))/epsilon);
 assert.ok(seamVelocityMismatch<.04,'No velocity discontinuity at loop seam');
-const report={points:m.pointCount,triangles:m.triangleCount,period:rig.config.period,minEdgeRatio:min,maxEdgeRatio:max,oralMinEdgeRatio:oralMin,oralMaxEdgeRatio:oralMax,minTriangleArea:minArea,maxRadius:radius,framingRadius:rig.framingRadius,maxTravel:movement,oralPoints:feeding.interiorVertices.length,mouth,water,seamVelocityMismatch,passed:true};
+const attachments=finChecks.map(c=>({part:c.part.name,embeddedRootVertices:c.restRoots,minimumRootClearance:c.minimumRootClearance,minimumIntersectingEdges:c.minimumCrossingEdges}));
+const report={points:m.pointCount,triangles:m.triangleCount,period:rig.config.period,minEdgeRatio:min,maxEdgeRatio:max,oralMinEdgeRatio:oralMin,oralMaxEdgeRatio:oralMax,minTriangleArea:minArea,maxRadius:radius,framingRadius:rig.framingRadius,maxTravel:movement,oralPoints:feeding.interiorVertices.length,mouth,water,seamVelocityMismatch,attachmentPhases:121,attachments,passed:true};
 fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(report,null,2)+'\n');console.log(report);
 if(process.argv.includes('--browser'))(async()=>{
  const {chromium}=require('/home/veritas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');

@@ -4,7 +4,7 @@
 "use strict";
 window.DotmodelsSwimming = class {
   static presets = {
-    blue: {period:5.3,bend:.62,feather:.46,lag:.46,trim:.028,flipper:.035,root:[-2.14,-.35,.50]},
+    blue: {period:5.3,bend:.70,feather:.50,lag:.50,trim:.022,flipper:.075,root:[-2.14,-.35,.50]},
     right: {period:5.8,bend:.54,feather:.42,lag:.40,trim:.022,flipper:.090,root:[-2.04,-.48,.72]},
     humpback: {period:4.4,bend:.66,feather:.49,lag:.55,trim:.035,flipper:.140,root:[-2.13,-.43,.58]}
   };
@@ -51,8 +51,8 @@ window.DotmodelsSwimming = class {
       const part=this.parts[i];
       if(part===2 || part===3) {
         const side=part===2?-1:1, root=c.root;
-        // Shoulder trim, more visible in the right whale and humpback (r15).
-        // The blue whale retains its approved, quieter motion.
+        // Shoulder trim: blue r7 has a larger but still restrained excursion.
+        // Its reduced whole-body trim keeps the head relatively stable.
         // The long humpback paddles stay almost rigid, with no rubber tips.
         const flap=side*c.flipper*(.82*Math.sin(phase+.65)+.18*Math.sin(phase*2+.3));
         const dy=y-root[1],dz=z-side*root[2];

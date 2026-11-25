@@ -16,14 +16,14 @@
     "level": "spaced-2",
     "levelLabel": "02 · Espaçamento médio",
     "static": true,
-    "revision": 6,
-    "pointCount": 2292,
-    "triangleCount": 4560,
-    "edgeCount": 6840,
+    "revision": 7,
+    "pointCount": 3546,
+    "triangleCount": 7068,
+    "edgeCount": 10602,
     "eyes": [
       {
         "side": -1,
-        "center": 465,
+        "center": 743,
         "lid": [],
         "style": "single-point",
         "position": [
@@ -34,7 +34,7 @@
       },
       {
         "side": 1,
-        "center": 449,
+        "center": 723,
         "lid": [],
         "style": "single-point",
         "position": [
@@ -48,56 +48,56 @@
       {
         "name": "body",
         "start": 0,
-        "count": 1710,
-        "axialIntervals": 89
+        "count": 2690,
+        "axialIntervals": 111
       },
       {
         "name": "pectoral_-1",
-        "start": 1710,
-        "count": 90,
-        "axialIntervals": 15
+        "start": 2690,
+        "count": 135,
+        "axialIntervals": 19
       },
       {
         "name": "fluke_-1",
-        "start": 1800,
-        "count": 189,
-        "axialIntervals": 16
+        "start": 2825,
+        "count": 276,
+        "axialIntervals": 19
       },
       {
         "name": "pectoral_1",
-        "start": 1989,
-        "count": 90,
-        "axialIntervals": 15
+        "start": 3101,
+        "count": 135,
+        "axialIntervals": 19
       },
       {
         "name": "fluke_1",
-        "start": 2079,
-        "count": 189,
-        "axialIntervals": 16
+        "start": 3236,
+        "count": 276,
+        "axialIntervals": 19
       },
       {
         "name": "dorsal",
-        "start": 2268,
-        "count": 24,
-        "axialIntervals": 4
+        "start": 3512,
+        "count": 34,
+        "axialIntervals": 5
       }
     ],
     "bounds": [
       [
         -5.0,
-        -0.658924183964948,
+        -0.6596177771762903,
         -1.76
       ],
       [
-        5.2633981577694025,
-        0.7149531001536977,
+        5.263148158863827,
+        0.7149428935090351,
         1.76
       ]
     ],
     "units": {
       "viewer": "normalized",
       "exports": "meters",
-      "metersPerUnit": 2.6307076452608413
+      "metersPerUnit": 2.630771726381178
     },
     "topology": {
       "type": "indexed-triangle-mesh",
@@ -107,9 +107,9 @@
     },
     "spacing": {
       "method": "surface-arc-length-with-tangent-relaxation",
-      "target": 0.125,
-      "medianEdge": 0.1276495007689003,
-      "percentBodyLength": 1.2437352503202803
+      "target": 0.1,
+      "medianEdge": 0.10250102612706251,
+      "percentBodyLength": 0.9987288942967942
     },
     "landmarks": [
       {

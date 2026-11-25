@@ -1,0 +1,535 @@
+{
+  "rounds": [
+    [
+      "blue",
+      "emperor-family",
+      "humpback",
+      "right",
+      "rvfv-nucleoprotein",
+      "whale-shark",
+      "pumping-xenia",
+      "hantaan-gn",
+      "euphyllia-glabrescens",
+      "human-myoglobin",
+      "clownfish-darwin-pair",
+      "orca",
+      "vaquita",
+      "pike",
+      "insulin",
+      "whale-myoglobin",
+      "corallium-rubrum"
+    ],
+    [
+      "euphyllia-glabrescens",
+      "orca",
+      "blue",
+      "vaquita",
+      "human-myoglobin",
+      "emperor-family",
+      "pike",
+      "pumping-xenia",
+      "rvfv-nucleoprotein",
+      "humpback",
+      "right",
+      "whale-shark",
+      "insulin",
+      "corallium-rubrum",
+      "hantaan-gn",
+      "clownfish-darwin-pair",
+      "whale-myoglobin"
+    ]
+  ],
+  "home": {
+    "id": "pike",
+    "wave": 0,
+    "introRun": 2,
+    "stage": "ready"
+  },
+  "explicitSelection": true,
+  "refresh": [
+    "blue",
+    "insulin"
+  ],
+  "site": {
+    "shark": {
+      "camera": {
+        "yaw": -0.52,
+        "pitch": 0.16
+      },
+      "closed": {
+        "lit": 25041,
+        "colored": 0,
+        "red": 0,
+        "purple": 0,
+        "error": 0
+      },
+      "open": {
+        "lit": 25350,
+        "colored": 0,
+        "red": 0,
+        "purple": 0,
+        "error": 0
+      }
+    },
+    "pike": {
+      "period": 15.5,
+      "cruise": {
+        "lit": 18970,
+        "colored": 0,
+        "red": 0,
+        "purple": 0,
+        "error": 0
+      },
+      "feeding": {
+        "lit": 19021,
+        "colored": 0,
+        "red": 0,
+        "purple": 0,
+        "error": 0
+      }
+    },
+    "vaquita": {
+      "lit": 14078,
+      "colored": 0,
+      "red": 0,
+      "purple": 0,
+      "error": 0
+    },
+    "euphyllia-glabrescens": {
+      "points": 52124,
+      "kind": "coral",
+      "marks": [
+        {
+          "name": "Rounded fluorescent tips",
+          "vertex": 3431
+        },
+        {
+          "name": "Flexible tentacles",
+          "vertex": 6373
+        },
+        {
+          "name": "Developing lateral polyp",
+          "vertex": 50987
+        },
+        {
+          "name": "Branching stony skeleton",
+          "vertex": 193
+        }
+      ],
+      "stages": [
+        {
+          "time": 0,
+          "lit": 59712,
+          "colored": 0,
+          "red": 0,
+          "purple": 0,
+          "error": 0
+        },
+        {
+          "time": 3,
+          "lit": 59017,
+          "colored": 365,
+          "red": 0,
+          "purple": 413,
+          "error": 0
+        },
+        {
+          "time": 6,
+          "lit": 56705,
+          "colored": 20951,
+          "red": 231,
+          "purple": 8805,
+          "error": 0
+        },
+        {
+          "time": 9.5,
+          "lit": 57754,
+          "colored": 52082,
+          "red": 1088,
+          "purple": 8909,
+          "error": 0
+        }
+      ]
+    },
+    "corallium-rubrum": {
+      "points": 30258,
+      "kind": "coral",
+      "marks": [
+        {
+          "name": "Rigid red axis",
+          "vertex": 139
+        },
+        {
+          "name": "Retractile white polyps",
+          "vertex": 8129
+        },
+        {
+          "name": "Eight pinnate tentacles",
+          "vertex": 13354
+        },
+        {
+          "name": "Central polyp mouth",
+          "vertex": 14706
+        }
+      ],
+      "stages": [
+        {
+          "time": 0,
+          "lit": 55813,
+          "colored": 0,
+          "red": 0,
+          "purple": 0,
+          "error": 0
+        },
+        {
+          "time": 3,
+          "lit": 55888,
+          "colored": 1472,
+          "red": 856,
+          "purple": 0,
+          "error": 0
+        },
+        {
+          "time": 6,
+          "lit": 57007,
+          "colored": 20083,
+          "red": 13678,
+          "purple": 0,
+          "error": 0
+        },
+        {
+          "time": 9.5,
+          "lit": 57297,
+          "colored": 22732,
+          "red": 15545,
+          "purple": 0,
+          "error": 0
+        }
+      ]
+    },
+    "pumping-xenia": {
+      "points": 41910,
+      "kind": "xenia",
+      "marks": [
+        {
+          "name": "Central oral disc",
+          "vertex": 24214
+        },
+        {
+          "name": "Feather-like pinnules",
+          "vertex": 31295
+        },
+        {
+          "name": "Eight pulsing tentacles",
+          "vertex": 34773
+        },
+        {
+          "name": "Attached soft colony",
+          "vertex": 0
+        }
+      ],
+      "stages": [
+        {
+          "time": 0,
+          "lit": 75116,
+          "colored": 0,
+          "red": 0,
+          "purple": 0,
+          "error": 0
+        },
+        {
+          "time": 3,
+          "lit": 75116,
+          "colored": 2147,
+          "red": 0,
+          "purple": 2022,
+          "error": 0
+        },
+        {
+          "time": 6,
+          "lit": 76270,
+          "colored": 38622,
+          "red": 0,
+          "purple": 19090,
+          "error": 0
+        },
+        {
+          "time": 9.5,
+          "lit": 76895,
+          "colored": 64233,
+          "red": 0,
+          "purple": 33023,
+          "error": 0
+        }
+      ]
+    },
+    "water": {
+      "maximum": 16,
+      "mean": 11.32
+    },
+    "proteinNames": {
+      "insulin": {
+        "name": "Insulin",
+        "uniprot": "P01308",
+        "common": "UniProt P01308 · PDB 1MSO",
+        "reference": "",
+        "pdb": "1MSO",
+        "href": "https://www.rcsb.org/structure/1MSO",
+        "hidden": false
+      },
+      "human-myoglobin": {
+        "name": "Human myoglobin · K45R/C110A",
+        "uniprot": "P02144",
+        "common": "K45R/C110A · UniProt P02144 · PDB 3RGK",
+        "reference": "",
+        "pdb": "3RGK",
+        "href": "https://www.rcsb.org/structure/3RGK",
+        "hidden": false
+      },
+      "whale-myoglobin": {
+        "name": "Sperm whale myoglobin",
+        "uniprot": "P02185",
+        "common": "UniProt P02185 · PDB 1A6M",
+        "reference": "",
+        "pdb": "1A6M",
+        "href": "https://www.rcsb.org/structure/1A6M",
+        "hidden": false
+      },
+      "rvfv-nucleoprotein": {
+        "name": "Rift Valley fever virus · nucleoprotein",
+        "uniprot": "D3K5I7",
+        "common": "UniProt D3K5I7 · PDB 3LYF",
+        "reference": "",
+        "pdb": "3LYF",
+        "href": "https://www.rcsb.org/structure/3LYF",
+        "hidden": false
+      },
+      "hantaan-gn": {
+        "name": "Hantaan virus · Gn ectodomain",
+        "uniprot": "A0A077D153",
+        "common": "UniProt A0A077D153 · PDB 5OPG",
+        "reference": "",
+        "pdb": "5OPG",
+        "href": "https://www.rcsb.org/structure/5OPG",
+        "hidden": false
+      }
+    },
+    "reducedMotion": true
+  },
+  "viewer": {
+    "shark": {
+      "camera": {
+        "yaw": -0.52,
+        "pitch": 0.16
+      },
+      "closed": {
+        "lit": 7197,
+        "colored": 0,
+        "red": 0,
+        "purple": 0,
+        "error": 0
+      },
+      "open": {
+        "lit": 7320,
+        "colored": 0,
+        "red": 0,
+        "purple": 0,
+        "error": 0
+      }
+    },
+    "pike": {
+      "period": 15.5,
+      "cruise": {
+        "lit": 11246,
+        "colored": 0,
+        "red": 0,
+        "purple": 0,
+        "error": 0
+      },
+      "feeding": {
+        "lit": 11531,
+        "colored": 0,
+        "red": 0,
+        "purple": 0,
+        "error": 0
+      }
+    },
+    "vaquita": {
+      "lit": 8252,
+      "colored": 0,
+      "red": 0,
+      "purple": 0,
+      "error": 0
+    },
+    "euphyllia-glabrescens": {
+      "points": 52124,
+      "kind": "coral",
+      "marks": [
+        {
+          "name": "Rounded fluorescent tips",
+          "vertex": 3431
+        },
+        {
+          "name": "Flexible tentacles",
+          "vertex": 6373
+        },
+        {
+          "name": "Developing lateral polyp",
+          "vertex": 50987
+        },
+        {
+          "name": "Branching stony skeleton",
+          "vertex": 193
+        }
+      ],
+      "stages": [
+        {
+          "time": 0,
+          "lit": 21150,
+          "colored": 0,
+          "red": 0,
+          "purple": 0,
+          "error": 0
+        },
+        {
+          "time": 3,
+          "lit": 21017,
+          "colored": 197,
+          "red": 0,
+          "purple": 128,
+          "error": 0
+        },
+        {
+          "time": 6,
+          "lit": 20284,
+          "colored": 7786,
+          "red": 95,
+          "purple": 3051,
+          "error": 0
+        },
+        {
+          "time": 9.5,
+          "lit": 20432,
+          "colored": 17812,
+          "red": 437,
+          "purple": 3105,
+          "error": 0
+        }
+      ]
+    },
+    "corallium-rubrum": {
+      "points": 30258,
+      "kind": "coral",
+      "marks": [
+        {
+          "name": "Rigid red axis",
+          "vertex": 139
+        },
+        {
+          "name": "Retractile white polyps",
+          "vertex": 8129
+        },
+        {
+          "name": "Eight pinnate tentacles",
+          "vertex": 13354
+        },
+        {
+          "name": "Central polyp mouth",
+          "vertex": 14706
+        }
+      ],
+      "stages": [
+        {
+          "time": 0,
+          "lit": 48116,
+          "colored": 0,
+          "red": 0,
+          "purple": 0,
+          "error": 0
+        },
+        {
+          "time": 3,
+          "lit": 48140,
+          "colored": 961,
+          "red": 550,
+          "purple": 0,
+          "error": 0
+        },
+        {
+          "time": 6,
+          "lit": 48627,
+          "colored": 15132,
+          "red": 10683,
+          "purple": 0,
+          "error": 0
+        },
+        {
+          "time": 9.5,
+          "lit": 48806,
+          "colored": 17466,
+          "red": 12367,
+          "purple": 0,
+          "error": 0
+        }
+      ]
+    },
+    "pumping-xenia": {
+      "points": 41910,
+      "kind": "xenia",
+      "marks": [
+        {
+          "name": "Central oral disc",
+          "vertex": 24214
+        },
+        {
+          "name": "Feather-like pinnules",
+          "vertex": 31295
+        },
+        {
+          "name": "Eight pulsing tentacles",
+          "vertex": 34773
+        },
+        {
+          "name": "Attached soft colony",
+          "vertex": 0
+        }
+      ],
+      "stages": [
+        {
+          "time": 0,
+          "lit": 40675,
+          "colored": 0,
+          "red": 0,
+          "purple": 0,
+          "error": 0
+        },
+        {
+          "time": 3,
+          "lit": 40670,
+          "colored": 922,
+          "red": 0,
+          "purple": 783,
+          "error": 0
+        },
+        {
+          "time": 6,
+          "lit": 41213,
+          "colored": 20524,
+          "red": 0,
+          "purple": 9333,
+          "error": 0
+        },
+        {
+          "time": 9.5,
+          "lit": 41558,
+          "colored": 34598,
+          "red": 0,
+          "purple": 17122,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "passed": true
+}

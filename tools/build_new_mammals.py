@@ -173,15 +173,17 @@ class Cetacean:
             saddle=math.exp(-((u-.62)/.065)**2)*math.exp(-((angle-.48)/.45)**2)
             c=mix(c,grey(.76),saddle*.85)
         else:
-            c=mix(grey(.49),grey(.73),smooth(-.75,.65,-ct))
+            # Stronger gray countershading without raising the whole animal's
+            # brightness: darker back/flippers, pale belly, soft transitions.
+            c=mix(grey(.31),grey(.86),smooth(-.75,.65,-ct))
             # The dark periorbital patch is conspicuous in the NOAA photographs;
             # it is pigmentation of the existing skin vertices, not an eye ring.
             du=(u-self.eye_u)/.041;dv=(angle-self.eye_angle+.025)/.35
             a=math.atan2(dv,du)
             mask=(du*du+dv*dv)/(1+.13*math.cos(2*a+.5)+.06*math.sin(3*a))
-            c=mix(c,grey(.065),1-smooth(.76,1.17,mask))
+            c=mix(c,grey(.035),1-smooth(.76,1.17,mask))
         lip=math.exp(-((angle-self.mouth_angle(u))/.09)**2)*(1-smooth(.17,.22,u))
-        c=mix(c,grey(.30 if self.orca else .39),lip*.85)
+        c=mix(c,grey(.30 if self.orca else .22),lip*.85)
         blow=math.exp(-((u-(.19 if self.orca else .17))/.015)**2)*math.exp(-(angle/.18)**2)
         c=mix(c,grey(.35),blow*.9)
         return c
@@ -233,9 +235,9 @@ class Cetacean:
         mesh.sweep('body',self.body,self.color,anchors,(0.,.25,.5,.75))
         for side in (-1,1):
             self.add_eye(mesh,side)
-            mesh.sweep(f'pectoral_{side}',self.pectoral(side),lambda u,v,p:grey(.51 if self.orca else .46))
-            mesh.sweep(f'fluke_{side}',self.fluke(side),lambda u,v,p:grey(.88 if self.orca and math.sin(TAU*v)<0 else .51 if self.orca else .46))
-        mesh.sweep('dorsal',self.dorsal,lambda u,v,p:grey(.48 if self.orca else .46))
+            mesh.sweep(f'pectoral_{side}',self.pectoral(side),lambda u,v,p:grey(.51 if self.orca else .30))
+            mesh.sweep(f'fluke_{side}',self.fluke(side),lambda u,v,p:grey(.88 if self.orca and math.sin(TAU*v)<0 else .51 if self.orca else .33))
+        mesh.sweep('dorsal',self.dorsal,lambda u,v,p:grey(.48 if self.orca else .29))
         mesh.landmarks=[dict(name='Melon',position=self.body(.07,0)),
             dict(name='Eye and dark facial patch',position=self.body(self.eye_u,self.eye_angle/TAU)),
             dict(name='Closed mouth',position=self.body(.06,self.mouth_angle(.06)/TAU)),

@@ -7,7 +7,7 @@
   const composition = window.DOTMODELS_COMPOSITION;
   const swimStudy = Boolean(window.DotmodelsNewMotion);
   const whales = ["blue","right","humpback"];
-  const species = [...whales,"vaquita","orca","emperor-family","pike","clownfish-darwin-pair","insulin","human-myoglobin","whale-myoglobin","rvfv-nucleoprotein","hantaan-gn","whale-shark","euphyllia-glabrescens","corallium-rubrum"];
+  const species = [...whales,"vaquita","orca","emperor-family","pike","clownfish-darwin-pair","insulin","human-myoglobin","whale-myoglobin","rvfv-nucleoprotein","hantaan-gn","whale-shark","euphyllia-glabrescens","corallium-rubrum","pumping-xenia"];
   const molecularModel = model => model?.id==='insulin' || model?.motion?.kind==='protein';
   const REVEAL_DELAY = .18, REVEAL_TAIL = 1.0, POINT_FADE = .50;
   const CREST_IN = .20, CREST_HOLD = .28, CREST_END = .80;
@@ -164,7 +164,7 @@
     if (cache.has(key)) return Promise.resolve(cache.get(key));
     if (pending.has(key)) return pending.get(key);
     const promise = new Promise((resolve, reject) => {
-      const script = document.createElement("script"); script.src = assetBase(id,level)+".js?v=7";
+      const script = document.createElement("script"); script.src = assetBase(id,level)+".js?v=8";
       script.onload = () => {
         try {
           const source = window.DOTMODELS[key];
@@ -203,6 +203,7 @@
   }
   function makeMotion(model) {
     if(model.motion?.kind==='whale-shark')return new window.DotmodelsWhaleSharkMotion(model);
+    if(model.motion?.kind==='xenia')return new window.DotmodelsXeniaMotion(model);
     if(model.motion?.kind==='coral')return new window.DotmodelsCoralMotion(model);
     if(whales.includes(model.id))return new window.DotmodelsSwimming(model);
     if(model.motion?.kind==='protein')return new window.DotmodelsProteinMotion(model);
@@ -484,7 +485,7 @@
     state.reveal.componentElapsed=0;
     state.reveal.elapsed = 0; state.reveal.running = true; state.reveal.paused = false; lastTick = null;
     state.reveal.letteringElapsed=0;
-    state.reveal.letteringDuration=.15+(state.model.scientificName.length+state.model.name.length)*TYPE_INTERVAL+.20;
+    state.reveal.letteringDuration=.15+(state.model.scientificName.length+(state.model.subtitle||state.model.name).length)*TYPE_INTERVAL+.20;
     if (hasControls) $("reveal-status").textContent = "The wave is revealing the model.";
     if(matchMedia("(prefers-reduced-motion: reduce)").matches)finishReveal();
     updateRevealControls(); render();
@@ -654,7 +655,9 @@
     if (!(view in viewNames)) return;
     state.view = view; state.zoom = view === "head" ? 2.25 : 1; state.pan = view === "head" && !molecularModel(state.model) ? [-3.25,.1,0] : [0,0,0];
     state.yaw = view === "front" ? -Math.PI/2 : view === "tail" ? Math.PI/2 : ["perspective","head"].includes(view) ? -.34 : 0;
+    if(view === "perspective" && state.model?.id === "whale-shark")state.yaw=-.52;
     state.pitch = view === "top" ? Math.PI/2-.001 : view === "bottom" ? -Math.PI/2+.001 : ["perspective","head"].includes(view) ? .38 : 0;
+    if(view === "perspective" && state.model?.id === "whale-shark")state.pitch=.16;
     if (composition) {
       state.view = "perspective"; state.zoom = 1;
       state.yaw = composition.camera.yaw; state.pitch = composition.camera.pitch;

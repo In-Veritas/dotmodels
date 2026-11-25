@@ -3,8 +3,8 @@
   "models": [
     {
       "id": "euphyllia-glabrescens",
-      "points": 52124,
-      "triangles": 102776,
+      "points": 51632,
+      "triangles": 101792,
       "polyps": 13,
       "anatomy": {
         "heads": 13,
@@ -17,8 +17,9 @@
         "buds": 1,
         "clusterCount": 2,
         "meanAdultTentacleLength": 2.2798063329542586,
-        "meanBudTentacleLength": 0.8322243759974832,
-        "basalFirstRingRadius": 0.4270555547049906,
+        "meanBudTentacleLength": 0.8322243759974833,
+        "basalFirstRingRadius": 0.4357305361533691,
+        "skeletalHeight": 2.894251048564911,
         "clusterSpacing": 3.4617914437470088,
         "headRadiusRange": [
           0.44,
@@ -36,8 +37,8 @@
       },
       "period": 24,
       "phases": 97,
-      "minEdgeRatio": 0.8993192494859863,
-      "maxEdgeRatio": 1.102424241262646,
+      "minEdgeRatio": 0.8990701630219066,
+      "maxEdgeRatio": 1.1026784167273194,
       "maxTravel": 2.3712281985493977,
       "maxRadius": 5.126072337204199,
       "framingRadius": 5.527537962257233,
@@ -48,11 +49,11 @@
       "independentTipMotion": {
         "tentacle": {
           "count": 326,
-          "min": 0.3784285629309938,
+          "min": 0.3802326290526701,
           "max": 1.8931086905493018
         }
       },
-      "rigAndChecksMs": 79.29084551546391
+      "rigAndChecksMs": 87.06441889690723
     },
     {
       "id": "corallium-rubrum",
@@ -100,7 +101,7 @@
           "max": 0.05589712796669572
         }
       },
-      "rigAndChecksMs": 57.184328443298966
+      "rigAndChecksMs": 63.07437422680412
     }
   ]
 }

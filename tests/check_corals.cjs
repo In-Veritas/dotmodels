@@ -24,6 +24,9 @@ for(const id of ids){
   assert.equal(m.name,'Dragon Soul torch coral');assert.equal(m.scientificName,'Euphyllia glabrescens');
   const ringRadius=p=>Math.hypot(...[0,1,2].map(k=>m.positions[(p.start+1)*3+k]-p.spine[3+k]));
   anatomy.basalFirstRingRadius=ringRadius(branches.find(p=>p.name==='skeletal_base'));
+  const skeletalY=skeleton.map(i=>m.positions[i+1]);
+  anatomy.skeletalHeight=Math.max(...skeletalY)-Math.min(...skeletalY);
+  assert.ok(Math.min(...skeletalY)>-2.2&&anatomy.skeletalHeight<3.2,'Short supporting skeleton beneath unchanged crowns');
   assert.ok(anatomy.basalFirstRingRadius>.42,'Substantial supporting base');
   for(const p of branches.filter(p=>p.name.startsWith('cluster_branch_')))assert.ok(ringRadius(p)>.42,'Robust bifurcation');
   for(const p of branches.filter(p=>p.name.startsWith('corallite_')))assert.ok(ringRadius(p)>(p.developmentalStage==='bud'?.145:.23),'Stout secondary stalks with controlled variation');

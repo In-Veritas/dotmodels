@@ -120,7 +120,7 @@ class CoralMesh:
         bounds=[[min(p[k] for p in self.positions) for k in range(3)],[max(p[k] for p in self.positions) for k in range(3)]]
         edge_lengths=sorted(math.dist(self.positions[a],self.positions[b]) for a,b in self.edges)
         max_extent=max(b-a for a,b in zip(*bounds))
-        meta=dict(self.spec,id=self.key,level='spaced-2',levelLabel='02 · Medium',revision=3 if self.key=='corallium-rubrum' else 4,static=True,
+        meta=dict(self.spec,id=self.key,level='spaced-2',levelLabel='02 · Medium',revision=3 if self.key=='corallium-rubrum' else 5,static=True,
             pointCount=len(self.positions),triangleCount=len(self.triangles),edgeCount=len(self.edges),
             parts=self.parts,landmarks=self.landmarks,bounds=bounds,eyes=[],
             units=dict(viewer='normalized',metersPerUnit=self.spec['referenceLengthM']/max_extent),
@@ -139,7 +139,7 @@ class CoralMesh:
 def build_torch():
     spec=dict(name='Dragon Soul torch coral',scientificName='Euphyllia glabrescens',referenceLengthM=.36,
         referenceLabel='Illustrative two-cluster Dragon Soul colony with a lateral bud',
-        description='A seven-head cluster and a five-head cluster grow close together from a robust, irregular branching base, with a smaller developing head on the side. Corallites vary in height, cup depth and thickness. Long tubular tentacles carry the Dragon Soul commercial violet-gold-lime appearance; the trade morph is not a separate species.',
+        description='A seven-head cluster and a five-head cluster sit close to a short, robust branching base, with a smaller developing head on the side. Corallites vary in height, cup depth and thickness. Long tubular tentacles carry the Dragon Soul commercial violet-gold-lime appearance; the trade morph is not a separate species.',
         colony=dict(headCount=13,adultHeadCount=12,budCount=1,clusterCount=2,headsPerAdultCluster=[7,5],clusterCenters=[[-1.70,-.12,.14],[1.70,.32,-.34]],tentaclesPerAdultHead=26,tentaclesPerBud=14,tradeMorph='Dragon Soul',palette=['violet','gold-amber','lime-green']),
         features=['Phaceloid hard skeleton with separate corallites','Fleshy oral discs and central mouths','Long unbranched tubular tentacles','Rounded fluorescent tentacle tips'],
         references=['https://museum.wa.gov.au/online-collections/names/Euphyllia-glabrescens/','https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/euphyllia-glabrescens/','https://researchers.westernsydney.edu.au/en/studentTheses/investigation-of-the-effect-of-gfp-type-proteins-on-photoinduced/','https://bbcorals.com/products/dragon-soul-torch','https://pacificeastaquaculture.com/products/dragon-soul-torch'],
@@ -152,15 +152,17 @@ def build_torch():
         [((-.80,-.20,.16),.62),((.57,-.04,-.36),.48),((.10,.14,.72),.56),
          ((-.50,.26,-.65),.47),((.88,-.25,.53),.52)]]
     heads=[(add(center,offset),r,k,local,False) for k,center in enumerate(clusters) for local,(offset,r) in enumerate(patterns[k])]
-    heads.append(((-3.10,-1.25,.62),.255,0,7,True))
-    base=(0,-3.35,0);split=(0,-2.48,.05)
-    base_part=m.surface('skeletal_base',lambda s:bezier([base,(.08,-2.90,.02),split],s),lambda s:(.25+.09*math.sin(math.pi*s))*1.65,16,12,lambda s,p:(.26,.24,.21),lambda s,p:.04+.10*s,category='skeleton',polypId=-1)
-    for k,center in enumerate(clusters):
-        root=add(center,(0,-.88,0))
-        m.surface(f'cluster_branch_{k}',lambda s,root=root,center=center:bezier([split,(center[0]*.66,-2.15,center[2]*.60),root],s),lambda s:(.25-.055*s)*1.70,22,12,lambda s,p:(.27,.25,.21),lambda s,p,k=k:.10+k*.035+.10*s,category='skeleton',polypId=-1,clusterId=k)
+    heads.append(((-3.10,-.90,.62),.255,0,7,True))
+    # Shorten the rigid support, not the crowns or their long soft tentacles.
+    # Keep the twelve adult heads in their approved positions and preserve girth.
+    base=(0,-2.05,0);split=(0,-1.50,.05)
+    base_part=m.surface('skeletal_base',lambda s:bezier([base,(.08,-1.77,.02),split],s),lambda s:(.25+.09*math.sin(math.pi*s))*1.65,10,12,lambda s,p:(.26,.24,.21),lambda s,p:.04+.10*s,category='skeleton',polypId=-1)
+    branch_paths=[[split,(c[0]*.66,-1.28,c[2]*.60),add(c,(0,-.58,0))] for c in clusters]
+    for k,controls in enumerate(branch_paths):
+        m.surface(f'cluster_branch_{k}',lambda s,controls=controls:bezier(controls,s),lambda s:(.25-.055*s)*1.70,16,12,lambda s,p:(.27,.25,.21),lambda s,p,k=k:.10+k*.035+.10*s,category='skeleton',polypId=-1,clusterId=k)
     for h,(c,r,cluster,local,bud) in enumerate(heads):
         axis=unit((-.22,.98,.12) if bud else ((c[0]-clusters[cluster][0])*.09,1,c[2]*.07));u,v=frame(axis)
-        stalk_root=(-1.48,-1.66,.20) if bud else add(clusters[cluster],(0,-.88,0))
+        stalk_root=bezier(branch_paths[0],.70) if bud else add(clusters[cluster],(0,-.58,0))
         arrival=.34 if bud else .23+cluster*.10+local*.022
         tissue_scale=.50 if bud else 1.;disc_depth=.19*tissue_scale
         # Different ages/heights give different stout stalks and cup depths.
@@ -176,7 +178,9 @@ def build_torch():
         def stalk_radius(s,base=basal_radius,rim=rim_radius,start=collar_start):
             shaft=base*(1-.10*s)
             return lerp(shaft,rim,smooth((s-start)/(1-start)))
-        stalk=m.surface(f'corallite_{h}',lambda s,controls=stalk_controls:bezier(controls,s),stalk_radius,14,12,lambda s,p:(.27,.25,.21),lambda s,p,a=arrival:a-.12+.09*s,category='skeleton',**part_meta)
+        old_root=(-1.48,-1.66,.20) if bud else add(clusters[cluster],(0,-.88,0))
+        rings=max(6,round(14*math.dist(stalk_root,tip_base)/math.dist(old_root,tip_base)))
+        stalk=m.surface(f'corallite_{h}',lambda s,controls=stalk_controls:bezier(controls,s),stalk_radius,rings,12,lambda s,p:(.27,.25,.21),lambda s,p,a=arrival:a-.12+.09*s,category='skeleton',**part_meta)
         disc=m.ellipsoid(f'oral_disc_{h}',c,(u,v,axis),(r,r*.92,disc_depth),lambda s,p:(.25,.09,.36),lambda s,p,a=arrival:a-.02,category='polyp',root=list(sub(c,mul(axis,disc_depth))),axis=list(axis),length=.40*tissue_scale,phase=h*.91,**part_meta)
         mouth=m.ellipsoid(f'mouth_{h}',add(c,mul(axis,.18*tissue_scale)),(u,v,axis),(.14*tissue_scale,.045*tissue_scale,.024*tissue_scale),lambda s,p:(.12,.045,.18),lambda s,p,a=arrival:a-.04,category='mouth',root=list(c),axis=list(axis),length=.38*tissue_scale,phase=h*.91,**part_meta)
         inner,outer=(5,9) if bud else (10,16)
@@ -209,7 +213,7 @@ def build_torch():
             if h==0 and j==15:m.mark('Rounded fluorescent tips',tentacle,tip)
             if h==1 and j==7:m.mark('Flexible tentacles',tentacle,bezier(controls,.55))
         if bud:m.mark('Developing lateral polyp',disc,add(c,mul(axis,disc_depth)))
-    m.mark('Branching stony skeleton',base_part,(0,-2.8,0))
+    m.mark('Compact stony skeleton',base_part,(0,-1.77,0))
     return m.finish()
 
 

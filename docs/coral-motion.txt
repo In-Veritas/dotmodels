@@ -247,3 +247,15 @@ all 16 catalogue entries passed native Zen 1.24.3b in the site and inspector.
 Current reports and selected captures: previews/refinement-r24/ here and
 previews/r18/refinement/ in the personal site. This focused suite replaces
 the earlier green-morph marine assertions for this revision.
+
+Revision 26 / Euphyllia asset r5 (25 November 2026)
+The supporting skeleton is shorter, retaining its substantial thickness.
+Its vertical extent is 2.89425 units instead of 4.09597 (29.34% reduction).
+Base and bifurcation control points rise; axial rings are reduced in proportion
+to the shorter stalk lengths. All twelve adult crowns and 47,952 soft-tissue
+vertices are identical to r4, including color, normals, radii and reveal order.
+The small lateral bud moves up .35 units; its root lies on the shortened
+branch. Totals: 51,632 points / 101,792 triangles, 7+5 adults, one bud and
+326 tentacles. The approved articulated motion and red coral are unchanged.
+Numeric checks pass all 97 phases per coral. See verification.json and
+short-skeleton-verification.json in previews/corals/.

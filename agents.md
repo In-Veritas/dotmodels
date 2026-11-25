@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 25 de novembro de 2026. **Revisão 25: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
+Atualizado em 25 de novembro de 2026. **Revisão 26: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
 
 
 ## Projeto e objetivo
@@ -890,3 +890,25 @@ As escolhas anteriores de pool/tema azul descritas acima são históricas e
 foram substituídas no site. Consultar Agents.MD e docs/site-r20.txt do site.
 Chromium e Zen passaram os 17 modelos e layouts; assets e animações originais
 foram conferidos sem alterações. Endereço ZeroTier permanece na porta 8081.
+
+
+## Esqueleto curto / site 21 — revisão 26
+
+25/11/2026. Euphyllia Dragon Soul r5 encurta somente o suporte calcificado:
+extensão vertical 4,09597 → 2,89425 unidades (−29,34%), mantendo grossura e
+variabilidade. 51.632 pontos / 101.792 triângulos. Todas as 12 cabeças adultas
+e seus 47.952 vértices moles permanecem idênticos à r4; 7+5 adultos e
+326 tentáculos. Broto lateral sobe 0,35 unidade e sua raiz acompanha a
+bifurcação compacta. Reduzidas estações do esqueleto proporcionalmente ao
+comprimento, sem comprimir sua densidade. coral-motion/reveal e Corallium
+não mudaram. Fonte: tools/build_corals.py; check_corals.cjs passa 97 fases
+por coral. Comparação em previews/corals/short-skeleton-verification.json.
+
+No site pessoal, revisão 21 substitui a seleção da revisão 20: voltar Home,
+clicar Home ativo ou reload sorteiam da pool de 17, sem repetição até fechar
+a rodada; sessionStorage conserva a pool na aba. Sem seta e sem repetir a
+intro na navegação. Só proteínas ganham superfície cinza sutil durante as
+cores. Tags do site entram/escrevem/apagam mais devagar; proteínas e corais
+usam a cor da parte apontada. Helpers de tags do inspetor ficam preservados.
+Blog Torch atualizado; capas/vídeo LinkedIn arquivados permanecem intactos.
+Consultar Agents.MD e docs/site-r21.txt em /home/veritas/in-veritas.

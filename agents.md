@@ -875,3 +875,18 @@ partículas, mar e mobile conferidos. Azul ampliada cabe em 390 px nas duas
 fases extremas. Galeria final passou 42 PNGs e 24 hashes de snapshots.
 Capturas do ciclo do tubarão e folha de contato inspecionadas visualmente.
 Previews finais arquivadas em dotmodels/previews/home-r25/.
+
+
+## Site pessoal — revisão 20 (25/11/2026)
+
+O site /home/veritas/in-veritas recebeu ajustes próprios, sem mudar modelos
+ou rigs deste repositório. Preto padrão, partículas depois da onda, dica em
+Geist Mono com fade após dois segundos, nomes mais baixos e fora do menu.
+Removidos Next/Pause/Reset; aleatório só no reload, retorno Home repete o mesmo
+modelo. Faces do site só gravam profundidade; o preenchimento cinza de 3,5%
+foi removido. Câmera do tubarão no site: yaw −0,86/pitch 0,16; o inspetor daqui
+conserva seu ângulo. Blog/About têm templates e quatro renders reais locais.
+As escolhas anteriores de pool/tema azul descritas acima são históricas e
+foram substituídas no site. Consultar Agents.MD e docs/site-r20.txt do site.
+Chromium e Zen passaram os 17 modelos e layouts; assets e animações originais
+foram conferidos sem alterações. Endereço ZeroTier permanece na porta 8081.

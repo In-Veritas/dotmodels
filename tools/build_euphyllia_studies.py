@@ -34,7 +34,7 @@ def build(config):
     branches=[];heads=[];branch_angles=[]
     for k,n in enumerate(c['heads']):
         theta=math.tau*k/len(c['heads'])+.31
-        center=(math.cos(theta)*c['spread'],split[1]+c['rise']+.14*math.sin(k*2.1),math.sin(theta)*c['spread'])
+        center=c['clusterCenters'][k] if 'clusterCenters' in c else (math.cos(theta)*c['spread'],split[1]+c['rise']+.14*math.sin(k*2.1),math.sin(theta)*c['spread'])
         end=sub(center,(0,.38,0));delta=sub(end,split)
         controls=[split,add(split,(delta[0]*.25,delta[1]*.55,delta[2]*.25)),end]
         if not single:
@@ -46,6 +46,7 @@ def build(config):
             a=math.tau*j/max(1,n-1)+k*.71
             ring=0 if j==n-1 and n>3 else c['rosette']*(.90+.12*rng.random())
             center_head=add(center,(math.cos(a)*ring,.10*math.sin(j*2.7+k)+( .38 if ring==0 and n>1 else 0),math.sin(a)*ring))
+            if 'headOffsets' in c:center_head=add(center,c['headOffsets'][k][j])
             # Separate oblate mouths in depth/height while keeping branch forks close.
             attempts=0
             while any(math.sqrt(((center_head[0]-p[0])/(radius+r))**2+((center_head[1]-p[1])/.42)**2+((center_head[2]-p[2])/((radius+r)*.92))**2)<1.10 for p,r,*_ in heads):
@@ -54,20 +55,37 @@ def build(config):
             heads.append((center_head,radius,k,j,False,end))
     for b in range(c['buds']):
         parent=c.get('budParent',b%len(branches));attachment=bezier(branches[parent],c.get('budAttachment',.56))
+        if 'budHeadParent' in c:
+            h=c['budHeadParent'];pc,pr,parent,_,_,proot=heads[h]
+            pa=unit((.08*math.sin(h*2.1),1,.08*math.cos(h*1.3)))
+            expansion=c.get('headExpansion',[1.]*sum(c['heads']))[h]
+            depth=.17*max(.85,min(1.8,pr/.53))*(.65+.35*expansion)
+            tip=sub(pc,mul(pa,depth*.90))
+            path=[proot,add(mix(proot,tip,.6),(.035*math.sin(h),0,.035*math.cos(h))),tip]
+            q=c.get('budAttachment',.62);basal=.27*max(.9,min(1.8,pr/.53))
+            radius=lerp(basal,pr*.91,smooth((q-.42)/.58))
+            # Start just inside the adjacent outer corallite's surface. This
+            # makes a short attached bud, rather than a long detached-looking arm.
+            outward=unit((c['budOffset'][0],0,c['budOffset'][2]))
+            attachment=add(bezier(path,q),mul(outward,radius*.72))
         side=-1 if b%2==0 else 1
         center=add(attachment,c.get('budOffset',(side*(c['spread']+.72),.10,.55+side*.15)))
         heads.append((center,c['radius']*.46,parent,b,True,attachment))
 
     tentacle_count=0;head_specs=[];first_disc=None
     for h,(center,radius,branch,j,bud,root) in enumerate(heads):
+        expansion=c.get('budExpansion',.94) if bud and 'headExpansion' in c else c['headExpansion'][h] if 'headExpansion' in c else 1.
         axis=unit((.08*math.sin(h*2.1),1,.08*math.cos(h*1.3))) if not bud else unit(c.get('budAxis',(-.15,1,.10)))
         u,v=frame(axis);scale=radius/.53
         depth=(.15 if bud else .17)*max(.85,min(1.8,scale));cup_depth=.40*max(.6,scale)
+        depth*=.65+.35*expansion
         stalk_base=split if single else root
         basal=(.19 if bud else .27)*max(.9,min(1.8,scale))
         tip_base=sub(center,mul(axis,depth*.90))
         control=[stalk_base,add(mix(stalk_base,tip_base,.6),(.035*math.sin(h),0,.035*math.cos(h))),tip_base]
         part_meta=dict(polypId=h,clusterId=branch,developmentalStage='bud' if bud else 'adult',headCenter=list(center),headRadius=radius,cupDepth=cup_depth,basalRadius=basal)
+        if 'headExpansion' in c:part_meta['polypExpansion']=expansion
+        if bud and 'budHeadParent' in c:part_meta['skeletalParent']='corallite_'+str(c['budHeadParent'])
         stalk=mesh.surface(f'corallite_{h}',lambda t,control=control:bezier(control,t),lambda t,basal=basal,radius=radius:lerp(basal,radius*.91,smooth((t-.42)/.58)),max(10,round(math.dist(stalk_base,tip_base)*15)),16 if single else 12,lambda t,p:(.27,.25,.21),lambda t,p:.15+.15*t,category='skeleton',**part_meta)
         arrival=.24+.10*(h/max(1,len(heads)-1))
         disc=mesh.ellipsoid(f'oral_disc_{h}',center,(u,v,axis),(radius,radius*.92,depth),lambda t,p:(.25,.09,.36),lambda t,p,a=arrival:a-.02,rings=12 if single else 8,sides=32 if single else 16,category='polyp',root=list(sub(center,mul(axis,depth))),axis=list(axis),length=depth*2,phase=h*.91,**part_meta)
@@ -78,14 +96,15 @@ def build(config):
             # Phyllotaxis spreads the attachment sites across the fleshy disc.
             theta=t*2.399963229728653+h*.61+rng.uniform(-.04,.04)
             radial=add(mul(u,math.cos(theta)),mul(v,math.sin(theta)))
-            radial_fraction=.24+.66*math.sqrt((t+.5)/n)
+            radial_fraction=(.24+.66*math.sqrt((t+.5)/n))*(1+.25*(expansion-1))
             start=add(center,add(mul(radial,radius*radial_fraction),mul(axis,depth*.70)))
-            length=c['length']*(.78+.38*rng.random())*(.38 if bud else 1)
-            spread=(.42+.58*radial_fraction)*(.80+.35*rng.random())*(.42 if bud else 1)*(1.30 if single else 1)
+            length=c['length']*(.78+.38*rng.random())*(c.get('budLengthScale',.38) if bud else 1)*expansion
+            spread=(.42+.58*radial_fraction)*(.80+.35*rng.random())*(.42 if bud else 1)*(1.30 if single else 1)*expansion**1.3
             drift=(.16*length,0,.065*length)
             end=add(start,add(add(mul(axis,length*(.90-.10*radial_fraction)),mul(radial,spread)),drift))
             controls=[start,add(start,mul(axis,length*.31)),add(end,add(mul(axis,-length*.17),mul(radial,-.12))),end]
             thickness=(.059+.017*rng.random())*(.55 if bud else 1)*(1.10 if single else 1)
+            thickness*=.80+.20*expansion
             def profile(s,r=thickness):
                 bulb=r*.34*math.exp(-((s-.91)/.05)**2)
                 cap=math.sqrt(max(0,1-((s-.94)/.06)**2)) if s>.94 else 1
@@ -102,7 +121,7 @@ def build(config):
             if h==0 and t==n//3:mesh.mark('Fluorescent terminal tip',tentacle,end)
             if h==0 and t==n//2:mesh.mark('Long flowing tentacle',tentacle,bezier(controls,.50))
             tentacle_count+=1
-        head_specs.append({'center':list(center),'radius':radius,'branch':branch,'bud':bud,'tentacles':n})
+        head_specs.append({'center':list(center),'radius':radius,'branch':branch,'bud':bud,'tentacles':n,**({'expansion':expansion} if 'headExpansion' in c else {})})
     mesh.mark('Fleshy oral disc',first_disc,heads[0][0])
     mesh.mark('Compact branching skeleton' if not single else 'Single stony branch',basepart,(0,-1.4,0))
     # Stable central framing, including the single long-tentacle studies.
@@ -120,19 +139,22 @@ def build(config):
 
 
 def build_selected_full_dome():
-    """Promote study 05 with longer turquoise tips and an outward lateral bud.
-
-    Keep the eight comparison assets reproducible and unchanged. The parent
-    of the small head is now the adjacent left fork, not the opposite fork.
-    """
+    """The selected dome, with clustered crowns and a compact attached bud."""
     c={**CONFIGS[4], 'length':3.65, 'rings':32, 'flex':1.27, 'flutter':1.24,
-       'tipColor':(.18,.92,.87), 'budParent':2, 'budAttachment':.60,
-       'budOffset':(-1.85,-.25,2.45), 'budAxis':(-.30,.89,.34)}
+       'tipColor':(.34,.97,.94), 'budParent':2, 'budHeadParent':10, 'budAttachment':.62,
+       'budOffset':(-.70,-.20,.52), 'budAxis':(-.62,.72,.33), 'budLengthScale':.34,
+       'clusterCenters':[(1.02,.70,.10),(-.16,1.08,1.04),(-1.08,.20,-.12),(.08,.87,-1.12)],
+       'headOffsets':[
+           [(-.54,.30,.41),(.63,-.18,.34),(.34,.22,-.73),(-.52,-.30,-.67),(.08,.72,-.09)],
+           [(-.71,-.16,.38),(-.14,.34,.72),(.61,-.22,.40),(.49,.39,-.46),(-.44,.63,-.16)],
+           [(-.68,.12,.43),(-.74,.67,-.49),(.09,-.20,-.63),(.44,.28,.33),(-.11,.88,.07)],
+           [(-.58,-.24,.18),(.58,.16,.46),(.66,-.12,-.63),(-.47,.50,-.63),(.02,.83,-.10)]],
+       'headExpansion':[.91,1.08,.98,1.03,1.12,1.06,.90,1.01,.95,1.10,.96,1.04,.88,1.08,.99,1.11,.94,1.03,.92,1.06]}
     mesh=build(c);mesh.key='euphyllia-glabrescens'
-    mesh.spec.update(name='Dragon Soul torch coral',revision=6,
-        referenceLabel='Full dome Dragon Soul colony with an outward lateral bud',
-        description='Four close upright forks support twenty adult heads and a smaller lateral bud. Long violet-gold tentacles trail independently in the current and end in rounded turquoise tips.',
-        features=['Full dome with four upright forks and twenty adult heads','Attached lateral developing head outside the main skeleton','Long independently flowing tentacles','Violet-gold shafts and rounded turquoise tips'],
+    mesh.spec.update(name='Dragon Soul torch coral',revision=7,
+        referenceLabel='Clustered Full dome Dragon Soul colony with a compact lateral bud',
+        description='Twenty adult heads form irregular groups at different heights, with subtly different polyp expansion and a short attached lateral bud. Long violet-gold tentacles flow independently and end in pale turquoise tips.',
+        features=['Irregular clusters and smaller groups of heads','Compact lateral developing head attached to a nearby corallite','Slightly varied polyp expansion and independent tentacle flow','Violet-gold shafts and pale turquoise tips'],
         referenceNotes='Authored variation of the selected Full dome study, not a measured colony or a hydrodynamic simulation.',
         viewReference=dict(yaw=-.34,pitch=.38,source='previews/euphyllia-studies/05.png'),
         motion=dict(flexScale=c['flex'],flutterScale=c['flutter'],framingPadding=1.25),

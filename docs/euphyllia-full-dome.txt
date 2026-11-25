@@ -1,39 +1,43 @@
-EUPHYLLIA FULL DOME — ASSET R6 / REVISION 28
+EUPHYLLIA FULL DOME — ASSET R7 / REVISION 29
 
-Selected study: 05 Full dome. Main asset: euphyllia-glabrescens.
-Four main forks, twenty adult heads plus one smaller lateral head, 654
-tentacles. 137,218 indexed surface points and 271,548 triangles. Adult
-skeleton geometry remains identical to study 05 up to framing translation.
+The selected Full dome now uses irregular groups and a compact lateral bud.
+Twenty adult heads and one bud, four main supports, 654 tentacles.
+135,562 indexed surface points / 268,236 triangles.
 
-Adult tentacles are 27.19% longer on average by sampled centerline arc length.
-Nominal builder length: 2.80 -> 3.65; longitudinal stations: 24 -> 32. The
-flow uses flexScale 1.27 and flutterScale 1.24; sampled maximum travel rises
-from 2.8871 to 4.1223 units (+42.78%). Existing 24-second articulated rig,
-fixed roots, independent phase/lag and constant segment lengths are retained.
+The smaller head attaches to the outer side of corallite_10, rather than
+reaching out from a central fork. Its shaft is .84334 model units long
+instead of 3.03883 in r6 (72.25% shorter); nearest adult head is 1.03424
+units away. The root starts just inside the neighbouring skeletal surface,
+forming a joined attachment. After the junction, the shaft stays outside
+other supports. The small crown is maintained.
 
-The bud attaches to branch 2 at .60 rather than crossing from branch 0.
-Its crown is offset outward toward the front/left with a slight outward tilt.
-The conservative capsule test encloses each pair of skeletal rings and checks
-all small-crown vertices against the other skeletal parts at 49 phases.
-Minimum soft-tissue clearance: .2373 units; shaft clearance after the joined
-root region: .5265. This is geometric checking of an artistic motion rig.
+Four irregular head layouts replace repeated circular rosettes. Heights
+and pair/group spacing vary; adult head centers span 2.76 units vertically.
+Each adult head has its own restrained expansion (0.88–1.12), affecting
+tentacle length, lateral opening, and slightly tissue depth/thickness.
+Mean tentacle lengths per head range 2.8028–3.5243 units. These are fixed
+per-head appearances, not a whole-colony pulsing or skeleton inflation.
 
-Terminal color changes from lime (.56,1,.15) to turquoise (.18,.92,.87).
-Violet/gold shafts and the existing local pigment reveal remain. Points are
-not enlarged; depth occlusion still uses the same indexed mesh.
-Initial camera: yaw -.34, pitch .38, matching the original Full dome preview.
-The eight comparison assets and previews remain intact as references.
+Tips are lighter turquoise (.34,.97,.94), formerly (.18,.92,.87). Violet
+and gold shafts, the 24-second independent current rig, 32 adult stations,
+local color bloom and initial camera yaw -.34 / pitch .38 remain. The eight
+comparison assets remain intact as references.
 
 Rebuild:
   python3 tools/build_corals.py euphyllia-glabrescens
-Checks:
+Verify:
   node tests/check_euphyllia_full_dome.cjs
   node tests/check_corals.cjs
   node tests/check_euphyllia_full_dome_browser.cjs
-  node tests/check_collection_zen.cjs --models=euphyllia-glabrescens,corallium-rubrum
-The full-dome test measures original-shape preservation, longer tentacles,
-turquoise tips, bud clearance, stronger movement, framing and loop closure.
-The coral suite checks 97 phases for both corals, fixed skeletons, attached
-roots, normals, segment lengths and surface distortion. Chromium checks both
-renderers, camera, gradual colors, six current poses, mobile, tags and replay.
-Browser and numerical reports: previews/euphyllia-full-dome/.
+  node tests/check_collection_zen.cjs --models=euphyllia-glabrescens
+
+Clearance uses conservative capsules around adjacent skeletal rings. Across
+49 current phases, the bud's soft tissues clear neighbouring supports by at
+least .07672 units; the free shaft clears by .07827. Intentional overlap at
+the parent/root junction is allowed. Oral discs remain separate in an
+oblate-envelope check; motion, inextensible centerlines and roots pass the
+97-phase coral suite. This is geometric checking of authored motion.
+
+Chromium checks both renderers: colors, camera, six poses, tags, mobile and
+replay. Native Zen and catalogue checks cover integration. Current results:
+previews/euphyllia-clusters-r7/. R6 results remain in euphyllia-full-dome/.

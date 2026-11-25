@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
 const {chromium}=require('/home/veritas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
-const site=path.resolve(__dirname,'..'),viewer=true,root=site,out=path.join(root,'previews',viewer?'euphyllia-full-dome':'r23');fs.mkdirSync(out,{recursive:true});
+const site=path.resolve(__dirname,'..'),viewer=true,root=site,out=path.join(root,'previews',viewer?'euphyllia-clusters-r7':'r24');fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),errors=[],report={viewer,passed:false};
  try{
@@ -11,7 +11,7 @@ const site=path.resolve(__dirname,'..'),viewer=true,root=site,out=path.join(root
   await page.evaluate(viewer=>{if(viewer)dotmodels.setSwimPlaying(false);else dotmodels.setMotionPaused(true);},viewer);
   const settle=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   const facts=await page.evaluate(()=>({camera:[dotmodels.state.yaw,dotmodels.state.pitch],heads:dotmodels.state.model.colony.headCount,points:dotmodels.state.model.pointCount,revision:dotmodels.state.model.revision}));
-  assert.deepEqual(facts.camera,[-.34,.38]);assert.equal(facts.heads,21);assert.equal(facts.revision,6);report.model=facts;
+  assert.deepEqual(facts.camera,[-.34,.38]);assert.equal(facts.heads,21);assert.equal(facts.revision,7);report.model=facts;
   const pixel=()=>page.evaluate(()=>{const c=document.getElementById('scene'),g=c.getContext('webgl2'),p=new Uint8Array(c.width*c.height*4);g.readPixels(0,0,c.width,c.height,g.RGBA,g.UNSIGNED_BYTE,p);let colored=0,turquoise=0;for(let i=0;i<p.length;i+=4){const[r,g,b]=p.subarray(i,i+3);if(Math.max(r,g,b)-Math.min(r,g,b)>12)colored++;if(g>r*1.5&&b>r*1.5&&g>30&&b>30&&g/b<1.4&&b/g<1.4)turquoise++;}return{colored,turquoise,error:g.getError(),appError:dotmodels.error};});
   await page.evaluate(()=>{dotmodels.state.reveal.elapsed=2;dotmodels.state.reveal.componentElapsed=0;dotmodels.render();});await settle();assert.equal((await pixel()).colored,0);assert.equal(await page.evaluate(()=>dotmodels.anatomy.visible.length),0);
   await page.evaluate(()=>{dotmodels.finishReveal();dotmodels.state.swim.elapsed=4.4;dotmodels.state.reveal.settledElapsed=0;dotmodels.render();});await settle();

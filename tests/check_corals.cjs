@@ -19,7 +19,7 @@ for(const id of ids){
   const adults=m.parts.filter(p=>p.category==='polyp'&&p.developmentalStage==='adult'),buds=m.parts.filter(p=>p.category==='polyp'&&p.developmentalStage==='bud');
   assert.equal(polyps.size,21);assert.equal(adults.length,20);assert.equal(buds.length,1);assert.equal(tentacles.length,654);assert.equal(m.colony.mainBranchCount,4);
   assert.equal(m.colony.tradeMorph,'Dragon Soul');assert.ok(m.motion.flexScale>1.2);assert.ok(anatomy.meanTentacleLength>3.0);assert.equal(m.viewReference.yaw,-.34);assert.equal(m.viewReference.pitch,.38);
-  for(const p of tentacles){const i=(p.start+p.count-1)*3;assert.ok(m.colors[i]<.25&&m.colors[i+1]>.85&&m.colors[i+2]>.80,'Turquoise tips');assert.ok(m.colorOrder[p.start+p.count-1]>m.colorOrder[p.start]+.5);}
+  for(const p of tentacles){const i=(p.start+p.count-1)*3;assert.ok(m.colors[i]>.30&&m.colors[i]<.45&&m.colors[i+1]>.94&&m.colors[i+2]>.90,'Pale turquoise tips');assert.ok(m.colorOrder[p.start+p.count-1]>m.colorOrder[p.start]+.5);}
  }else if(id==='euphyllia-glabrescens'){
   const adultHeads=m.parts.filter(p=>p.category==='polyp'&&p.developmentalStage==='adult'),buds=m.parts.filter(p=>p.category==='polyp'&&p.developmentalStage==='bud');
   const adultLengths=lengths.filter((_,i)=>tentacles[i].developmentalStage==='adult'),budLengths=lengths.filter((_,i)=>tentacles[i].developmentalStage==='bud');

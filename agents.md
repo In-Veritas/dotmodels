@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 25 de novembro de 2026. **Revisão 28: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
+Atualizado em 25 de novembro de 2026. **Revisão 29: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
 
 
 ## Projeto e objetivo
@@ -986,3 +986,32 @@ parâmetros opcionais dos estudos; os defaults do coral vermelho não mudam.
 Imagem do Blog atualizada para a nova geometria e câmera. Capas/vídeo LinkedIn
 arquivados não foram reexportados. Relatórios e capturas em
 previews/euphyllia-full-dome/ e site previews/r23/. Ver docs/euphyllia-full-dome.txt.
+
+
+## Full dome com grupos irregulares — revisão 29 / site 24
+
+O usuário rejeitou o ramo menor muito comprido da r6. A r7 o conecta à
+superfície do corallite_10 periférico, com haste de 0,8433 unidades em vez de
+3,0388 (−72,25%). O broto fica a 1,0342 unidades da cabeça adulta mais próxima.
+A raiz começa ligeiramente dentro do suporte vizinho para formar uma junção
+contínua; não afastar novamente o broto para resolver interseções.
+
+Vinte cabeças adultas + um broto, quatro grupos de cinco com offsets próprios,
+alturas e densidades diferentes. A separação vertical adulta abrange 2,76
+unidades. polypExpansion por cabeça entre 0,88 e 1,12 afeta comprimento,
+abertura lateral e discretamente espessura/profundidade dos tecidos.
+Não pulsar ou inflar o esqueleto: trata-se de diferença entre cabeças, enquanto
+os tentáculos mantêm o rig de corrente aprovado. Pontas RGB .34/.97/.94,
+turquesa mais claro. Câmera −.34/.38 e parâmetros de corrente mantidos.
+
+Asset r7: 135.562 pontos / 268.236 triângulos, 654 tentáculos. Builds em
+tools/build_euphyllia_studies.py, chamados por tools/build_corals.py. Os oito
+estudos de referência não mudam. O usuário autorizou esta nova distribuição;
+a preservação da posição dos ramos adultos da revisão anterior deixa de valer.
+
+Verificação: 49 fases para broto e junção, com folga conservadora mínima
+.0767 nos tecidos e .0783 na haste livre; 97 fases para deformação e ligações.
+Chromium nos dois renderers; Zen no site e no inspetor; catálogo de 17.
+Relatórios em previews/euphyllia-clusters-r7/ e site previews/r24/. Blog
+usa a nova geometria. Fonte, tamanhos dos pontos, tags e demais modelos
+permanecem iguais. Site: stage revision24, base e547987 e backup before-r24.

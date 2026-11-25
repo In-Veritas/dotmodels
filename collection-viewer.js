@@ -167,7 +167,7 @@
     if (cache.has(key)) return Promise.resolve(cache.get(key));
     if (pending.has(key)) return pending.get(key);
     const promise = new Promise((resolve, reject) => {
-      const script = document.createElement("script"); script.src = assetBase(id,level)+(id==='euphyllia-glabrescens'?".js?v=6":".js?v=8");
+      const script = document.createElement("script"); script.src = assetBase(id,level)+(id==='euphyllia-glabrescens'?".js?v=7":".js?v=8");
       script.onload = () => {
         try {
           const source = window.DOTMODELS[key];

@@ -1,4 +1,4 @@
-DOTMODELS — REVISION 28
+DOTMODELS — REVISION 29
 ======================
 Open index.html in Zen Browser: all seventeen models share one inspector.
 collection.html opens the same library. Both work directly from disk.
@@ -23,7 +23,8 @@ a single branch/head with 64, 96 and 128 longer, more detailed tentacles.
 Select Skeleton to compare the branches, or inspect color and motion from
 three views. Drag/zoom and a 24-second phase slider are available.
 The selected Full dome (05) now supplies the Home model, with longer tentacles,
-stronger flow, turquoise tips and an outward lateral bud. The eight original
+stronger flow, pale turquoise tips and a short attached lateral bud. Heads
+now form irregular clusters at varied heights with subtle expansion differences. The eight original
 comparison assets remain available as references.
 ZeroTier: http://10.147.19.205:8080/euphyllia-study.html
 Reproduction, measurements and checks: docs/euphyllia-studies.txt.

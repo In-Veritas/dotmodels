@@ -266,3 +266,10 @@ Four main branches, twenty adult heads and one lateral bud, 654 tentacles,
 flow and turquoise tips; bud reattached outward to the nearby fork. Initial
 camera matches the study 05 image. See euphyllia-full-dome.txt for geometry,
 clearance checks and reproduction. Previous r5 measurements above are historical.
+
+Revision 29 / Euphyllia r7
+Irregular head clusters, varied heights and subtle 0.88–1.12 polyp expansion.
+The lateral stalk is 72.25% shorter and attaches to a neighbouring peripheral
+corallite. Lighter turquoise tips; same current and camera. 135,562 vertices
+and 268,236 triangles. See euphyllia-full-dome.txt and
+previews/euphyllia-clusters-r7/ for current measurements and checks.

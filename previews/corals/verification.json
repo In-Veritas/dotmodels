@@ -3,36 +3,36 @@
   "models": [
     {
       "id": "euphyllia-glabrescens",
-      "points": 137218,
-      "triangles": 271548,
+      "points": 135562,
+      "triangles": 268236,
       "polyps": 21,
       "anatomy": {
         "heads": 21,
         "tentacles": 654,
         "branches": 26,
-        "minTentacleLength": 0.9784769221143298,
-        "meanTentacleLength": 3.0973117956188365,
-        "maxTentacleLength": 3.9053238646731763
+        "minTentacleLength": 0.7750687641508116,
+        "meanTentacleLength": 3.1158530763718075,
+        "maxTentacleLength": 4.338375410758021
       },
       "period": 24,
       "phases": 97,
-      "minEdgeRatio": 0.9072982357890682,
-      "maxEdgeRatio": 1.092542272704864,
-      "maxTravel": 4.122337423322823,
-      "maxRadius": 5.330300604411579,
-      "framingRadius": 6.24035580112648,
-      "maxRelativeCenterlineLengthError": 2.9976021664879227e-14,
+      "minEdgeRatio": 0.8927810966531387,
+      "maxEdgeRatio": 1.1071666886551264,
+      "maxTravel": 4.17284329471398,
+      "maxRadius": 5.215814012082701,
+      "framingRadius": 6.239878174456535,
+      "maxRelativeCenterlineLengthError": 2.8976820942716586e-14,
       "maxAttachmentError": 0,
-      "maxRingRadiusError": 2.273182424933351e-7,
+      "maxRingRadiusError": 2.02620899100725e-7,
       "seamVelocityError": 0.00476837158203125,
       "independentTipMotion": {
         "tentacle": {
           "count": 654,
-          "min": 0.6470315036600846,
-          "max": 3.3068894179343626
+          "min": 0.4723320351146712,
+          "max": 3.4559943615710695
         }
       },
-      "rigAndChecksMs": 351.69078540206186
+      "rigAndChecksMs": 286.1958795773196
     },
     {
       "id": "corallium-rubrum",
@@ -80,7 +80,7 @@
           "max": 0.05589712796669572
         }
       },
-      "rigAndChecksMs": 56.43084603092785
+      "rigAndChecksMs": 56.26752844329894
     }
   ]
 }

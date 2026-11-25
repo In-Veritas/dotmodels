@@ -1,0 +1,31 @@
+{
+  "points": 135562,
+  "heads": 21,
+  "tentacles": 654,
+  "lengthRatio": 1.2815695327555765,
+  "stalkLength": 0.8433416048238338,
+  "nearestAdult": 1.0342399770504145,
+  "headHeightRange": [
+    -2.5345852867997416,
+    0.22541471320025774
+  ],
+  "polypExpansionRange": [
+    0.88,
+    1.12
+  ],
+  "discSeparation": 1.1074080855792596,
+  "shaftClearance": 0.07826547468417389,
+  "budClearance": 0.07671676435653929,
+  "worst": {
+    "time": 0,
+    "tissue": "oral_disc_20",
+    "skeleton": "corallite_10"
+  },
+  "maxTravel": 4.1634224007289795,
+  "oldTravel": 2.8871348308858247,
+  "travelRatio": 1.4420602585614497,
+  "maxRadius": 5.215814012082701,
+  "framingRadius": 6.239878174456535,
+  "poses": 49,
+  "passed": true
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serve the two local static sites on explicit ZeroTier addresses only."""
+"""Serve Dotmodels and the In:Veritas publishing app on explicit ZeroTier IPs."""
 from argparse import ArgumentParser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -8,6 +8,7 @@ from threading import Thread
 from urllib.parse import unquote, urlsplit
 import signal
 import sys
+import importlib.util
 
 SITES = ((Path('/home/veritas/dotmodels'), 8080),
          (Path('/home/veritas/in-veritas'), 8081))
@@ -54,14 +55,24 @@ def main():
     args = parser.parse_args()
     servers, running = [], []
     try:
+        # One private database is shared by both ZeroTier listeners. The app
+        # serves only public assets and authenticated publishing endpoints.
+        site_root = Path('/home/veritas/in-veritas')
+        spec = importlib.util.spec_from_file_location('in_veritas_server', site_root / 'server.py')
+        app = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(app)
+        store = app.Store(root=site_root)
         for address in args.bind:
             if address in {'0.0.0.0', '::', ''}:
                 raise ValueError('Specify the ZeroTier address, not all interfaces')
             for directory, port in SITES:
                 if not (directory / 'index.html').is_file():
                     raise FileNotFoundError(directory / 'index.html')
-                handler = partial(StaticSite, directory=str(directory))
-                server = ThreadingHTTPServer((address, port), handler)
+                if port == 8081:
+                    server = app.SiteServer((address, port), store)
+                else:
+                    handler = partial(StaticSite, directory=str(directory))
+                    server = ThreadingHTTPServer((address, port), handler)
                 server.daemon_threads = True
                 servers.append(server)
         for server in servers:

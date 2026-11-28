@@ -1,6 +1,6 @@
 # dotmodels — contexto e continuidade
 
-Atualizado em 25 de novembro de 2026. **Revisão 30: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
+Atualizado em 28 de novembro de 2026. **Revisão 31: dezessete modelos no visualizador principal `index.html`**, também disponível em `collection.html`. Três baleias aprovadas, vaquita, orca, grupo de imperadores (três juvenis e um adulto), lúcio, par Darwin, insulina, quatro proteínas adicionais, tubarão-baleia e três corais, incluindo Xenia pulsante. O usuário pediu a unificação e remoção do tamanduá. Todos entram com onda de 6 s enquanto se movem, nomes depois da onda e no máximo quatro marcos. Animais nadadores monocromáticos/azuis; proteínas ganham cores por componente depois da onda, com tags animadas. Corais ganham pigmentação local gradual própria. Vídeo específico para LinkedIn permanece preservado. O visualizador estático original está em `whales.html`. Detalhes e decisões recentes ao final. O nível 02 · Médio continua único; a azul recebeu refinamento autorizado nesta revisão, e franca/jubarte permanecem preservadas.
 
 
 ## Projeto e objetivo
@@ -1039,3 +1039,35 @@ para a boca violeta continuar legível. Pigmentação e brilho do modelo não mu
 Verificação: Chromium nos dois renderers (desktop/mobile, quatro marcos,
 entrada/cor/apagamento, quatro fases da corrente e replay). Zen 1.24.3b
 passou os 17 modelos, navegação, partículas, hover/apagamento e mobile.
+
+
+## Site com Studio privado — revisão 31 / site 26
+
+O pedido atual altera o site pessoal, sem modificar qualquer geometria do
+Dotmodels. tools/serve_zerotier.py agora importa /home/veritas/in-veritas/server.py
+para a porta 8081: sessão de proprietário, /gablogin, editor de blogs, mídia e
+Inbox. A porta 8080 preserva o inspetor estático existente. Um único banco é
+compartilhado pelos dois IPs do ZeroTier. Dados privados ficam fora das raízes
+servidas, em ~/.local/share/in-veritas; nunca copiar fixtures de teste para lá.
+
+No site, tubarão-baleia centralizado horizontalmente mantendo o ângulo; nav Home · Projects · About · Blog · Work with me · Contact substitui
+Etc. As escolhas técnicas ficam após login. Detalhes e testes estão em
+/home/veritas/in-veritas/docs/site-r26.txt. A forma r7 da Euphyllia e suas quatro
+tags aprovadas permanecem preservadas, assim como os outros modelos.
+
+27/11: páginas Work with me e Contact escritas; formulário ligado à Inbox
+privada. Ampliação dos peixes/corais somente por homeScale no site, sem tocar
+nos assets do Dotmodels nem no diâmetro dos sprites. Testes gráficos foram
+pausados para liberar a GPU e retomados com autorização explícita do usuário.
+O stage agora é durável em .site-work/in-veritas-r26 (ignorado pelo Git).
+O serviço agora é persistente na sessão do usuário para sobreviver a reinícios.
+
+28/11: validação concluída no Chromium/Zen e por HTTP. Os corais ampliados
+mantêm pelo menos 33 px de folga nas fases testadas em desktop/mobile;
+imperadores passam atrás do nav. Geometria dos 17 modelos intacta.
+
+Instalado e verificado em ambos os IPs ZeroTier: 10.147.19.205 e
+172.22.140.16, portas 8080 (inspetor) / 8081 (site). Serviço de usuário
+dotmodels-zerotier.service ativo/habilitado. Primeiro acesso em /gablogin usa
+~/.local/share/in-veritas/first-login.txt (0600); nenhuma conta de teste foi
+copiada. Backend mantém SQLite/mídias fora do diretório público.

@@ -1071,3 +1071,34 @@ Instalado e verificado em ambos os IPs ZeroTier: 10.147.19.205 e
 dotmodels-zerotier.service ativo/habilitado. Primeiro acesso em /gablogin usa
 ~/.local/share/in-veritas/first-login.txt (0600); nenhuma conta de teste foi
 copiada. Backend mantém SQLite/mídias fora do diretório público.
+
+## Projetos paralelos — continuidade de 28/11/2026
+
+Site pessoal atualizado para revisão 27 em `/home/veritas/in-veritas`
+(commit `1f14b38`). Globo no canto superior direito alterna francês, português
+e inglês; preferência manual salva, detecção do navegador e fallback inglês.
+O About contém a biografia fornecida pelo usuário, revisada em três idiomas,
+placeholder de foto no canto superior esquerdo e links reais de LinkedIn,
+GitHub e Discord. Quatro recomendações completas (Niji Martinet, Yann-Matt
+Albert, Maria Paula Cunha e Nikki Abril) ficam em dados separados, com trechos
+em cartões de pontos e diálogos de leitura integral. Preparado para acrescentar
+novas recomendações/cartas. Textos dos depoimentos permanecem no inglês original.
+Catálogo, geometrias, natação e mar intactos; trocar idioma não reinicia a cena.
+Testes Chromium/Zen, mobile e instalação nos dois IPs passaram. Consultar
+`/home/veritas/in-veritas/Agents.MD` e `docs/site-r27.txt` antes de alterar o site.
+
+Novo projeto independente: `/home/veritas/protein-dotmodels` (commit inicial
+`415c23d`). O usuário pediu um visualizador genérico de estruturas PDB/mmCIF
+no navegador, com dotmodels, seleção de cadeias/resíduos/interações, filtros
+de água/ligantes/íons, cores e exportação PNG. Três agentes implementaram dados,
+renderização e interface. Exemplos locais: 1MSO, 1A6M e 4HHB; parsing e geometria
+em workers, WebGL2 sem build/CDN. Arquivos locais não são enviados ao servidor.
+Interações depositadas e candidatos por distância são distintos; não alegar
+dinâmica molecular, montagem biológica automática ou superfície certificada.
+Verificado em Chromium/Zen, com casos de NMR, cancelamento e coordenadas reais.
+
+Hospedado por `protein-dotmodels.service`, porta 8082, localhost e os mesmos
+IPs ZeroTier 10.147.19.205 / 172.22.140.16. O arquivo solicitado para a próxima
+sessão é `/home/veritas/protein-dotmodels/agents.md`, também referenciado por
+AGENTS.md. O projeto tem Git próprio e não depende desta pasta. Trabalhar na
+pasta final, não no antigo stage ignorado `.site-work/protein-dotmodels`.

@@ -7,3 +7,8 @@ __pycache__/
 
 # Local staging for the separate personal site.
 .site-work/
+
+# Social-video exports are local deliverables; retain scripts and small proofs.
+exports/linkedin-viewer*/*.mp4
+exports/linkedin-viewer*/*.log
+exports/linkedin-viewer*/.capture.lock

@@ -1102,3 +1102,41 @@ IPs ZeroTier 10.147.19.205 / 172.22.140.16. O arquivo solicitado para a próxima
 sessão é `/home/veritas/protein-dotmodels/agents.md`, também referenciado por
 AGENTS.md. O projeto tem Git próprio e não depende desta pasta. Trabalhar na
 pasta final, não no antigo stage ignorado `.site-work/protein-dotmodels`.
+
+
+## Site, proteínas e GitHub — continuidade de 28/11/2026
+
+- Repositório público desta coleção: `https://github.com/In-Veritas/dotmodels`.
+  Não confundir com `In-Veritas/protein-dotmodels`, também público, ou com
+  `In-Veritas/in-veritas-site`, privado por pedido explícito do usuário.
+- Site atualizado para revisão 28: retrato com fundo sutil de pontos, sete
+  trechos literais de cinco cartas e duas declarações, preservando as quatro
+  recomendações do LinkedIn. Projects contém Skadi Console e os dois Dotmodels,
+  com links próprios para GitHub. O visualizador genérico funciona em `/proteins/`.
+- O código das proteínas continua independente em `/home/veritas/protein-dotmodels`.
+  A cópia no site é atualizada pelo script `tools/sync-protein-viewer.py` do site,
+  com hashes em `docs/protein-viewer-manifest.json`; sem dependência de runtime
+  do outro diretório. Uploads de estruturas são lidos apenas no navegador.
+- Novidades do visualizador: candidatos geométricos a π-stacking (química
+  aromática do mmCIF + planos/ângulos/distâncias), método experimental, resolução,
+  R-values disponíveis, seleção de conformeros, B-factor médio por resíduo em
+  estruturas de difração, traço cinza do backbone e isolamento do entorno do ligante.
+  B-factor não é RMSF; proximidade não prova função catalítica. Ainda não existem
+  importação/alinhamento de trajetórias MD ou persistência temporal de contatos.
+- Vídeos anteriores do visualizador: `exports/linkedin-viewer/` e
+  `exports/linkedin-viewer-v02/`. O usuário achou a v02 verbosa e pediu uma versão
+  sem painéis: **v03**, quadrada, só proteína e chamadas curtas em typewriter.
+  Scripts atuais: `tools/export-protein-viewer-v03.cjs` e
+  `tools/protein-viewer-film-v03.js`; saída em `exports/linkedin-viewer-v03/`.
+  Renderização real WebGL, câmera/relógio controlados só na gravação. Nenhuma
+  mudança de coordenadas. 1EVE mostra donepezil/TRP84/TRP279, água, filtros e
+  B-factors; 1D3Z mostra os modelos RMN 1, 5 e 10, sem alegar trajetória MD.
+- MP4s desta série são entregas locais ignoradas pelo Git; scripts, poster e
+  provas/relatórios pequenos podem ser versionados. O MP4 anterior da insulina
+  em `exports/linkedin-protein/` permanece preservado. Não publicar os PDFs
+  privados de `promeusite.zip`; as cópias de trabalho ficam em `.site-work/`.
+- Site e visualizador testados em Chromium/Zen, inclusive celulares. Site ativo
+  nos IPs ZeroTier 10.147.19.205 e 172.22.140.16, porta 8081; `/proteins/` usa
+  o mesmo serviço. Não há listener 127.0.0.1:8081 no serviço ZeroTier atual.
+  O visualizador independente permanece também na porta 8082. Não houve compra,
+  DNS ou publicação do site em um domínio público.

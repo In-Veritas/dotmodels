@@ -1,0 +1,182 @@
+{
+  "passed": true,
+  "preview": false,
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "duration": 36,
+  "framesWritten": 2160,
+  "sourceURL": "http://127.0.0.1:8082/",
+  "sourceHashes": {
+    "src/viewer.js": "e777cebf24567e5cad757ff4e4981b90c266c698dba1796db38e53ca35a45797",
+    "src/app.js": "e3d213fd307d3e10cbcb8c2369eaca6d45b2b931edf7a68a72cb0c42472d4820",
+    "src/structure.js": "5b9d0a0b6fed0494675bad9c164d98dad3d9a9831fc3de916fc9fa56c6d5d6f4",
+    "src/interactions.js": "8fa334b33c9c4c7f4843e34d3bbe94a3249b480ce8ab02ed0f920209a646697a",
+    "src/geometry.js": "e0800bb2d3a3d7eda61ef7e6f71e25251f3b1d49bc55fae27bb9c80ee0432599",
+    "samples/1A6M.cif": "25ae24d2b518a7cb7ef24aeb1eb3fc5c35707ce4e696956d11b8f9fdf9fa7218"
+  },
+  "setup": {
+    "atoms": 1445,
+    "waterCount": 186,
+    "ligandAtoms": 55,
+    "metal": {
+      "id": "metal:739:1256",
+      "a": 739,
+      "b": 1256,
+      "type": "metal",
+      "distance": 2.063512781642024,
+      "source": "deposited",
+      "record": "mmCIF struct_conn metalc",
+      "evidence": "Deposited mmCIF struct_conn metalc; displayed atom distance 2.06 Å."
+    },
+    "waterContact": {
+      "id": "hydrogen:1250:1406",
+      "a": 1250,
+      "b": 1406,
+      "type": "hydrogen",
+      "distance": 2.466124287216683,
+      "source": "distance",
+      "record": "",
+      "evidence": "Potential N/O donor–acceptor proximity 2.2–3.5 Å; hydrogen positions and bond angles are not evaluated."
+    },
+    "iron": 1256,
+    "camera": {
+      "yaw": -0.35,
+      "pitch": 0.2,
+      "zoom": 1,
+      "distance": 115.44307786833242,
+      "target": [
+        14.516499999999997,
+        19.144999999999996,
+        8.035
+      ]
+    }
+  },
+  "states": [
+    {
+      "time": 0.5,
+      "points": 24076,
+      "visibleAtoms": 1445,
+      "water": true,
+      "ligands": true,
+      "contacts": 7,
+      "zoom": 1.06,
+      "selected": null,
+      "glError": null
+    },
+    {
+      "time": 4,
+      "points": 24076,
+      "visibleAtoms": 1445,
+      "water": true,
+      "ligands": true,
+      "contacts": 7,
+      "zoom": 1.06,
+      "selected": null,
+      "glError": null
+    },
+    {
+      "time": 8.7,
+      "points": 24076,
+      "visibleAtoms": 1445,
+      "water": true,
+      "ligands": true,
+      "contacts": 7,
+      "zoom": 1.06,
+      "selected": null,
+      "glError": null
+    },
+    {
+      "time": 11.8,
+      "points": 24076,
+      "visibleAtoms": 1445,
+      "water": true,
+      "ligands": true,
+      "contacts": 7,
+      "zoom": 1.5498433767735547,
+      "selected": null,
+      "glError": null
+    },
+    {
+      "time": 16.8,
+      "points": 24076,
+      "visibleAtoms": 1445,
+      "water": true,
+      "ligands": true,
+      "contacts": 1,
+      "zoom": 2.2,
+      "selected": "metal:739:1256",
+      "glError": null
+    },
+    {
+      "time": 21,
+      "points": 24076,
+      "visibleAtoms": 1445,
+      "water": true,
+      "ligands": true,
+      "contacts": 1,
+      "zoom": 1.9,
+      "selected": "hydrogen:1250:1406",
+      "glError": null
+    },
+    {
+      "time": 24.3,
+      "points": 24076,
+      "visibleAtoms": 1445,
+      "water": true,
+      "ligands": true,
+      "contacts": 0,
+      "zoom": 1.16,
+      "selected": null,
+      "glError": null
+    },
+    {
+      "time": 26,
+      "points": 21844,
+      "visibleAtoms": 1259,
+      "water": false,
+      "ligands": true,
+      "contacts": 0,
+      "zoom": 1.16,
+      "selected": null,
+      "glError": null
+    },
+    {
+      "time": 29,
+      "points": 17784,
+      "visibleAtoms": 1204,
+      "water": false,
+      "ligands": false,
+      "contacts": 0,
+      "zoom": 1.16,
+      "selected": null,
+      "glError": null
+    },
+    {
+      "time": 30.7,
+      "points": 21844,
+      "visibleAtoms": 1259,
+      "water": false,
+      "ligands": true,
+      "contacts": 0,
+      "zoom": 1.16,
+      "selected": null,
+      "glError": null
+    },
+    {
+      "time": 35,
+      "points": 21844,
+      "visibleAtoms": 1259,
+      "water": false,
+      "ligands": true,
+      "contacts": 0,
+      "zoom": 1.08,
+      "selected": null,
+      "glError": null
+    }
+  ],
+  "errors": [],
+  "capture": "Deterministic real WebGL and DOM capture. Recording-only clock/camera hooks and captions; production files unchanged.",
+  "scientific": "1A6M deposited coordinates. Metal connection deposited; H-bond contact is a distance-derived candidate. Rotation is camera movement, not MD.",
+  "decodedWithoutErrors": true
+}

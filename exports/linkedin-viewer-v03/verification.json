@@ -1,0 +1,537 @@
+{
+  "passed": true,
+  "preview": false,
+  "width": 1080,
+  "height": 1080,
+  "fps": 60,
+  "duration": 30,
+  "framesWritten": 1800,
+  "sourceURL": "http://127.0.0.1:8082/",
+  "sourceHashes": {
+    "src/viewer.js": "60af893141228d857127ed38d9308431b4ffb4d10df3f63a653bd9586e218961",
+    "src/app.js": "4afed6f45a5828db2d057d39db6f6ae375f65fffb2ebf6dc90efae2b70c9b539",
+    "src/structure.js": "06a2131f2cecb9bcc51e13709f6fb80ef438f74147929cafd61c69ce86b919aa",
+    "src/interactions.js": "878b2ef27fe4d6f7ce65f06ba7df6d5371e35f23019b088b19967d49d5dc3691",
+    "src/geometry.js": "86da7796841f7ee544253ea6f249c5ee4a8750e253919730f6053fb391df1ed6",
+    "src/aromatic.js": "7222686329ab91f309bfe31a1f2e2bf01ba579d7a922979277c00f6e48955f4e",
+    "src/inspection.js": "e1753d107d0a5bd94ca13ad13001b2d62ca3715f38e12381b1a461607e7b5e26",
+    "samples/1EVE.cif": "69d709df8ec6bb947e800791c4f67aed7097ce876d15c4cd91c28227139ec085",
+    "samples/1D3Z.cif": "7242859f3508ff1711e5b38a78b14c960f137c096f36302406223c93b909c407"
+  },
+  "setup": {
+    "id": "1EVE",
+    "atoms": 4748,
+    "waterCount": 396,
+    "ligandAtoms": 98,
+    "counts": {
+      "disulfide": 3,
+      "metal": 0,
+      "pi": 17,
+      "salt": 46,
+      "hydrogen": 2165,
+      "contact": 8825
+    },
+    "metadata": {
+      "title": "THREE DIMENSIONAL STRUCTURE OF THE ANTI-ALZHEIMER DRUG, E2020 (ARICEPT), COMPLEXED WITH ITS TARGET ACETYLCHOLINESTERASE",
+      "methods": [
+        "X-RAY DIFFRACTION"
+      ],
+      "resolution": 2.5,
+      "rWork": 0.188,
+      "rFree": 0.228,
+      "references": [
+        {
+          "database": "UNP",
+          "accession": "P04058",
+          "entity": "1"
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "1",
+          "details": "author_defined_assembly",
+          "oligomer": "monomeric"
+        }
+      ],
+      "coordinateScope": "deposited coordinates; symmetry and assembly operations are not applied",
+      "displayTitle": "Acetylcholinesterase + donepezil"
+    },
+    "piA": {
+      "id": "pi:[\"A\",\"A\",\"84\",\"\",\"\"]:CD2,CE2,CE3,CH2,CZ2,CZ3|[\"A\",\"F\",\"2001\",\"\",\"\"]:C18,C19,C20,C21,C22,C23",
+      "a": 642,
+      "b": 4341,
+      "type": "pi",
+      "source": "geometry",
+      "distance": 3.8816821740065133,
+      "angle": 14.963439880880438,
+      "offset": 0.6450390046951191,
+      "offsets": [
+        1.1588096326332564,
+        0.6450390046951191
+      ],
+      "geometry": "parallel",
+      "ringA": {
+        "id": "[\"A\",\"A\",\"84\",\"\",\"\"]:CD2,CE2,CE3,CH2,CZ2,CZ3",
+        "residueId": "[\"A\",\"A\",\"84\",\"\",\"\"]",
+        "atomIndices": [
+          642,
+          644,
+          646,
+          648,
+          647,
+          645
+        ],
+        "center": [
+          4.181,
+          72.51633333333334,
+          62.523500000000006
+        ],
+        "normal": [
+          -0.29015207273593957,
+          0.9538153253230297,
+          -0.0777695304470892
+        ],
+        "chemistry": "mmCIF CCD aromatic bond flags"
+      },
+      "ringB": {
+        "id": "[\"A\",\"F\",\"2001\",\"\",\"\"]:C18,C19,C20,C21,C22,C23",
+        "residueId": "[\"A\",\"F\",\"2001\",\"\",\"\"]",
+        "atomIndices": [
+          4341,
+          4342,
+          4343,
+          4344,
+          4345,
+          4346
+        ],
+        "center": [
+          4.173666666666667,
+          68.63516666666668,
+          62.58633333333333
+        ],
+        "normal": [
+          0.04992900434021279,
+          -0.9835072120068967,
+          0.17384089983665038
+        ],
+        "chemistry": "mmCIF CCD aromatic bond flags"
+      },
+      "start": [
+        4.181,
+        72.51633333333334,
+        62.523500000000006
+      ],
+      "end": [
+        4.173666666666667,
+        68.63516666666668,
+        62.58633333333333
+      ],
+      "record": "",
+      "evidence": "Aromatic ring centers 2.5–5.5 Å apart; ring-normal angle ≤30° (parallel) or ≥60° (T-shaped); minimum projected offset ≤2.0 Å. Complete 5/6-member rings; maximum departure from their plane 0.20 Å. Geometry is a candidate, not an energy or bond measurement."
+    },
+    "piB": {
+      "id": "pi:[\"A\",\"A\",\"279\",\"\",\"\"]:CD2,CE2,CE3,CH2,CZ2,CZ3|[\"A\",\"F\",\"2001\",\"\",\"\"]:C1,C2,C3,C4,C5,C6",
+      "a": 2160,
+      "b": 4324,
+      "type": "pi",
+      "source": "geometry",
+      "distance": 4.115507792349423,
+      "angle": 13.268952928977837,
+      "offset": 1.8147325854418332,
+      "offsets": [
+        1.8147325854418332,
+        2.012011503836787
+      ],
+      "geometry": "parallel",
+      "ringA": {
+        "id": "[\"A\",\"A\",\"279\",\"\",\"\"]:CD2,CE2,CE3,CH2,CZ2,CZ3",
+        "residueId": "[\"A\",\"A\",\"279\",\"\",\"\"]",
+        "atomIndices": [
+          2160,
+          2162,
+          2164,
+          2166,
+          2165,
+          2163
+        ],
+        "center": [
+          -1.9193333333333331,
+          59.370000000000005,
+          69.07016666666667
+        ],
+        "normal": [
+          -0.49653375222777113,
+          -0.4132924062123125,
+          -0.7633109588272969
+        ],
+        "chemistry": "mmCIF CCD aromatic bond flags"
+      },
+      "ringB": {
+        "id": "[\"A\",\"F\",\"2001\",\"\",\"\"]:C1,C2,C3,C4,C5,C6",
+        "residueId": "[\"A\",\"F\",\"2001\",\"\",\"\"]",
+        "atomIndices": [
+          4324,
+          4325,
+          4326,
+          4327,
+          4328,
+          4329
+        ],
+        "center": [
+          1.2474999999999998,
+          61.38433333333333,
+          70.75866666666666
+        ],
+        "normal": [
+          -0.587439209044974,
+          -0.20183573890395565,
+          -0.7836947812622652
+        ],
+        "chemistry": "mmCIF CCD aromatic bond flags"
+      },
+      "start": [
+        -1.9193333333333331,
+        59.370000000000005,
+        69.07016666666667
+      ],
+      "end": [
+        1.2474999999999998,
+        61.38433333333333,
+        70.75866666666666
+      ],
+      "record": "",
+      "evidence": "Aromatic ring centers 2.5–5.5 Å apart; ring-normal angle ≤30° (parallel) or ≥60° (T-shaped); minimum projected offset ≤2.0 Å. Complete 5/6-member rings; maximum departure from their plane 0.20 Å. Geometry is a candidate, not an energy or bond measurement."
+    },
+    "water": {
+      "id": "hydrogen:4347:4605",
+      "a": 4347,
+      "b": 4605,
+      "type": "hydrogen",
+      "distance": 2.6820697231802226,
+      "source": "distance",
+      "record": "",
+      "evidence": "Potential N/O donor–acceptor proximity 2.2–3.5 Å; hydrogen positions and bond angles are not evaluated."
+    },
+    "initialCamera": {
+      "yaw": -0.35,
+      "pitch": 0.2,
+      "zoom": 1,
+      "distance": 169.3402273761928,
+      "target": [
+        6.039,
+        65.131,
+        56.5295
+      ]
+    }
+  },
+  "states": [
+    {
+      "time": 0.4166666666666667,
+      "id": "1EVE",
+      "model": "1",
+      "points": 100585,
+      "visibleAtoms": 4748,
+      "water": true,
+      "ligands": true,
+      "representation": "backbone",
+      "colorMode": "component",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.050129373947479,
+      "caption": "Protein dotmodels",
+      "typed": "Protein",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 1.3,
+      "id": "1EVE",
+      "model": "1",
+      "points": 100585,
+      "visibleAtoms": 4748,
+      "water": true,
+      "ligands": true,
+      "representation": "backbone",
+      "colorMode": "component",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.0525266916168141,
+      "caption": "Protein dotmodels",
+      "typed": "Protein dotmodels",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 3.2,
+      "id": "1EVE",
+      "model": "1",
+      "points": 100585,
+      "visibleAtoms": 4748,
+      "water": true,
+      "ligands": true,
+      "representation": "backbone",
+      "colorMode": "component",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.0598846720520247,
+      "caption": "Protein dotmodels",
+      "typed": "Protein dotmodels",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 4.8,
+      "id": "1EVE",
+      "model": "1",
+      "points": 95833,
+      "visibleAtoms": 4352,
+      "water": false,
+      "ligands": true,
+      "representation": "backbone",
+      "colorMode": "component",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.07100830078125,
+      "caption": "Filtering molecules",
+      "typed": "Filtering molecules",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 5.8,
+      "id": "1EVE",
+      "model": "1",
+      "points": 88632,
+      "visibleAtoms": 4254,
+      "water": false,
+      "ligands": false,
+      "representation": "backbone",
+      "colorMode": "component",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.092799758911133,
+      "caption": "Filtering molecules",
+      "typed": "Filtering molecules",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 6.6,
+      "id": "1EVE",
+      "model": "1",
+      "points": 95833,
+      "visibleAtoms": 4352,
+      "water": false,
+      "ligands": true,
+      "representation": "backbone",
+      "colorMode": "component",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.0999112701416016,
+      "caption": "Filtering molecules",
+      "typed": "Filtering molecules",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 9,
+      "id": "1EVE",
+      "model": "1",
+      "points": 15324,
+      "visibleAtoms": 261,
+      "water": true,
+      "ligands": true,
+      "representation": "atoms",
+      "colorMode": "component",
+      "pocket": true,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 3.2652822232383274,
+      "caption": "Exploring the pocket",
+      "typed": "Exploring the pocket",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 11.5,
+      "id": "1EVE",
+      "model": "1",
+      "points": 15324,
+      "visibleAtoms": 261,
+      "water": true,
+      "ligands": true,
+      "representation": "atoms",
+      "colorMode": "component",
+      "pocket": true,
+      "contacts": 1,
+      "selected": "pi:[\"A\",\"A\",\"84\",\"\",\"\"]:CD2,CE2,CE3,CH2,CZ2,CZ3|[\"A\",\"F\",\"2001\",\"\",\"\"]:C18,C19,C20,C21,C22,C23",
+      "zoom": 4.4,
+      "caption": "Showing interactions",
+      "typed": "Showing interactions",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 13.8,
+      "id": "1EVE",
+      "model": "1",
+      "points": 15324,
+      "visibleAtoms": 261,
+      "water": true,
+      "ligands": true,
+      "representation": "atoms",
+      "colorMode": "component",
+      "pocket": true,
+      "contacts": 1,
+      "selected": "pi:[\"A\",\"A\",\"279\",\"\",\"\"]:CD2,CE2,CE3,CH2,CZ2,CZ3|[\"A\",\"F\",\"2001\",\"\",\"\"]:C1,C2,C3,C4,C5,C6",
+      "zoom": 4.5,
+      "caption": "Showing interactions",
+      "typed": "Showing interactions",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 15.9,
+      "id": "1EVE",
+      "model": "1",
+      "points": 15324,
+      "visibleAtoms": 261,
+      "water": true,
+      "ligands": true,
+      "representation": "atoms",
+      "colorMode": "component",
+      "pocket": true,
+      "contacts": 1,
+      "selected": "hydrogen:4347:4605",
+      "zoom": 4.4,
+      "caption": "Water contacts",
+      "typed": "Water contacts",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 19.8,
+      "id": "1EVE",
+      "model": "1",
+      "points": 107440,
+      "visibleAtoms": 4352,
+      "water": false,
+      "ligands": true,
+      "representation": "surface",
+      "colorMode": "bfactor",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.08,
+      "caption": "Mapping B-factors",
+      "typed": "Mapping B-factors",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 22.5,
+      "id": "1EVE",
+      "model": "1",
+      "points": 95833,
+      "visibleAtoms": 4352,
+      "water": false,
+      "ligands": true,
+      "representation": "backbone",
+      "colorMode": "bfactor",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.1169583511352539,
+      "caption": "Revealing the backbone",
+      "typed": "Revealing the backbone",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 25,
+      "id": "1D3Z",
+      "model": "1",
+      "points": 12488,
+      "visibleAtoms": 602,
+      "water": false,
+      "ligands": true,
+      "representation": "backbone",
+      "colorMode": "component",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.12,
+      "caption": "Switching models",
+      "typed": "Switching models",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 26,
+      "id": "1D3Z",
+      "model": "5",
+      "points": 12496,
+      "visibleAtoms": 602,
+      "water": false,
+      "ligands": true,
+      "representation": "backbone",
+      "colorMode": "component",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.12,
+      "caption": "Switching models",
+      "typed": "Switching models",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 27.4,
+      "id": "1D3Z",
+      "model": "10",
+      "points": 12488,
+      "visibleAtoms": 602,
+      "water": false,
+      "ligands": true,
+      "representation": "backbone",
+      "colorMode": "component",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.12,
+      "caption": "Switching models",
+      "typed": "Switching models",
+      "panelsVisible": false,
+      "glError": null
+    },
+    {
+      "time": 29.5,
+      "id": "1D3Z",
+      "model": "10",
+      "points": 12488,
+      "visibleAtoms": 602,
+      "water": false,
+      "ligands": true,
+      "representation": "backbone",
+      "colorMode": "component",
+      "pocket": false,
+      "contacts": 0,
+      "selected": null,
+      "zoom": 1.12,
+      "caption": "Protein dotmodels",
+      "typed": "Protein dotmodels",
+      "panelsVisible": false,
+      "glError": null
+    }
+  ],
+  "errors": [],
+  "capture": "Deterministic real WebGL and DOM capture. Recording-only clock/camera hooks, hidden control panels, faster reveal and short typed captions; molecular data and filters from the actual application, source files unchanged by capture.",
+  "scientific": "1EVE deposited coordinates, X-ray diffraction 2.50 A. Aromatic contacts are geometry-derived using CCD aromatic rings, plane angles and offsets, not PLIP output. The displayed H-bond is a distance candidate. Per-residue B-factor colors are a displacement/disorder proxy, not RMSF. 1D3Z is solution NMR: selected conformers are not an MD trajectory.",
+  "decodedWithoutErrors": true
+}

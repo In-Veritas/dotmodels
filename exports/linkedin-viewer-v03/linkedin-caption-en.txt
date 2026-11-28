@@ -1,0 +1,11 @@
+A small update on Protein Dotmodels, the browser-based viewer I'm developing alongside my bioinformatics master's at Université Claude Bernard Lyon 1.
+
+This version explores molecular shape with points, then lets you zoom into a ligand pocket, filter deposited waters and inspect contacts—including geometric candidates for aromatic π-stacking. It also shows experimental metadata, maps per-residue B-factors and lets you choose between coordinate models in a deposited ensemble.
+
+The demo uses acetylcholinesterase with donepezil (PDB 1EVE, X-ray diffraction) and ubiquitin (PDB 1D3Z, solution NMR).
+
+A distinction I want to keep clear: these contacts are geometric candidates, B-factors are not RMSF, and switching NMR conformers is not molecular dynamics. Preserving internal motion in actual trajectories is a next step.
+
+Code: https://github.com/In-Veritas/protein-dotmodels
+
+#Bioinformatics #StructuralBiology #DataVisualization #WebGL
